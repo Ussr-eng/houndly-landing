@@ -57,6 +57,24 @@ export function apiOrigin(): string | null {
   return fromEnv ? new URL(fromEnv).origin : null;
 }
 
+/**
+ * The web app (houndly-app), where people sign up and sign in. PUBLIC_APP_URL overrides it
+ * (e.g. a local app); the default is production.
+ */
+export function appOrigin(): string {
+  const fromEnv = (import.meta.env?.PUBLIC_APP_URL as string | undefined)?.trim();
+  return new URL(fromEnv || 'https://app.within24.app').origin;
+}
+
+/**
+ * The app's sign-in page, which is also sign-up: an email link creates the workspace on first
+ * use. `?lang=` carries the site's language over, since the app is another origin and does not
+ * see the language saved here.
+ */
+export function appSignInUrl(locale: string): string {
+  return `${appOrigin()}/login?lang=${encodeURIComponent(locale)}`;
+}
+
 /** PUBLIC_ALLOW_INDEXING=true turns indexing on (launch, L5). Anything else means off. */
 export function allowIndexing(): boolean {
   return parseAllowIndexing(import.meta.env?.PUBLIC_ALLOW_INDEXING as string | undefined);

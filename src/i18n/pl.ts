@@ -26,6 +26,8 @@ export const pl: UiStrings = {
     kit: 'Incident Kit',
     pricing: 'Cennik',
     earlyAccess: 'Wczesny dostęp',
+    logIn: 'Zaloguj się',
+    startFree: 'Zacznij za darmo',
   },
   footer: {
     rulesVersion: 'Reguły {version}',
