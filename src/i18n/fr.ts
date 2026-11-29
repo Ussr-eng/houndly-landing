@@ -225,6 +225,8 @@ export const fr: UiStrings = {
     useCalculator: 'Utiliser le calculateur',
     perTeam:
       'Les prix sont par équipe, pas par personne : Starter couvre jusqu’à {people} personnes d’astreinte pour {price} € par mois au total.',
+    callsFairUse:
+      'Les appels sont inclus dans le cadre d’un usage raisonnable. Si un mois dépasse, les appels continuent et nous vous écrivons pour convenir d’un volume plus élevé.',
     priceLock: 'Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
     consultant: 'Consultant avec plusieurs clients ? Dites-le-nous dans le formulaire.',
     pagerDuty:
@@ -245,7 +247,8 @@ export const fr: UiStrings = {
           'Jusqu’à 5 personnes d’astreinte',
           '1 produit',
           'Webhooks d’alerte',
-          'Escalade par Telegram et e-mail',
+          'Escalade par appel, Telegram et e-mail',
+          'Jusqu’à 100 appels par mois',
           'Import depuis Opsgenie',
           'Délais CRA, NIS2 et RGPD',
           'Brouillons IA de chaque rapport',
@@ -257,7 +260,7 @@ export const fr: UiStrings = {
         features: [
           'Jusqu’à 20 personnes d’astreinte',
           'Produits illimités',
-          'Appels téléphoniques',
+          'Jusqu’à 500 appels par mois',
           'Tri IA de chaque alerte',
           'Bouton « Appeler un développeur » pour le support',
           'Export d’audit',
@@ -669,7 +672,7 @@ export const fr: UiStrings = {
       {
         id: 'alerts',
         heading: 'Comment une alerte atteint une personne',
-        text: 'Un webhook arrive de Grafana, Sentry, New Relic, PagerDuty ou Opsgenie. Within24 envoie d’abord un message Telegram et un e-mail, puis appelle si personne ne répond (appels sur l’offre Team). Après un délai défini, il passe à la personne suivante.',
+        text: 'Un webhook arrive de Grafana, Sentry, New Relic, PagerDuty ou Opsgenie. Within24 envoie d’abord un message Telegram et un e-mail, puis appelle si personne ne répond (appels sur toutes les offres payantes). Après un délai défini, il passe à la personne suivante.',
         links: [
           {
             label: 'Politique d’escalade pour petites équipes',
@@ -760,7 +763,7 @@ export const fr: UiStrings = {
         },
         {
           from: 'Notifications',
-          to: 'Telegram et e-mail sur toutes les offres, appels sur l’offre Team',
+          to: 'Appels, Telegram et e-mail sur toutes les offres payantes',
         },
         { from: 'Acknowledge', to: 'Un bouton « Je m’en occupe » qui arrête l’escalade' },
       ],

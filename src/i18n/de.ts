@@ -224,6 +224,8 @@ export const de: UiStrings = {
     useCalculator: 'Rechner nutzen',
     perTeam:
       'Preise gelten pro Team, nicht pro Person: Starter deckt bis zu {people} Personen in Bereitschaft für insgesamt {price} € im Monat ab.',
+    callsFairUse:
+      'Anrufe sind im Rahmen fairer Nutzung enthalten. Werden es in einem Monat mehr, wird trotzdem weiter angerufen, und wir schreiben Ihnen, um mehr zu vereinbaren.',
     priceLock: 'Teams aus dem frühen Zugang behalten diesen Preis 12 Monate nach dem Start.',
     consultant: 'Berater mit mehreren Kunden? Sagen Sie es uns im Formular.',
     pagerDuty:
@@ -244,7 +246,8 @@ export const de: UiStrings = {
           'Bis zu 5 Personen in Bereitschaft',
           '1 Produkt',
           'Alarm-Webhooks',
-          'Eskalation per Telegram und E-Mail',
+          'Eskalation per Anruf, Telegram und E-Mail',
+          'Bis zu 100 Anrufe im Monat',
           'Import aus Opsgenie',
           'Fristen nach CRA, NIS2 und DSGVO',
           'KI-Entwürfe jeder Meldung',
@@ -256,7 +259,7 @@ export const de: UiStrings = {
         features: [
           'Bis zu 20 Personen in Bereitschaft',
           'Unbegrenzt viele Produkte',
-          'Anrufe',
+          'Bis zu 500 Anrufe im Monat',
           'KI-Triage jedes Alarms',
           'Knopf „Entwickler anrufen“ für den Support',
           'Audit-Export',
@@ -666,7 +669,7 @@ export const de: UiStrings = {
       {
         id: 'alerts',
         heading: 'Wie ein Alarm einen Menschen erreicht',
-        text: 'Ein Webhook kommt von Grafana, Sentry, New Relic, PagerDuty oder Opsgenie. Within24 schickt zuerst Telegram und E-Mail und ruft an, wenn niemand antwortet (Anrufe im Team-Plan). Nach einer festgelegten Zeit geht es zur nächsten Person.',
+        text: 'Ein Webhook kommt von Grafana, Sentry, New Relic, PagerDuty oder Opsgenie. Within24 schickt zuerst Telegram und E-Mail und ruft an, wenn niemand antwortet (Anrufe in jedem bezahlten Plan). Nach einer festgelegten Zeit geht es zur nächsten Person.',
         links: [
           { label: 'Eskalationsrichtlinie für kleine Teams', href: '/guides/escalation-policy/' },
         ],
@@ -754,7 +757,7 @@ export const de: UiStrings = {
         },
         {
           from: 'Benachrichtigungen',
-          to: 'Telegram und E-Mail in jedem Plan, Anrufe im Team-Plan',
+          to: 'Anrufe, Telegram und E-Mail in jedem bezahlten Plan',
         },
         {
           from: 'Bestätigen (Acknowledge)',
