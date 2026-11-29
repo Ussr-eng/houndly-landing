@@ -107,7 +107,7 @@ const now = (9 + 13 / 60) / 72;
     font-size: var(--fs-sm);
     color: var(--soon);
     border: 1px solid currentColor;
-    border-radius: 999px;
+    border-radius: var(--control-radius);
   }
 
   .incident__body {
@@ -189,7 +189,7 @@ const now = (9 + 13 / 60) / 72;
     align-items: center;
     min-height: 2.5rem;
     background: var(--surface-2);
-    border-radius: 6px;
+    border-radius: var(--control-radius);
   }
 
   .lane__track--waiting {
@@ -203,7 +203,7 @@ const now = (9 + 13 / 60) / 72;
     inset: 0 auto 0 0;
     width: calc(var(--end) * 100%);
     background: var(--brand);
-    border-radius: 6px;
+    border-radius: var(--control-radius);
   }
 
   .lane__bar--soon {
@@ -257,7 +257,7 @@ const now = (9 + 13 / 60) / 72;
     font-size: var(--fs-sm);
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-card);
   }
 
   .incident__dot {

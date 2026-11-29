@@ -1,12 +1,11 @@
-/* Design tokens: "night shift". Light pages for reading, a deep-navy night palette for the dark
+/* Design tokens: "night shift". Light pages for reading, a graphite night palette for the dark
    theme and for night bands (the home hero), one brand blue for primary actions and an ink-blue
    accent for links and focus. Status colours (overdue, soon) are used only for deadline state.
    Contrast ratios (WCAG) are noted for the pairs that carry text or UI boundaries. */
 
 :root {
   /* Type */
-  --font-sans:
-    'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Geologica', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --weight-regular: 400;
   --weight-bold: 700;
@@ -37,14 +36,14 @@
   --container-max: 75rem;
   --measure: 68ch;
   --radius-panel: 4px;
-  --radius-card: 14px;
+  --radius-card: 8px;
   /* Sticky header height, for anchor offsets and sticky panels. A fallback: the header script
      sets the measured height, since the links wrap differently at each width. */
   --header-h: 4.25rem;
 
   /* Controls: inputs, selects and buttons share these */
   --control-h: 2.75rem;
-  --control-radius: 8px;
+  --control-radius: 6px;
   --control-px: 0.75rem;
   --focus-ring: 3px;
 
@@ -52,22 +51,23 @@
   --lane-h: 3.5rem;
   --marker: 0.875rem;
 
-  /* Night palette: the dark theme, and bands that stay dark in both themes (.night) */
-  --night-bg: #0a0f1c;
-  --night-bg-2: #0d1426;
-  --night-surface: #10172a;
-  --night-surface-2: #172140;
-  --night-text: #e8ecf4; /* 16.2:1 on bg */
-  --night-muted: #a9b3c7; /* 8.5:1 on surface */
-  --night-border: #222d4c;
-  --night-border-strong: #6b7896; /* 4.0:1 on surface */
-  --night-accent: #8db2ff; /* 8.4:1 on surface */
+  /* Night palette (graphite): the dark theme, and bands that stay dark in both themes (.night).
+     Neutral grey surfaces, the same palette as the web app's dark theme. */
+  --night-bg: #15171c;
+  --night-bg-2: #101216;
+  --night-surface: #1d2027;
+  --night-surface-2: #262a33;
+  --night-text: #e9eaee; /* 14.9:1 on bg */
+  --night-muted: #a3a8b4; /* 6.8:1 on surface */
+  --night-border: #313642;
+  --night-border-strong: #717786; /* 3.6:1 on surface */
+  --night-accent: #8aa8ff; /* 7.1:1 on surface */
   --night-brand: #3563f0; /* white text 5.0:1 */
   --night-brand-hover: #4a74f5;
-  --night-overdue: #ff8b80; /* 8.1:1 on bg-2 */
-  --night-soon: #f2b64b; /* 8.7:1 on surface-2 */
+  --night-overdue: #ff8b80; /* 8.3:1 on bg-2 */
+  --night-soon: #f2b64b; /* 7.9:1 on surface-2 */
   --night-ok: #5ee0a0;
-  --night-glow: #13204a;
+  --night-glow: #1f2433;
 
   /* Colour: light */
   --bg: #f5f6f8;

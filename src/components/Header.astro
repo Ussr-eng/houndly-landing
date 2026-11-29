@@ -148,7 +148,7 @@ const home = localizedPath(locale, '/');
     color: var(--accent);
     text-decoration: underline;
   }
-  /* Start free: a pill whose border has one bright arc that circles slowly. */
+  /* Start free: a button whose border has one bright arc that circles slowly. */
   @property --cta-angle {
     syntax: '<angle>';
     inherits: false;
@@ -159,7 +159,7 @@ const home = localizedPath(locale, '/');
     padding-inline: var(--space-4);
     color: var(--text);
     border: 2px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--control-radius);
     background:
       linear-gradient(var(--bg), var(--bg)) padding-box,
       conic-gradient(
