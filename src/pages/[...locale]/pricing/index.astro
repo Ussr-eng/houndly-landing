@@ -21,7 +21,9 @@ const perTeam = fill(s.perTeam, {
     <div class="prose">
       <h1>{s.title}</h1>
       <p class="lead">{s.intro}</p>
-      <p>{perTeam}</p>
+      <p>
+        {perTeam} {s.callsFairUse}
+      </p>
     </div>
 
     <PlanList formPath="/pricing/" headingLevel={2} />

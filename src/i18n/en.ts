@@ -238,6 +238,8 @@ export const en = {
     useCalculator: 'Use the calculator',
     perTeam:
       'Prices are per team, not per person: Starter covers up to {people} people on call for €{price} a month in total.',
+    callsFairUse:
+      'Phone calls are included as fair use. If a month goes over, calls keep going and we email you to agree on more.',
     priceLock: 'Early-access teams keep this price for 12 months after launch.',
     consultant: 'Consultant with several clients? Tell us in the form.',
     pagerDuty:
@@ -258,7 +260,8 @@ export const en = {
           'Up to 5 people on call',
           '1 product',
           'Alert webhooks',
-          'Telegram and email escalation',
+          'Escalation by phone call, Telegram and email',
+          'Up to 100 phone calls a month',
           'Opsgenie import',
           'CRA, NIS2 and GDPR clocks',
           'AI drafts of every report',
@@ -270,7 +273,7 @@ export const en = {
         features: [
           'Up to 20 people on call',
           'Unlimited products',
-          'Phone calls',
+          'Up to 500 phone calls a month',
           'AI triage of every alert',
           '"Call a developer" button for support',
           'Audit export',
@@ -681,7 +684,7 @@ export const en = {
       {
         id: 'alerts',
         heading: 'How an alert reaches a person',
-        text: 'A webhook arrives from Grafana, Sentry, New Relic, PagerDuty or Opsgenie. Within24 sends Telegram and email first, then calls if nobody answers (phone calls on the Team plan). After a set time it moves to the next person.',
+        text: 'A webhook arrives from Grafana, Sentry, New Relic, PagerDuty or Opsgenie. Within24 sends Telegram and email first, then calls if nobody answers (phone calls on every paid plan). After a set time it moves to the next person.',
         links: [{ label: 'Escalation policy for small teams', href: '/guides/escalation-policy/' }],
       },
       {
@@ -767,7 +770,7 @@ export const en = {
         },
         {
           from: 'Notifications',
-          to: 'Telegram and email on every plan, phone calls on the Team plan',
+          to: 'Phone calls, Telegram and email on every paid plan',
         },
         { from: 'Acknowledge', to: 'An "I\'m on it" button that stops the escalation' },
       ],
