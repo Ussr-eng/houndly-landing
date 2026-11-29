@@ -1,12 +1,10 @@
 ---
 // For teams replacing Opsgenie before its end of support (5 April 2027): what carries over,
-// what does not, the price, the guide, and the early-access form with "On-call" chosen and the
-// channels question. Dates come from Atlassian's migration page (see the guide's sources).
+// what does not, the price, the guide, and sign-up in the web app, where the Opsgenie import is. Dates come from Atlassian's migration page (see the guide's sources).
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PlanList from '../../../components/PlanList.astro';
-import SubscribeForm from '../../../components/forms/SubscribeForm.astro';
 import { breadcrumbList } from '../../../lib/seo/jsonld';
-import { siteUrl } from '../../../config/site';
+import { appSignInUrl, siteUrl } from '../../../config/site';
 import { t } from '../../../i18n';
 import { localizedPath } from '../../../i18n/config';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
@@ -34,7 +32,7 @@ const path = '/opsgenie-alternative/';
       <h1>{s.heading}</h1>
       <p class="lead">{s.intro}</p>
       <div class="alt__actions">
-        <a class="button" href="#early-access">
+        <a class="button" href={appSignInUrl(locale)} data-signup="opsgenie-top">
           {s.primary}
         </a>
       </div>
@@ -79,24 +77,24 @@ const path = '/opsgenie-alternative/';
 
     <section aria-labelledby="plans-heading">
       <h2 id="plans-heading">{all.oncall.pricing.heading}</h2>
-      <PlanList formPath={path} headingLevel={3} />
+      <PlanList headingLevel={3} />
     </section>
 
-    <section id="early-access" class="alt__form" aria-labelledby="form-heading">
+    <section class="alt__form" aria-labelledby="form-heading">
       <div class="prose">
         <h2 id="form-heading">{s.form.heading}</h2>
         <p>{s.form.text}</p>
+        <a class="button" href={appSignInUrl(locale)} data-signup="opsgenie-bottom">
+          {s.primary}
+        </a>
       </div>
-      <SubscribeForm list="waitlist" locale={locale} source={path} interest="oncall" askChannels />
     </section>
   </div>
 </BaseLayout>
 
 <script>
   import { enhancePlanButtons } from '../../../scripts/pricing';
-  import { applyWaitlistContext } from '../../../scripts/waitlist-context';
   enhancePlanButtons();
-  applyWaitlistContext();
 </script>
 
 <style>

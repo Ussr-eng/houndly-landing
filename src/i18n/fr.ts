@@ -93,7 +93,7 @@ export const fr: UiStrings = {
       'Avant chaque échéance, la personne d’astreinte est alertée jusqu’à ce que quelqu’un accuse réception.',
       'Un brouillon de chaque rapport est prêt avant son échéance.',
     ],
-    link: 'Voir les offres et l’accès anticipé',
+    link: 'Voir les offres',
   },
   form: {
     email: 'E-mail',
@@ -216,21 +216,23 @@ export const fr: UiStrings = {
     plansLink: 'Comparer les offres',
   },
   pricing: {
-    title: 'Tarifs et accès anticipé',
+    title: 'Tarifs',
     description:
-      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Accès anticipé : aucun paiement n’est demandé.',
+      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Premier mois gratuit avec 10 appels, sans carte.',
     intro:
-      'Within24 est en accès anticipé. Choisissez l’offre qui vous convient et laissez votre e-mail : nous vous contactons avant le lancement, et vous décidez alors d’acheter ou non.',
+      'Le premier mois est gratuit et inclut 10 appels. Ensuite, choisissez une offre pour continuer : tout ce que vous avez configuré est conservé.',
     perMonth: '/ mois',
-    noPayment: 'Accès anticipé. Aucun paiement n’est demandé.',
-    choose: 'Choisir {plan}',
+    noPayment: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
+    choose: 'Commencer gratuitement avec {plan}',
     useCalculator: 'Utiliser le calculateur',
     perTeam:
       'Les prix sont par équipe, pas par personne : Starter couvre jusqu’à {people} personnes d’astreinte pour {price} € par mois au total.',
     callsFairUse:
       'Les appels sont inclus dans le cadre d’un usage raisonnable. Si un mois dépasse, les appels continuent et nous vous écrivons pour convenir d’un volume plus élevé.',
-    priceLock: 'Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
-    consultant: 'Consultant avec plusieurs clients ? Dites-le-nous dans le formulaire.',
+    priceLock:
+      'Les équipes qui commencent pendant l’accès anticipé gardent ce prix 12 mois après le début des offres payantes.',
+    consultant:
+      'Consultant avec plusieurs clients ? Dites-le-nous dans le chat d’aide de l’application.',
     pagerDuty:
       'Vous utilisez déjà PagerDuty ou Opsgenie ? Starter fonctionne avec : envoyez vos alertes par webhook.',
     oncallOnly:
@@ -297,9 +299,9 @@ export const fr: UiStrings = {
     heading: 'Astreinte et notification d’incidents UE pour les petites équipes logicielles',
     intro:
       'Plannings, escalade et appels téléphoniques, import depuis Opsgenie, et délais CRA, NIS2 et RGPD avec brouillons de rapports par IA. Hébergé dans l’UE.',
-    primary: 'Rejoindre l’accès anticipé',
+    primary: 'Commencer gratuitement',
     secondary: 'Calculer vos délais de notification',
-    status: 'Accès anticipé : nous construisons Within24 en ce moment.',
+    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
     guide: {
       label: 'Décrivez votre problème. Voyez en quelques secondes si nous le résolvons.',
       hint: 'Entrée pour envoyer. Maj+Entrée pour aller à la ligne.',
@@ -484,7 +486,7 @@ export const fr: UiStrings = {
     pricing: {
       heading: 'Tarifs',
       intro:
-        'Prix de l’accès anticipé. Choisissez une offre pour rejoindre la liste ; aucun paiement n’est demandé.',
+        'Premier mois gratuit avec 10 appels, sans carte. Ensuite, choisissez une offre ; votre configuration est conservée.',
       more: 'En savoir plus sur les offres',
     },
     trust: {
@@ -668,8 +670,8 @@ export const fr: UiStrings = {
     heading: 'Une astreinte qui réveille la bonne personne',
     intro:
       'Pour les équipes de 3 à 20 ingénieurs. Les alertes arrivent par webhook, et Within24 appelle la personne d’astreinte et remonte le planning jusqu’à ce que quelqu’un appuie sur « Je m’en occupe ».',
-    status: 'Accès anticipé : nous construisons Within24 en ce moment.',
-    primary: 'Rejoindre l’accès anticipé',
+    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+    primary: 'Commencer gratuitement',
     sections: [
       {
         id: 'alerts',
@@ -729,11 +731,11 @@ export const fr: UiStrings = {
     pricing: {
       heading: 'Tarifs',
       intro:
-        'Prix de l’accès anticipé. Choisissez une offre pour rejoindre la liste ; aucun paiement n’est demandé.',
+        'Premier mois gratuit avec 10 appels, sans carte. Ensuite, choisissez une offre ; votre configuration est conservée.',
     },
     next: {
       heading: 'Une astreinte qui connaît les délais légaux',
-      text: 'Nous vous contacterons avant le lancement ; vous déciderez alors d’acheter ou non.',
+      text: 'Inscrivez-vous avec votre e-mail professionnel, puis créez un planning d’astreinte et une politique d’escalade. Le premier mois est gratuit.',
     },
   },
   opsgenieAlt: {
@@ -744,9 +746,8 @@ export const fr: UiStrings = {
     heading: 'Une alternative à Opsgenie pour les petites équipes',
     intro:
       'Opsgenie ferme le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 personnes : un planning hebdomadaire, une escalade jusqu’à ce que quelqu’un appuie sur « Je m’en occupe », et un seul prix pour toute l’équipe.',
-    primary: 'Rejoindre l’accès anticipé',
-    status:
-      'Accès anticipé : nous construisons Within24 en ce moment. Rejoignez la liste et dites-nous quels canaux doivent vous réveiller.',
+    primary: 'Commencer gratuitement',
+    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
     keep: {
       heading: 'Ce que vous gardez d’Opsgenie',
       columns: { from: 'Dans Opsgenie', to: 'Dans Within24' },
@@ -811,8 +812,8 @@ export const fr: UiStrings = {
       },
     ],
     form: {
-      heading: 'Dites-nous ce qui doit vous réveiller',
-      text: 'Nous vous écrirons quand l’astreinte sera prête à être essayée. Aucun paiement.',
+      heading: 'Apportez votre configuration Opsgenie',
+      text: 'Inscrivez-vous, puis importez depuis Opsgenie, dans l’application, vos personnes, équipes, plannings et politiques d’escalade. Rien ne change avant que vous ayez vu l’aperçu. Le premier mois est gratuit.',
     },
   },
   cra: {
@@ -984,7 +985,7 @@ export const fr: UiStrings = {
     next: {
       heading: 'Calculez vos propres délais',
       calculator: 'Calculer vos délais de notification',
-      earlyAccess: 'Rejoindre l’accès anticipé',
+      earlyAccess: 'Commencer gratuitement',
     },
   },
   formError: {
@@ -1090,7 +1091,7 @@ export const fr: UiStrings = {
     thanks:
       'Merci. Nous lisons chaque réponse. Si beaucoup d’équipes citent le même problème, nous le traitons en premier.',
     checkInbox: 'Consultez votre boîte de réception et confirmez votre adresse.',
-    earlyAccess: 'Obtenir l’accès anticipé',
+    earlyAccess: 'Commencer gratuitement',
     footnote: 'Nous conservons ce que vous écrivez ici pour améliorer Within24.',
     privacy: 'Politique de confidentialité',
     source: 'Les réponses citent le règlement (UE) 2024/2847.',

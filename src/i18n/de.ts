@@ -93,7 +93,7 @@ export const de: UiStrings = {
       'Vor jeder Frist wird die Person in Bereitschaft alarmiert, bis jemand bestätigt.',
       'Vor jeder Frist liegt ein Entwurf der Meldung bereit.',
     ],
-    link: 'Pläne und frühen Zugang ansehen',
+    link: 'Pläne ansehen',
   },
   form: {
     email: 'E-Mail',
@@ -215,21 +215,22 @@ export const de: UiStrings = {
     plansLink: 'Pläne vergleichen',
   },
   pricing: {
-    title: 'Preise und früher Zugang',
+    title: 'Preise',
     description:
-      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Früher Zugang: Es wird nichts berechnet.',
+      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Erster Monat gratis mit 10 Anrufen, ohne Karte.',
     intro:
-      'Within24 ist im frühen Zugang. Wählen Sie den passenden Plan und hinterlassen Sie Ihre E-Mail: Wir melden uns vor dem Start, und Sie entscheiden dann, ob Sie kaufen.',
+      'Der erste Monat ist gratis und enthält 10 Anrufe. Danach wählen Sie einen Tarif, um weiterzumachen: alles Eingerichtete bleibt erhalten.',
     perMonth: '/ Monat',
-    noPayment: 'Früher Zugang. Es wird nichts berechnet.',
-    choose: '{plan} wählen',
+    noPayment: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
+    choose: 'Kostenlos starten mit {plan}',
     useCalculator: 'Rechner nutzen',
     perTeam:
       'Preise gelten pro Team, nicht pro Person: Starter deckt bis zu {people} Personen in Bereitschaft für insgesamt {price} € im Monat ab.',
     callsFairUse:
       'Anrufe sind im Rahmen fairer Nutzung enthalten. Werden es in einem Monat mehr, wird trotzdem weiter angerufen, und wir schreiben Ihnen, um mehr zu vereinbaren.',
-    priceLock: 'Teams aus dem frühen Zugang behalten diesen Preis 12 Monate nach dem Start.',
-    consultant: 'Berater mit mehreren Kunden? Sagen Sie es uns im Formular.',
+    priceLock:
+      'Teams, die im frühen Zugang starten, behalten diesen Preis 12 Monate nach Beginn der kostenpflichtigen Pläne.',
+    consultant: 'Berater mit mehreren Kunden? Schreiben Sie uns im Hilfe-Chat der App.',
     pagerDuty:
       'Sie nutzen schon PagerDuty oder Opsgenie? Starter funktioniert damit: Senden Sie Ihre Alarme per Webhook.',
     oncallOnly:
@@ -297,9 +298,9 @@ export const de: UiStrings = {
     heading: 'On-Call und EU-Meldepflichten für kleine Softwareteams',
     intro:
       'Dienstpläne, Eskalation und Anrufe, ein Import aus Opsgenie und Fristen nach CRA, NIS2 und DSGVO mit KI-Entwürfen der Meldungen. Gehostet in der EU.',
-    primary: 'Frühen Zugang sichern',
+    primary: 'Kostenlos starten',
     secondary: 'Ihre Meldefristen berechnen',
-    status: 'Früher Zugang: Wir bauen Within24 gerade.',
+    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
     // Der KI-Guide im Hero (src/components/fit-check).
     guide: {
       label: 'Beschreiben Sie Ihr Problem. In Sekunden sehen Sie, ob wir es lösen.',
@@ -481,7 +482,7 @@ export const de: UiStrings = {
     pricing: {
       heading: 'Preise',
       intro:
-        'Preise für den frühen Zugang. Wählen Sie einen Plan, um auf die Liste zu kommen; es wird nichts berechnet.',
+        'Erster Monat gratis mit 10 Anrufen, ohne Karte. Danach wählen Sie einen Tarif; Ihre Einrichtung bleibt erhalten.',
       more: 'Mehr zu den Plänen',
     },
     trust: {
@@ -665,8 +666,8 @@ export const de: UiStrings = {
     heading: 'On-Call, der die richtige Person weckt',
     intro:
       'Für Teams mit 3 bis 20 Engineers. Alarme kommen per Webhook, und Within24 ruft die Person in Bereitschaft an und eskaliert entlang des Dienstplans, bis jemand „Ich übernehme“ tippt.',
-    status: 'Früher Zugang: Wir bauen Within24 gerade.',
-    primary: 'Frühen Zugang sichern',
+    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+    primary: 'Kostenlos starten',
     sections: [
       {
         id: 'alerts',
@@ -723,11 +724,11 @@ export const de: UiStrings = {
     pricing: {
       heading: 'Preise',
       intro:
-        'Preise für den frühen Zugang. Wählen Sie einen Plan, um auf die Liste zu kommen; es wird nichts berechnet.',
+        'Erster Monat gratis mit 10 Anrufen, ohne Karte. Danach wählen Sie einen Tarif; Ihre Einrichtung bleibt erhalten.',
     },
     next: {
       heading: 'On-Call, der die gesetzlichen Fristen kennt',
-      text: 'Wir melden uns vor dem Start; Sie entscheiden dann, ob Sie kaufen.',
+      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und richten Sie dann Dienstplan und Eskalationsrichtlinie ein. Der erste Monat ist gratis.',
     },
   },
   opsgenieAlt: {
@@ -738,9 +739,8 @@ export const de: UiStrings = {
     heading: 'Eine Opsgenie-Alternative für kleine Teams',
     intro:
       'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist On-Call für Teams von 3 bis 20 Personen: ein wöchentlicher Dienstplan, Eskalation, bis jemand „Ich übernehme“ tippt, und ein Preis für das ganze Team.',
-    primary: 'Frühen Zugang sichern',
-    status:
-      'Früher Zugang: Wir bauen Within24 gerade. Tragen Sie sich ein und sagen Sie uns, über welche Kanäle wir Sie wecken müssen.',
+    primary: 'Kostenlos starten',
+    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
     keep: {
       heading: 'Was Sie von Opsgenie behalten',
       columns: { from: 'In Opsgenie', to: 'In Within24' },
@@ -808,8 +808,8 @@ export const de: UiStrings = {
       },
     ],
     form: {
-      heading: 'Sagen Sie uns, was Sie wecken muss',
-      text: 'Wir schreiben Ihnen, sobald On-Call zum Ausprobieren bereit ist. Es wird nichts berechnet.',
+      heading: 'Bringen Sie Ihr Opsgenie-Setup mit',
+      text: 'Registrieren Sie sich und importieren Sie dann in der App Personen, Teams, Dienstpläne und Eskalationsrichtlinien aus Opsgenie. Nichts ändert sich, bevor Sie die Vorschau gesehen haben. Der erste Monat ist gratis.',
     },
   },
   cra: {
@@ -981,7 +981,7 @@ export const de: UiStrings = {
     next: {
       heading: 'Ermitteln Sie Ihre eigenen Fristen',
       calculator: 'Ihre Meldefristen berechnen',
-      earlyAccess: 'Frühen Zugang sichern',
+      earlyAccess: 'Kostenlos starten',
     },
   },
   formError: {
@@ -1087,7 +1087,7 @@ export const de: UiStrings = {
     thanks:
       'Vielen Dank. Wir lesen jede Antwort. Wenn viele Teams dasselbe Problem nennen, bauen wir dafür zuerst.',
     checkInbox: 'Sehen Sie in Ihr Postfach und bestätigen Sie Ihre Adresse.',
-    earlyAccess: 'Frühen Zugang sichern',
+    earlyAccess: 'Kostenlos starten',
     footnote: 'Was Sie hier schreiben, speichern wir, um Within24 zu verbessern.',
     privacy: 'Datenschutzerklärung',
     source: 'Antworten zitieren die Verordnung (EU) 2024/2847. Antworten derzeit auf Englisch.',

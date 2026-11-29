@@ -1,10 +1,10 @@
 ---
 // The on-call page: the twin of /cra/ for teams that come for on-call first. Each section links
-// to the guide that covers it; the early-access links preselect "On-call" in the form.
+// to the guide that covers it; "Start free" opens sign-up in the web app.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PlanList from '../../../components/PlanList.astro';
 import { breadcrumbList } from '../../../lib/seo/jsonld';
-import { siteUrl } from '../../../config/site';
+import { appSignInUrl, siteUrl } from '../../../config/site';
 import { fill, t } from '../../../i18n';
 import { starterPlan } from '../../../config/pricing';
 import { localizedPath } from '../../../i18n/config';
@@ -16,7 +16,7 @@ const locale = pageLocale(Astro.currentLocale);
 const all = t(locale);
 const s = all.oncall;
 const p = all.pricing;
-const earlyAccess = '/early-access/?interest=oncall';
+const signUp = appSignInUrl(locale);
 const perTeam = fill(p.perTeam, {
   people: starterPlan.peopleOnCall ?? 0,
   price: starterPlan.price,
@@ -38,7 +38,7 @@ const perTeam = fill(p.perTeam, {
       <h1>{s.heading}</h1>
       <p class="lead">{s.intro}</p>
       <div class="oncall__actions">
-        <a class="button" href={earlyAccess}>
+        <a class="button" href={signUp} data-signup="oncall-top">
           {s.primary}
         </a>
       </div>
@@ -68,7 +68,7 @@ const perTeam = fill(p.perTeam, {
       <p class="oncall__intro">
         {s.pricing.intro} {perTeam}
       </p>
-      <PlanList formPath="/early-access/" headingLevel={3} />
+      <PlanList headingLevel={3} />
       <p class="oncall__note">
         {p.callsFairUse} {p.oncallOnly} {p.priceLock} {p.pagerDuty}
       </p>
@@ -78,7 +78,7 @@ const perTeam = fill(p.perTeam, {
       <h2 id="next-heading">{s.next.heading}</h2>
       <p>{s.next.text}</p>
       <div class="oncall__actions">
-        <a class="button" href={earlyAccess}>
+        <a class="button" href={signUp} data-signup="oncall-bottom">
           {s.primary}
         </a>
       </div>

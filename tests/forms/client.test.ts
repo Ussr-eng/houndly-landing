@@ -114,44 +114,22 @@ describe('subscribe form enhancement', () => {
   });
 });
 
-describe('pricing "Choose" buttons', () => {
-  function mountPricing(search = '') {
-    window.history.replaceState(null, '', `/pricing/${search}`);
-    document.body.innerHTML = `
-      <a href="/pricing/?plan=team#early-access" data-choose-plan="team">Choose Team</a>
-      <section id="early-access">
-        <input type="email" id="waitlist-email">
-        <select data-plan-select><option value="">Not sure</option><option value="starter">Starter</option><option value="team">Team</option></select>
-      </section>`;
-    Element.prototype.scrollIntoView = vi.fn();
-    enhancePlanButtons();
-  }
-
-  it('sends buy_clicked with the plan, preselects it and focuses the email field', () => {
-    mountPricing();
-    const link = document.querySelector('a') as HTMLAnchorElement;
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-    link.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(true);
-    expect(vi.mocked(track).mock.calls).toEqual([['buy_clicked', { plan: 'team' }]]);
-    expect((document.querySelector('select') as HTMLSelectElement).value).toBe('team');
-    expect(document.activeElement?.id).toBe('waitlist-email');
-    expect(window.location.search).toBe('?plan=team');
-  });
-
-  it('preselects the plan from the URL', () => {
-    mountPricing('?plan=starter');
-    expect((document.querySelector('select') as HTMLSelectElement).value).toBe('starter');
-    expect(track).not.toHaveBeenCalled();
-  });
-
-  it('follows the link to /early-access/ when the form is not on the page', () => {
-    window.history.replaceState(null, '', '/');
-    document.body.innerHTML = `<a href="/early-access/?plan=team#early-access" data-choose-plan="team">Choose Team</a>`;
+describe('"Start free with {plan}" buttons', () => {
+  it('sends buy_clicked with the plan and follows the link into the app', () => {
+    window.history.replaceState(null, '', '/pricing/');
+    document.body.innerHTML = `<a href="https://app.within24.app/login?lang=en" data-choose-plan="team">Start free with Team</a>`;
     enhancePlanButtons();
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
     (document.querySelector('a') as HTMLAnchorElement).dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
     expect(vi.mocked(track).mock.calls).toEqual([['buy_clicked', { plan: 'team' }]]);
+  });
+
+  it('preselects the plan from the URL on the early-access form', () => {
+    window.history.replaceState(null, '', '/early-access/?plan=starter');
+    document.body.innerHTML = `<select data-plan-select><option value="">Not sure</option><option value="starter">Starter</option><option value="team">Team</option></select>`;
+    enhancePlanButtons();
+    expect((document.querySelector('select') as HTMLSelectElement).value).toBe('starter');
+    expect(track).not.toHaveBeenCalled();
   });
 });

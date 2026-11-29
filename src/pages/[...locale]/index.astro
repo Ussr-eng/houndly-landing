@@ -6,7 +6,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlanList from '../../components/PlanList.astro';
 import FitCheck from '../../components/fit-check/FitCheck';
-import { apiOrigin } from '../../config/site';
+import { apiOrigin, appSignInUrl } from '../../config/site';
 import { t } from '../../i18n';
 import { localeStaticPaths, pageLocale } from '../../i18n/routes';
 
@@ -40,7 +40,7 @@ const icons: Record<string, string> = {
         <FitCheck client:load apiOrigin={api} turnstileSiteKey={turnstileSiteKey} locale={locale} />
       ) : (
         <div class="hero__actions">
-          <a class="button button--large" href="/early-access/">
+          <a class="button button--large" href={appSignInUrl(locale)} data-signup="hero">
             {s.primary}
           </a>
           <a class="button button--large button--secondary" href="/deadlines/">
@@ -117,7 +117,7 @@ const icons: Record<string, string> = {
     <div class="container">
       <h2 id="pricing-heading">{s.pricing.heading}</h2>
       <p class="band__intro">{s.pricing.intro}</p>
-      <PlanList formPath="/early-access/" headingLevel={3} />
+      <PlanList headingLevel={3} />
       <p class="note">
         {p.callsFairUse}
         {p.oncallOnly}

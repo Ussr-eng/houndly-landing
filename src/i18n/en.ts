@@ -111,7 +111,7 @@ export const en = {
       'Before each deadline, the on-call person is alerted until someone acknowledges.',
       'A draft for each report is ready before its deadline.',
     ],
-    link: 'See plans and early access',
+    link: 'See plans',
   },
   form: {
     email: 'Email',
@@ -229,21 +229,22 @@ export const en = {
     plansLink: 'Compare plans',
   },
   pricing: {
-    title: 'Pricing and early access',
+    title: 'Pricing',
     description:
-      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. Early access: no payment is taken.',
+      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. First month free with 10 phone calls, no card.',
     intro:
-      'Within24 is in early access. Choose the plan that fits and leave your email: we contact you before launch, and you decide then whether to buy.',
+      'The first month is free and includes 10 phone calls. After it, choose a plan to keep going: everything you set up is kept.',
     perMonth: '/ month',
-    noPayment: 'Early access. No payment is taken.',
-    choose: 'Choose {plan}',
+    noPayment: 'First month free, 10 phone calls included. No card needed.',
+    choose: 'Start free with {plan}',
     useCalculator: 'Use the calculator',
     perTeam:
       'Prices are per team, not per person: Starter covers up to {people} people on call for €{price} a month in total.',
     callsFairUse:
       'Phone calls are included as fair use. If a month goes over, calls keep going and we email you to agree on more.',
-    priceLock: 'Early-access teams keep this price for 12 months after launch.',
-    consultant: 'Consultant with several clients? Tell us in the form.',
+    priceLock:
+      'Teams that start during early access keep this price for 12 months after paid plans begin.',
+    consultant: 'Consultant with several clients? Tell us in the help chat in the app.',
     pagerDuty:
       'Already on PagerDuty or Opsgenie? Starter works with it: send your alerts by webhook.',
     oncallOnly:
@@ -310,9 +311,9 @@ export const en = {
     heading: 'On-call and EU incident reporting for small software teams',
     intro:
       'Rotas, escalation and phone calls, an import from Opsgenie, and CRA, NIS2 and GDPR clocks with AI report drafts. Hosted in the EU.',
-    primary: 'Join early access',
+    primary: 'Start free',
     secondary: 'Calculate your reporting deadlines',
-    status: 'Early access: we are building Within24 now.',
+    status: 'Early access: free to use while we build Within24.',
     // The AI guide in the hero (src/components/fit-check). The backend answers from its module
     // catalogue (houndly-backend app/fit_check/catalogue/within24.md); keep statuses in step.
     guide: {
@@ -495,7 +496,8 @@ export const en = {
     },
     pricing: {
       heading: 'Pricing',
-      intro: 'Prices for early access. Choose a plan to join the list; no payment is taken.',
+      intro:
+        'First month free with 10 phone calls, no card. Then choose a plan; your setup is kept.',
       more: 'More about plans',
     },
     trust: {
@@ -680,8 +682,8 @@ export const en = {
     heading: 'On-call that wakes the right person',
     intro:
       'For teams of 3 to 20 engineers. Alerts come in by webhook, and Within24 calls the person on call and escalates down the rota until someone taps "I\'m on it".',
-    status: 'Early access: we are building Within24 now.',
-    primary: 'Join early access',
+    status: 'Early access: free to use while we build Within24.',
+    primary: 'Start free',
     sections: [
       {
         id: 'alerts',
@@ -735,11 +737,12 @@ export const en = {
     ],
     pricing: {
       heading: 'Pricing',
-      intro: 'Prices for early access. Choose a plan to join the list; no payment is taken.',
+      intro:
+        'First month free with 10 phone calls, no card. Then choose a plan; your setup is kept.',
     },
     next: {
       heading: 'Get on-call that knows the legal clocks',
-      text: "We'll contact you before launch; you decide then whether to buy.",
+      text: 'Sign up with your work email, then set up a rota and an escalation policy. The first month is free.',
     },
   },
   // Landing page for teams replacing Opsgenie before its end of support.
@@ -751,9 +754,8 @@ export const en = {
     heading: 'An Opsgenie alternative for small teams',
     intro:
       'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20 people: a weekly rota, escalation until someone taps "I\'m on it", and one price for the whole team.',
-    primary: 'Join early access',
-    status:
-      'Early access: we are building Within24 now. Join the list and tell us which channels must wake you.',
+    primary: 'Start free',
+    status: 'Early access: free to use while we build Within24.',
     keep: {
       heading: 'What you keep from Opsgenie',
       columns: { from: 'In Opsgenie', to: 'In Within24' },
@@ -818,8 +820,8 @@ export const en = {
       },
     ],
     form: {
-      heading: 'Tell us what must wake you',
-      text: "We'll email you when on-call is ready to try. No payment is taken.",
+      heading: 'Bring your Opsgenie setup over',
+      text: 'Sign up, then import people, teams, schedules and escalation policies from Opsgenie in the app. Nothing changes until you have seen the preview. The first month is free.',
     },
   },
   cra: {
@@ -993,7 +995,7 @@ export const en = {
     next: {
       heading: 'Work out your own deadlines',
       calculator: 'Calculate your reporting deadlines',
-      earlyAccess: 'Join early access',
+      earlyAccess: 'Start free',
     },
   },
   formError: {
@@ -1100,7 +1102,7 @@ export const en = {
     thanks:
       'Thank you. We read every answer. If many teams name the same problem, we build for it first.',
     checkInbox: 'Check your inbox and confirm your address.',
-    earlyAccess: 'Get early access',
+    earlyAccess: 'Start free',
     footnote: 'We keep what you write here to improve Within24.',
     privacy: 'Privacy policy',
     source: 'Answers quote Regulation (EU) 2024/2847.',

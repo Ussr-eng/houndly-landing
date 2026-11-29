@@ -92,7 +92,8 @@ describe('CRA check chat', () => {
     expect(screen.getByText(/step 4 of 4/)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: 'Writing the reports takes too long' }));
-    await screen.findByRole('link', { name: 'Get early access' });
+    const start = await screen.findByRole('link', { name: 'Start free' });
+    expect(start.getAttribute('href')).toBe('https://app.within24.app/login?lang=en');
     expect(api.pain).toHaveBeenCalledWith('token-123', 'reports_take_long', null);
     expect(screen.getByText(/Check your inbox/)).toBeTruthy();
     expect(vi.mocked(track).mock.calls.map((c) => c[0])).toEqual([
@@ -130,7 +131,7 @@ describe('CRA check chat', () => {
     await user.click(screen.getByRole('button', { name: 'Write my own' }));
     await user.type(screen.getByLabelText('Your biggest problem'), 'Nobody owns the report');
     await user.keyboard('{Enter}');
-    await screen.findByRole('link', { name: 'Get early access' });
+    await screen.findByRole('link', { name: 'Start free' });
     expect(api.pain).toHaveBeenCalledWith('token-123', null, 'Nobody owns the report');
   });
 
