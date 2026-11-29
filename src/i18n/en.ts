@@ -43,6 +43,8 @@ export const en = {
     kit: 'Incident Kit',
     pricing: 'Pricing',
     earlyAccess: 'Join early access',
+    logIn: 'Log in',
+    startFree: 'Start free',
   },
   footer: {
     rulesVersion: 'Rules {version}',

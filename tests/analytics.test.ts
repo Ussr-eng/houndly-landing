@@ -42,6 +42,7 @@ describe('track', () => {
         'fit_check_asked',
         'fit_check_answered',
         'fit_check_emailed',
+        'signup_clicked',
       ].sort(),
     );
   });

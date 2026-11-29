@@ -21,6 +21,8 @@ export interface AnalyticsEvents {
   fit_check_asked: undefined;
   fit_check_answered: { verdict: string };
   fit_check_emailed: undefined;
+  /** A "Start free" link into the web app; place: header, hero, plan-starter, ... */
+  signup_clicked: { place: string };
 }
 
 export type AnalyticsEvent = keyof AnalyticsEvents;
@@ -40,6 +42,7 @@ export const analyticsEvents = [
   'fit_check_asked',
   'fit_check_answered',
   'fit_check_emailed',
+  'signup_clicked',
 ] as const satisfies readonly AnalyticsEvent[];
 
 type Props = Record<string, string>;

@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { appSignInUrl, site } from '../config/site';
 import type { Locale } from '../i18n/config';
 import { localizedPath } from '../i18n/config';
 import { fill, t } from '../i18n';
@@ -54,6 +54,7 @@ const columns = [
       { href: localizedPath(locale, '/incident-kit/'), label: s.nav.kit },
       { href: localizedPath(locale, '/pricing/'), label: s.nav.pricing },
       { href: localizedPath(locale, '/early-access/'), label: s.nav.earlyAccess },
+      { href: appSignInUrl(locale), label: s.nav.logIn },
     ],
   },
   {

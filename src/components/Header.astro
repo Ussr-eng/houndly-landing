@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { appSignInUrl, site } from '../config/site';
 import { localizedPath, type Locale } from '../i18n/config';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { t } from '../i18n';
@@ -28,6 +28,9 @@ const home = localizedPath(locale, '/');
     </a>
     <nav aria-label={s.nav.label} class="site-header__navwrap">
       <ul class="site-header__nav">
+        <li class="site-header__nav-login">
+          <a href={appSignInUrl(locale)}>{s.nav.logIn}</a>
+        </li>
         <li>
           <a href={localizedPath(locale, '/on-call/')}>{s.nav.oncall}</a>
         </li>
@@ -49,13 +52,21 @@ const home = localizedPath(locale, '/');
       </ul>
     </nav>
     <LanguageSwitcher current={current} versions={versions} />
-    <a class="button site-header__cta" href={localizedPath(locale, '/early-access/')}>
-      {s.nav.earlyAccess}
-    </a>
+    <div class="site-header__account">
+      <a class="site-header__login" href={appSignInUrl(locale)}>
+        {s.nav.logIn}
+      </a>
+      <a class="button site-header__cta" href={appSignInUrl(locale)} data-signup="header">
+        {s.nav.startFree}
+      </a>
+    </div>
   </div>
 </header>
 
 <script>
+  import { enhanceSignupLinks } from '../scripts/signup';
+  enhanceSignupLinks();
+
   // Publish the header's real height as --header-h (links wrap differently at each width), so
   // anchors and sticky panels such as the calculator result sit just below it.
   const header = document.querySelector<HTMLElement>('.site-header');
@@ -111,7 +122,33 @@ const home = localizedPath(locale, '/');
     color: var(--accent);
     text-decoration: underline;
   }
-  /* Early access: a pill whose border has one bright arc that circles slowly. */
+  .site-header__account {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .site-header__nav-login {
+    display: none;
+  }
+  @media (max-width: 47.99rem) {
+    .site-header__nav-login {
+      display: list-item;
+      font-weight: var(--weight-bold);
+    }
+  }
+  .site-header__login {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--text);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+  .site-header__login:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  /* Start free: a pill whose border has one bright arc that circles slowly. */
   @property --cta-angle {
     syntax: '<angle>';
     inherits: false;
@@ -168,6 +205,14 @@ const home = localizedPath(locale, '/');
       min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
+    }
+    /* Log in moves to the start of the links row, so the first row keeps brand and button. */
+    .site-header__login {
+      display: none;
+    }
+    .site-header__cta {
+      padding-inline: var(--space-3);
+      font-size: var(--fs-sm);
     }
     .site-header__nav {
       flex-wrap: nowrap;

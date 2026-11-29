@@ -14,6 +14,9 @@ and wakes the on-call person. The site has three jobs:
 3. Measure purchase intent: public prices with a "fake door" Choose button and an early-access form
    with segmentation questions, on the home page and on `/pricing/`.
 
+The header's "Log in" and "Start free" lead to the web app's sign-in page (`appSignInUrl()`,
+app.within24.app/login?lang=<locale>), which is also sign-up: the email link creates the workspace.
+
 The home page (`/`) is the entry to the funnel: positioning (on-call for small teams, EU reporting
 deadlines built in), how it works, pricing, trust, FAQ and the early-access form. The calculator lives
 on `/deadlines/`.
@@ -95,7 +98,8 @@ Every page must be fully readable by Google without running JavaScript.
 - Custom analytics events: `calculator_opened`, `calculator_calculated`, `ics_downloaded`, `link_copied`,
   `kit_requested`, `buy_clicked` (with plan), `waitlist_submitted`, and for the CRA check chat
   `cra_check_opened`, `cra_check_started`, `cra_check_answered` (with verdict), `cra_check_pain`, and for the AI guide on the home page
-  `fit_check_asked`, `fit_check_answered` (with verdict), `fit_check_emailed`.
+  `fit_check_asked`, `fit_check_answered` (with verdict), `fit_check_emailed`, and
+  `signup_clicked` (with place) for "Start free" links into the web app.
 - CRA check chat (every page except home, only when `PUBLIC_API_URL` is set): email first, then the
   AI check on the backend (houndly-backend `POST /public/cra-check/*`), then "what hurts most". The
   backend stores everything in its own PostgreSQL; the browser keeps nothing.
