@@ -93,7 +93,7 @@ export const pl: UiStrings = {
       'Przed każdym terminem osoba dyżurna jest powiadamiana, aż ktoś potwierdzi.',
       'Projekt każdego zgłoszenia jest gotowy przed jego terminem.',
     ],
-    link: 'Zobacz plany i wczesny dostęp',
+    link: 'Zobacz plany',
   },
   form: {
     email: 'E-mail',
@@ -212,21 +212,22 @@ export const pl: UiStrings = {
     plansLink: 'Porównaj plany',
   },
   pricing: {
-    title: 'Cennik i wczesny dostęp',
+    title: 'Cennik',
     description:
-      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Wczesny dostęp: nie pobieramy żadnej opłaty.',
+      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Za darmo we wczesnym dostępie, bez karty.',
     intro:
-      'Within24 jest we wczesnym dostępie. Wybierz pasujący plan i zostaw e-mail: skontaktujemy się przed startem, a wtedy zdecydujesz, czy kupić.',
+      'Within24 jest we wczesnym dostępie i jest darmowy. Zacznij od pasującego planu: zanim ruszą płatne plany, napiszemy do Ciebie, a wtedy zdecydujesz, czy płacić.',
     perMonth: '/ mies.',
-    noPayment: 'Wczesny dostęp. Nie pobieramy żadnej opłaty.',
-    choose: 'Wybierz {plan}',
+    noPayment: 'Za darmo we wczesnym dostępie. Bez karty.',
+    choose: 'Zacznij za darmo z planem {plan}',
     useCalculator: 'Użyj kalkulatora',
     perTeam:
       'Ceny są za zespół, nie za osobę: Starter obejmuje do {people} osób dyżurnych za łącznie {price} € miesięcznie.',
     callsFairUse:
       'Połączenia są wliczone w ramach uczciwego użytkowania. Jeśli w danym miesiącu będzie ich więcej, nadal dzwonimy, a do Ciebie napiszemy, żeby ustalić wyższy limit.',
-    priceLock: 'Zespoły z wczesnego dostępu zachowują tę cenę przez 12 miesięcy po starcie.',
-    consultant: 'Jesteś konsultantem z kilkoma klientami? Napisz o tym w formularzu.',
+    priceLock:
+      'Zespoły, które zaczną we wczesnym dostępie, zachowują tę cenę przez 12 miesięcy od startu płatnych planów.',
+    consultant: 'Jesteś konsultantem z kilkoma klientami? Napisz nam na czacie pomocy w aplikacji.',
     pagerDuty:
       'Używasz już PagerDuty albo Opsgenie? Starter z nimi współpracuje: wysyłaj alerty przez webhook.',
     oncallOnly:
@@ -293,9 +294,9 @@ export const pl: UiStrings = {
     heading: 'Dyżury i zgłaszanie incydentów w UE dla małych zespołów programistycznych',
     intro:
       'Grafiki, eskalacja i połączenia telefoniczne, import z Opsgenie oraz zegary CRA, NIS2 i RODO z projektami zgłoszeń od AI. Hosting w UE.',
-    primary: 'Dołącz do wczesnego dostępu',
+    primary: 'Zacznij za darmo',
     secondary: 'Oblicz terminy zgłoszeń',
-    status: 'Wczesny dostęp: właśnie budujemy Within24.',
+    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
     guide: {
       label: 'Opisz swój problem. W kilka sekund zobaczysz, czy go rozwiązujemy.',
       hint: 'Enter wysyła pytanie. Shift+Enter zaczyna nową linię.',
@@ -475,7 +476,7 @@ export const pl: UiStrings = {
     pricing: {
       heading: 'Cennik',
       intro:
-        'Ceny we wczesnym dostępie. Wybierz plan, aby dołączyć do listy; nie pobieramy opłaty.',
+        'Za darmo we wczesnym dostępie. Wybierz plan na start; napiszemy, zanim ruszą płatne plany.',
       more: 'Więcej o planach',
     },
     trust: {
@@ -659,8 +660,8 @@ export const pl: UiStrings = {
     heading: 'Dyżury, które budzą właściwą osobę',
     intro:
       'Dla zespołów od 3 do 20 inżynierów. Alerty przychodzą przez webhook, a Within24 dzwoni do osoby dyżurnej i eskaluje w dół grafiku, aż ktoś stuknie „Zajmuję się tym”.',
-    status: 'Wczesny dostęp: właśnie budujemy Within24.',
-    primary: 'Dołącz do wczesnego dostępu',
+    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+    primary: 'Zacznij za darmo',
     sections: [
       {
         id: 'alerts',
@@ -717,11 +718,11 @@ export const pl: UiStrings = {
     pricing: {
       heading: 'Cennik',
       intro:
-        'Ceny we wczesnym dostępie. Wybierz plan, aby dołączyć do listy; nie pobieramy opłaty.',
+        'Za darmo we wczesnym dostępie. Wybierz plan na start; napiszemy, zanim ruszą płatne plany.',
     },
     next: {
       heading: 'Dyżury, które znają zegary prawne',
-      text: 'Skontaktujemy się przed startem; wtedy zdecydujesz, czy kupić.',
+      text: 'Zarejestruj się służbowym e-mailem, potem ustaw grafik dyżurów i politykę eskalacji. Za darmo we wczesnym dostępie.',
     },
   },
   opsgenieAlt: {
@@ -732,9 +733,8 @@ export const pl: UiStrings = {
     heading: 'Alternatywa dla Opsgenie dla małych zespołów',
     intro:
       'Opsgenie kończy działanie 5 kwietnia 2027 r. Within24 to dyżury dla zespołów od 3 do 20 osób: tygodniowy grafik, eskalacja, aż ktoś stuknie „Zajmuję się tym”, i jedna cena za cały zespół.',
-    primary: 'Dołącz do wczesnego dostępu',
-    status:
-      'Wczesny dostęp: właśnie budujemy Within24. Dołącz do listy i napisz, które kanały muszą Cię budzić.',
+    primary: 'Zacznij za darmo',
+    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
     keep: {
       heading: 'Co zachowujesz z Opsgenie',
       columns: { from: 'W Opsgenie', to: 'W Within24' },
@@ -799,8 +799,8 @@ export const pl: UiStrings = {
       },
     ],
     form: {
-      heading: 'Napisz, co musi Cię budzić',
-      text: 'Napiszemy, gdy dyżury będą gotowe do wypróbowania. Bez płatności.',
+      heading: 'Przenieś konfigurację z Opsgenie',
+      text: 'Zarejestruj się, a potem w aplikacji zaimportuj z Opsgenie osoby, zespoły, grafiki i polityki eskalacji. Nic się nie zmieni, dopóki nie zobaczysz podglądu. Za darmo we wczesnym dostępie.',
     },
   },
   cra: {
@@ -972,7 +972,7 @@ export const pl: UiStrings = {
     next: {
       heading: 'Oblicz własne terminy',
       calculator: 'Oblicz terminy zgłoszeń',
-      earlyAccess: 'Dołącz do wczesnego dostępu',
+      earlyAccess: 'Zacznij za darmo',
     },
   },
   formError: {
@@ -1078,7 +1078,7 @@ export const pl: UiStrings = {
     thanks:
       'Dziękujemy. Czytamy każdą odpowiedź. Jeśli wiele zespołów wskaże ten sam problem, zajmiemy się nim najpierw.',
     checkInbox: 'Sprawdź skrzynkę i potwierdź adres.',
-    earlyAccess: 'Uzyskaj wczesny dostęp',
+    earlyAccess: 'Zacznij za darmo',
     footnote: 'Zachowujemy to, co tu piszesz, aby ulepszać Within24.',
     privacy: 'Polityka prywatności',
     source: 'Odpowiedzi cytują rozporządzenie (UE) 2024/2847.',

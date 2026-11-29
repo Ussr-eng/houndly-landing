@@ -1,5 +1,6 @@
-// Pricing fake door (/pricing/ and the home page). Prices are a hypothesis the owner may change; plan names,
-// descriptions and features are copy and live in src/i18n/en.ts under pricing.plans.
+// Plans (/pricing/, the home page, /on-call/, /opsgenie-alternative/). Prices are a hypothesis the owner may
+// change; plan names, descriptions and features are copy and live in src/i18n/en.ts under pricing.plans.
+// Early access is free: paid plans open sign-up in the web app (owner decision, 2026-11-29).
 // No Product/Offer structured data: these prices cannot be bought yet.
 
 export type PlanId = 'free' | 'starter' | 'team';
@@ -10,8 +11,8 @@ export interface Plan {
   price: number;
   period: 'month' | null;
   highlighted: boolean;
-  /** 'early-access' opens the early-access form; 'calculator' links to the calculator. */
-  action: 'early-access' | 'calculator';
+  /** 'signup' opens sign-up in the web app; 'calculator' links to the calculator. */
+  action: 'signup' | 'calculator';
   /** How many people can be on call; matches the plan's feature list in en.ts. */
   peopleOnCall: number | null;
 }
@@ -30,7 +31,7 @@ export const plans: readonly Plan[] = [
     price: 29,
     period: 'month',
     highlighted: false,
-    action: 'early-access',
+    action: 'signup',
     peopleOnCall: 5,
   },
   {
@@ -38,12 +39,12 @@ export const plans: readonly Plan[] = [
     price: 99,
     period: 'month',
     highlighted: true,
-    action: 'early-access',
+    action: 'signup',
     peopleOnCall: 20,
   },
 ];
 
-export const paidPlanIds = plans.filter((p) => p.action === 'early-access').map((p) => p.id);
+export const paidPlanIds = plans.filter((p) => p.action === 'signup').map((p) => p.id);
 
 export function isPaidPlanId(value: string): value is PlanId {
   return (paidPlanIds as string[]).includes(value);

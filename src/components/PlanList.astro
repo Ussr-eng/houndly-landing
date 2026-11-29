@@ -1,19 +1,20 @@
 ---
-// Plan columns for the pricing fake door. Used on /pricing/ and the home page; "Choose {plan}"
-// links to the early-access form on the same page (src/scripts/pricing.ts enhances it).
+// Plan columns. Used on /pricing/, the home page, /on-call/ and /opsgenie-alternative/.
+// "Start free with {plan}" opens sign-up in the web app; src/scripts/pricing.ts counts the click
+// as buy_clicked {plan}, so interest per plan stays measurable while no payment exists.
 import { plans } from '../config/pricing';
+import { appSignInUrl } from '../config/site';
+import { localizedPath } from '../i18n/config';
 import { fill, t } from '../i18n';
 import { pageLocale } from '../i18n/routes';
 
 const locale = pageLocale(Astro.currentLocale);
 
 interface Props {
-  /** Page that holds the #early-access form. */
-  formPath: string;
   headingLevel: 2 | 3;
 }
 
-const { formPath, headingLevel } = Astro.props;
+const { headingLevel } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const s = t(locale).pricing;
 const price = (amount: number) => `€${amount}`;
@@ -30,23 +31,24 @@ const price = (amount: number) => `€${amount}`;
           <span class="plan-amount">{price(plan.price)}</span>
           {plan.price > 0 && ` ${s.perMonth}`}
         </p>
-        {plan.action === 'early-access' && <p class="plan-note">{s.noPayment}</p>}
+        {plan.action === 'signup' && <p class="plan-note">{s.noPayment}</p>}
         <p>{copy.description}</p>
         <ul class="plan-features">
           {copy.features.map((feature) => (
             <li>{feature}</li>
           ))}
         </ul>
-        {plan.action === 'early-access' ? (
+        {plan.action === 'signup' ? (
           <a
             class:list={['button', { 'button--secondary': !plan.highlighted }]}
-            href={`${formPath}?plan=${plan.id}#early-access`}
+            href={appSignInUrl(locale)}
             data-choose-plan={plan.id}
+            data-signup={`plan-${plan.id}`}
           >
             {fill(s.choose, { plan: copy.name })}
           </a>
         ) : (
-          <a class="button button--secondary" href="/deadlines/">
+          <a class="button button--secondary" href={localizedPath(locale, '/deadlines/')}>
             {s.useCalculator}
           </a>
         )}

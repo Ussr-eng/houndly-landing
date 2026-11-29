@@ -10,6 +10,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
+import { appSignInUrl } from '../../config/site';
 import { track } from '../../lib/analytics';
 import {
   CraCheckError,
@@ -501,7 +502,8 @@ export default function CraCheck({
                   <a
                     key={i}
                     className="cra-cta"
-                    href={localizedPath(locale, '/early-access/') + '?interest=cra'}
+                    href={appSignInUrl(locale)}
+                    data-signup="cra-check"
                   >
                     {s.earlyAccess}
                   </a>
