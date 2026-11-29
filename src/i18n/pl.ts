@@ -214,11 +214,11 @@ export const pl: UiStrings = {
   pricing: {
     title: 'Cennik',
     description:
-      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Zacznij za darmo: bez karty, 10 połączeń miesięcznie.',
+      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Pierwszy miesiąc za darmo z 10 połączeniami, bez karty.',
     intro:
-      'Zacznij za darmo: okres próbny nie ma daty końca i obejmuje 10 połączeń miesięcznie. Zanim ruszą płatne plany, napiszemy do Ciebie, a wtedy zdecydujesz, czy płacić.',
+      'Pierwszy miesiąc jest bezpłatny i obejmuje 10 połączeń. Potem wybierz plan, aby kontynuować: wszystko, co skonfigurowano, zostaje.',
     perMonth: '/ mies.',
-    noPayment: 'Bezpłatny okres próbny: 10 połączeń miesięcznie. Bez karty.',
+    noPayment: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     choose: 'Zacznij za darmo z planem {plan}',
     useCalculator: 'Użyj kalkulatora',
     perTeam:
@@ -476,7 +476,7 @@ export const pl: UiStrings = {
     pricing: {
       heading: 'Cennik',
       intro:
-        'Zacznij za darmo: bez karty, 10 połączeń miesięcznie. Napiszemy, zanim ruszą płatne plany.',
+        'Pierwszy miesiąc za darmo z 10 połączeniami, bez karty. Potem wybierz plan; konfiguracja zostaje.',
       more: 'Więcej o planach',
     },
     trust: {
@@ -718,11 +718,11 @@ export const pl: UiStrings = {
     pricing: {
       heading: 'Cennik',
       intro:
-        'Zacznij za darmo: bez karty, 10 połączeń miesięcznie. Napiszemy, zanim ruszą płatne plany.',
+        'Pierwszy miesiąc za darmo z 10 połączeniami, bez karty. Potem wybierz plan; konfiguracja zostaje.',
     },
     next: {
       heading: 'Dyżury, które znają zegary prawne',
-      text: 'Zarejestruj się służbowym e-mailem, potem ustaw grafik dyżurów i politykę eskalacji. Za darmo we wczesnym dostępie.',
+      text: 'Zarejestruj się służbowym e-mailem, potem ustaw grafik dyżurów i politykę eskalacji. Pierwszy miesiąc jest bezpłatny.',
     },
   },
   opsgenieAlt: {
@@ -800,7 +800,7 @@ export const pl: UiStrings = {
     ],
     form: {
       heading: 'Przenieś konfigurację z Opsgenie',
-      text: 'Zarejestruj się, a potem w aplikacji zaimportuj z Opsgenie osoby, zespoły, grafiki i polityki eskalacji. Nic się nie zmieni, dopóki nie zobaczysz podglądu. Za darmo we wczesnym dostępie.',
+      text: 'Zarejestruj się, a potem w aplikacji zaimportuj z Opsgenie osoby, zespoły, grafiki i polityki eskalacji. Nic się nie zmieni, dopóki nie zobaczysz podglądu. Pierwszy miesiąc jest bezpłatny.',
     },
   },
   cra: {

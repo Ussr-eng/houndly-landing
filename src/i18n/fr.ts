@@ -218,11 +218,11 @@ export const fr: UiStrings = {
   pricing: {
     title: 'Tarifs',
     description:
-      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Commencez gratuitement : sans carte, 10 appels par mois.',
+      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Premier mois gratuit avec 10 appels, sans carte.',
     intro:
-      'Commencez gratuitement : l’essai n’a pas de date de fin et inclut 10 appels par mois. Avant le début des offres payantes, nous vous écrivons, et vous décidez alors de payer ou non.',
+      'Le premier mois est gratuit et inclut 10 appels. Ensuite, choisissez une offre pour continuer : tout ce que vous avez configuré est conservé.',
     perMonth: '/ mois',
-    noPayment: 'Essai gratuit : 10 appels par mois. Sans carte bancaire.',
+    noPayment: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     choose: 'Commencer gratuitement avec {plan}',
     useCalculator: 'Utiliser le calculateur',
     perTeam:
@@ -486,7 +486,7 @@ export const fr: UiStrings = {
     pricing: {
       heading: 'Tarifs',
       intro:
-        'Commencez gratuitement : sans carte, 10 appels par mois. Nous vous écrivons avant le début des offres payantes.',
+        'Premier mois gratuit avec 10 appels, sans carte. Ensuite, choisissez une offre ; votre configuration est conservée.',
       more: 'En savoir plus sur les offres',
     },
     trust: {
@@ -731,11 +731,11 @@ export const fr: UiStrings = {
     pricing: {
       heading: 'Tarifs',
       intro:
-        'Commencez gratuitement : sans carte, 10 appels par mois. Nous vous écrivons avant le début des offres payantes.',
+        'Premier mois gratuit avec 10 appels, sans carte. Ensuite, choisissez une offre ; votre configuration est conservée.',
     },
     next: {
       heading: 'Une astreinte qui connaît les délais légaux',
-      text: 'Inscrivez-vous avec votre e-mail professionnel, puis créez un planning d’astreinte et une politique d’escalade. Gratuit pendant l’accès anticipé.',
+      text: 'Inscrivez-vous avec votre e-mail professionnel, puis créez un planning d’astreinte et une politique d’escalade. Le premier mois est gratuit.',
     },
   },
   opsgenieAlt: {
@@ -813,7 +813,7 @@ export const fr: UiStrings = {
     ],
     form: {
       heading: 'Apportez votre configuration Opsgenie',
-      text: 'Inscrivez-vous, puis importez depuis Opsgenie, dans l’application, vos personnes, équipes, plannings et politiques d’escalade. Rien ne change avant que vous ayez vu l’aperçu. Gratuit pendant l’accès anticipé.',
+      text: 'Inscrivez-vous, puis importez depuis Opsgenie, dans l’application, vos personnes, équipes, plannings et politiques d’escalade. Rien ne change avant que vous ayez vu l’aperçu. Le premier mois est gratuit.',
     },
   },
   cra: {

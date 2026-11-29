@@ -217,11 +217,11 @@ export const de: UiStrings = {
   pricing: {
     title: 'Preise',
     description:
-      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Kostenlos starten: ohne Karte, 10 Anrufe im Monat.',
+      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Erster Monat gratis mit 10 Anrufen, ohne Karte.',
     intro:
-      'Kostenlos starten: Die Testphase hat kein Enddatum und enthält 10 Anrufe im Monat. Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen, und Sie entscheiden dann, ob Sie zahlen.',
+      'Der erste Monat ist gratis und enthält 10 Anrufe. Danach wählen Sie einen Tarif, um weiterzumachen: alles Eingerichtete bleibt erhalten.',
     perMonth: '/ Monat',
-    noPayment: 'Kostenlose Testphase: 10 Anrufe im Monat. Keine Kreditkarte nötig.',
+    noPayment: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     choose: 'Kostenlos starten mit {plan}',
     useCalculator: 'Rechner nutzen',
     perTeam:
@@ -482,7 +482,7 @@ export const de: UiStrings = {
     pricing: {
       heading: 'Preise',
       intro:
-        'Kostenlos starten: ohne Karte, 10 Anrufe im Monat. Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen.',
+        'Erster Monat gratis mit 10 Anrufen, ohne Karte. Danach wählen Sie einen Tarif; Ihre Einrichtung bleibt erhalten.',
       more: 'Mehr zu den Plänen',
     },
     trust: {
@@ -724,11 +724,11 @@ export const de: UiStrings = {
     pricing: {
       heading: 'Preise',
       intro:
-        'Kostenlos starten: ohne Karte, 10 Anrufe im Monat. Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen.',
+        'Erster Monat gratis mit 10 Anrufen, ohne Karte. Danach wählen Sie einen Tarif; Ihre Einrichtung bleibt erhalten.',
     },
     next: {
       heading: 'On-Call, der die gesetzlichen Fristen kennt',
-      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und richten Sie dann Dienstplan und Eskalationsrichtlinie ein. Im frühen Zugang kostenlos.',
+      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und richten Sie dann Dienstplan und Eskalationsrichtlinie ein. Der erste Monat ist gratis.',
     },
   },
   opsgenieAlt: {
@@ -809,7 +809,7 @@ export const de: UiStrings = {
     ],
     form: {
       heading: 'Bringen Sie Ihr Opsgenie-Setup mit',
-      text: 'Registrieren Sie sich und importieren Sie dann in der App Personen, Teams, Dienstpläne und Eskalationsrichtlinien aus Opsgenie. Nichts ändert sich, bevor Sie die Vorschau gesehen haben. Im frühen Zugang kostenlos.',
+      text: 'Registrieren Sie sich und importieren Sie dann in der App Personen, Teams, Dienstpläne und Eskalationsrichtlinien aus Opsgenie. Nichts ändert sich, bevor Sie die Vorschau gesehen haben. Der erste Monat ist gratis.',
     },
   },
   cra: {

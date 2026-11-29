@@ -231,11 +231,11 @@ export const en = {
   pricing: {
     title: 'Pricing',
     description:
-      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. Start free: no card, 10 phone calls a month.',
+      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. First month free with 10 phone calls, no card.',
     intro:
-      'Start free: the trial has no time limit and includes 10 phone calls a month. Before paid plans begin we email you, and you decide then whether to pay.',
+      'The first month is free and includes 10 phone calls. After it, choose a plan to keep going: everything you set up is kept.',
     perMonth: '/ month',
-    noPayment: 'Free trial: 10 phone calls a month. No card needed.',
+    noPayment: 'First month free, 10 phone calls included. No card needed.',
     choose: 'Start free with {plan}',
     useCalculator: 'Use the calculator',
     perTeam:
@@ -496,7 +496,8 @@ export const en = {
     },
     pricing: {
       heading: 'Pricing',
-      intro: 'Start free: no card, 10 phone calls a month. We email you before paid plans begin.',
+      intro:
+        'First month free with 10 phone calls, no card. Then choose a plan; your setup is kept.',
       more: 'More about plans',
     },
     trust: {
@@ -736,11 +737,12 @@ export const en = {
     ],
     pricing: {
       heading: 'Pricing',
-      intro: 'Start free: no card, 10 phone calls a month. We email you before paid plans begin.',
+      intro:
+        'First month free with 10 phone calls, no card. Then choose a plan; your setup is kept.',
     },
     next: {
       heading: 'Get on-call that knows the legal clocks',
-      text: 'Sign up with your work email, then set up a rota and an escalation policy. Free during early access.',
+      text: 'Sign up with your work email, then set up a rota and an escalation policy. The first month is free.',
     },
   },
   // Landing page for teams replacing Opsgenie before its end of support.
@@ -819,7 +821,7 @@ export const en = {
     ],
     form: {
       heading: 'Bring your Opsgenie setup over',
-      text: 'Sign up, then import people, teams, schedules and escalation policies from Opsgenie in the app. Nothing changes until you have seen the preview. Free during early access.',
+      text: 'Sign up, then import people, teams, schedules and escalation policies from Opsgenie in the app. Nothing changes until you have seen the preview. The first month is free.',
     },
   },
   cra: {
