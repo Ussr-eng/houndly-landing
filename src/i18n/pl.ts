@@ -214,11 +214,11 @@ export const pl: UiStrings = {
   pricing: {
     title: 'Cennik',
     description:
-      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Za darmo we wczesnym dostępie, bez karty.',
+      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Zacznij za darmo: bez karty, 10 połączeń miesięcznie.',
     intro:
-      'Within24 jest we wczesnym dostępie i jest darmowy. Zacznij od pasującego planu: zanim ruszą płatne plany, napiszemy do Ciebie, a wtedy zdecydujesz, czy płacić.',
+      'Zacznij za darmo: okres próbny nie ma daty końca i obejmuje 10 połączeń miesięcznie. Zanim ruszą płatne plany, napiszemy do Ciebie, a wtedy zdecydujesz, czy płacić.',
     perMonth: '/ mies.',
-    noPayment: 'Za darmo we wczesnym dostępie. Bez karty.',
+    noPayment: 'Bezpłatny okres próbny: 10 połączeń miesięcznie. Bez karty.',
     choose: 'Zacznij za darmo z planem {plan}',
     useCalculator: 'Użyj kalkulatora',
     perTeam:
@@ -476,7 +476,7 @@ export const pl: UiStrings = {
     pricing: {
       heading: 'Cennik',
       intro:
-        'Za darmo we wczesnym dostępie. Wybierz plan na start; napiszemy, zanim ruszą płatne plany.',
+        'Zacznij za darmo: bez karty, 10 połączeń miesięcznie. Napiszemy, zanim ruszą płatne plany.',
       more: 'Więcej o planach',
     },
     trust: {
@@ -718,7 +718,7 @@ export const pl: UiStrings = {
     pricing: {
       heading: 'Cennik',
       intro:
-        'Za darmo we wczesnym dostępie. Wybierz plan na start; napiszemy, zanim ruszą płatne plany.',
+        'Zacznij za darmo: bez karty, 10 połączeń miesięcznie. Napiszemy, zanim ruszą płatne plany.',
     },
     next: {
       heading: 'Dyżury, które znają zegary prawne',

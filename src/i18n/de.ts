@@ -217,11 +217,11 @@ export const de: UiStrings = {
   pricing: {
     title: 'Preise',
     description:
-      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Im frühen Zugang kostenlos, ohne Kreditkarte.',
+      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Kostenlos starten: ohne Karte, 10 Anrufe im Monat.',
     intro:
-      'Within24 ist im frühen Zugang und kostenlos. Starten Sie mit dem passenden Plan: Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen, und Sie entscheiden dann, ob Sie zahlen.',
+      'Kostenlos starten: Die Testphase hat kein Enddatum und enthält 10 Anrufe im Monat. Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen, und Sie entscheiden dann, ob Sie zahlen.',
     perMonth: '/ Monat',
-    noPayment: 'Im frühen Zugang kostenlos. Keine Kreditkarte nötig.',
+    noPayment: 'Kostenlose Testphase: 10 Anrufe im Monat. Keine Kreditkarte nötig.',
     choose: 'Kostenlos starten mit {plan}',
     useCalculator: 'Rechner nutzen',
     perTeam:
@@ -482,7 +482,7 @@ export const de: UiStrings = {
     pricing: {
       heading: 'Preise',
       intro:
-        'Im frühen Zugang kostenlos. Wählen Sie einen Plan zum Start; bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen.',
+        'Kostenlos starten: ohne Karte, 10 Anrufe im Monat. Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen.',
       more: 'Mehr zu den Plänen',
     },
     trust: {
@@ -724,7 +724,7 @@ export const de: UiStrings = {
     pricing: {
       heading: 'Preise',
       intro:
-        'Im frühen Zugang kostenlos. Wählen Sie einen Plan zum Start; bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen.',
+        'Kostenlos starten: ohne Karte, 10 Anrufe im Monat. Bevor kostenpflichtige Pläne beginnen, schreiben wir Ihnen.',
     },
     next: {
       heading: 'On-Call, der die gesetzlichen Fristen kennt',

@@ -218,11 +218,11 @@ export const fr: UiStrings = {
   pricing: {
     title: 'Tarifs',
     description:
-      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Gratuit pendant l’accès anticipé, sans carte bancaire.',
+      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Commencez gratuitement : sans carte, 10 appels par mois.',
     intro:
-      'Within24 est en accès anticipé et gratuit. Commencez avec l’offre qui vous convient : nous vous écrivons avant le début des offres payantes, et vous décidez alors de payer ou non.',
+      'Commencez gratuitement : l’essai n’a pas de date de fin et inclut 10 appels par mois. Avant le début des offres payantes, nous vous écrivons, et vous décidez alors de payer ou non.',
     perMonth: '/ mois',
-    noPayment: 'Gratuit pendant l’accès anticipé. Sans carte bancaire.',
+    noPayment: 'Essai gratuit : 10 appels par mois. Sans carte bancaire.',
     choose: 'Commencer gratuitement avec {plan}',
     useCalculator: 'Utiliser le calculateur',
     perTeam:
@@ -486,7 +486,7 @@ export const fr: UiStrings = {
     pricing: {
       heading: 'Tarifs',
       intro:
-        'Gratuit pendant l’accès anticipé. Choisissez une offre pour commencer ; nous vous écrivons avant le début des offres payantes.',
+        'Commencez gratuitement : sans carte, 10 appels par mois. Nous vous écrivons avant le début des offres payantes.',
       more: 'En savoir plus sur les offres',
     },
     trust: {
@@ -731,7 +731,7 @@ export const fr: UiStrings = {
     pricing: {
       heading: 'Tarifs',
       intro:
-        'Gratuit pendant l’accès anticipé. Choisissez une offre pour commencer ; nous vous écrivons avant le début des offres payantes.',
+        'Commencez gratuitement : sans carte, 10 appels par mois. Nous vous écrivons avant le début des offres payantes.',
     },
     next: {
       heading: 'Une astreinte qui connaît les délais légaux',

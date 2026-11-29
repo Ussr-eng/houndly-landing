@@ -231,11 +231,11 @@ export const en = {
   pricing: {
     title: 'Pricing',
     description:
-      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. Free during early access, no card needed.',
+      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. Start free: no card, 10 phone calls a month.',
     intro:
-      'Within24 is in early access and free to use. Start with the plan that fits: we email you before paid plans begin, and you decide then whether to pay.',
+      'Start free: the trial has no time limit and includes 10 phone calls a month. Before paid plans begin we email you, and you decide then whether to pay.',
     perMonth: '/ month',
-    noPayment: 'Free during early access. No card needed.',
+    noPayment: 'Free trial: 10 phone calls a month. No card needed.',
     choose: 'Start free with {plan}',
     useCalculator: 'Use the calculator',
     perTeam:
@@ -496,8 +496,7 @@ export const en = {
     },
     pricing: {
       heading: 'Pricing',
-      intro:
-        'Free during early access. Pick a plan to start; we email you before paid plans begin.',
+      intro: 'Start free: no card, 10 phone calls a month. We email you before paid plans begin.',
       more: 'More about plans',
     },
     trust: {
@@ -737,8 +736,7 @@ export const en = {
     ],
     pricing: {
       heading: 'Pricing',
-      intro:
-        'Free during early access. Pick a plan to start; we email you before paid plans begin.',
+      intro: 'Start free: no card, 10 phone calls a month. We email you before paid plans begin.',
     },
     next: {
       heading: 'Get on-call that knows the legal clocks',
