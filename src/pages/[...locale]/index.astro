@@ -1,12 +1,16 @@
 ---
-// Home: compact, with the AI guide at the centre. The visitor describes their problem and sees at
-// once whether Within24 covers it; the module cards below light up for the parts that fit.
-// Below the cards, in plain HTML: how it works, pricing, what you can rely on and folded questions.
+// Home: short and dark in both themes. The hero states the offer (one price for the team) with an
+// email field that opens sign-up in the web app, next to screens of the product. Below: tools it
+// works with, the price per team against a per-person tool, a row of feature cards, the AI guide
+// and folded questions. Everything is plain HTML; scripts only switch screens and sizes.
 // The deadline calculator lives on /deadlines/; old shared calculator links are forwarded there.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PlanList from '../../components/PlanList.astro';
+import Showcase from '../../components/home/Showcase.astro';
+import PriceCompare from '../../components/home/PriceCompare.astro';
+import FeatureRail from '../../components/home/FeatureRail.astro';
 import FitCheck from '../../components/fit-check/FitCheck';
 import { apiOrigin, appSignInUrl } from '../../config/site';
+import { localizedPath } from '../../i18n/config';
 import { t } from '../../i18n';
 import { localeStaticPaths, pageLocale } from '../../i18n/routes';
 
@@ -15,137 +19,86 @@ const locale = pageLocale(Astro.currentLocale);
 
 const all = t(locale);
 const s = all.home;
-const p = all.pricing;
 const api = apiOrigin();
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
-
-// One line icon per module (24×24, stroke).
-const icons: Record<string, string> = {
-  oncall:
-    'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
-  alerts: 'M4 6h16M4 12h10M4 18h6',
-  opsgenie: 'M4 12h12M12 6l6 6-6 6',
-  report: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
-  customers: 'M4 19c1.5-3 4.5-4.5 8-4.5s6.5 1.5 8 4.5M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7',
-  team: 'M5 20V10M12 20V4M19 20v-7',
-};
+const signIn = new URL(appSignInUrl(locale));
 ---
 
-<BaseLayout title={s.title} description={s.description} bleed nightHeader noCraChat>
-  <section class="hero night" aria-labelledby="hero-heading">
+<BaseLayout title={s.title} description={s.description} bleed night noCraChat>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__dots" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
     <div class="container hero__inner">
-      <h1 id="hero-heading">{s.heading}</h1>
-      <p class="hero__intro">{s.intro}</p>
-      {api ? (
-        <FitCheck client:load apiOrigin={api} turnstileSiteKey={turnstileSiteKey} locale={locale} />
-      ) : (
-        <div class="hero__actions">
-          <a class="button button--large" href={appSignInUrl(locale)} data-signup="hero">
-            {s.primary}
-          </a>
-          <a class="button button--large button--secondary" href="/deadlines/">
-            {s.secondary}
-          </a>
-        </div>
-      )}
-      <p class="hero__status">{s.status}</p>
-    </div>
-  </section>
-
-  <section class="band mods-band" aria-labelledby="modules-heading" data-fit-cards>
-    <div class="container">
-      <div class="mods__head">
-        <h2 id="modules-heading">
-          <span class="mods__idle">{s.modules.heading}</span>
-          <span class="mods__answered">{s.modules.headingAnswered}</span>
-        </h2>
-        <p class="mods__note">{s.modules.note}</p>
-      </div>
-      <p class="mods__swipe">{s.modules.swipe}</p>
-      <ul class="mods">
-        {s.modules.items.map((m) => (
-          <li class:list={['mod', `mod--${m.tone}`]} data-module={m.id}>
-            <div class="mod__top">
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                class="mod__icon"
-              >
-                <path d={icons[m.id] ?? icons.alerts} />
+      <div class="hero__copy">
+        <h1 id="hero-heading">
+          {s.heading} <span class="muted-h">{s.headingMuted}</span>
+        </h1>
+        <p class="hero__intro">{s.intro}</p>
+        <form class="start" action={signIn.origin + signIn.pathname} method="get" data-start>
+          <input type="hidden" name="lang" value={locale} />
+          <label for="start-email" class="visually-hidden">
+            {s.start.label}
+          </label>
+          <input
+            id="start-email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder={s.start.placeholder}
+          />
+          <button type="submit">{s.start.button}</button>
+        </form>
+        <ul class="perks">
+          {s.start.perks.map((perk) => (
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3 8.5 3 3 7-7" />
               </svg>
-              <span class="mod__tag">{m.tag}</span>
-              <span class="mod__fit">{s.modules.fit}</span>
-            </div>
-            <h3>{m.title}</h3>
-            <p>{m.text}</p>
-            {m.href && m.link && (
-              <a class="mod__link" href={m.href}>
-                {m.link}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
+              {perk}
+            </li>
+          ))}
+        </ul>
+        <p class="hero__opsgenie">
+          {s.start.opsgenie}{' '}
+          <a href={localizedPath(locale, '/opsgenie-alternative/')}>{s.start.opsgenieLink}</a>
+        </p>
+      </div>
+      <div class="hero__show">
+        <Showcase locale={locale} />
+      </div>
     </div>
   </section>
 
-  <section class="band band--tint" aria-labelledby="how-heading">
-    <div class="container">
-      <h2 id="how-heading">{s.how.heading}</h2>
-      <ol class="steps">
-        {s.how.steps.map((step, i) => (
-          <li class="step">
-            <span class="step__num" aria-hidden="true">
-              {i + 1}
-            </span>
-            <h3>{step.name}</h3>
-            <p>{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+  <section class="works container" aria-label={s.worksWith.label}>
+    <p class="works__label">{s.worksWith.label}</p>
+    <ul class="works__names">
+      {s.worksWith.names.map((name) => (
+        <li>{name}</li>
+      ))}
+    </ul>
   </section>
 
-  <section class="band" aria-labelledby="pricing-heading">
-    <div class="container">
-      <h2 id="pricing-heading">{s.pricing.heading}</h2>
-      <p class="band__intro">{s.pricing.intro}</p>
-      <PlanList headingLevel={3} />
-      <p class="note">
-        {p.callsFairUse}
-        {p.oncallOnly}
-        {p.priceLock}
-        {p.pagerDuty}
-        {p.consultant}
-      </p>
-    </div>
-  </section>
+  <PriceCompare locale={locale} />
 
-  <section class="band band--tint" aria-labelledby="trust-heading">
-    <div class="container">
-      <h2 id="trust-heading">{s.trust.heading}</h2>
-      <ul class="trust">
-        {s.trust.items.map((item) => (
-          <li>
-            <h3>{item.name}</h3>
-            <p>{item.text}</p>
-          </li>
-        ))}
-      </ul>
-      <p>
-        <a href="/privacy/">{s.trust.privacy}</a>
-      </p>
-    </div>
-  </section>
+  <FeatureRail locale={locale} />
 
-  <section class="band" aria-labelledby="faq-heading">
+  {api && (
+    <section class="ask" aria-labelledby="ask-heading">
+      <div class="ask__glow" aria-hidden="true" />
+      <div class="container ask__inner">
+        <h2 id="ask-heading">{s.ask.heading}</h2>
+        <p class="ask__text">{s.ask.text}</p>
+        <FitCheck
+          client:visible
+          apiOrigin={api}
+          turnstileSiteKey={turnstileSiteKey}
+          locale={locale}
+        />
+      </div>
+    </section>
+  )}
+
+  <section class="faq-band" aria-labelledby="faq-heading">
     <div class="container faq-layout">
       <h2 id="faq-heading">{s.faq.heading}</h2>
       <div class="faq">
@@ -161,350 +114,348 @@ const icons: Record<string, string> = {
 </BaseLayout>
 
 <script>
-  import { enhancePlanButtons } from '../../scripts/pricing';
-  import { forwardCalculatorLink } from '../../scripts/home';
+  import {
+    enhanceCompare,
+    enhanceRail,
+    enhanceShowcase,
+    enhanceStart,
+    forwardCalculatorLink,
+  } from '../../scripts/home';
   forwardCalculatorLink();
-  enhancePlanButtons();
+  enhanceStart();
+  enhanceShowcase();
+  enhanceCompare();
+  enhanceRail();
 </script>
 
 <style>
-  /* Hero: a night band in both themes, centred on the AI guide. */
+  /* A deeper night than the other pages' night bands: this page is dark in both themes. */
+  :global(body.night) {
+    --bg: #0b0d12;
+  }
+
+  :global(html:has(body.night)) {
+    background: #0b0d12;
+  }
+
+  :global(.muted-h) {
+    color: #6f7685;
+  }
+
+  :global(.ghost) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    color: var(--text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 8px;
+  }
+
+  :global(.ghost:hover) {
+    background: rgb(255 255 255 / 0.07);
+  }
+
   .hero {
-    background:
-      radial-gradient(60rem 30rem at 50% 0%, var(--night-glow) 0%, transparent 70%), var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero__dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 0%, transparent 75%);
+  }
+
+  .hero__glow {
+    position: absolute;
+    top: 2.5rem;
+    right: -11rem;
+    width: 56rem;
+    height: 44rem;
+    background: radial-gradient(
+      closest-side,
+      rgb(53 99 240 / 0.28),
+      rgb(53 99 240 / 0.08) 55%,
+      transparent
+    );
   }
 
   .hero__inner {
+    position: relative;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
-    max-width: 56rem;
-    padding-block: var(--space-8) var(--space-12);
-    text-align: center;
+    gap: 3.5rem;
+    padding-block: 6.5rem 4rem;
+  }
+
+  .hero__copy {
+    flex: 1 1 26rem;
+    max-width: 34rem;
+    min-width: 0;
+  }
+
+  .hero__show {
+    flex: 1 1 34rem;
+    min-width: 0;
   }
 
   .hero h1 {
-    max-width: 22em;
-    margin: 0;
-    font-size: clamp(1.75rem, 1.35rem + 2.2vw, 3.25rem);
-    font-weight: var(--weight-heavy);
-    line-height: var(--lh-display);
-    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.625rem, 1.6rem + 4vw, 4.625rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
 
   .hero__intro {
-    max-width: 40em;
-    margin: 0 0 var(--space-2);
-    font-size: var(--fs-md);
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-3);
-  }
-
-  .hero__status {
-    margin: var(--space-2) 0 0;
-    color: var(--muted);
-    font-size: var(--fs-sm);
-  }
-
-  /* Sections: full-width bands, alternating with a tinted background. */
-  .band {
-    padding-block: var(--space-16);
-    scroll-margin-top: var(--space-4);
-  }
-
-  .band--tint {
-    background: var(--bg-2);
-    border-block: 1px solid var(--border);
-  }
-
-  .band h2 {
-    margin: 0 0 var(--space-8);
-    font-size: var(--fs-xl);
-    font-weight: var(--weight-heavy);
-    letter-spacing: -0.01em;
-  }
-
-  .band__intro {
-    max-width: var(--measure);
-    margin: calc(-1 * var(--space-6)) 0 var(--space-8);
-    color: var(--muted);
-    font-size: var(--fs-md);
-  }
-
-  .band h3 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--fs-md);
-  }
-
-  .band li > p {
-    margin: 0;
-  }
-
-  /* Module cards: six on a wide screen, a swipe row on a phone. */
-  .mods-band {
-    padding-block: var(--space-8) var(--space-12);
-  }
-
-  .mods__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-4);
-    margin-bottom: var(--space-4);
-  }
-
-  .band .mods__head h2 {
-    margin: 0;
-    font-size: var(--fs-lg);
-  }
-
-  .mods__note,
-  .mods__swipe {
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--fs-sm);
-  }
-
-  .mods__swipe {
-    display: none;
-    margin-bottom: var(--space-3);
-  }
-
-  .mods__answered,
-  .mod__fit {
-    display: none;
-  }
-
-  [data-answered] .mods__idle {
-    display: none;
-  }
-
-  [data-answered] .mods__answered {
-    display: inline;
-  }
-
-  .mods {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
-    gap: var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (max-width: 47.99rem) {
-    .mods__swipe {
-      display: block;
-    }
-    .mods {
-      display: flex;
-      overflow-x: auto;
-      margin-inline: calc(-1 * var(--space-4));
-      padding: 0.25rem var(--space-4) var(--space-3);
-      scroll-snap-type: x mandatory;
-    }
-    .mod {
-      flex: 0 0 13rem;
-      scroll-snap-align: start;
-    }
-  }
-
-  .mod {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: 0.875rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    transition:
-      opacity 0.3s,
-      box-shadow 0.3s,
-      border-color 0.3s;
-  }
-
-  .band .mod h3 {
-    margin: 0;
-    font-size: var(--fs-base);
-  }
-
-  .mod p {
-    color: var(--muted);
-    font-size: var(--fs-sm);
+    max-width: 30ch;
+    margin: 0 0 2.5rem;
+    color: #9aa0ad;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    font-weight: 300;
     line-height: 1.45;
+    text-wrap: pretty;
   }
 
-  .mod__top {
+  .start {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 31.25rem;
+    padding: 6px;
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 20px 40px rgb(0 0 0 / 0.35);
   }
 
-  .mod__icon {
-    flex: none;
-    color: var(--accent);
+  .start:focus-within {
+    border-color: rgb(138 168 255 / 0.6);
   }
 
-  .mod__tag,
-  .mod__fit {
-    padding: 0.125rem 0.4375rem;
-    font-size: var(--fs-xs);
-    font-weight: var(--weight-bold);
-    border-radius: 4px;
+  .start input {
+    flex: 1 1 13rem;
+    min-width: 0;
+    height: 3.125rem;
+    padding: 0 0.875rem;
+    color: var(--text);
+    font: inherit;
+    background: transparent;
+    border: 0;
   }
 
-  .mod__tag {
-    color: var(--muted);
-    background: var(--surface-2);
+  .start input:focus-visible {
+    outline: none;
   }
 
-  .mod--ok .mod__tag,
-  .mod--free .mod__tag {
-    color: var(--ok);
+  .start input::placeholder {
+    color: #858b99;
   }
 
-  .mod--build .mod__tag {
-    color: var(--soon);
-  }
-
-  .mod__link {
-    margin-top: auto;
-    padding-top: var(--space-1);
-    font-size: var(--fs-sm);
-    font-weight: var(--weight-bold);
-  }
-
-  /* After an answer: the cards that fit light up, the rest step back. */
-  [data-answered] .mod {
-    opacity: 0.55;
-  }
-
-  [data-answered] .mod[data-fit='yes'] {
-    opacity: 1;
-    border: 2px solid var(--brand);
-    box-shadow: 0 0 0 4px rgb(53 99 240 / 0.18);
-  }
-
-  .mod[data-fit='yes'] .mod__tag {
-    display: none;
-  }
-
-  .mod[data-fit='yes'] .mod__fit {
-    display: inline;
+  .start button {
+    flex: 0 0 auto;
+    height: 3.125rem;
+    padding: 0 1.375rem;
     color: #fff;
-    background: var(--brand);
+    font: inherit;
+    font-weight: 600;
+    background: linear-gradient(#3f6df5, #2f5be6);
+    border: 0;
+    border-radius: 8px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 6px 20px rgb(53 99 240 / 0.35);
+    cursor: pointer;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .mod {
-      transition: none;
+  .start button:hover {
+    background: linear-gradient(#4a77f7, #3563f0);
+  }
+
+  @media (max-width: 30rem) {
+    .start button {
+      flex: 1 1 100%;
     }
   }
 
-  .steps,
-  .trust {
-    display: grid;
-    gap: var(--space-8);
-    margin: 0;
+  .perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.375rem;
+    margin: 1.125rem 0 0;
     padding: 0;
+    color: #858b99;
+    font-size: 0.875rem;
     list-style: none;
   }
 
-  @media (min-width: 48rem) {
-    .trust {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .trust {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  /* How it works: numbered stops on one line, like a timeline. */
-  .steps {
-    gap: var(--space-8) var(--space-6);
-  }
-
-  @media (min-width: 48rem) {
-    .steps {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding-top: 1.125rem;
-      border-top: 2px solid var(--border);
-    }
-    .step__num {
-      margin-top: calc(-1.125rem - 1.125rem - 1px);
-    }
-  }
-
-  .step__num {
+  .perks li {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-bottom: var(--space-4);
-    font-weight: var(--weight-heavy);
-    color: var(--brand-contrast);
-    background: var(--brand);
-    border-radius: 50%;
+    gap: 0.4375rem;
   }
 
-  .step p,
-  .trust p {
-    color: var(--muted);
+  .perks svg {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2;
   }
 
-  .note {
-    margin: var(--space-6) 0 0;
-    color: var(--muted);
-    font-size: var(--fs-sm);
+  .hero__opsgenie {
+    max-width: 46ch;
+    margin: 2.5rem 0 0;
+    padding-top: 1.375rem;
+    color: #858b99;
+    font-size: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 0.07);
   }
 
-  .trust li {
-    padding-top: var(--space-4);
-    border-top: 2px solid var(--brand);
+  .hero__opsgenie a {
+    text-underline-offset: 3px;
   }
 
-  /* FAQ: folded answers; heading on the left on wide screens. */
+  .works {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 0;
+    padding-block: 0.5rem 5.5rem;
+  }
+
+  .works__label {
+    flex: 0 1 15rem;
+    margin: 0;
+    padding-right: 1.75rem;
+    color: #858b99;
+    font-size: 0.8125rem;
+    border-right: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .works__names {
+    display: flex;
+    flex: 1 1 30rem;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 0.875rem 2.25rem;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    color: rgb(236 238 243 / 0.42);
+    font-size: 1.3125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    list-style: none;
+  }
+
+  @media (max-width: 40rem) {
+    .works__label {
+      flex-basis: 100%;
+      padding: 0;
+      border: 0;
+    }
+    .works__names {
+      justify-content: flex-start;
+      padding: 0;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .ask {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .ask__glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 56rem;
+    height: 25rem;
+    background: radial-gradient(closest-side, rgb(53 99 240 / 0.22), transparent);
+    transform: translate(-50%, -55%);
+  }
+
+  .ask__inner {
+    position: relative;
+    max-width: 50rem;
+    padding-block: 6.5rem;
+    text-align: center;
+  }
+
+  .ask h2 {
+    margin: 0 0 0.875rem;
+    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .ask__text {
+    max-width: 46ch;
+    margin: 0 auto 2rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    font-weight: 300;
+  }
+
+  .faq-band {
+    padding-block: 5rem 6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .faq-band h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
   @media (min-width: 64rem) {
     .faq-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: var(--space-12);
+      gap: 3rem;
     }
   }
 
   .faq {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
   }
 
   .faq__item {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
 
   .faq summary {
     min-height: 2.75rem;
-    padding-block: var(--space-4);
-    font-size: var(--fs-md);
-    font-weight: var(--weight-bold);
+    padding-block: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
     cursor: pointer;
   }
 
   .faq__item p {
     max-width: var(--measure);
-    margin: 0 0 var(--space-6);
-    color: var(--muted);
+    margin: 0 0 1.5rem;
+    color: #9aa0ad;
+  }
+
+  @media (max-width: 64rem) {
+    .hero__inner {
+      padding-block: 4rem 3rem;
+    }
+    .hero__copy {
+      max-width: none;
+    }
   }
 </style>

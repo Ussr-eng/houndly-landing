@@ -1,0 +1,782 @@
+---
+// One screen of the web app, drawn in HTML for the home page (example data, not a calculation).
+// Plain HTML so search engines and people without JavaScript see it; decorative to assistive
+// tech, since the caption next to it says what it shows.
+import { t } from '../../i18n';
+import type { Locale } from '../../i18n/config';
+
+export type ScreenId = 'incidents' | 'oncall' | 'escalation' | 'clocks' | 'import';
+
+interface Props {
+  id: ScreenId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const home = t(locale).home;
+const s = home.screens;
+const e = home.example;
+const menuIds = [
+  'incidents',
+  'oncall',
+  'escalation',
+  'services',
+  'heartbeats',
+  'integrations',
+  'import',
+] as const;
+const activeMenu = id === 'clocks' ? 'incidents' : id;
+const priorities = ['p1', 'p3', 'p5'] as const;
+---
+
+<div class="screen" aria-hidden="true">
+  <div class="screen__side">
+    <p class="screen__brand">
+      <svg width="18" height="18" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="2.2"></circle>
+        <circle cx="10" cy="2.5" r="1.1"></circle>
+        <circle cx="10" cy="17.5" r="1.1"></circle>
+        <circle cx="2.5" cy="10" r="1.1"></circle>
+        <circle cx="17.5" cy="10" r="1.1"></circle>
+        <circle cx="4.7" cy="4.7" r="1.1"></circle>
+        <circle cx="15.3" cy="15.3" r="1.1"></circle>
+        <circle cx="4.7" cy="15.3" r="1.1"></circle>
+        <circle cx="15.3" cy="4.7" r="1.1"></circle>
+      </svg>
+      Within24
+    </p>
+    <ul class="screen__menu">
+      {menuIds.map((m) => (
+        <li class:list={{ on: m === activeMenu }}>
+          <span>{s.menu[m]}</span>
+          {m === 'incidents' && <b>3</b>}
+        </li>
+      ))}
+    </ul>
+    <p class="screen__now">
+      <small>{s.onCallNow}</small>
+      {s.onCallNowValue}
+    </p>
+  </div>
+
+  <div class="screen__main">
+    {id === 'incidents' && (
+      <>
+        <div class="screen__head">
+          <p class="screen__title">{s.menu.incidents}</p>
+          <p class="chips">
+            {s.incidents.views.map((v, i) => (
+              <span class:list={['chip', { 'chip--on': i === 0 }]}>{v}</span>
+            ))}
+          </p>
+        </div>
+        <div class="split">
+          <ul class="list">
+            {s.incidents.rows.map((row, i) => (
+              <li class:list={{ on: i === 0 }}>
+                <span class:list={['prio', priorities[i]]}>{priorities[i]?.toUpperCase()}</span>
+                <span>
+                  <strong>{row.title}</strong>
+                  <small>{row.meta}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div class="card">
+            <small>{s.incidents.opened}</small>
+            <strong class="card__title">{s.incidents.rows[0]?.title}</strong>
+            <p class="actions">
+              <span class="btn btn--primary">{s.incidents.take}</span>
+              <span class="btn">{s.incidents.pass}</span>
+            </p>
+            <small>{s.incidents.step}</small>
+            <p class="steps">
+              <span class="steps__a">Mia · 12:09</span>
+              <span class="steps__b">12:14</span>
+              <span class="steps__c" />
+            </p>
+            {s.incidents.log.map((line) => (
+              <small class="log">{line}</small>
+            ))}
+          </div>
+        </div>
+      </>
+    )}
+
+    {id === 'oncall' && (
+      <>
+        <div class="screen__head">
+          <p class="screen__title">{s.menu.oncall}</p>
+          <span class="chip">{s.oncall.edit}</span>
+        </div>
+        <div class="person">
+          <span class="avatar">MN</span>
+          <span>
+            <strong>Mia Novak</strong>
+            <small>{s.oncall.meta}</small>
+          </span>
+        </div>
+        <div class="rota">
+          <p class="warn">{s.oncall.gap}</p>
+          <p class="rota__days">
+            <span />
+            {s.oncall.days.map((d) => (
+              <span>{d}</span>
+            ))}
+          </p>
+          <p class="rota__row">
+            <span class="rota__week">{s.oncall.weeks[0]}</span>
+            <span class="rota__bars">
+              <span class="bar bar--a" style="flex: 0 0 66%">
+                Mia Novak
+              </span>
+              <span class="bar bar--gap" style="flex: 0 0 8%">
+                {s.oncall.gapLabel}
+              </span>
+              <span class="bar bar--b" style="flex: 1">
+                Lukas Weber
+              </span>
+            </span>
+          </p>
+          {[
+            ['b', 'Lukas Weber'],
+            ['c', 'Sofia Rossi'],
+            ['a', 'Mia Novak'],
+          ].map(([tone, name], i) => (
+            <p class="rota__row">
+              <span class="rota__week">{s.oncall.weeks[i + 1]}</span>
+              <span class="rota__bars">
+                <span class={`bar bar--${tone}`} style="flex: 1">
+                  {name}
+                </span>
+              </span>
+            </p>
+          ))}
+        </div>
+      </>
+    )}
+
+    {id === 'escalation' && (
+      <>
+        <p class="screen__title">Backend main</p>
+        <p class="screen__lead">{s.escalation.lead}</p>
+        <ul class="ladder">
+          {s.escalation.rows.map((row, i) => (
+            <li>
+              <span class="ladder__when">
+                {row.when}
+                <small>{['03:00', '03:05', '03:15', '03:30'][i]}</small>
+              </span>
+              <span>
+                <strong>{row.who}</strong> · {row.how}
+                {i === 2 && <em class="bad"> · {s.escalation.warning}</em>}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <small class="foot">{s.escalation.foot}</small>
+      </>
+    )}
+
+    {id === 'clocks' && (
+      <>
+        <p class="chips">
+          <span class="prio p1">P1</span>
+          <span class="chip chip--soon">{e.status}</span>
+        </p>
+        <p class="screen__title">{e.name}</p>
+        <p class="screen__lead">{e.caption}</p>
+        <div class="lanes">
+          <p class="lanes__axis">
+            <span>{e.clocksLabel}</span>
+            <span class="lanes__ticks">
+              {e.axis.map((a) => (
+                <span>{a}</span>
+              ))}
+            </span>
+          </p>
+          <p class="lane">
+            <span>{e.lanes.earlyWarning}</span>
+            <span class="track">
+              <span class="fill fill--soon" style="width: 33.3%" />
+              <span class="val val--soon" style="left: 36%">
+                {e.lanes.earlyWarningValue}
+              </span>
+              <span class="now" />
+            </span>
+          </p>
+          <p class="lane">
+            <span>{e.lanes.notification}</span>
+            <span class="track">
+              <span class="fill fill--accent" style="width: 100%" />
+              <span class="val" style="right: 10px">
+                {e.lanes.notificationValue}
+              </span>
+              <span class="now" />
+            </span>
+          </p>
+          <p class="lane">
+            <span>{e.lanes.finalReport}</span>
+            <span class="track track--wait">
+              <span class="val val--muted" style="left: 10px">
+                {e.lanes.finalReportValue}
+              </span>
+              <span class="now" />
+            </span>
+          </p>
+          <p class="lanes__now">
+            <span />
+            <span>{e.now}</span>
+          </p>
+        </div>
+        <small class="foot">{e.draft}</small>
+      </>
+    )}
+
+    {id === 'import' && (
+      <>
+        <p class="screen__title">{s.menu.import}</p>
+        <p class="screen__lead">{s.import.lead}</p>
+        <p class="counts">
+          {[14, 3, 5, 4].map((n, i) => (
+            <span>
+              <strong>{n}</strong>
+              <small>{s.import.counts[i]}</small>
+            </span>
+          ))}
+        </p>
+        <ul class="rows">
+          {s.import.rows.map((row, i) => (
+            <li>
+              <span>{row.name}</span>
+              <span class:list={[i === 2 ? 'soon' : i === 1 ? 'accent' : 'ok']}>{row.state}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="actions">
+          <span class="btn btn--primary">{s.import.button}</span>
+        </p>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .screen {
+    --s-bg: #0d0f14;
+    --s-side: #0a0c10;
+    --s-line: rgb(255 255 255 / 0.07);
+    --s-line-2: rgb(255 255 255 / 0.11);
+    --s-text: #eceef3;
+    --s-muted: #a3a8b4;
+    --s-blue: #3563f0;
+
+    display: flex;
+    height: 27.5rem;
+    overflow: hidden;
+    color: var(--s-text);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-align: start;
+    background: var(--s-bg);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+  }
+
+  .screen p,
+  .screen ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .screen small {
+    display: block;
+    color: var(--s-muted);
+    font-size: 0.75rem;
+  }
+
+  .screen__side {
+    display: flex;
+    flex: 0 0 10.5rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 0.625rem;
+    background: var(--s-side);
+    border-right: 1px solid var(--s-line);
+  }
+
+  .screen__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem 0.875rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .screen__brand svg {
+    fill: #8aa8ff;
+  }
+
+  .screen__menu li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4375rem 0.5rem;
+    color: #c5c9d3;
+    font-weight: 500;
+    border-radius: 6px;
+  }
+
+  .screen__menu li.on {
+    color: #fff;
+    background: var(--s-blue);
+  }
+
+  .screen__menu b {
+    padding: 0 0.375rem;
+    color: #15171c;
+    font-size: 0.6875rem;
+    background: #f2b64b;
+    border-radius: 9px;
+  }
+
+  .screen__now {
+    margin-top: auto !important;
+    padding: 0.5rem 0.625rem !important;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.04);
+    border-radius: 6px;
+  }
+
+  .screen__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1.25rem 1.375rem;
+    overflow: hidden;
+  }
+
+  .screen__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .screen__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .screen__lead {
+    margin: 0.125rem 0 0.875rem !important;
+    color: var(--s-muted);
+    font-size: 0.75rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 0.375rem !important;
+  }
+
+  .chip {
+    padding: 0.1875rem 0.5rem;
+    color: var(--s-muted);
+    font-size: 0.75rem;
+    border: 1px solid var(--s-line-2);
+    border-radius: 6px;
+  }
+
+  .chip--on {
+    color: var(--s-text);
+  }
+
+  .chip--soon {
+    color: #f2b64b;
+    background: #3a2f16;
+    border-color: transparent;
+  }
+
+  .prio {
+    flex: none;
+    align-self: flex-start;
+    padding: 0.0625rem 0.3125rem;
+    color: #15171c;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+
+  .p1 {
+    background: #ff8b80;
+  }
+
+  .p3 {
+    background: #f2b64b;
+  }
+
+  .p5 {
+    color: var(--s-text);
+    background: var(--s-line-2);
+  }
+
+  .split {
+    display: flex;
+    gap: 0.875rem;
+  }
+
+  .list,
+  .card {
+    flex: 1 1 50%;
+    min-width: 0;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .list li {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.6875rem 0.75rem;
+    border-top: 1px solid var(--s-line);
+  }
+
+  .list li:first-child {
+    border-top: 0;
+  }
+
+  .list li.on {
+    background: #1a2030;
+    box-shadow: inset 3px 0 0 var(--s-blue);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.875rem;
+  }
+
+  .card__title {
+    font-size: 0.9375rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.25rem 0 !important;
+  }
+
+  .btn {
+    padding: 0.4375rem 0.75rem;
+    border: 1px solid var(--s-line-2);
+    border-radius: 6px;
+  }
+
+  .btn--primary {
+    color: #fff;
+    font-weight: 600;
+    background: var(--s-blue);
+    border-color: transparent;
+  }
+
+  .steps {
+    display: flex;
+    height: 1.375rem;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    border-radius: 4px;
+  }
+
+  .steps span {
+    padding: 0.1875rem 0.375rem;
+  }
+
+  .steps__a {
+    flex: 0 0 34%;
+    background: var(--s-blue);
+  }
+
+  .steps__b {
+    flex: 0 0 30%;
+    background: #2a3f86;
+    box-shadow: inset 2px 0 0 var(--s-text);
+  }
+
+  .steps__c {
+    flex: 1;
+    background: var(--s-line);
+  }
+
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--s-blue);
+    border-radius: 50%;
+  }
+
+  .rota {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.75rem 0.875rem;
+    font-size: 0.6875rem;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .warn {
+    margin-bottom: 0.25rem !important;
+    color: #f2b64b;
+    font-size: 0.75rem;
+  }
+
+  .rota__days {
+    display: grid;
+    grid-template-columns: 5.5rem repeat(7, minmax(0, 1fr));
+    color: var(--s-muted);
+  }
+
+  .rota__row {
+    display: flex;
+    align-items: center;
+  }
+
+  .rota__week {
+    flex: 0 0 5.5rem;
+    color: var(--s-muted);
+  }
+
+  .rota__bars {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+  }
+
+  .bar {
+    padding: 0.25rem 0.375rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 3px;
+  }
+
+  .bar--a {
+    background: var(--s-blue);
+  }
+
+  .bar--b {
+    background: #5b4bc4;
+  }
+
+  .bar--c {
+    background: #1f7a5a;
+  }
+
+  .bar--gap {
+    color: #f2b64b;
+    border: 1px dashed #f2b64b;
+  }
+
+  .ladder {
+    overflow: hidden;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .ladder li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--s-line);
+  }
+
+  .ladder li:first-child {
+    border-top: 0;
+  }
+
+  .ladder__when {
+    color: var(--s-muted);
+  }
+
+  .bad {
+    color: #ff8b80;
+    font-style: normal;
+  }
+
+  .foot {
+    margin-top: 0.75rem;
+  }
+
+  .lanes {
+    padding: 0.875rem;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .lanes__axis,
+  .lane,
+  .lanes__now {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center;
+  }
+
+  .lanes__axis {
+    margin-bottom: 0.5rem !important;
+    color: var(--s-muted);
+    font-size: 0.6875rem;
+  }
+
+  .lanes__ticks {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .lane + .lane {
+    margin-top: 0.625rem;
+  }
+
+  .track {
+    position: relative;
+    height: 1.875rem;
+    background: rgb(255 255 255 / 0.04);
+    border-radius: 4px;
+  }
+
+  .track--wait {
+    background: none;
+    border: 1px dashed #717786;
+  }
+
+  .fill {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    border-radius: 4px;
+  }
+
+  .fill--soon {
+    background: #4a3a12;
+    box-shadow: inset -2px 0 0 #f2b64b;
+  }
+
+  .fill--accent {
+    background: #1f2a4a;
+    box-shadow: inset -2px 0 0 #8aa8ff;
+  }
+
+  .val {
+    position: absolute;
+    top: 0.4375rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .val--soon {
+    color: #f2b64b;
+    font-weight: 600;
+  }
+
+  .val--muted {
+    color: var(--s-muted);
+  }
+
+  .now {
+    position: absolute;
+    inset-block: -0.25rem;
+    left: 12.5%;
+    width: 2px;
+    background: #8aa8ff;
+  }
+
+  .lanes__now {
+    margin-top: 0.375rem !important;
+    color: #8aa8ff;
+    font-size: 0.6875rem;
+  }
+
+  .lanes__now span:last-child {
+    padding-left: 11%;
+  }
+
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .counts span {
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .counts strong {
+    display: block;
+    font-size: 1.375rem;
+  }
+
+  .rows {
+    overflow: hidden;
+    font-size: 0.75rem;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5625rem 0.75rem;
+    border-top: 1px solid var(--s-line);
+  }
+
+  .rows li:first-child {
+    border-top: 0;
+  }
+
+  .ok {
+    color: #5ee0a0;
+  }
+
+  .accent {
+    color: #8aa8ff;
+  }
+
+  .soon {
+    color: #f2b64b;
+  }
+
+  .log {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 40rem) {
+    .screen {
+      height: auto;
+      min-height: 20rem;
+    }
+    .screen__side {
+      display: none;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 // fails the build. Legal facts are the same as in English (articles, dates, numbers); only the
 // wording is translated. Links in hrefs stay English paths: non-English pages get them rewritten
 // to /fr/… at build time (src/middleware.ts).
-import type { HomeModule, PrivacySection, UiStrings } from './en';
+import type { PrivacySection, UiStrings } from './en';
 
 export const fr: UiStrings = {
   skipToContent: 'Aller au contenu',
@@ -295,10 +295,11 @@ export const fr: UiStrings = {
   home: {
     title: 'Astreinte et notification d’incidents UE, petites équipes',
     description:
-      'Plannings, escalade et appels, import depuis Opsgenie, délais CRA, NIS2 et RGPD. Demandez à notre guide IA si Within24 convient à votre équipe.',
-    heading: 'Astreinte et notification d’incidents UE pour les petites équipes logicielles',
+      'L’astreinte pour toute l’équipe à un seul prix : 29 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
+    heading: 'L’astreinte pour toute l’équipe.',
+    headingMuted: 'Un seul prix.',
     intro:
-      'Plannings, escalade et appels téléphoniques, import depuis Opsgenie, et délais CRA, NIS2 et RGPD avec brouillons de rapports par IA. Hébergé dans l’UE.',
+      '29 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
     primary: 'Commencer gratuitement',
     secondary: 'Calculer vos délais de notification',
     status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
@@ -374,63 +375,147 @@ export const fr: UiStrings = {
           'Le guide IA n’est pas disponible pour le moment. Veuillez réessayer plus tard.',
       },
     },
-    modules: {
-      heading: 'Ce que fait Within24',
-      headingAnswered: 'Ce qui couvre votre problème',
-      note: 'Chaque carte indique si le module fonctionne aujourd’hui, est en construction ou arrive ensuite.',
-      swipe: 'Faites glisser pour tout voir',
-      fit: 'Répond à votre problème',
-      items: [
-        {
-          id: 'oncall',
-          title: 'Réveiller la bonne personne',
-          text: 'Plannings, escalade et appels jusqu’à ce que quelqu’un appuie sur « Je m’en occupe ».',
-          tag: 'En bêta',
-          tone: 'ok',
-          href: '/on-call/',
-          link: 'Comment fonctionne l’astreinte',
-        },
-        {
-          id: 'alerts',
-          title: 'Un problème, un incident',
-          text: 'Les alertes de Grafana, Prometheus ou de tout webhook, regroupées en un seul incident.',
-          tag: 'En bêta',
-          tone: 'ok',
-        },
-        {
-          id: 'opsgenie',
-          title: 'Quitter Opsgenie',
-          text: 'Reprenez plannings, politiques d’escalade et intégrations avant la fermeture d’Opsgenie.',
-          tag: 'En construction',
-          tone: 'build',
-          href: '/opsgenie-alternative/',
-          link: 'Alternative à Opsgenie',
-        },
-        {
-          id: 'report',
-          title: 'Notifier à temps',
-          text: 'Délais CRA, NIS2 et RGPD avec brouillons de rapports par IA. Le calculateur de délais est déjà gratuit.',
-          tag: 'Outils gratuits',
-          tone: 'free',
-          href: '/deadlines/',
-          link: 'Calculer les délais',
-        },
-        {
-          id: 'customers',
-          title: 'Informer les clients touchés',
-          text: 'Qui utilise le produit touché, une page de statut et un bouton « Appeler un développeur ».',
-          tag: 'Bientôt',
-          tone: 'next',
-        },
-        {
-          id: 'team',
-          title: 'Une astreinte équitable',
-          text: 'Heures de nuit et de week-end pour la paie, et statistiques d’incidents.',
-          tag: 'Bientôt',
-          tone: 'next',
-        },
-      ] as HomeModule[],
+    start: {
+      label: 'E-mail professionnel',
+      placeholder: 'Votre e-mail professionnel',
+      button: 'Commencer gratuitement',
+      perks: ['Premier mois gratuit', 'Sans carte', 'Hébergé dans l’UE'],
+      opsgenie:
+        'Vous quittez Opsgenie avant le 5 avril 2027 ? Importez les personnes, les plannings et les politiques d’escalade dans l’application.',
+      opsgenieLink: 'Comment fonctionne l’import',
     },
+    showcase: {
+      label: 'Écrans de Within24',
+      slide: 'Écran {n} sur {total}',
+      prev: 'Écran précédent',
+      next: 'Écran suivant',
+      show: 'Afficher l’écran {n}',
+      captions: {
+        incidents: 'Un problème, un incident, une prochaine étape claire',
+        oncall: 'Qui est d’astreinte, avec les trous repérés avant la nuit',
+        escalation: 'Voir ce qui se passera avant que cela arrive',
+        clocks: 'Les délais CRA, NIS2 et RGPD démarrent avec l’incident',
+        import: 'Votre compte Opsgenie en aperçu, avant tout changement',
+      },
+    },
+    screens: {
+      menu: {
+        incidents: 'Incidents',
+        oncall: 'Astreinte',
+        escalation: 'Escalade',
+        services: 'Services',
+        heartbeats: 'Heartbeats',
+        integrations: 'Intégrations',
+        import: 'Import depuis Opsgenie',
+      },
+      onCallNow: 'D’astreinte maintenant',
+      onCallNowValue: 'Mia Novak · jusqu’à 18:15',
+      incidents: {
+        views: ['Personne ne l’a pris · 3', 'Les miens', 'En pause'],
+        rows: [
+          { title: 'API Checkout : 5xx au-dessus de 5 %', meta: 'grafana · 14 alertes regroupées' },
+          { title: 'Disque à 91 % sur db-2', meta: 'zabbix · il y a 12 min' },
+          { title: 'La sauvegarde ne s’est pas terminée', meta: 'heartbeat · il y a 40 min' },
+        ],
+        opened: 'Ouvert à 12:09 · il y a 6 min',
+        take: 'Je m’en occupe',
+        pass: 'Transmettre',
+        step: 'Escalade · étape 2 sur 3',
+        log: ['12:09 Mia Novak : Telegram, e-mail · envoyé', '12:14 Mia Novak : appel · sonne'],
+      },
+      oncall: {
+        edit: 'Modifier dans le calendrier',
+        meta: 'Backend main · jusqu’à sam. 18:15 · téléphone et Telegram prêts',
+        gap: 'Personne d’astreinte du ven. 19:00 au sam. 09:00. Ajouter un remplacement ?',
+        gapLabel: 'trou',
+        days: ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'],
+        weeks: ['23–29 nov.', '30 nov.–6 déc.', '7–13 déc.', '14–20 déc.'],
+      },
+      escalation: {
+        lead: 'Ce qui se passe si un incident arrive à 03:00 cette nuit',
+        rows: [
+          { when: 'tout de suite', who: 'Mia Novak', how: 'Telegram, e-mail' },
+          { when: 'après 5 min', who: 'Mia Novak', how: 'appel' },
+          { when: 'après 15 min', who: 'Équipe Backend', how: 'appel, Telegram, e-mail' },
+          { when: 'après 30 min', who: 'Dernier appel', how: 'propriétaires de l’espace' },
+        ],
+        warning: 'Sofia n’a pas de numéro de téléphone',
+        foot: 'L’escalade s’arrête dès que quelqu’un appuie sur « Je m’en occupe ».',
+      },
+      import: {
+        lead: 'Aperçu. Rien ne change tant que vous n’appuyez pas sur Importer.',
+        counts: ['personnes', 'équipes', 'plannings', 'politiques d’escalade'],
+        rows: [
+          { name: 'Rotation hebdomadaire Backend', state: 'reprise' },
+          { name: 'Intégration Grafana', state: 'nouvelle URL d’alerte' },
+          { name: 'Restriction horaire du week-end', state: 'à vérifier à la main' },
+        ],
+        button: 'Importer',
+      },
+    },
+    worksWith: {
+      label: 'Reçoit les alertes de votre stack, joint les gens là où ils sont',
+      names: ['Grafana', 'Prometheus', 'Zabbix', 'Sentry', 'Slack', 'Microsoft Teams', 'Telegram'],
+    },
+    compare: {
+      heading: 'Payez pour l’équipe.',
+      headingMuted: 'Pas pour chaque personne du planning.',
+      text: 'Ajoutez un ingénieur au planning et votre facture ne change pas. Les appels sont inclus.',
+      euro: '{n} €',
+      dollar: '{n} $',
+      link: 'Voir les tarifs',
+      size: 'Personnes d’astreinte',
+      perPerson: 'Outil facturé par personne',
+      ours: 'Within24 {plan}',
+      perMonth: '/ mois',
+      note: 'Une estimation à {price} par personne et par mois, facturé à l’année. Starter couvre jusqu’à {starter} personnes, Team jusqu’à {team}.',
+    },
+    features: {
+      heading: 'Ce qui se passe à 3 h du matin',
+      prev: 'Cartes précédentes',
+      next: 'Cartes suivantes',
+      link: 'Comment fonctionne l’astreinte',
+      fit: 'Correspond à votre problème',
+      calls: {
+        title: 'Des appels jusqu’à ce que quelqu’un réponde',
+        text: 'D’abord Telegram et e-mail, puis un appel. Tout s’arrête dès que quelqu’un prend l’incident.',
+        rows: [
+          { what: 'Telegram à Mia', state: 'envoyé' },
+          { what: 'Appel à Mia', state: 'sonne' },
+          { what: 'Mia : « Je m’en occupe »', state: 'escalade arrêtée' },
+        ],
+      },
+      rota: {
+        title: 'Des plannings qui trouvent leurs trous',
+        text: 'Déplacez des gardes dans un calendrier, remplacez un jour de maladie, échangez une semaine. Les gardes arrivent dans votre propre calendrier.',
+        days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+        gap: 'Personne d’astreinte du ven. 19:00 au sam. 09:00',
+      },
+      escalation: {
+        title: 'Une escalade que vous pouvez tester',
+        text: 'Choisissez une heure et voyez exactement qui serait réveillé, comment et quand, avant que ce soit réel.',
+      },
+      opsgenie: {
+        title: 'Quitter Opsgenie',
+        text: 'Collez une clé en lecture seule et vérifiez l’aperçu. Rien ne change tant que vous n’appuyez pas sur Importer.',
+        preview: 'Aperçu dans Within24',
+      },
+      clocks: {
+        title: 'Délais de notification UE',
+        text: 'Marquez un incident comme à déclarer et les délais CRA, NIS2 et RGPD démarrent, avec un brouillon de chaque rapport.',
+        due: 'Alerte précoce due dans 14:47:12',
+      },
+      chat: {
+        title: 'Répondre depuis Slack ou Teams',
+        text: 'Prenez ou transmettez un incident sans ouvrir l’application. Les heartbeats vous réveillent quand une tâche cron se tait.',
+        message: 'P1 · API Checkout : 5xx au-dessus de 5 % · Mia est d’astreinte',
+      },
+    },
+    ask: {
+      heading: 'Pas sûr que cela convienne à votre équipe ?',
+      text: 'Décrivez votre problème en une phrase. Notre guide IA vous dit en quelques secondes ce que Within24 couvre et ce qu’il ne couvre pas encore.',
+    },
+
     example: {
       caption:
         'Exemple d’incident : Sam a pris la main 4 minutes après l’alerte, et les trois délais CRA courent depuis 9 heures.',
@@ -461,55 +546,6 @@ export const fr: UiStrings = {
         finalReportValue: 'En attente de « correctif disponible le »',
       },
       draft: 'Brouillon d’alerte précoce prêt : 9 affirmations, 9 sources',
-    },
-    how: {
-      heading: 'Comment ça marche',
-      steps: [
-        {
-          name: 'Une alerte peut être à notifier',
-          text: 'Un webhook arrive de PagerDuty, Opsgenie, Grafana ou Sentry. L’IA signale les alertes qui semblent à notifier au titre du CRA, de NIS2 ou du RGPD.',
-        },
-        {
-          name: 'Les délais légaux démarrent',
-          text: 'Votre ingénieur confirme, et les minuteurs de 24 heures, de 72 heures et du rapport final démarrent au moment où vous avez pris connaissance de l’incident.',
-        },
-        {
-          name: 'Quelqu’un est réveillé pour agir',
-          text: 'Appel, Telegram et e-mail, avec escalade dans le planning jusqu’à ce que quelqu’un appuie sur « Je m’en occupe ».',
-        },
-        {
-          name: 'Chaque rapport est préparé',
-          text: 'Avant chaque échéance, un brouillon est prêt à partir de la chronologie de l’incident, avec une source pour chaque affirmation. Vous le modifiez et le déposez vous-même sur la plateforme unique de déclaration de l’ENISA.',
-        },
-      ],
-    },
-    pricing: {
-      heading: 'Tarifs',
-      intro:
-        'Premier mois gratuit avec 10 appels, sans carte. Ensuite, choisissez une offre ; votre configuration est conservée.',
-      more: 'En savoir plus sur les offres',
-    },
-    trust: {
-      heading: 'Ce sur quoi vous pouvez compter',
-      items: [
-        {
-          name: 'Conçu par un ingénieur d’astreinte',
-          text: 'Notre fondateur a passé deux ans d’astreinte pour une plateforme de support client. Within24 est conçu pour les alertes de 3 h du matin de ces années-là.',
-        },
-        {
-          name: 'Une personne décide toujours',
-          text: 'Within24 ne dépose jamais rien auprès de l’ENISA et ne vous dit jamais qu’un rapport n’est pas nécessaire.',
-        },
-        {
-          name: 'Chaque réponse a une source',
-          text: 'Numéros d’articles et liens vers les textes officiels. Quand il n’y a pas de source, nous disons que ce n’est pas clair.',
-        },
-        {
-          name: 'Le minimum de données',
-          text: 'Aucun cookie de suivi. Nous ne conservons votre e-mail qu’avec votre consentement.',
-        },
-      ],
-      privacy: 'Lire la politique de confidentialité',
     },
     faq: {
       heading: 'Questions',

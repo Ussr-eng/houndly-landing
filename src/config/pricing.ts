@@ -56,3 +56,10 @@ export const starterPlan: Plan = (() => {
   if (!plan) throw new Error('pricing: the starter plan is missing');
   return plan;
 })();
+
+/**
+ * What a team would pay on an on-call tool that charges per person: the home page compares it
+ * with our price per team. A common list price for one responder, in US dollars a month billed
+ * yearly (Better Stack Responder, read on 2026-11-29). The site does not name the tool.
+ */
+export const perPersonReference = { pricePerPerson: 29, currency: 'USD' } as const;

@@ -2,7 +2,7 @@
 // fails the build. Legal facts are the same as in English (articles, dates, numbers); only the
 // wording is translated. Links in hrefs stay English paths: non-English pages get them rewritten
 // to /de/… at build time (src/middleware.ts).
-import type { HomeModule, PrivacySection, UiStrings } from './en';
+import type { PrivacySection, UiStrings } from './en';
 
 export const de: UiStrings = {
   skipToContent: 'Zum Inhalt springen',
@@ -294,10 +294,11 @@ export const de: UiStrings = {
   home: {
     title: 'On-Call und EU-Meldepflichten für kleine Softwareteams',
     description:
-      'Dienstpläne, Eskalation und Anrufe, Import aus Opsgenie, dazu Fristen nach CRA, NIS2 und DSGVO. Fragen Sie unseren KI-Guide, ob Within24 passt.',
-    heading: 'On-Call und EU-Meldepflichten für kleine Softwareteams',
+      'Bereitschaft für das ganze Team zu einem Preis: 29 € im Monat für bis zu 5 Personen. Anrufe, Eskalation, Opsgenie-Import und CRA-, NIS2- und DSGVO-Fristen.',
+    heading: 'Bereitschaft für das ganze Team.',
+    headingMuted: 'Ein Preis.',
     intro:
-      'Dienstpläne, Eskalation und Anrufe, ein Import aus Opsgenie und Fristen nach CRA, NIS2 und DSGVO mit KI-Entwürfen der Meldungen. Gehostet in der EU.',
+      '29 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe, Eskalation und EU-Meldefristen inklusive.',
     primary: 'Kostenlos starten',
     secondary: 'Ihre Meldefristen berechnen',
     status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
@@ -373,63 +374,147 @@ export const de: UiStrings = {
           'Der KI-Guide ist gerade nicht verfügbar. Bitte versuchen Sie es später erneut.',
       },
     },
-    modules: {
-      heading: 'Was Within24 macht',
-      headingAnswered: 'Was Ihr Problem abdeckt',
-      note: 'Jede Karte sagt, ob es heute funktioniert, gebaut wird oder als Nächstes kommt.',
-      swipe: 'Wischen, um alle zu sehen',
-      fit: 'Passt zu Ihrem Problem',
-      items: [
-        {
-          id: 'oncall',
-          title: 'Die richtige Person wecken',
-          text: 'Dienstpläne, Eskalation und Anrufe, bis jemand „Ich übernehme“ tippt.',
-          tag: 'In der Beta',
-          tone: 'ok',
-          href: '/on-call/',
-          link: 'So funktioniert On-Call',
-        },
-        {
-          id: 'alerts',
-          title: 'Ein Problem, ein Vorfall',
-          text: 'Alarme aus Grafana, Prometheus oder jedem Webhook, zu einem Vorfall gebündelt.',
-          tag: 'In der Beta',
-          tone: 'ok',
-        },
-        {
-          id: 'opsgenie',
-          title: 'Weg von Opsgenie',
-          text: 'Dienstpläne, Eskalationsrichtlinien und Integrationen mitnehmen, bevor Opsgenie schließt.',
-          tag: 'In Arbeit',
-          tone: 'build',
-          href: '/opsgenie-alternative/',
-          link: 'Opsgenie-Alternative',
-        },
-        {
-          id: 'report',
-          title: 'Rechtzeitig melden',
-          text: 'Fristen nach CRA, NIS2 und DSGVO mit KI-Entwürfen der Meldungen. Der Fristenrechner ist schon jetzt kostenlos.',
-          tag: 'Kostenlose Tools',
-          tone: 'free',
-          href: '/deadlines/',
-          link: 'Fristen berechnen',
-        },
-        {
-          id: 'customers',
-          title: 'Betroffene Kunden informieren',
-          text: 'Wer das betroffene Produkt nutzt, eine Statusseite und ein Knopf „Entwickler anrufen“.',
-          tag: 'Als Nächstes',
-          tone: 'next',
-        },
-        {
-          id: 'team',
-          title: 'Faire Bereitschaft',
-          text: 'Nacht- und Wochenendstunden für die Lohnabrechnung, dazu Vorfallstatistiken.',
-          tag: 'Als Nächstes',
-          tone: 'next',
-        },
-      ] as HomeModule[],
+    start: {
+      label: 'Geschäftliche E-Mail',
+      placeholder: 'Ihre geschäftliche E-Mail',
+      button: 'Kostenlos starten',
+      perks: ['Erster Monat kostenlos', 'Keine Karte', 'Gehostet in der EU'],
+      opsgenie:
+        'Sie verlassen Opsgenie vor dem 5. April 2027? Importieren Sie Personen, Dienstpläne und Eskalationsrichtlinien in der App.',
+      opsgenieLink: 'So funktioniert der Import',
     },
+    showcase: {
+      label: 'Ansichten von Within24',
+      slide: 'Ansicht {n} von {total}',
+      prev: 'Vorherige Ansicht',
+      next: 'Nächste Ansicht',
+      show: 'Ansicht {n} zeigen',
+      captions: {
+        incidents: 'Ein Problem, ein Vorfall, ein klarer nächster Schritt',
+        oncall: 'Wer Bereitschaft hat, mit Lücken, bevor die Nacht kommt',
+        escalation: 'Sehen, was passiert, bevor es passiert',
+        clocks: 'CRA-, NIS2- und DSGVO-Fristen starten mit dem Vorfall',
+        import: 'Ihr Opsgenie-Konto als Vorschau, bevor sich etwas ändert',
+      },
+    },
+    screens: {
+      menu: {
+        incidents: 'Vorfälle',
+        oncall: 'Bereitschaft',
+        escalation: 'Eskalation',
+        services: 'Dienste',
+        heartbeats: 'Heartbeats',
+        integrations: 'Integrationen',
+        import: 'Import aus Opsgenie',
+      },
+      onCallNow: 'Jetzt in Bereitschaft',
+      onCallNowValue: 'Mia Novak · bis 18:15',
+      incidents: {
+        views: ['Niemand übernommen · 3', 'Meine', 'Zurückgestellt'],
+        rows: [
+          { title: 'Checkout-API: 5xx über 5 %', meta: 'grafana · 14 Alarme gebündelt' },
+          { title: 'Festplatte 91 % auf db-2', meta: 'zabbix · vor 12 Min.' },
+          { title: 'Backup-Job nicht beendet', meta: 'Heartbeat · vor 40 Min.' },
+        ],
+        opened: 'Geöffnet 12:09 · vor 6 Min.',
+        take: 'Ich übernehme',
+        pass: 'Weitergeben',
+        step: 'Eskalation · Schritt 2 von 3',
+        log: ['12:09 Mia Novak: Telegram, E-Mail · gesendet', '12:14 Mia Novak: Anruf · klingelt'],
+      },
+      oncall: {
+        edit: 'Im Kalender bearbeiten',
+        meta: 'Backend main · bis Sa 18:15 · Telefon und Telegram bereit',
+        gap: 'Niemand in Bereitschaft von Fr 19:00 bis Sa 09:00. Vertretung eintragen?',
+        gapLabel: 'Lücke',
+        days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+        weeks: ['23.–29. Nov.', '30. Nov.–6. Dez.', '7.–13. Dez.', '14.–20. Dez.'],
+      },
+      escalation: {
+        lead: 'Was passiert, wenn heute Nacht um 03:00 ein Vorfall eingeht',
+        rows: [
+          { when: 'sofort', who: 'Mia Novak', how: 'Telegram, E-Mail' },
+          { when: 'nach 5 Min.', who: 'Mia Novak', how: 'Anruf' },
+          { when: 'nach 15 Min.', who: 'Team Backend', how: 'Anruf, Telegram, E-Mail' },
+          { when: 'nach 30 Min.', who: 'Letzter Anruf', how: 'Inhaber des Arbeitsbereichs' },
+        ],
+        warning: 'Sofia hat keine Telefonnummer',
+        foot: 'Die Eskalation endet, sobald jemand auf „Ich übernehme“ tippt.',
+      },
+      import: {
+        lead: 'Vorschau. Nichts ändert sich, bis Sie auf Importieren drücken.',
+        counts: ['Personen', 'Teams', 'Dienstpläne', 'Eskalationsrichtlinien'],
+        rows: [
+          { name: 'Wöchentliche Rotation Backend', state: 'wird übernommen' },
+          { name: 'Grafana-Integration', state: 'neue Alarm-URL' },
+          { name: 'Zeitbeschränkung am Wochenende', state: 'von Hand prüfen' },
+        ],
+        button: 'Importieren',
+      },
+    },
+    worksWith: {
+      label: 'Nimmt Alarme aus Ihrem Stack an und erreicht Menschen dort, wo sie sind',
+      names: ['Grafana', 'Prometheus', 'Zabbix', 'Sentry', 'Slack', 'Microsoft Teams', 'Telegram'],
+    },
+    compare: {
+      heading: 'Zahlen Sie für das Team.',
+      headingMuted: 'Nicht für jede Person im Dienstplan.',
+      text: 'Kommt eine neue Engineerin in den Dienstplan, bleibt die Rechnung gleich. Anrufe sind inklusive.',
+      euro: '{n} €',
+      dollar: '{n} $',
+      link: 'Preise ansehen',
+      size: 'Personen in Bereitschaft',
+      perPerson: 'Tool mit Preis pro Person',
+      ours: 'Within24 {plan}',
+      perMonth: '/ Monat',
+      note: 'Eine Schätzung bei {price} pro Person und Monat, jährlich abgerechnet. Starter deckt bis zu {starter} Personen ab, Team bis zu {team}.',
+    },
+    features: {
+      heading: 'Was um 3 Uhr nachts passiert',
+      prev: 'Vorherige Karten',
+      next: 'Nächste Karten',
+      link: 'So funktioniert die Bereitschaft',
+      fit: 'Passt zu Ihrem Problem',
+      calls: {
+        title: 'Anrufe, bis jemand antwortet',
+        text: 'Zuerst Telegram und E-Mail, dann ein Anruf. Es endet, sobald jemand den Vorfall übernimmt.',
+        rows: [
+          { what: 'Telegram an Mia', state: 'gesendet' },
+          { what: 'Rufe Mia an', state: 'klingelt' },
+          { what: 'Mia: „Ich übernehme“', state: 'Eskalation endet' },
+        ],
+      },
+      rota: {
+        title: 'Dienstpläne, die ihre Lücken selbst finden',
+        text: 'Schichten im Kalender verschieben, einen Krankheitstag vertreten, eine Woche tauschen. Schichten landen in Ihrem eigenen Kalender.',
+        days: ['M', 'D', 'M', 'D', 'F', 'S', 'S'],
+        gap: 'Niemand in Bereitschaft von Fr 19:00 bis Sa 09:00',
+      },
+      escalation: {
+        title: 'Eskalation, die Sie testen können',
+        text: 'Wählen Sie eine Uhrzeit und sehen Sie genau, wer wie und wann geweckt würde, bevor es ernst wird.',
+      },
+      opsgenie: {
+        title: 'Weg von Opsgenie',
+        text: 'Einen Schlüssel mit Leserechten einfügen und die Vorschau prüfen. Nichts ändert sich, bis Sie auf Importieren drücken.',
+        preview: 'Vorschau in Within24',
+      },
+      clocks: {
+        title: 'EU-Meldefristen',
+        text: 'Markieren Sie einen Vorfall als meldepflichtig, und die CRA-, NIS2- und DSGVO-Fristen starten, mit einem Entwurf für jede Meldung.',
+        due: 'Frühwarnung fällig in 14:47:12',
+      },
+      chat: {
+        title: 'Antworten aus Slack oder Teams',
+        text: 'Einen Vorfall übernehmen oder weitergeben, ohne die App zu öffnen. Heartbeats wecken Sie, wenn ein Cron-Job verstummt.',
+        message: 'P1 · Checkout-API: 5xx über 5 % · Mia hat Bereitschaft',
+      },
+    },
+    ask: {
+      heading: 'Nicht sicher, ob es zu Ihrem Team passt?',
+      text: 'Beschreiben Sie Ihr Problem in einem Satz. Unser KI-Guide sagt Ihnen in Sekunden, was Within24 abdeckt und was noch nicht.',
+    },
+
     example: {
       caption:
         'Beispielvorfall: Sam hat 4 Minuten nach dem Alarm übernommen, und die drei CRA-Fristen laufen seit 9 Stunden.',
@@ -457,55 +542,6 @@ export const de: UiStrings = {
         finalReportValue: 'Wartet auf „Fix verfügbar seit“',
       },
       draft: 'Entwurf der Frühwarnung bereit: 9 Aussagen, 9 Quellen',
-    },
-    how: {
-      heading: 'So funktioniert es',
-      steps: [
-        {
-          name: 'Ein Alarm könnte meldepflichtig sein',
-          text: 'Ein Webhook kommt von PagerDuty, Opsgenie, Grafana oder Sentry. Die KI markiert Alarme, die nach CRA, NIS2 oder DSGVO meldepflichtig aussehen.',
-        },
-        {
-          name: 'Die gesetzlichen Fristen starten',
-          text: 'Ihr Engineer bestätigt, und die Timer für 24 Stunden, 72 Stunden und den Abschlussbericht laufen ab dem Moment, in dem Sie Kenntnis erlangt haben.',
-        },
-        {
-          name: 'Jemand ist wach und handelt',
-          text: 'Anruf, Telegram und E-Mail, eskaliert entlang des Dienstplans, bis jemand „Ich übernehme“ tippt.',
-        },
-        {
-          name: 'Jede Meldung wird entworfen',
-          text: 'Vor jeder Frist liegt ein Entwurf aus der Vorfall-Zeitleiste bereit, mit einer Quelle für jede Aussage. Sie bearbeiten ihn und reichen ihn selbst auf der ENISA Single Reporting Platform ein.',
-        },
-      ],
-    },
-    pricing: {
-      heading: 'Preise',
-      intro:
-        'Erster Monat gratis mit 10 Anrufen, ohne Karte. Danach wählen Sie einen Tarif; Ihre Einrichtung bleibt erhalten.',
-      more: 'Mehr zu den Plänen',
-    },
-    trust: {
-      heading: 'Worauf Sie sich verlassen können',
-      items: [
-        {
-          name: 'Gebaut von einem On-Call-Engineer',
-          text: 'Unser Gründer war zwei Jahre lang für eine Kundensupport-Plattform in Bereitschaft. Within24 ist für die Alarme um 3 Uhr nachts aus diesen Jahren gebaut.',
-        },
-        {
-          name: 'Ein Mensch entscheidet immer',
-          text: 'Within24 meldet nie selbst an die ENISA und sagt Ihnen nie, dass eine Meldung nicht nötig ist.',
-        },
-        {
-          name: 'Jede Antwort hat eine Quelle',
-          text: 'Artikelnummern und Links zu den offiziellen Texten. Wo es keine Quelle gibt, sagen wir, dass es unklar ist.',
-        },
-        {
-          name: 'Ihre Daten bleiben minimal',
-          text: 'Keine Tracking-Cookies. Ihre E-Mail speichern wir nur mit Ihrer Einwilligung.',
-        },
-      ],
-      privacy: 'Datenschutzerklärung lesen',
     },
     faq: {
       heading: 'Fragen',

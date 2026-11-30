@@ -2,7 +2,7 @@
 // fails the build. Legal facts are the same as in English (articles, dates, numbers); only the
 // wording is translated. Links in hrefs stay English paths: non-English pages get them rewritten
 // to /pl/… at build time (src/middleware.ts).
-import type { HomeModule, PrivacySection, UiStrings } from './en';
+import type { PrivacySection, UiStrings } from './en';
 
 export const pl: UiStrings = {
   skipToContent: 'Przejdź do treści',
@@ -290,10 +290,11 @@ export const pl: UiStrings = {
   home: {
     title: 'Dyżury i zgłaszanie incydentów w UE dla małych zespołów',
     description:
-      'Grafiki, eskalacja i połączenia, import z Opsgenie oraz zegary CRA, NIS2 i RODO. Zapytaj naszego przewodnika AI, czy Within24 pasuje do Twojego zespołu.',
-    heading: 'Dyżury i zgłaszanie incydentów w UE dla małych zespołów programistycznych',
+      'Dyżury dla całego zespołu w jednej cenie: 29 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
+    heading: 'Dyżury dla całego zespołu.',
+    headingMuted: 'Jedna cena.',
     intro:
-      'Grafiki, eskalacja i połączenia telefoniczne, import z Opsgenie oraz zegary CRA, NIS2 i RODO z projektami zgłoszeń od AI. Hosting w UE.',
+      '29 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
     primary: 'Zacznij za darmo',
     secondary: 'Oblicz terminy zgłoszeń',
     status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
@@ -367,63 +368,147 @@ export const pl: UiStrings = {
         unavailable: 'Przewodnik AI jest teraz niedostępny. Spróbuj ponownie później.',
       },
     },
-    modules: {
-      heading: 'Co robi Within24',
-      headingAnswered: 'Co rozwiązuje Twój problem',
-      note: 'Każda karta mówi, czy moduł działa już dziś, jest w budowie, czy pojawi się później.',
-      swipe: 'Przesuń, aby zobaczyć wszystko',
-      fit: 'Pasuje do Twojego problemu',
-      items: [
-        {
-          id: 'oncall',
-          title: 'Obudź właściwą osobę',
-          text: 'Grafiki, eskalacja i połączenia, aż ktoś stuknie „Zajmuję się tym”.',
-          tag: 'W becie',
-          tone: 'ok',
-          href: '/on-call/',
-          link: 'Jak działają dyżury',
-        },
-        {
-          id: 'alerts',
-          title: 'Jeden problem, jeden incydent',
-          text: 'Alerty z Grafany, Prometheusa lub dowolnego webhooka, zebrane w jeden incydent.',
-          tag: 'W becie',
-          tone: 'ok',
-        },
-        {
-          id: 'opsgenie',
-          title: 'Przejdź z Opsgenie',
-          text: 'Przenieś grafiki, polityki eskalacji i integracje, zanim Opsgenie zostanie zamknięte.',
-          tag: 'W budowie',
-          tone: 'build',
-          href: '/opsgenie-alternative/',
-          link: 'Alternatywa dla Opsgenie',
-        },
-        {
-          id: 'report',
-          title: 'Zgłaszaj na czas',
-          text: 'Zegary CRA, NIS2 i RODO z projektami zgłoszeń od AI. Kalkulator terminów jest już za darmo.',
-          tag: 'Darmowe narzędzia',
-          tone: 'free',
-          href: '/deadlines/',
-          link: 'Oblicz terminy',
-        },
-        {
-          id: 'customers',
-          title: 'Poinformuj dotkniętych klientów',
-          text: 'Kto używa dotkniętego produktu, strona statusu i przycisk „Zadzwoń do programisty”.',
-          tag: 'Wkrótce',
-          tone: 'next',
-        },
-        {
-          id: 'team',
-          title: 'Sprawiedliwe dyżury',
-          text: 'Godziny nocne i weekendowe do wypłat oraz statystyki incydentów.',
-          tag: 'Wkrótce',
-          tone: 'next',
-        },
-      ] as HomeModule[],
+    start: {
+      label: 'Służbowy e-mail',
+      placeholder: 'Twój służbowy e-mail',
+      button: 'Zacznij za darmo',
+      perks: ['Pierwszy miesiąc za darmo', 'Bez karty', 'Hosting w UE'],
+      opsgenie:
+        'Odchodzisz z Opsgenie przed 5 kwietnia 2027? Zaimportuj osoby, grafiki dyżurów i polityki eskalacji w aplikacji.',
+      opsgenieLink: 'Jak działa import',
     },
+    showcase: {
+      label: 'Ekrany Within24',
+      slide: 'Ekran {n} z {total}',
+      prev: 'Poprzedni ekran',
+      next: 'Następny ekran',
+      show: 'Pokaż ekran {n}',
+      captions: {
+        incidents: 'Jeden problem, jeden incydent, jasny następny krok',
+        oncall: 'Kto ma dyżur, z lukami wykrytymi przed nocą',
+        escalation: 'Zobacz, co się stanie, zanim się stanie',
+        clocks: 'Terminy CRA, NIS2 i RODO startują razem z incydentem',
+        import: 'Twoje konto Opsgenie w podglądzie, zanim cokolwiek się zmieni',
+      },
+    },
+    screens: {
+      menu: {
+        incidents: 'Incydenty',
+        oncall: 'Dyżury',
+        escalation: 'Eskalacja',
+        services: 'Usługi',
+        heartbeats: 'Heartbeats',
+        integrations: 'Integracje',
+        import: 'Import z Opsgenie',
+      },
+      onCallNow: 'Teraz dyżuruje',
+      onCallNowValue: 'Mia Novak · do 18:15',
+      incidents: {
+        views: ['Nikt nie przejął · 3', 'Moje', 'Odłożone'],
+        rows: [
+          { title: 'Checkout API: 5xx powyżej 5%', meta: 'grafana · 14 alertów razem' },
+          { title: 'Dysk 91% na db-2', meta: 'zabbix · 12 min temu' },
+          { title: 'Backup się nie zakończył', meta: 'heartbeat · 40 min temu' },
+        ],
+        opened: 'Otwarty 12:09 · 6 min temu',
+        take: 'Przejmuję',
+        pass: 'Przekaż dalej',
+        step: 'Eskalacja · krok 2 z 3',
+        log: ['12:09 Mia Novak: Telegram, e-mail · wysłano', '12:14 Mia Novak: telefon · dzwoni'],
+      },
+      oncall: {
+        edit: 'Edytuj w kalendarzu',
+        meta: 'Backend main · do sob. 18:15 · telefon i Telegram gotowe',
+        gap: 'Nikt nie dyżuruje od pt. 19:00 do sob. 09:00. Dodać zastępstwo?',
+        gapLabel: 'luka',
+        days: ['pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.', 'niedz.'],
+        weeks: ['23–29 lis', '30 lis–6 gru', '7–13 gru', '14–20 gru'],
+      },
+      escalation: {
+        lead: 'Co się stanie, jeśli incydent przyjdzie dziś o 03:00',
+        rows: [
+          { when: 'od razu', who: 'Mia Novak', how: 'Telegram, e-mail' },
+          { when: 'po 5 min', who: 'Mia Novak', how: 'telefon' },
+          { when: 'po 15 min', who: 'Zespół Backend', how: 'telefon, Telegram, e-mail' },
+          { when: 'po 30 min', who: 'Ostatnie wezwanie', how: 'właściciele przestrzeni' },
+        ],
+        warning: 'Sofia nie ma numeru telefonu',
+        foot: 'Eskalacja kończy się, gdy ktoś naciśnie „Przejmuję”.',
+      },
+      import: {
+        lead: 'Podgląd. Nic się nie zmieni, dopóki nie naciśniesz Importuj.',
+        counts: ['osoby', 'zespoły', 'grafiki', 'polityki eskalacji'],
+        rows: [
+          { name: 'Tygodniowa rotacja Backend', state: 'przechodzi' },
+          { name: 'Integracja Grafana', state: 'nowy adres alertów' },
+          { name: 'Ograniczenie czasowe w weekend', state: 'sprawdź ręcznie' },
+        ],
+        button: 'Importuj',
+      },
+    },
+    worksWith: {
+      label: 'Przyjmuje alerty z Twojego stacku, dociera do ludzi tam, gdzie są',
+      names: ['Grafana', 'Prometheus', 'Zabbix', 'Sentry', 'Slack', 'Microsoft Teams', 'Telegram'],
+    },
+    compare: {
+      heading: 'Płać za zespół.',
+      headingMuted: 'Nie za każdą osobę w grafiku.',
+      text: 'Dodaj nowego inżyniera do grafiku, a rachunek się nie zmieni. Połączenia telefoniczne są w cenie.',
+      euro: '{n} €',
+      dollar: '{n} $',
+      link: 'Zobacz cennik',
+      size: 'Osoby na dyżurze',
+      perPerson: 'Narzędzie z ceną za osobę',
+      ours: 'Within24 {plan}',
+      perMonth: '/ miesiąc',
+      note: 'Szacunek przy {price} za osobę miesięcznie, płatne rocznie. Starter obejmuje do {starter} osób, Team do {team}.',
+    },
+    features: {
+      heading: 'Co dzieje się o 3 w nocy',
+      prev: 'Poprzednie karty',
+      next: 'Następne karty',
+      link: 'Jak działają dyżury',
+      fit: 'Pasuje do Twojego problemu',
+      calls: {
+        title: 'Telefony, aż ktoś odbierze',
+        text: 'Najpierw Telegram i e-mail, potem telefon. Kończy się, gdy tylko ktoś przejmie incydent.',
+        rows: [
+          { what: 'Telegram do Mii', state: 'wysłano' },
+          { what: 'Dzwonię do Mii', state: 'dzwoni' },
+          { what: 'Mia: „Przejmuję”', state: 'eskalacja stop' },
+        ],
+      },
+      rota: {
+        title: 'Grafiki, które same znajdują luki',
+        text: 'Przeciągaj dyżury w kalendarzu, zastąp chorobowe, zamień tydzień. Dyżury trafiają do Twojego kalendarza.',
+        days: ['P', 'W', 'Ś', 'C', 'P', 'S', 'N'],
+        gap: 'Nikt nie dyżuruje od pt. 19:00 do sob. 09:00',
+      },
+      escalation: {
+        title: 'Eskalacja, którą możesz przetestować',
+        text: 'Wybierz godzinę i zobacz dokładnie, kto zostałby obudzony, jak i kiedy, zanim to się wydarzy.',
+      },
+      opsgenie: {
+        title: 'Odejdź z Opsgenie',
+        text: 'Wklej klucz tylko do odczytu i sprawdź podgląd. Nic się nie zmieni, dopóki nie naciśniesz Importuj.',
+        preview: 'Podgląd w Within24',
+      },
+      clocks: {
+        title: 'Terminy zgłoszeń w UE',
+        text: 'Oznacz incydent jako podlegający zgłoszeniu, a terminy CRA, NIS2 i RODO wystartują, z projektem każdego raportu.',
+        due: 'Wczesne ostrzeżenie za 14:47:12',
+      },
+      chat: {
+        title: 'Odpowiadaj ze Slacka lub Teams',
+        text: 'Przejmij lub przekaż incydent bez otwierania aplikacji. Heartbeats budzą Cię, gdy zadanie cron ucichnie.',
+        message: 'P1 · Checkout API: 5xx powyżej 5% · Mia ma dyżur',
+      },
+    },
+    ask: {
+      heading: 'Nie wiesz, czy to pasuje do Twojego zespołu?',
+      text: 'Opisz swój problem jednym zdaniem. Nasz przewodnik AI w kilka sekund powie, co Within24 obejmuje, a czego jeszcze nie.',
+    },
+
     example: {
       caption:
         'Przykładowy incydent: Sam zajął się nim 4 minuty po alercie, a trzy zegary CRA biegną od 9 godzin.',
@@ -451,55 +536,6 @@ export const pl: UiStrings = {
         finalReportValue: 'Czeka na „poprawka dostępna od”',
       },
       draft: 'Projekt wczesnego ostrzeżenia gotowy: 9 stwierdzeń, 9 źródeł',
-    },
-    how: {
-      heading: 'Jak to działa',
-      steps: [
-        {
-          name: 'Alert może wymagać zgłoszenia',
-          text: 'Webhook przychodzi z PagerDuty, Opsgenie, Grafany lub Sentry. AI oznacza alerty, które wyglądają na podlegające zgłoszeniu z CRA, NIS2 lub RODO.',
-        },
-        {
-          name: 'Startują zegary prawne',
-          text: 'Twój inżynier potwierdza, a liczniki 24 godzin, 72 godzin i sprawozdania końcowego startują od chwili, w której się dowiedziałeś.',
-        },
-        {
-          name: 'Ktoś nie śpi i działa',
-          text: 'Połączenie, Telegram i e-mail, z eskalacją w dół grafiku, aż ktoś stuknie „Zajmuję się tym”.',
-        },
-        {
-          name: 'Każde zgłoszenie ma projekt',
-          text: 'Przed każdym terminem projekt jest gotowy na podstawie osi czasu incydentu, ze źródłem przy każdym stwierdzeniu. Ty go poprawiasz i sam składasz na pojedynczej platformie zgłoszeń ENISA.',
-        },
-      ],
-    },
-    pricing: {
-      heading: 'Cennik',
-      intro:
-        'Pierwszy miesiąc za darmo z 10 połączeniami, bez karty. Potem wybierz plan; konfiguracja zostaje.',
-      more: 'Więcej o planach',
-    },
-    trust: {
-      heading: 'Na czym możesz polegać',
-      items: [
-        {
-          name: 'Zbudowane przez inżyniera z dyżurów',
-          text: 'Nasz założyciel przez dwa lata pełnił dyżury dla platformy obsługi klienta. Within24 powstaje z myślą o alertach o 3 w nocy z tamtych lat.',
-        },
-        {
-          name: 'Zawsze decyduje człowiek',
-          text: 'Within24 nigdy nie składa niczego w ENISA i nigdy nie mówi, że zgłoszenie nie jest potrzebne.',
-        },
-        {
-          name: 'Każda odpowiedź ma źródło',
-          text: 'Numery artykułów i linki do tekstów urzędowych. Gdy źródła nie ma, mówimy, że sprawa jest niejasna.',
-        },
-        {
-          name: 'Minimum danych',
-          text: 'Żadnych śledzących plików cookie. Twój e-mail przechowujemy tylko za Twoją zgodą.',
-        },
-      ],
-      privacy: 'Przeczytaj politykę prywatności',
     },
     faq: {
       heading: 'Pytania',
