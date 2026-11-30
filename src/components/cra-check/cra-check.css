@@ -192,7 +192,7 @@
   align-self: flex-start;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px 12px 12px 4px;
+  border-radius: 10px 10px 10px 4px;
 }
 
 .cra-visitor {
@@ -200,7 +200,7 @@
   white-space: pre-line;
   color: var(--brand-contrast);
   background: var(--brand);
-  border-radius: 12px 12px 4px 12px;
+  border-radius: 10px 10px 4px 10px;
 }
 
 .cra-small {
@@ -261,7 +261,7 @@
   padding: var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .cra-answer p {
@@ -348,7 +348,7 @@
   font-size: var(--fs-xs);
   text-decoration: none;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
 }
 
 .cra-copy {
@@ -408,7 +408,7 @@
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-radius);
   cursor: pointer;
 }
 
@@ -501,7 +501,7 @@
     color: var(--brand-contrast);
     background: var(--brand);
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-card);
   }
 
   .cra-launcher-icon {
@@ -518,7 +518,7 @@
   .cra-launcher-hide {
     width: 3.25rem;
     height: 3.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius-card);
   }
 
   .cra-panel {
