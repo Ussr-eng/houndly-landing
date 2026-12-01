@@ -1,5 +1,5 @@
-/* Design tokens: "night shift". Light pages for reading, a graphite night palette for the dark
-   theme and for night bands (the home hero), one brand blue for primary actions and an ink-blue
+/* Design tokens: "night shift". The whole site is dark: a deep night palette (the home
+   page's), with .night bands kept for components that must stay dark anywhere, one brand blue for primary actions and an ink-blue
    accent for links and focus. Status colours (overdue, soon) are used only for deadline state.
    Contrast ratios (WCAG) are noted for the pairs that carry text or UI boundaries. */
 
@@ -9,7 +9,7 @@
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --weight-regular: 400;
   --weight-bold: 700;
-  --weight-heavy: 800;
+  --weight-heavy: 650;
 
   --fs-xs: 0.8125rem;
   --fs-sm: 0.875rem;
@@ -51,17 +51,16 @@
   --lane-h: 3.5rem;
   --marker: 0.875rem;
 
-  /* Night palette (graphite): the dark theme, and bands that stay dark in both themes (.night).
-     Neutral grey surfaces, the same palette as the web app's dark theme. */
-  --night-bg: #15171c;
-  --night-bg-2: #101216;
-  --night-surface: #1d2027;
-  --night-surface-2: #262a33;
-  --night-text: #e9eaee; /* 14.9:1 on bg */
-  --night-muted: #a3a8b4; /* 6.8:1 on surface */
-  --night-border: #313642;
-  --night-border-strong: #717786; /* 3.6:1 on surface */
-  --night-accent: #8aa8ff; /* 7.1:1 on surface */
+  /* Night palette: the site's only palette, and .night bands. Deep blue-black surfaces. */
+  --night-bg: #0b0d12;
+  --night-bg-2: #08090d;
+  --night-surface: #12151b;
+  --night-surface-2: #1b1f27;
+  --night-text: #eceef3; /* 16.7:1 on bg */
+  --night-muted: #a3a8b4; /* 7.6:1 on surface */
+  --night-border: #252a34;
+  --night-border-strong: #717786; /* 4.0:1 on surface */
+  --night-accent: #8aa8ff; /* 7.9:1 on surface */
   --night-brand: #3563f0; /* white text 5.0:1 */
   --night-brand-hover: #4a74f5;
   --night-overdue: #ff8b80; /* 8.3:1 on bg-2 */
@@ -69,55 +68,33 @@
   --night-ok: #5ee0a0;
   --night-glow: #1f2433;
 
-  /* Colour: light */
-  --bg: #f5f6f8;
-  --bg-2: #eceef2;
-  --surface: #ffffff;
-  --surface-2: #eceef2;
-  --text: #12161c; /* 16.8:1 on bg */
-  --muted: #4a5361; /* 7.2:1 on bg */
-  --border: #d3d8df;
-  --border-strong: #7a8391; /* 3.8:1 on surface */
-  --accent: #1a4fd6; /* 6.2:1 on bg */
-  --accent-contrast: #ffffff;
-  --brand: #1a4fd6; /* white text 6.7:1 */
-  --brand-hover: #123fb4;
+  /* Colour: the whole site uses the night palette, the same deep night as the home page. */
+  --bg: var(--night-bg);
+  --bg-2: var(--night-bg-2);
+  --surface: var(--night-surface);
+  --surface-2: var(--night-surface-2);
+  --text: var(--night-text);
+  --muted: var(--night-muted);
+  --border: var(--night-border);
+  --border-strong: var(--night-border-strong);
+  --accent: var(--night-accent);
+  --accent-contrast: var(--night-bg);
+  --brand: var(--night-brand);
+  --brand-hover: var(--night-brand-hover);
   --brand-contrast: #ffffff;
   --focus: var(--accent);
-  --now: #12161c;
-  --overdue: #b3261e; /* 6.0:1 on bg */
-  --soon: #8a5300; /* 5.9:1 on bg */
-  --ok: #0b6b3a;
-  --shadow-panel: 0 1.5rem 4rem rgb(10 15 28 / 0.18);
+  --now: #ffffff;
+  --overdue: var(--night-overdue);
+  --soon: var(--night-soon);
+  --ok: var(--night-ok);
+  --shadow-panel: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
 
-  color-scheme: light dark;
+  color-scheme: dark;
 }
 
 @media (max-width: 47.99rem) {
   :root {
     --header-h: 6.5rem;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--night-bg);
-    --bg-2: var(--night-bg-2);
-    --surface: var(--night-surface);
-    --surface-2: var(--night-surface-2);
-    --text: var(--night-text);
-    --muted: var(--night-muted);
-    --border: var(--night-border);
-    --border-strong: var(--night-border-strong);
-    --accent: var(--night-accent);
-    --accent-contrast: var(--night-bg);
-    --brand: var(--night-brand);
-    --brand-hover: var(--night-brand-hover);
-    --now: #ffffff;
-    --overdue: var(--night-overdue);
-    --soon: var(--night-soon);
-    --ok: var(--night-ok);
-    --shadow-panel: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
   }
 }
 

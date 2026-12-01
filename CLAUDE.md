@@ -17,7 +17,7 @@ and wakes the on-call person. The site has three jobs:
 The header's "Log in" and "Start free" lead to the web app's sign-in page (`appSignInUrl()`,
 app.within24.app/login?lang=<locale>), which is also sign-up: the email link creates the workspace.
 
-The home page (`/`) is the entry to the funnel and stays short, dark in both themes: the offer (on-call
+The home page (`/`) is the entry to the funnel and stays short: the offer (on-call
 for the whole team at one price, EU reporting deadlines built in) with a "Start for free" email field
 that opens the web app's sign-in with the address in `#email=`, product screens drawn in HTML, the tools
 it works with, the price per team against a per-person tool, a row of feature cards, the AI guide and
@@ -125,7 +125,8 @@ Every page must be fully readable by Google without running JavaScript.
 - Avoid generic AI-site defaults: cream background + serif + terracotta, near-black + acid-green,
   identical rounded cards with soft shadows, all-caps eyebrow labels, "→" on every button.
 - Copy: plain English, sentence case, active verbs, no hype. Buttons say exactly what happens.
-- Responsive down to 360px, visible focus, `prefers-reduced-motion` respected, light and dark themes.
+- Responsive down to 360px, visible focus, `prefers-reduced-motion` respected.
+- One dark palette for the whole site (owner decision, 2026-12-01): the home page's deep night, no light theme.
 
 ## Task order
 

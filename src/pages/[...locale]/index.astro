@@ -191,7 +191,7 @@ const signIn = new URL(appSignInUrl(locale));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3.5rem;
+    gap: 3.5rem 7rem;
     padding-block: 6.5rem 4rem;
   }
 
@@ -207,19 +207,19 @@ const signIn = new URL(appSignInUrl(locale));
   }
 
   .hero h1 {
-    margin: 0 0 1.5rem;
-    font-size: clamp(2.625rem, 1.6rem + 4vw, 4.625rem);
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.04em;
+    margin: 0 0 1.375rem;
+    font-size: clamp(2.375rem, 1.5rem + 2.8vw, 3.75rem);
+    font-weight: 550;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
   .hero__intro {
-    max-width: 30ch;
-    margin: 0 0 2.5rem;
+    max-width: 36ch;
+    margin: 0 0 2.25rem;
     color: #9aa0ad;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
     font-weight: 300;
     line-height: 1.45;
     text-wrap: pretty;
@@ -350,7 +350,7 @@ const signIn = new URL(appSignInUrl(locale));
     margin: 0;
     padding: 0 0 0 1.75rem;
     color: rgb(236 238 243 / 0.42);
-    font-size: 1.3125rem;
+    font-size: 1.125rem;
     font-weight: 500;
     letter-spacing: -0.01em;
     list-style: none;
@@ -394,10 +394,10 @@ const signIn = new URL(appSignInUrl(locale));
 
   .ask h2 {
     margin: 0 0 0.875rem;
-    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
 
   .ask__text {
@@ -415,9 +415,9 @@ const signIn = new URL(appSignInUrl(locale));
 
   .faq-band h2 {
     margin: 0 0 2rem;
-    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 550;
+    letter-spacing: -0.025em;
   }
 
   @media (min-width: 64rem) {
@@ -448,6 +448,12 @@ const signIn = new URL(appSignInUrl(locale));
     max-width: var(--measure);
     margin: 0 0 1.5rem;
     color: #9aa0ad;
+  }
+
+  @media (max-width: 80rem) {
+    .hero__inner {
+      column-gap: 4.5rem;
+    }
   }
 
   @media (max-width: 64rem) {
