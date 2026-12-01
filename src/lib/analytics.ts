@@ -21,6 +21,10 @@ export interface AnalyticsEvents {
   fit_check_asked: undefined;
   fit_check_answered: { verdict: string };
   fit_check_emailed: undefined;
+  /** The "Ask our AI" chat: opened, question sent, answer shown (kind: answer or off_topic). */
+  ask_opened: undefined;
+  ask_asked: undefined;
+  ask_answered: { kind: string };
   /** A "Start free" link into the web app; place: header, hero, plan-starter, ... */
   signup_clicked: { place: string };
 }
@@ -42,6 +46,9 @@ export const analyticsEvents = [
   'fit_check_asked',
   'fit_check_answered',
   'fit_check_emailed',
+  'ask_opened',
+  'ask_asked',
+  'ask_answered',
   'signup_clicked',
 ] as const satisfies readonly AnalyticsEvent[];
 

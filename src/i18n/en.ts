@@ -1061,6 +1061,45 @@ export const en = {
   },
   // The CRA check chat in the page corner (src/components/cra-check). Facts in `clocks` come
   // from rules/v1.json (CRA, actively exploited vulnerability; verified 2026-10-27).
+  // The "Ask our AI" chat in the corner of every page (src/components/ask). Its answers come
+  // from the backend; off-topic questions get `offTopic`, never the model's text.
+  askChat: {
+    launcherStrong: 'Questions?',
+    launcher: 'Ask our AI',
+    launcherOpen: 'Open the chat with our AI',
+    hideLauncher: 'Hide',
+    title: 'Ask Within24',
+    subtitle: 'AI answers in seconds, any time',
+    close: 'Close the chat',
+    restart: 'Start a new chat',
+    greeting:
+      'Hi! Ask me anything about Within24: on-call, escalation, moving from Opsgenie, EU reporting deadlines or prices.',
+    suggestions: [
+      'How much does it cost?',
+      'Can we move from Opsgenie?',
+      'How does escalation work?',
+    ],
+    cra: 'Does the CRA apply to my product?',
+    label: 'Your question',
+    placeholder: 'Ask anything about Within24…',
+    send: 'Send',
+    note: 'Please don’t share passwords or personal data.',
+    you: 'You',
+    ai: 'Within24 AI',
+    thinking: 'AI is answering',
+    offTopic:
+      'I can only help with Within24: on-call, alerts, moving from Opsgenie, EU reporting deadlines and prices. What would you like to know?',
+    left: '{n} of {max} questions left today',
+    count: '{n} of {max} characters',
+    errors: {
+      empty: 'Write your question first.',
+      network: 'No connection. Check your internet and try again.',
+      robot: 'We could not confirm you are not a robot. Reload the page and try again.',
+      tooMany: 'That is the limit for today. Please come back tomorrow.',
+      full: 'This chat is long enough. Start a new chat to go on.',
+      unavailable: 'The AI is not available right now. Please try again later.',
+    },
+  },
   craCheck: {
     launcher: 'Does the CRA apply to you?',
     launcherOpen: 'Open the CRA check',
@@ -1220,6 +1259,11 @@ export const en = {
                   'To answer whether Within24 fits your problem, to email you the full analysis you ask for, and to decide what to build next.',
                 ],
                 [
+                  '“Ask our AI” chat (the button in the page corner)',
+                  'The questions you type, the answers the AI gives, the page you used it on, the chat language and the time. No email or name.',
+                  'To answer your questions about Within24 and to decide what to build next.',
+                ],
+                [
                   'Help chat in the web app (app.within24.app)',
                   'Your account email and workspace, the messages you write, images you attach (re-saved without location, camera and other file details), the answers the AI gives, the page you wrote from, the app language and the time.',
                   'To answer your question, to let the team fix what you report and reply by email, and to decide what to build next.',
@@ -1254,6 +1298,7 @@ export const en = {
               'CRA check: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)). Emails after the check rely on your consent, given when you confirm your address.',
               'AI guide: we process what you type, and your email when you ask for the full analysis, to give you the answer you ask for (GDPR Article 6(1)(b)). Early-access emails rely on your consent, given when you confirm your address.',
               'Help chat in the web app: we process your messages and images to answer you and support you in the service you use (GDPR Article 6(1)(b)).',
+              '“Ask our AI” chat: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)).',
               'Analytics, bot check and hosting: our legitimate interest (GDPR Article 6(1)(f)) in running a secure site and learning which pages are useful. We chose cookieless analytics to keep this light on your privacy.',
             ],
           },
@@ -1283,13 +1328,13 @@ export const en = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Writes the answers of the CRA check, the AI guide and the help chat in the web app from what you type and the images you attach (AI model)',
+                  'Writes the answers of the CRA check, the AI guide, the “Ask our AI” chat and the help chat in the web app from what you type and the images you attach (AI model)',
                   'Company in the USA',
                   '[Anthropic privacy policy](https://www.anthropic.com/legal/privacy)',
                 ],
                 [
                   'Hetzner Online GmbH',
-                  'Hosts our API server and the database of the CRA check, the AI guide and the help chat',
+                  'Hosts our API server and the database of the CRA check, the AI guide, the “Ask our AI” chat and the help chat',
                   'Company in Germany; our server is in the EU (Germany or Finland)',
                   '[Hetzner privacy policy](https://www.hetzner.com/legal/privacy-policy/)',
                 ],
@@ -1321,6 +1366,7 @@ export const en = {
               'CRA check: what you type, the answers and your email are deleted 24 months after you last used the check, or earlier when you ask us.',
               'AI guide: what you type and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Help chat: your messages, the answers and the images you attach are deleted 24 months after the last message in the conversation, or earlier when you ask us. Images you never send are deleted after a day.',
+              '“Ask our AI” chat: your questions and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Analytics: kept as aggregate statistics.',
               'Hosting and bot check data: kept by Cloudflare for the periods in its own terms.',
             ],

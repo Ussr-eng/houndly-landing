@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { appSignInUrl } from '../../config/site';
 import { track } from '../../lib/analytics';
+import { OPEN_CRA_CHECK } from '../../lib/ask/api';
 import {
   CraCheckError,
   httpApi,
@@ -47,6 +48,8 @@ interface Props {
   launcherDelay?: number;
   /** Language of the page; the chat's own texts follow it. */
   locale?: Locale;
+  /** false: no launcher of its own; the "Ask our AI" chat opens it (OPEN_CRA_CHECK). */
+  launcher?: boolean;
 }
 
 type Strings = UiStrings['craCheck'];
@@ -90,6 +93,7 @@ export default function CraCheck({
   api: injected,
   launcherDelay = 20,
   locale = 'en',
+  launcher: ownLauncher = true,
 }: Props) {
   const s = t(locale).craCheck;
   const api = useRef<CraCheckApi>(injected ?? httpApi(apiOrigin));
@@ -138,6 +142,11 @@ export default function CraCheck({
       track('cra_check_opened');
     }
   }, []);
+
+  useEffect(() => {
+    window.addEventListener(OPEN_CRA_CHECK, openChat);
+    return () => window.removeEventListener(OPEN_CRA_CHECK, openChat);
+  }, [openChat]);
 
   // Any element with data-cra-check-open (for example at the end of a guide) opens the chat.
   useEffect(() => {
@@ -379,7 +388,7 @@ export default function CraCheck({
 
   return (
     <div className="cra-check">
-      {!open && launcher && !launcherHidden && (
+      {!open && ownLauncher && launcher && !launcherHidden && (
         <div className="cra-launcher">
           <button
             ref={launcherButton}
