@@ -311,11 +311,11 @@ export const en = {
   home: {
     title: 'On-call and EU incident reporting for small software teams',
     description:
-      'On-call for the whole team at one price: €29 a month for up to 5 people. Phone calls, escalation, Opsgenie import and CRA, NIS2 and GDPR clocks.',
+      'On-call for the whole team at one price: €49 a month for up to 5 people. Phone calls, escalation, Opsgenie import and CRA, NIS2 and GDPR clocks.',
     heading: 'On-call for the whole team.',
     headingMuted: 'One price.',
     intro:
-      '€29 a month for up to 5 people, not per person. Phone calls, escalation and EU reporting deadlines included.',
+      '€49 a month for up to 5 people, not per person. Phone calls, escalation and EU reporting deadlines included.',
     primary: 'Start free',
     secondary: 'Calculate your reporting deadlines',
     status: 'Early access: free to use while we build Within24.',
@@ -833,7 +833,7 @@ export const en = {
       {
         id: 'price',
         heading: 'One price for the team',
-        text: 'Starter covers up to 5 people on call for €29 a month in total. Team covers up to 20 for €99. You do not pay per person. Early-access teams keep this price for 12 months after launch.',
+        text: 'Starter covers up to 5 people on call for €49 a month in total. Team covers up to 20 for €149. You do not pay per person. Early-access teams keep this price for 12 months after launch.',
         links: [{ label: 'Compare plans', href: '/pricing/' }],
       },
       {

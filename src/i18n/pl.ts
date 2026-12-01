@@ -306,11 +306,11 @@ export const pl: UiStrings = {
   home: {
     title: 'Dyżury i zgłaszanie incydentów w UE dla małych zespołów',
     description:
-      'Dyżury dla całego zespołu w jednej cenie: 29 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
+      'Dyżury dla całego zespołu w jednej cenie: 49 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
     heading: 'Dyżury dla całego zespołu.',
     headingMuted: 'Jedna cena.',
     intro:
-      '29 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
+      '49 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
     primary: 'Zacznij za darmo',
     secondary: 'Oblicz terminy zgłoszeń',
     status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
@@ -820,7 +820,7 @@ export const pl: UiStrings = {
       {
         id: 'price',
         heading: 'Jedna cena za zespół',
-        text: 'Starter obejmuje do 5 osób dyżurnych za łącznie 29 € miesięcznie. Team obejmuje do 20 osób za 99 €. Nie płacisz za osobę. Zespoły z wczesnego dostępu zachowują tę cenę przez 12 miesięcy po starcie.',
+        text: 'Starter obejmuje do 5 osób dyżurnych za łącznie 49 € miesięcznie. Team obejmuje do 20 osób za 149 €. Nie płacisz za osobę. Zespoły z wczesnego dostępu zachowują tę cenę przez 12 miesięcy po starcie.',
         links: [{ label: 'Porównaj plany', href: '/pricing/' }],
       },
       {

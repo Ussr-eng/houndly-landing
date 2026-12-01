@@ -311,11 +311,11 @@ export const fr: UiStrings = {
   home: {
     title: 'Astreinte et notification d’incidents UE, petites équipes',
     description:
-      'L’astreinte pour toute l’équipe à un seul prix : 29 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
+      'L’astreinte pour toute l’équipe à un seul prix : 49 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
     heading: 'L’astreinte pour toute l’équipe.',
     headingMuted: 'Un seul prix.',
     intro:
-      '29 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
+      '49 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
     primary: 'Commencer gratuitement',
     secondary: 'Calculer vos délais de notification',
     status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
@@ -833,7 +833,7 @@ export const fr: UiStrings = {
       {
         id: 'price',
         heading: 'Un seul prix pour l’équipe',
-        text: 'Starter couvre jusqu’à 5 personnes d’astreinte pour 29 € par mois au total. Team couvre jusqu’à 20 personnes pour 99 €. Vous ne payez pas par personne. Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
+        text: 'Starter couvre jusqu’à 5 personnes d’astreinte pour 49 € par mois au total. Team couvre jusqu’à 20 personnes pour 149 €. Vous ne payez pas par personne. Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
         links: [{ label: 'Comparer les offres', href: '/pricing/' }],
       },
       {

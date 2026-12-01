@@ -310,11 +310,11 @@ export const de: UiStrings = {
   home: {
     title: 'On-Call und EU-Meldepflichten für kleine Softwareteams',
     description:
-      'Bereitschaft für das ganze Team zu einem Preis: 29 € im Monat für bis zu 5 Personen. Anrufe, Eskalation, Opsgenie-Import und CRA-, NIS2- und DSGVO-Fristen.',
+      'Bereitschaft für das ganze Team zu einem Preis: 49 € im Monat für bis zu 5 Personen. Anrufe, Eskalation, Opsgenie-Import und CRA-, NIS2- und DSGVO-Fristen.',
     heading: 'Bereitschaft für das ganze Team.',
     headingMuted: 'Ein Preis.',
     intro:
-      '29 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe, Eskalation und EU-Meldefristen inklusive.',
+      '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe, Eskalation und EU-Meldefristen inklusive.',
     primary: 'Kostenlos starten',
     secondary: 'Ihre Meldefristen berechnen',
     status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
@@ -829,7 +829,7 @@ export const de: UiStrings = {
       {
         id: 'price',
         heading: 'Ein Preis für das Team',
-        text: 'Starter deckt bis zu 5 Personen in Bereitschaft für insgesamt 29 € im Monat ab. Team deckt bis zu 20 für 99 € ab. Sie zahlen nicht pro Person. Teams aus dem frühen Zugang behalten diesen Preis 12 Monate nach dem Start.',
+        text: 'Starter deckt bis zu 5 Personen in Bereitschaft für insgesamt 49 € im Monat ab. Team deckt bis zu 20 für 149 € ab. Sie zahlen nicht pro Person. Teams aus dem frühen Zugang behalten diesen Preis 12 Monate nach dem Start.',
         links: [{ label: 'Pläne vergleichen', href: '/pricing/' }],
       },
       {
