@@ -92,7 +92,6 @@
   color-scheme: dark;
 }
 
-
 /* A band that is dark in both themes. Re-points the colour tokens, so everything inside it
    (buttons, links, focus) follows without extra rules. */
 .night {
