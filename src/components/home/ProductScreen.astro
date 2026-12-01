@@ -218,7 +218,7 @@ const priorities = ['p1', 'p3', 'p5'] as const;
           <p class="lane">
             <span>{e.lanes.finalReport}</span>
             <span class="track track--wait">
-              <span class="val val--muted" style="left: 10px">
+              <span class="val val--muted" style="left: calc(12.5% + 10px)">
                 {e.lanes.finalReportValue}
               </span>
               <span class="now" />
@@ -275,7 +275,7 @@ const priorities = ['p1', 'p3', 'p5'] as const;
     height: 27.5rem;
     overflow: hidden;
     color: var(--s-text);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     line-height: 1.4;
     text-align: start;
     background: var(--s-bg);
@@ -298,7 +298,7 @@ const priorities = ['p1', 'p3', 'p5'] as const;
 
   .screen__side {
     display: flex;
-    flex: 0 0 10.5rem;
+    flex: 0 0 11rem;
     flex-direction: column;
     gap: 0.25rem;
     padding: 1rem 0.625rem;
@@ -311,8 +311,8 @@ const priorities = ['p1', 'p3', 'p5'] as const;
     align-items: center;
     gap: 0.5rem;
     padding: 0 0.5rem 0.875rem;
-    font-weight: 700;
-    font-size: 0.875rem;
+    font-weight: 600;
+    font-size: 0.8125rem;
   }
 
   .screen__brand svg {
@@ -324,7 +324,7 @@ const priorities = ['p1', 'p3', 'p5'] as const;
     justify-content: space-between;
     padding: 0.4375rem 0.5rem;
     color: #c5c9d3;
-    font-weight: 500;
+    font-weight: 400;
     border-radius: 6px;
   }
 
@@ -344,7 +344,7 @@ const priorities = ['p1', 'p3', 'p5'] as const;
   .screen__now {
     margin-top: auto !important;
     padding: 0.5rem 0.625rem !important;
-    font-weight: 600;
+    font-weight: 500;
     background: rgb(255 255 255 / 0.04);
     border-radius: 6px;
   }
@@ -366,8 +366,8 @@ const priorities = ['p1', 'p3', 'p5'] as const;
   }
 
   .screen__title {
-    font-size: 1.125rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   .screen__lead {
