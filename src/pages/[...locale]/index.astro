@@ -191,7 +191,7 @@ const signIn = new URL(appSignInUrl(locale));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3.5rem;
+    gap: 3.5rem 7rem;
     padding-block: 6.5rem 4rem;
   }
 
@@ -448,6 +448,12 @@ const signIn = new URL(appSignInUrl(locale));
     max-width: var(--measure);
     margin: 0 0 1.5rem;
     color: #9aa0ad;
+  }
+
+  @media (max-width: 80rem) {
+    .hero__inner {
+      column-gap: 4.5rem;
+    }
   }
 
   @media (max-width: 64rem) {
