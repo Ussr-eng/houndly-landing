@@ -1,4 +1,8 @@
 ---
+// Site header: brand, two menus (Product, Resources) and Pricing, one language menu, then
+// Sign in and Sign up. Menus are <details>, so every link is in the HTML and works without
+// JavaScript; the script only closes an open menu on outside click, Escape or opening another.
+// Phones get one "Menu" panel with the same links instead of the two menus.
 import { appSignInUrl, site } from '../config/site';
 import { localizedPath, type Locale } from '../i18n/config';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -7,7 +11,7 @@ import Logo from './Logo.astro';
 
 interface Props {
   locale: Locale;
-  /** Dark in both themes, to sit on a night band (the home hero). */
+  /** The deep night header (every page uses it now). */
   night?: boolean;
   /** Language of this page (may differ from `locale` while a language has only some pages). */
   current?: Locale;
@@ -17,7 +21,33 @@ interface Props {
 
 const { locale, night = false, current = locale, versions = [] } = Astro.props;
 const s = t(locale);
+const n = s.nav;
 const home = localizedPath(locale, '/');
+const signIn = appSignInUrl(locale);
+
+const groups = [
+  {
+    label: n.product,
+    items: [
+      { href: '/on-call/', label: n.oncall, note: n.notes.oncall },
+      { href: '/cra/', label: n.reporting, note: n.notes.reporting },
+      { href: '/opsgenie-alternative/', label: n.opsgenie, note: n.notes.opsgenie },
+    ],
+  },
+  {
+    label: n.resources,
+    items: [
+      { href: '/guides/', label: n.guides, note: n.notes.guides },
+      { href: '/deadlines/', label: n.calculator, note: n.notes.calculator },
+      { href: '/incident-kit/', label: n.kit, note: n.notes.kit },
+      { href: '/faq/', label: n.faq, note: n.notes.faq },
+    ],
+  },
+].map((g) => ({
+  ...g,
+  items: g.items.map((i) => ({ ...i, href: localizedPath(locale, i.href) })),
+}));
+const pricing = localizedPath(locale, '/pricing/');
 ---
 
 <header class:list={['site-header', { night }]}>
@@ -26,36 +56,76 @@ const home = localizedPath(locale, '/');
       <Logo size={26} />
       {site.name}
     </a>
-    <nav aria-label={s.nav.label} class="site-header__navwrap">
-      <ul class="site-header__nav">
-        <li class="site-header__nav-login">
-          <a href={appSignInUrl(locale)}>{s.nav.logIn}</a>
-        </li>
+
+    <nav aria-label={n.label} class="site-header__nav">
+      <ul class="hnav">
+        {groups.map((g) => (
+          <li>
+            <details class="dd" data-menu>
+              <summary class="hnav__item">
+                {g.label}
+                <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M2 3.5 5 6.5 8 3.5" />
+                </svg>
+              </summary>
+              <ul class="dd__menu">
+                {g.items.map((i) => (
+                  <li>
+                    <a href={i.href}>
+                      <span class="dd__label">{i.label}</span>
+                      <span class="dd__note">{i.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
         <li>
-          <a href={localizedPath(locale, '/on-call/')}>{s.nav.oncall}</a>
-        </li>
-        <li>
-          <a href={localizedPath(locale, '/cra/')}>{s.nav.reporting}</a>
-        </li>
-        <li>
-          <a href={localizedPath(locale, '/opsgenie-alternative/')}>{s.nav.opsgenie}</a>
-        </li>
-        <li>
-          <a href={localizedPath(locale, '/pricing/')}>{s.nav.pricing}</a>
-        </li>
-        <li>
-          <a href={localizedPath(locale, '/guides/')}>{s.nav.guides}</a>
+          <a class="hnav__item" href={pricing}>
+            {n.pricing}
+          </a>
         </li>
       </ul>
     </nav>
-    <LanguageSwitcher current={current} versions={versions} />
+
     <div class="site-header__account">
-      <a class="site-header__login" href={appSignInUrl(locale)}>
-        {s.nav.logIn}
+      <LanguageSwitcher current={current} versions={versions} />
+      <a class="site-header__login" href={signIn}>
+        {n.signIn}
       </a>
-      <a class="button site-header__cta" href={appSignInUrl(locale)} data-signup="header">
-        {s.nav.startFree}
+      <a class="button site-header__cta" href={signIn} data-signup="header">
+        {n.signUp}
       </a>
+      <details class="burger" data-menu>
+        <summary aria-label={n.menu}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14" />
+          </svg>
+        </summary>
+        <nav class="burger__panel" aria-label={n.menu}>
+          {groups.map((g) => (
+            <div class="burger__group">
+              <p class="burger__title">{g.label}</p>
+              <ul>
+                {g.items.map((i) => (
+                  <li>
+                    <a href={i.href}>{i.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <ul class="burger__more">
+            <li>
+              <a href={pricing}>{n.pricing}</a>
+            </li>
+            <li>
+              <a href={signIn}>{n.signIn}</a>
+            </li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
 </header>
@@ -64,20 +134,41 @@ const home = localizedPath(locale, '/');
   import { enhanceSignupLinks } from '../scripts/signup';
   enhanceSignupLinks();
 
-  // Publish the header's real height as --header-h (links wrap differently at each width), so
-  // anchors and sticky panels such as the calculator result sit just below it.
+  // Publish the header's real height as --header-h, so anchors and sticky panels such as the
+  // calculator result sit just below it.
   const header = document.querySelector<HTMLElement>('.site-header');
   if (header) {
     const root = document.documentElement;
     const update = () => root.style.setProperty('--header-h', `${header.offsetHeight}px`);
     update();
     new ResizeObserver(update).observe(header);
+
+    // One open menu at a time; an outside click or Escape closes it.
+    const menus = Array.from(header.querySelectorAll<HTMLDetailsElement>('details[data-menu]'));
+    const closeAll = (except?: HTMLDetailsElement) => {
+      for (const m of menus) if (m !== except) m.open = false;
+    };
+    for (const m of menus) {
+      m.addEventListener('toggle', () => {
+        if (m.open) closeAll(m);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      if (!menus.some((m) => m.contains(target))) closeAll();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = menus.find((m) => m.open);
+      if (!open) return;
+      open.open = false;
+      open.querySelector('summary')?.focus();
+    });
   }
 </script>
 
 <style>
-  /* Stays at the top while the page scrolls: quiet links, one solid button. The calculator and the
-     Incident Kit are linked from the footer and the pages that need them. */
   .site-header {
     position: sticky;
     top: 0;
@@ -86,18 +177,16 @@ const home = localizedPath(locale, '/');
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(12px);
   }
-  /* On the home page: the same deep night as the hero below, with a hairline instead of a border. */
   .site-header.night {
     background: rgb(11 13 18 / 0.7);
     border-bottom-color: rgb(255 255 255 / 0.06);
   }
   .site-header__inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 2.25rem;
+    gap: 1.5rem;
     min-height: 3.75rem;
-    padding-block: 0.625rem;
+    padding-block: 0.5rem;
     font-size: 0.90625rem;
   }
   .site-header__brand {
@@ -111,117 +200,201 @@ const home = localizedPath(locale, '/');
     letter-spacing: -0.01em;
     text-decoration: none;
   }
-  .site-header__nav {
+
+  /* Desktop menus */
+  .hnav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.75rem;
+    align-items: center;
+    gap: 0.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .site-header__nav a {
+  .hnav__item {
     display: inline-flex;
     align-items: center;
+    gap: 0.375rem;
     min-height: 2.75rem;
-    color: var(--muted);
+    padding: 0 0.75rem;
+    color: #9aa0ad;
     text-decoration: none;
+    border-radius: 7px;
+    cursor: pointer;
+    list-style: none;
     transition: color 120ms ease-out;
   }
-  .site-header.night .site-header__nav a {
-    color: #9aa0ad;
+  .hnav__item::-webkit-details-marker {
+    display: none;
   }
-  .site-header__nav a:hover,
-  .site-header.night .site-header__nav a:hover {
+  .hnav__item:hover,
+  .dd[open] > .hnav__item {
     color: var(--text);
   }
+  .dd[open] > .hnav__item {
+    background: rgb(255 255 255 / 0.06);
+  }
+  .chev {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    transition: transform 150ms ease-out;
+  }
+  .dd[open] .chev {
+    transform: rotate(180deg);
+  }
+  .dd {
+    position: relative;
+  }
+  .dd__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 30;
+    width: 19rem;
+    margin: 0;
+    padding: 0.375rem;
+    list-style: none;
+    background: #12151b;
+    border: 1px solid #252a34;
+    border-radius: 12px;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.5);
+  }
+  .dd__menu a {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .dd__menu a:hover,
+  .dd__menu a:focus-visible {
+    background: rgb(255 255 255 / 0.05);
+  }
+  .dd__label {
+    display: block;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .dd__note {
+    display: block;
+    color: #9aa0ad;
+    font-size: 0.8125rem;
+  }
+
+  /* Account */
   .site-header__account {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-  }
-  .site-header__nav-login {
-    display: none;
-  }
-  @media (max-width: 47.99rem) {
-    .site-header__nav-login {
-      display: list-item;
-    }
-    .site-header__nav .site-header__nav-login a {
-      color: var(--text);
-    }
+    gap: 0.5rem;
   }
   .site-header__login {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    color: var(--text);
+    padding: 0 0.75rem;
+    color: #cfd3dc;
     text-decoration: none;
-    opacity: 0.88;
   }
   .site-header__login:hover {
-    opacity: 1;
+    color: var(--text);
   }
-  /* Start free: solid, in the text colour (light on the night header, dark on light pages). */
   .site-header__cta {
     min-height: 2.25rem;
     padding: 0.5rem 0.875rem;
-    color: var(--bg);
+    color: #0b0d12;
     font-weight: 600;
-    background: var(--text);
+    background: #eceef3;
     border: 0;
     border-radius: 7px;
   }
   .site-header__cta:hover {
-    background: color-mix(in srgb, var(--text) 86%, var(--bg));
-  }
-  .site-header.night .site-header__cta {
-    color: #0b0d12;
-    background: #eceef3;
-  }
-  .site-header.night .site-header__cta:hover {
     background: #ffffff;
   }
-  /* Narrow laptops: tighter gaps keep everything on one row. */
-  @media (max-width: 80rem) {
-    .site-header__inner {
-      column-gap: 1.5rem;
-    }
-    .site-header__nav {
-      column-gap: 1.25rem;
-    }
+
+  /* Phone menu */
+  .burger {
+    display: none;
+    position: relative;
   }
-  /* Tablets and phones: brand and buttons on the first row, the links on one scrollable row
-     below, so the sticky header stays two rows high and does not cover much of the screen. The
-     language switcher, when a page has one, ends the second row. */
-  @media (max-width: 74.99rem) {
-    .site-header__inner {
-      row-gap: 0;
-    }
-    /* Ends the first row, so the links always start the second. */
-    .site-header__inner::after {
-      content: '';
-      order: 2;
-      flex-basis: 100%;
-    }
-    .site-header__navwrap {
-      order: 3;
-      flex: 1 1 0;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .site-header__nav {
-      flex-wrap: nowrap;
-      white-space: nowrap;
-    }
+  .burger > summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    list-style: none;
   }
-  /* Phones: Log in moves to the start of the links row, so the first row keeps brand and button. */
-  @media (max-width: 47.99rem) {
-    .site-header__inner {
-      column-gap: 1rem;
-    }
+  .burger > summary::-webkit-details-marker {
+    display: none;
+  }
+  .burger > summary svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .burger[open] > summary {
+    background: rgb(255 255 255 / 0.06);
+  }
+  .burger__panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 30;
+    width: min(20rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    padding: 0.25rem 0.5rem 0.5rem;
+    background: #12151b;
+    border: 1px solid #252a34;
+    border-radius: 12px;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.5);
+  }
+  .burger__panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .burger__title {
+    margin: 0.625rem 0.5rem 0.125rem;
+    color: #858b99;
+    font-size: 0.8125rem;
+  }
+  .burger__panel a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .burger__panel a:hover {
+    background: rgb(255 255 255 / 0.05);
+  }
+  .burger__more {
+    margin-top: 0.5rem !important;
+    padding-top: 0.5rem !important;
+    border-top: 1px solid #252a34;
+  }
+
+  @media (max-width: 56rem) {
+    .site-header__nav,
     .site-header__login {
       display: none;
+    }
+    .burger {
+      display: block;
+    }
+  }
+  @media (max-width: 24rem) {
+    .site-header__inner {
+      gap: 0.75rem;
+    }
+    .site-header__account {
+      gap: 0.25rem;
     }
   }
 </style>

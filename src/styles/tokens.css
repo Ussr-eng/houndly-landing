@@ -38,8 +38,8 @@
   --radius-panel: 4px;
   --radius-card: 8px;
   /* Sticky header height, for anchor offsets and sticky panels. A fallback: the header script
-     sets the measured height, since the links wrap differently at each width. */
-  --header-h: 4.25rem;
+     sets the measured height. One row at every width. */
+  --header-h: 3.8125rem;
 
   /* Controls: inputs, selects and buttons share these */
   --control-h: 2.75rem;
@@ -92,11 +92,6 @@
   color-scheme: dark;
 }
 
-@media (max-width: 47.99rem) {
-  :root {
-    --header-h: 6.5rem;
-  }
-}
 
 /* A band that is dark in both themes. Re-points the colour tokens, so everything inside it
    (buttons, links, focus) follows without extra rules. */
