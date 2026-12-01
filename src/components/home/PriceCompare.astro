@@ -1,0 +1,279 @@
+---
+// Price per team against a per-person tool (home page). The server renders the default team size;
+// src/scripts/home.ts switches sizes from the data-cost values, so no number is computed twice.
+import { compareSizes, defaultCompareSize, teamCost } from '../../lib/home/compare';
+import { perPersonReference, plans } from '../../config/pricing';
+import { localizedPath, type Locale } from '../../i18n/config';
+import { fill, t } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const all = t(locale);
+const s = all.home.compare;
+const planName = (id: 'free' | 'starter' | 'team') => all.pricing.plans[id].name;
+const costs = compareSizes.map((n) => {
+  const c = teamCost(n);
+  return {
+    ...c,
+    oursText: fill(s.euro, { n: c.ours }),
+    theirsText: fill(s.dollar, { n: c.theirs }),
+    label: fill(s.ours, { plan: planName(c.plan) }),
+  };
+});
+const shown = costs.find((c) => c.people === defaultCompareSize);
+if (!shown) throw new Error('defaultCompareSize must be one of compareSizes');
+const people = (id: 'starter' | 'team') => plans.find((p) => p.id === id)?.peopleOnCall ?? 0;
+const note = fill(s.note, {
+  price: fill(s.dollar, { n: perPersonReference.pricePerPerson }),
+  starter: people('starter'),
+  team: people('team'),
+});
+---
+
+<section class="cmp" aria-labelledby="cmp-heading">
+  <div class="container cmp__inner">
+    <div class="cmp__copy">
+      <h2 id="cmp-heading">
+        {s.heading} <span class="muted-h">{s.headingMuted}</span>
+      </h2>
+      <p class="cmp__text">{s.text}</p>
+      <a class="ghost" href={localizedPath(locale, '/pricing/')}>
+        {s.link}
+      </a>
+    </div>
+
+    <div class="cmp__frame">
+      <div class="cmp__card" data-compare data-costs={JSON.stringify(costs)}>
+        <div class="cmp__top">
+          <span class="cmp__label" id="cmp-size">
+            {s.size}
+          </span>
+          <div class="seg" role="group" aria-labelledby="cmp-size">
+            {costs.map((c) => (
+              <button
+                type="button"
+                aria-pressed={c.people === shown.people ? 'true' : 'false'}
+                data-size={c.people}
+              >
+                {c.people}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="row">
+          <p class="row__head">
+            <span class="row__name">{s.perPerson}</span>
+            <span class="row__them">
+              <span data-theirs>{shown.theirsText}</span>
+              <small> {s.perMonth}</small>
+            </span>
+          </p>
+          <span class="track track--them"></span>
+        </div>
+        <div class="row">
+          <p class="row__head">
+            <span class="row__name row__name--us" data-plan>
+              {shown.label}
+            </span>
+            <span class="row__us">
+              <span data-ours>{shown.oursText}</span>
+              <small> {s.perMonth}</small>
+            </span>
+          </p>
+          <span class="track">
+            <span
+              class="track__us"
+              data-bar
+              style={`width: ${(shown.share * 100).toFixed(1)}%`}
+            ></span>
+          </span>
+        </div>
+        <p class="cmp__note">{note}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cmp {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .cmp__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4rem;
+    padding-block: 7rem;
+  }
+
+  .cmp__copy {
+    flex: 1 1 22rem;
+    max-width: 30rem;
+  }
+
+  .cmp h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.125rem, 1.5rem + 2.2vw, 3.125rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .cmp__text {
+    max-width: 38ch;
+    margin: 0 0 2rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    font-weight: 300;
+  }
+
+  .cmp__frame {
+    flex: 1 1 32rem;
+    min-width: 0;
+    padding: 1px;
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.14),
+      rgb(255 255 255 / 0.03) 40%,
+      rgb(53 99 240 / 0.25)
+    );
+    border-radius: 16px;
+  }
+
+  .cmp__card {
+    padding: 2rem 2rem 1.625rem;
+    background: #0f1218;
+    border-radius: 15px;
+  }
+
+  .cmp__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    margin-bottom: 2.125rem;
+  }
+
+  .cmp__label {
+    color: #9aa0ad;
+    font-size: 0.875rem;
+  }
+
+  .seg {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: 9px;
+  }
+
+  .seg button {
+    min-width: 3.25rem;
+    min-height: 2.75rem;
+    color: #9aa0ad;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .seg button[aria-pressed='true'] {
+    color: #eceef3;
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .row + .row {
+    margin-top: 1.75rem;
+  }
+
+  .row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.625rem;
+  }
+
+  .row__name {
+    color: #9aa0ad;
+    font-size: 0.9375rem;
+  }
+
+  .row__name--us {
+    color: #eceef3;
+  }
+
+  .row__them {
+    color: #9aa0ad;
+    font-size: 1.625rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .row__us {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .row small {
+    color: #858b99;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .track {
+    display: block;
+    height: 8px;
+    background: rgb(255 255 255 / 0.04);
+    border-radius: 4px;
+  }
+
+  .track--them {
+    background: repeating-linear-gradient(135deg, #3a3f4b 0 6px, #2c3039 6px 12px);
+  }
+
+  .track__us {
+    display: block;
+    height: 8px;
+    background: #4a74f5;
+    border-radius: 4px;
+    box-shadow: 0 0 16px rgb(74 116 245 / 0.8);
+    transition: width 0.4s ease;
+  }
+
+  .cmp__note {
+    margin: 1.875rem 0 0;
+    padding-top: 1.125rem;
+    color: #858b99;
+    font-size: 0.8rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  @media (max-width: 40rem) {
+    .cmp__inner {
+      gap: 2.5rem;
+      padding-block: 4.5rem;
+    }
+    .cmp__card {
+      padding: 1.5rem 1.25rem 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track__us {
+      transition: none;
+    }
+  }
+</style>

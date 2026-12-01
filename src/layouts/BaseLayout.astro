@@ -43,6 +43,8 @@ interface Props {
   bleed?: boolean;
   /** Dark header in both themes, for a page that opens with a night band. */
   nightHeader?: boolean;
+  /** The whole page, header and footer included, is dark in both themes (the home page). */
+  night?: boolean;
   /** Leave out the CRA check chat (the home page has its own AI guide). */
   noCraChat?: boolean;
 }
@@ -60,6 +62,7 @@ const {
   jsonLd = [],
   bleed = false,
   nightHeader = false,
+  night = false,
   noCraChat = false,
 } = Astro.props;
 
@@ -107,11 +110,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
     <Seo seo={seo} jsonLd={jsonLd} />
     <Analytics />
   </head>
-  <body>
+  <body class:list={[{ night }]}>
     <a class="skip-link" href="#main">
       {s.skipToContent}
     </a>
-    <Header locale={locale} night={nightHeader} current={locale} versions={versions} />
+    <Header locale={locale} night={nightHeader || night} current={locale} versions={versions} />
     <LanguageHint
       current={locale}
       versions={

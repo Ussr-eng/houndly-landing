@@ -28,6 +28,8 @@ for (const file of htmlFiles(DIST)) {
 const turnstile = site.turnstile.origin;
 // The CRA check chat calls the backend API.
 const api = process.env['PUBLIC_API_URL']?.trim();
+// The home page's "Start for free" field opens the web app's sign-in page.
+const app = new URL(process.env['PUBLIC_APP_URL']?.trim() || 'https://app.within24.app').origin;
 const mode = process.env['CSP_MODE'] === 'report' ? 'report' : 'enforce';
 const policy = buildCsp({
   reportOnly: mode === 'report',
@@ -35,6 +37,7 @@ const policy = buildCsp({
   scriptHosts: [originOf(site.analytics.scriptSrc), turnstile],
   connectHosts: [...site.analytics.connectSrc, turnstile, ...(api ? [originOf(api)] : [])],
   frameHosts: [turnstile],
+  formHosts: [app],
 });
 const header =
   mode === 'report' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';

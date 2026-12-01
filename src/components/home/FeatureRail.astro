@@ -1,0 +1,682 @@
+---
+// "What happens at 3 a.m.": a row of cards, each with a small scene drawn in HTML. The row
+// scrolls sideways (swipe on a phone, arrows on a desktop). Cards carry data-module so the AI
+// guide can light up the ones that cover the visitor's problem (src/lib/fit-check/api.ts).
+import { t } from '../../i18n';
+import { localizedPath, type Locale } from '../../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const home = t(locale).home;
+const f = home.features;
+const sc = home.screens;
+const e = home.example;
+const times = ['03:00', '03:05', '03:06'];
+// People, schedules and escalation policies, as on the import preview.
+const moved = [
+  { n: 14, what: sc.import.counts[0] },
+  { n: 5, what: sc.import.counts[2] },
+  { n: 4, what: sc.import.counts[3] },
+];
+---
+
+<section class="rail" aria-labelledby="rail-heading" data-fit-cards data-rail>
+  <div class="container rail__head">
+    <h2 id="rail-heading">{f.heading}</h2>
+    <div class="rail__controls">
+      <button type="button" class="round" aria-label={f.prev} data-rail-prev disabled>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M10 3 5 8l5 5"></path>
+        </svg>
+      </button>
+      <button type="button" class="round" aria-label={f.next} data-rail-next>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m6 3 5 5-5 5"></path>
+        </svg>
+      </button>
+      <span class="rail__sep" aria-hidden="true"></span>
+      <a class="pill" href={localizedPath(locale, '/on-call/')}>
+        {f.link}
+      </a>
+    </div>
+  </div>
+
+  <ul class="rail__track" data-rail-track>
+    <li class="feat" data-module="oncall">
+      <div class="feat__scene feat__scene--glow">
+        {f.calls.rows.map((row, i) => (
+          <p class:list={['toast', `toast--${i}`]}>
+            <span class="mono">{times[i]}</span>
+            <span class="toast__what">{row.what}</span>
+            <span class:list={['toast__state', ['ok', 'ring', 'accent'][i]]}>{row.state}</span>
+          </p>
+        ))}
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>{f.calls.title}</h3>
+        <p>{f.calls.text}</p>
+      </div>
+    </li>
+
+    <li class="feat" data-module="oncall">
+      <div class="feat__scene feat__scene--rota" aria-hidden="true">
+        <p class="days mono">
+          {f.rota.days.map((d) => (
+            <span>{d}</span>
+          ))}
+        </p>
+        <p class="lanes">
+          <span class="seg seg--a" style="flex: 0 0 64%">
+            Mia Novak
+          </span>
+          <span class="seg seg--gap" style="flex: 0 0 9%"></span>
+          <span class="seg seg--b" style="flex: 1">
+            Lukas
+          </span>
+        </p>
+        <p class="lanes">
+          <span class="seg seg--b" style="flex: 1">
+            Lukas Weber
+          </span>
+        </p>
+        <p class="lanes">
+          <span class="seg seg--c" style="flex: 1">
+            Sofia Rossi
+          </span>
+        </p>
+        <p class="soon">{f.rota.gap}</p>
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>{f.rota.title}</h3>
+        <p>{f.rota.text}</p>
+      </div>
+    </li>
+
+    <li class="feat" data-module="oncall">
+      <div class="feat__scene">
+        <ol class="ladder">
+          {sc.escalation.rows.map((row, i) => (
+            <li class:list={{ first: i === 0, last: i === sc.escalation.rows.length - 1 }}>
+              <span class="mono">{row.when}</span> {row.who} · {row.how}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>{f.escalation.title}</h3>
+        <p>{f.escalation.text}</p>
+      </div>
+    </li>
+
+    <li class="feat" data-module="opsgenie">
+      <div class="feat__scene feat__scene--move">
+        <p class="box">
+          <small>Opsgenie</small>
+          {moved.map((m) => (
+            <span>
+              {m.n} {m.what}
+            </span>
+          ))}
+        </p>
+        <svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true" class="arrow">
+          <path d="M0 6h40" stroke-dasharray="3 3"></path>
+          <path d="m36 2 5 4-5 4"></path>
+        </svg>
+        <p class="box box--us">
+          <small>{f.opsgenie.preview}</small>
+          {moved.map((m) => (
+            <span>
+              {m.n} {m.what}
+            </span>
+          ))}
+        </p>
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>{f.opsgenie.title}</h3>
+        <p>{f.opsgenie.text}</p>
+      </div>
+    </li>
+
+    <li class="feat" data-module="report">
+      <div class="feat__scene feat__scene--clocks" aria-hidden="true">
+        <div class="clocks">
+          <p class="clock">
+            <span>{e.lanes.earlyWarning}</span>
+            <span class="clock__track">
+              <span class="clock__fill clock__fill--soon"></span>
+            </span>
+          </p>
+          <p class="clock">
+            <span>{e.lanes.notification}</span>
+            <span class="clock__track clock__track--accent"></span>
+          </p>
+          <p class="clock">
+            <span>{e.lanes.finalReport}</span>
+            <span class="clock__track clock__track--wait"></span>
+          </p>
+          <span class="clock__now"></span>
+        </div>
+        <p class="soon">{f.clocks.due}</p>
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>{f.clocks.title}</h3>
+        <p>{f.clocks.text}</p>
+      </div>
+    </li>
+
+    <li class="feat" data-module="alerts">
+      <div class="feat__scene">
+        <div class="msg">
+          <p class="msg__head">
+            <span class="msg__app">W</span> Within24 <small>#incidents</small>
+          </p>
+          <p class="msg__text">{f.chat.message}</p>
+          <p class="msg__actions">
+            <span class="btn btn--primary">{sc.incidents.take}</span>
+            <span class="btn">{sc.incidents.pass}</span>
+          </p>
+        </div>
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>{f.chat.title}</h3>
+        <p>{f.chat.text}</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .rail {
+    padding-block: 6.5rem 7rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .rail__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .rail h2 {
+    margin: 0;
+    font-size: clamp(2.125rem, 1.5rem + 2.2vw, 3.125rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .rail__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .rail__sep {
+    width: 1px;
+    height: 1.75rem;
+    margin: 0 0.5rem;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: #cfd3dc;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .round:disabled {
+    color: #4a5061;
+    cursor: default;
+  }
+
+  .round svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    color: #eceef3;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 22px;
+  }
+
+  .pill:hover {
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  /* The row starts at the container's left edge and runs off the right side of the page. */
+  .rail__track {
+    --edge: max(var(--space-4), calc((100% - var(--container-max)) / 2 + var(--space-4)));
+
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0.25rem var(--edge) 0.75rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .rail__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feat {
+    display: flex;
+    flex: 0 0 min(25rem, 82vw);
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, #12151c, #0e1015);
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: 14px;
+    scroll-snap-align: start;
+    transition:
+      opacity 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .feat p {
+    margin: 0;
+  }
+
+  .feat__scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 13.75rem;
+    padding: 0 1.875rem;
+    font-size: 0.8125rem;
+  }
+
+  .feat__scene--glow {
+    background: radial-gradient(ellipse at 50% 0%, rgb(53 99 240 / 0.16), transparent 70%);
+  }
+
+  .feat__copy {
+    flex: 1;
+    padding: 1.375rem 1.625rem 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.05);
+  }
+
+  .feat h3 {
+    margin: 0 0 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .feat__copy p {
+    color: #9aa0ad;
+    font-size: 0.9375rem;
+    font-weight: 300;
+  }
+
+  .feat__fit {
+    display: none;
+    margin-bottom: 0.625rem;
+    padding: 0.125rem 0.5rem;
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    background: var(--brand);
+    border-radius: 4px;
+  }
+
+  /* After the AI guide answers: matching cards light up, the rest step back. */
+  :global([data-answered]) .feat {
+    opacity: 0.45;
+  }
+
+  :global([data-answered]) .feat[data-fit='yes'] {
+    opacity: 1;
+    border-color: rgb(138 168 255 / 0.6);
+    box-shadow: 0 0 0 4px rgb(53 99 240 / 0.18);
+  }
+
+  .feat[data-fit='yes'] .feat__fit {
+    display: inline-block;
+  }
+
+  .mono {
+    color: #858b99;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .ok {
+    color: #5ee0a0;
+  }
+
+  .accent {
+    color: #a9bcff;
+  }
+
+  .soon {
+    color: #f2b64b;
+    font-size: 0.78rem;
+  }
+
+  .ring {
+    color: #f2b64b;
+    animation: ring 1.6s ease-in-out infinite;
+  }
+
+  @keyframes ring {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5625rem 0.75rem;
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: 9px;
+  }
+
+  .toast--0 {
+    opacity: 0.55;
+  }
+
+  .toast--1 {
+    opacity: 0.8;
+  }
+
+  .toast--2 {
+    background: rgb(53 99 240 / 0.16);
+    border-color: rgb(138 168 255 / 0.35);
+  }
+
+  .toast__what {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toast--2 .toast__what {
+    font-weight: 500;
+  }
+
+  .toast__state {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .feat__scene--rota {
+    gap: 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    color: #858b99;
+  }
+
+  .lanes {
+    display: flex;
+    gap: 3px;
+    height: 1.625rem;
+  }
+
+  .seg {
+    padding: 0.3125rem 0.5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 5px;
+  }
+
+  .seg--a {
+    background: rgb(74 116 245 / 0.55);
+  }
+
+  .seg--b {
+    background: rgb(139 120 240 / 0.5);
+  }
+
+  .seg--c {
+    background: rgb(46 160 120 / 0.45);
+  }
+
+  .seg--gap {
+    background: rgb(242 182 75 / 0.1);
+    border: 1px dashed #f2b64b;
+  }
+
+  .ladder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0 0 0 1.375rem;
+    list-style: none;
+  }
+
+  .ladder::before {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.25rem;
+    width: 1px;
+    content: '';
+    background: linear-gradient(#4a74f5, rgb(74 116 245 / 0.1));
+  }
+
+  .ladder li {
+    position: relative;
+  }
+
+  .ladder li::before {
+    position: absolute;
+    top: 0.3125rem;
+    left: -1.375rem;
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    content: '';
+    background: #0f1218;
+    border: 1px solid #4a74f5;
+    border-radius: 50%;
+  }
+
+  .ladder li.first::before {
+    background: #4a74f5;
+    box-shadow: 0 0 10px #4a74f5;
+  }
+
+  .ladder li.last {
+    color: #9aa0ad;
+  }
+
+  .ladder li.last::before {
+    border-color: #4a5061;
+  }
+
+  .feat__scene--move {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0 1.625rem;
+  }
+
+  .box {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.875rem;
+    color: #9aa0ad;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 10px;
+  }
+
+  .box small {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .box--us {
+    color: #eceef3;
+    background: rgb(53 99 240 / 0.12);
+    border-color: rgb(138 168 255 / 0.35);
+  }
+
+  .box--us small {
+    color: #a9bcff;
+  }
+
+  .arrow {
+    flex: none;
+    fill: none;
+    stroke: #4a74f5;
+    stroke-width: 1.5;
+  }
+
+  .clocks {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .clock {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr;
+    align-items: center;
+    gap: 0.625rem;
+    color: #9aa0ad;
+    font-size: 0.75rem;
+  }
+
+  .clock__track {
+    height: 1.125rem;
+    background: rgb(255 255 255 / 0.04);
+    border-radius: 4px;
+  }
+
+  .clock__fill--soon {
+    display: block;
+    width: 34%;
+    height: 100%;
+    background: rgb(242 182 75 / 0.25);
+    border-radius: 4px;
+    box-shadow: inset -2px 0 0 #f2b64b;
+  }
+
+  .clock__track--accent {
+    background: rgb(74 116 245 / 0.2);
+    box-shadow: inset -2px 0 0 #8aa8ff;
+  }
+
+  .clock__track--wait {
+    background: none;
+    border: 1px dashed #4a5061;
+  }
+
+  .clock__now {
+    position: absolute;
+    top: -0.375rem;
+    bottom: -0.375rem;
+    left: calc(6.25rem + 0.625rem + 12%);
+    width: 2px;
+    background: #8aa8ff;
+    box-shadow: 0 0 10px #8aa8ff;
+  }
+
+  .msg {
+    padding: 0.875rem;
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: 10px;
+  }
+
+  .msg__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem !important;
+    font-weight: 500;
+  }
+
+  .msg__head small {
+    color: #858b99;
+    font-weight: 400;
+  }
+
+  .msg__app {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    background: var(--brand);
+    border-radius: 6px;
+  }
+
+  .msg__text {
+    margin-bottom: 0.75rem !important;
+    color: #cfd3dc;
+  }
+
+  .msg__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.3125rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 6px;
+  }
+
+  .btn--primary {
+    font-weight: 500;
+    background: var(--brand);
+    border-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring {
+      animation: none;
+    }
+    .feat {
+      transition: none;
+    }
+  }
+</style>

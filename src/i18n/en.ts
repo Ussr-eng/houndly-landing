@@ -8,18 +8,6 @@ export interface PrivacySection {
   blocks: PrivacyBlock[];
 }
 
-export interface HomeModule {
-  /** Module id, the same as in the backend's fit-check catalogue. */
-  id: string;
-  title: string;
-  text: string;
-  tag: string;
-  /** ok: works in the beta; build: being built; free: free tools now; next: planned. */
-  tone: 'ok' | 'build' | 'free' | 'next';
-  href?: string;
-  link?: string;
-}
-
 export const en = {
   skipToContent: 'Skip to content',
   // Language names are shown in their own language (in the switcher and the hint).
@@ -307,10 +295,11 @@ export const en = {
   home: {
     title: 'On-call and EU incident reporting for small software teams',
     description:
-      'Rotas, escalation and phone calls, an Opsgenie import, and CRA, NIS2 and GDPR clocks. Ask our AI guide if Within24 fits your team.',
-    heading: 'On-call and EU incident reporting for small software teams',
+      'On-call for the whole team at one price: €29 a month for up to 5 people. Phone calls, escalation, Opsgenie import and CRA, NIS2 and GDPR clocks.',
+    heading: 'On-call for the whole team.',
+    headingMuted: 'One price.',
     intro:
-      'Rotas, escalation and phone calls, an import from Opsgenie, and CRA, NIS2 and GDPR clocks with AI report drafts. Hosted in the EU.',
+      '€29 a month for up to 5 people, not per person. Phone calls, escalation and EU reporting deadlines included.',
     primary: 'Start free',
     secondary: 'Calculate your reporting deadlines',
     status: 'Early access: free to use while we build Within24.',
@@ -385,64 +374,152 @@ export const en = {
         unavailable: 'The AI guide is not available right now. Please try again later.',
       },
     },
-    // The module cards under the hero. They light up when the AI guide says they fit.
-    modules: {
-      heading: 'What Within24 does',
-      headingAnswered: 'What covers your problem',
-      note: 'Each card says if it works today, is being built, or comes next.',
-      swipe: 'Swipe to see all',
-      fit: 'Fits your problem',
-      items: [
-        {
-          id: 'oncall',
-          title: 'Wake the right person',
-          text: 'Rotas, escalation and phone calls until someone taps “I’m on it”.',
-          tag: 'In beta',
-          tone: 'ok',
-          href: '/on-call/',
-          link: 'How on-call works',
-        },
-        {
-          id: 'alerts',
-          title: 'One problem, one incident',
-          text: 'Alerts from Grafana, Prometheus or any webhook, grouped into one incident.',
-          tag: 'In beta',
-          tone: 'ok',
-        },
-        {
-          id: 'opsgenie',
-          title: 'Move off Opsgenie',
-          text: 'Bring rotas, escalation policies and integrations before Opsgenie closes.',
-          tag: 'Building now',
-          tone: 'build',
-          href: '/opsgenie-alternative/',
-          link: 'Opsgenie alternative',
-        },
-        {
-          id: 'report',
-          title: 'Report on time',
-          text: 'CRA, NIS2 and GDPR clocks with AI report drafts. The deadline calculator is free now.',
-          tag: 'Free tools now',
-          tone: 'free',
-          href: '/deadlines/',
-          link: 'Calculate deadlines',
-        },
-        {
-          id: 'customers',
-          title: 'Tell affected customers',
-          text: 'Who uses the affected product, a status page and a “Call a developer” button.',
-          tag: 'Next',
-          tone: 'next',
-        },
-        {
-          id: 'team',
-          title: 'Keep on-call fair',
-          text: 'Night and weekend hours for payroll, and incident statistics.',
-          tag: 'Next',
-          tone: 'next',
-        },
-      ] as HomeModule[],
+    // "Start for free" in the hero: the address goes to the web app's sign-in page (#email=).
+    start: {
+      label: 'Work email',
+      placeholder: 'Your work email',
+      button: 'Start for free',
+      perks: ['First month free', 'No card', 'Hosted in the EU'],
+      opsgenie:
+        'Leaving Opsgenie before 5 April 2027? Import people, rotas and escalation policies in the app.',
+      opsgenieLink: 'How the import works',
     },
+    // The product screens in the hero. Example data, drawn in HTML (src/components/home).
+    showcase: {
+      label: 'Within24 screens',
+      slide: 'Screen {n} of {total}',
+      prev: 'Previous screen',
+      next: 'Next screen',
+      show: 'Show screen {n}',
+      captions: {
+        incidents: 'One problem, one incident, one clear next step',
+        oncall: 'Who is on call, with gaps found before the night comes',
+        escalation: 'See what happens before it happens',
+        clocks: 'CRA, NIS2 and GDPR clocks start with the incident',
+        import: 'Your Opsgenie account, previewed before anything changes',
+      },
+    },
+    screens: {
+      menu: {
+        incidents: 'Incidents',
+        oncall: 'On call',
+        escalation: 'Escalation',
+        services: 'Services',
+        heartbeats: 'Heartbeats',
+        integrations: 'Integrations',
+        import: 'Import from Opsgenie',
+      },
+      onCallNow: 'On call now',
+      onCallNowValue: 'Mia Novak · until 18:15',
+      incidents: {
+        views: ['Nobody took it · 3', 'Mine', 'Snoozed'],
+        rows: [
+          { title: 'Checkout API: 5xx above 5%', meta: 'grafana · 14 alerts grouped' },
+          { title: 'Disk 91% on db-2', meta: 'zabbix · 12 min ago' },
+          { title: 'Backup job did not finish', meta: 'heartbeat · 40 min ago' },
+        ],
+        opened: 'Opened 12:09 · 6 min ago',
+        take: 'I’m on it',
+        pass: 'Pass on',
+        step: 'Escalation · step 2 of 3',
+        log: ['12:09 Mia Novak: Telegram, email · sent', '12:14 Mia Novak: phone call · ringing'],
+      },
+      oncall: {
+        edit: 'Edit on the calendar',
+        meta: 'Backend main · until Sat 18:15 · phone and Telegram ready',
+        gap: 'Nobody on call Fri 19:00 to Sat 09:00. Add a cover?',
+        gapLabel: 'gap',
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        weeks: ['23–29 Nov', '30 Nov–6 Dec', '7–13 Dec', '14–20 Dec'],
+      },
+      escalation: {
+        lead: 'What happens if an incident comes in at 03:00 tonight',
+        rows: [
+          { when: 'at once', who: 'Mia Novak', how: 'Telegram, email' },
+          { when: 'after 5 min', who: 'Mia Novak', how: 'phone call' },
+          { when: 'after 15 min', who: 'Team Backend', how: 'call, Telegram, email' },
+          { when: 'after 30 min', who: 'Last call', how: 'workspace owners' },
+        ],
+        warning: 'Sofia has no phone number',
+        foot: 'Escalation stops when someone taps “I’m on it”.',
+      },
+      import: {
+        lead: 'Preview. Nothing changes until you press Import.',
+        counts: ['people', 'teams', 'schedules', 'escalation policies'],
+        rows: [
+          { name: 'Backend weekly rotation', state: 'carries over' },
+          { name: 'Grafana integration', state: 'new alert URL' },
+          { name: 'Weekend time restriction', state: 'check by hand' },
+        ],
+        button: 'Import',
+      },
+    },
+    worksWith: {
+      label: 'Takes alerts from your stack, reaches people where they are',
+      names: ['Grafana', 'Prometheus', 'Zabbix', 'Sentry', 'Slack', 'Microsoft Teams', 'Telegram'],
+    },
+    // Price per team against a per-person tool. src/config/pricing.ts holds the numbers.
+    compare: {
+      heading: 'Pay for the team.',
+      headingMuted: 'Not for every person on the rota.',
+      text: 'Add a new engineer to the rota and your bill stays the same. Phone calls are included.',
+      euro: '€{n}',
+      dollar: '${n}',
+      link: 'See pricing',
+      size: 'People on call',
+      perPerson: 'Per-person tool',
+      ours: 'Within24 {plan}',
+      perMonth: '/ month',
+      note: 'An estimate at {price} per person a month, billed yearly. Starter covers up to {starter} people, Team up to {team}.',
+    },
+    // The feature cards. `module` matches the AI guide's catalogue, so a card lights up when the
+    // answer names it.
+    features: {
+      heading: 'What happens at 3 a.m.',
+      prev: 'Previous cards',
+      next: 'Next cards',
+      link: 'How on-call works',
+      fit: 'Fits your problem',
+      calls: {
+        title: 'Calls until someone answers',
+        text: 'Telegram and email first, then a phone call. It stops the moment someone takes the incident.',
+        rows: [
+          { what: 'Telegram to Mia', state: 'sent' },
+          { what: 'Calling Mia', state: 'ringing' },
+          { what: 'Mia: “I’m on it”', state: 'escalation stops' },
+        ],
+      },
+      rota: {
+        title: 'Rotas that find their own gaps',
+        text: 'Drag shifts on a calendar, cover a sick day, swap a week. Shifts land in your own calendar.',
+        days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+        gap: 'Nobody on call Fri 19:00 to Sat 09:00',
+      },
+      escalation: {
+        title: 'Escalation you can test',
+        text: 'Pick a time and see exactly who would be woken, how and when, before it is real.',
+      },
+      opsgenie: {
+        title: 'Move off Opsgenie',
+        text: 'Paste a read-only key and check the preview. Nothing changes until you press Import.',
+        preview: 'Within24 preview',
+      },
+      clocks: {
+        title: 'EU reporting clocks',
+        text: 'Mark an incident as reportable and the CRA, NIS2 and GDPR clocks start, with a draft of each report.',
+        due: 'Early warning due in 14:47:12',
+      },
+      chat: {
+        title: 'Answer from Slack or Teams',
+        text: 'Take or pass on an incident without opening the app. Heartbeats wake you when a cron job goes quiet.',
+        message: 'P1 · Checkout API: 5xx above 5% · Mia is on call',
+      },
+    },
+    ask: {
+      heading: 'Not sure it fits your team?',
+      text: 'Describe your problem in a sentence. Our AI guide tells you in seconds what Within24 covers and what it does not yet.',
+    },
+
     // Illustration of the product in the hero. Static example, not a calculation.
     example: {
       caption:
@@ -472,55 +549,6 @@ export const en = {
         finalReportValue: 'Waiting for “fix available at”',
       },
       draft: 'Early warning draft ready: 9 statements, 9 sources',
-    },
-    how: {
-      heading: 'How it works',
-      steps: [
-        {
-          name: 'An alert may be reportable',
-          text: 'A webhook arrives from PagerDuty, Opsgenie, Grafana or Sentry. AI flags alerts that look reportable under the CRA, NIS2 or GDPR.',
-        },
-        {
-          name: 'The legal clocks start',
-          text: 'Your engineer confirms, and the 24-hour, 72-hour and final-report timers start from the moment you became aware.',
-        },
-        {
-          name: 'Someone is awake to act',
-          text: 'Phone call, Telegram and email, escalating down the rota until someone taps "I\'m on it".',
-        },
-        {
-          name: 'Each report is drafted',
-          text: 'Before each deadline, a draft is ready from the incident timeline, with a source for every statement. You edit it and submit it to the ENISA Single Reporting Platform yourself.',
-        },
-      ],
-    },
-    pricing: {
-      heading: 'Pricing',
-      intro:
-        'First month free with 10 phone calls, no card. Then choose a plan; your setup is kept.',
-      more: 'More about plans',
-    },
-    trust: {
-      heading: 'What you can rely on',
-      items: [
-        {
-          name: 'Built by an on-call engineer',
-          text: 'Our founder spent two years on call for a customer-support platform. Within24 is built for the 3 a.m. alerts from those years.',
-        },
-        {
-          name: 'A person always decides',
-          text: 'Within24 never submits to ENISA and never tells you a report is not needed.',
-        },
-        {
-          name: 'Every answer has a source',
-          text: 'Article numbers and links to the official texts. Where there is no source, we say it is unclear.',
-        },
-        {
-          name: 'Your data stays minimal',
-          text: 'No tracking cookies. We keep your email only with your consent.',
-        },
-      ],
-      privacy: 'Read the privacy policy',
     },
     faq: {
       heading: 'Questions',

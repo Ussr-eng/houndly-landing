@@ -44,6 +44,15 @@ describe('buildCsp', () => {
   });
 });
 
+describe('buildCsp form hosts', () => {
+  it('lets forms submit to the web app as well as this site', () => {
+    const base = { scriptHashes: [], scriptHosts: [], connectHosts: [], frameHosts: [] };
+    expect(buildCsp({ ...base, formHosts: ['https://app.within24.app'] })).toContain(
+      "form-action 'self' https://app.within24.app",
+    );
+  });
+});
+
 describe('buildCsp report-only', () => {
   it('omits upgrade-insecure-requests, which browsers reject in report-only policies', () => {
     const base = { scriptHashes: [], scriptHosts: [], connectHosts: [], frameHosts: [] };

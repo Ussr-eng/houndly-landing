@@ -7,6 +7,8 @@ export interface CspSources {
   scriptHosts: string[];
   connectHosts: string[];
   frameHosts: string[];
+  /** Hosts forms may submit to besides this site (the web app's sign-in page). */
+  formHosts?: string[];
   /** Report-only policies must not contain upgrade-insecure-requests (browsers warn). */
   reportOnly?: boolean;
 }
@@ -42,7 +44,7 @@ export function buildCsp(sources: CspSources): string {
     sources.frameHosts.length
       ? ['frame-src', ...uniq(sources.frameHosts)].join(' ')
       : "frame-src 'none'",
-    "form-action 'self'",
+    ["form-action 'self'", ...uniq(sources.formHosts ?? [])].join(' '),
     "base-uri 'none'",
     "object-src 'none'",
     "frame-ancestors 'none'",

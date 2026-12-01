@@ -17,9 +17,11 @@ and wakes the on-call person. The site has three jobs:
 The header's "Log in" and "Start free" lead to the web app's sign-in page (`appSignInUrl()`,
 app.within24.app/login?lang=<locale>), which is also sign-up: the email link creates the workspace.
 
-The home page (`/`) is the entry to the funnel: positioning (on-call for small teams, EU reporting
-deadlines built in), how it works, pricing, trust, FAQ and the early-access form. The calculator lives
-on `/deadlines/`.
+The home page (`/`) is the entry to the funnel and stays short, dark in both themes: the offer (on-call
+for the whole team at one price, EU reporting deadlines built in) with a "Start for free" email field
+that opens the web app's sign-in with the address in `#email=`, product screens drawn in HTML, the tools
+it works with, the price per team against a per-person tool, a row of feature cards, the AI guide and
+folded questions. The calculator lives on `/deadlines/`.
 
 Every page must be fully readable by Google without running JavaScript.
 
