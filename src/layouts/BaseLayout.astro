@@ -41,8 +41,6 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Full-width page: sections set their own containers (the home page). */
   bleed?: boolean;
-  /** Dark header in both themes, for a page that opens with a night band. */
-  nightHeader?: boolean;
   /** The whole page, header and footer included, is dark in both themes (the home page). */
   night?: boolean;
   /** Leave out the CRA check chat (the home page has its own AI guide). */
@@ -61,7 +59,6 @@ const {
   noindex = false,
   jsonLd = [],
   bleed = false,
-  nightHeader = false,
   night = false,
   noCraChat = false,
 } = Astro.props;
@@ -103,7 +100,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <Fonts />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -114,7 +111,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
     <a class="skip-link" href="#main">
       {s.skipToContent}
     </a>
-    <Header locale={locale} night={nightHeader || night} current={locale} versions={versions} />
+    <Header locale={locale} night current={locale} versions={versions} />
     <LanguageHint
       current={locale}
       versions={

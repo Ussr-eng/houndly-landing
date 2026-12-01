@@ -34,7 +34,8 @@ h1,
 h2,
 h3 {
   line-height: var(--lh-heading);
-  font-weight: var(--weight-bold);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 h1 {
