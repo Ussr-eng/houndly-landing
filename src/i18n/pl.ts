@@ -306,11 +306,11 @@ export const pl: UiStrings = {
   home: {
     title: 'Dyżury i zgłaszanie incydentów w UE dla małych zespołów',
     description:
-      'Dyżury dla całego zespołu w jednej cenie: 29 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
+      'Dyżury dla całego zespołu w jednej cenie: 49 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
     heading: 'Dyżury dla całego zespołu.',
     headingMuted: 'Jedna cena.',
     intro:
-      '29 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
+      '49 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
     primary: 'Zacznij za darmo',
     secondary: 'Oblicz terminy zgłoszeń',
     status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
@@ -820,7 +820,7 @@ export const pl: UiStrings = {
       {
         id: 'price',
         heading: 'Jedna cena za zespół',
-        text: 'Starter obejmuje do 5 osób dyżurnych za łącznie 29 € miesięcznie. Team obejmuje do 20 osób za 99 €. Nie płacisz za osobę. Zespoły z wczesnego dostępu zachowują tę cenę przez 12 miesięcy po starcie.',
+        text: 'Starter obejmuje do 5 osób dyżurnych za łącznie 49 € miesięcznie. Team obejmuje do 20 osób za 149 €. Nie płacisz za osobę. Zespoły z wczesnego dostępu zachowują tę cenę przez 12 miesięcy po starcie.',
         links: [{ label: 'Porównaj plany', href: '/pricing/' }],
       },
       {
@@ -1044,6 +1044,39 @@ export const pl: UiStrings = {
     backKit: 'Wróć do Incident Kit',
     backPricing: 'Wróć do cennika',
   },
+  askChat: {
+    launcherStrong: 'Masz pytania?',
+    launcher: 'Zapytaj nasze AI',
+    launcherOpen: 'Otwórz czat z naszym AI',
+    hideLauncher: 'Ukryj',
+    title: 'Zapytaj Within24',
+    subtitle: 'AI odpowiada w kilka sekund, o każdej porze',
+    close: 'Zamknij czat',
+    restart: 'Nowy czat',
+    greeting:
+      'Cześć! Zapytaj mnie o wszystko w Within24: dyżury, eskalację, przejście z Opsgenie, terminy zgłoszeń w UE lub ceny.',
+    suggestions: ['Ile to kosztuje?', 'Czy możemy przejść z Opsgenie?', 'Jak działa eskalacja?'],
+    cra: 'Czy CRA dotyczy mojego produktu?',
+    label: 'Twoje pytanie',
+    placeholder: 'Zapytaj o cokolwiek w Within24…',
+    send: 'Wyślij',
+    note: 'Nie podawaj haseł ani danych osobowych.',
+    you: 'Ty',
+    ai: 'AI Within24',
+    thinking: 'AI odpowiada',
+    offTopic:
+      'Pomagam tylko w sprawach Within24: dyżury, alerty, przejście z Opsgenie, terminy zgłoszeń w UE i ceny. Co chcesz wiedzieć?',
+    left: 'Dziś zostało {n} z {max} pytań',
+    count: '{n} z {max} znaków',
+    errors: {
+      empty: 'Najpierw wpisz pytanie.',
+      network: 'Brak połączenia. Sprawdź internet i spróbuj ponownie.',
+      robot: 'Nie udało się potwierdzić, że nie jesteś robotem. Odśwież stronę i spróbuj ponownie.',
+      tooMany: 'To limit na dziś. Wróć jutro.',
+      full: 'Ten czat jest już długi. Zacznij nowy czat, aby kontynuować.',
+      unavailable: 'AI jest teraz niedostępne. Spróbuj ponownie później.',
+    },
+  },
   craCheck: {
     launcher: 'Czy CRA Cię dotyczy?',
     launcherOpen: 'Otwórz sprawdzenie CRA',
@@ -1200,6 +1233,11 @@ export const pl: UiStrings = {
                   'Aby odpowiedzieć, czy Within24 pasuje do Twojego problemu, wysłać Ci e-mailem pełną analizę, o którą prosisz, i zdecydować, co zbudować dalej.',
                 ],
                 [
+                  'Czat „Zapytaj nasze AI” (przycisk w rogu strony)',
+                  'Pytania, które wpisujesz, odpowiedzi AI, strona, na której z niego korzystasz, język czatu i czas. Bez e-maila i imienia.',
+                  'Aby odpowiedzieć na Twoje pytania o Within24 i zdecydować, co budować dalej.',
+                ],
+                [
                   'Czat pomocy w aplikacji internetowej (app.within24.app)',
                   'E-mail Twojego konta i Twój workspace, wiadomości, które piszesz, dołączone obrazy (zapisane ponownie bez lokalizacji, danych aparatu i innych szczegółów pliku), odpowiedzi AI, strona, z której piszesz, język aplikacji i czas.',
                   'Aby odpowiedzieć na Twoje pytanie, aby zespół mógł naprawić to, co zgłaszasz, i odpowiedzieć e-mailem, oraz aby zdecydować, co zbudować dalej.',
@@ -1233,6 +1271,7 @@ export const pl: UiStrings = {
               'Formularze i e-maile: Twoja zgoda (art. 6 ust. 1 lit. a) RODO), wyrażona, gdy wysyłasz formularz i potwierdzasz e-mail. Możesz ją wycofać w każdej chwili linkiem do rezygnacji w każdym e-mailu albo pisząc do nas.',
               'Sprawdzenie CRA: przetwarzamy to, co wpisujesz, aby udzielić odpowiedzi, o którą prosisz (art. 6 ust. 1 lit. b) RODO). E-maile po sprawdzeniu opierają się na Twojej zgodzie, wyrażonej przy potwierdzeniu adresu.',
               'Przewodnik AI: przetwarzamy to, co wpisujesz, oraz Twój e-mail, gdy prosisz o pełną analizę, aby udzielić odpowiedzi, o którą prosisz (art. 6 ust. 1 lit. b) RODO). E-maile wczesnego dostępu opierają się na Twojej zgodzie, wyrażonej przy potwierdzeniu adresu.',
+              'Czat „Zapytaj nasze AI”: przetwarzamy to, co wpisujesz, aby udzielić odpowiedzi, o którą prosisz (art. 6 ust. 1 lit. b RODO).',
               'Czat pomocy w aplikacji internetowej: przetwarzamy Twoje wiadomości i obrazy, aby Ci odpowiedzieć i wspierać Cię w usłudze, z której korzystasz (art. 6 ust. 1 lit. b) RODO).',
               'Analityka, kontrola botów i hosting: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f) RODO) w prowadzeniu bezpiecznego serwisu i w wiedzy, które strony są przydatne. Wybraliśmy analitykę bez plików cookie, aby jak najmniej ingerować w Twoją prywatność.',
             ],
@@ -1263,13 +1302,13 @@ export const pl: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów (model AI)',
+                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów (model AI)',
                   'Spółka w USA',
                   '[Polityka prywatności Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],
                 [
                   'Hetzner Online GmbH',
-                  'Hostuje nasz serwer API oraz bazę danych sprawdzenia CRA, przewodnika AI i czatu pomocy',
+                  'Hostuje nasz serwer API oraz bazę danych sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy',
                   'Spółka w Niemczech; nasz serwer jest w UE (w Niemczech lub Finlandii)',
                   '[Polityka prywatności Hetzner](https://www.hetzner.com/legal/privacy-policy/)',
                 ],
@@ -1301,6 +1340,7 @@ export const pl: UiStrings = {
               'Sprawdzenie CRA: to, co wpisujesz, odpowiedzi i Twój e-mail usuwamy 24 miesiące po ostatnim użyciu sprawdzenia lub wcześniej na Twoją prośbę.',
               'Przewodnik AI: to, co wpisujesz, i odpowiedzi usuwamy 24 miesiące po zadaniu pytania lub wcześniej na Twoją prośbę.',
               'Czat pomocy: Twoje wiadomości, odpowiedzi i dołączone obrazy usuwamy 24 miesiące po ostatniej wiadomości w rozmowie lub wcześniej na Twoją prośbę. Obrazy, których nie wyślesz, usuwamy po jednym dniu.',
+              'Czat „Zapytaj nasze AI”: Twoje pytania i odpowiedzi usuwamy 24 miesiące po zadaniu pytania albo wcześniej, jeśli o to poprosisz.',
               'Analityka: przechowywana jako zbiorcze statystyki.',
               'Dane hostingu i kontroli botów: przechowywane przez Cloudflare przez okresy określone w jego warunkach.',
             ],

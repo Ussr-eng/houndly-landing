@@ -176,3 +176,18 @@ describe('CRA check chat', () => {
     link.remove();
   });
 });
+
+describe('opened from the "Ask our AI" chat', () => {
+  it('has no launcher of its own and opens on the chat’s event', async () => {
+    const { OPEN_CRA_CHECK } = await import('../../src/lib/ask/api');
+    render(
+      <CraCheck apiOrigin="https://api.test" api={fakeApi()} launcherDelay={0} launcher={false} />,
+    );
+    await new Promise((r) => setTimeout(r, 10));
+    expect(screen.queryByRole('button', { name: 'Open the CRA check' })).toBeNull();
+    act(() => {
+      window.dispatchEvent(new Event(OPEN_CRA_CHECK));
+    });
+    expect(await screen.findByLabelText('Work email')).toBeTruthy();
+  });
+});

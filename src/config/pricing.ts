@@ -28,7 +28,7 @@ export const plans: readonly Plan[] = [
   },
   {
     id: 'starter',
-    price: 29,
+    price: 49,
     period: 'month',
     highlighted: false,
     action: 'signup',
@@ -36,7 +36,7 @@ export const plans: readonly Plan[] = [
   },
   {
     id: 'team',
-    price: 99,
+    price: 149,
     period: 'month',
     highlighted: true,
     action: 'signup',

@@ -100,9 +100,16 @@ Every page must be fully readable by Google without running JavaScript.
 - Custom analytics events: `calculator_opened`, `calculator_calculated`, `ics_downloaded`, `link_copied`,
   `kit_requested`, `buy_clicked` (with plan), `waitlist_submitted`, and for the CRA check chat
   `cra_check_opened`, `cra_check_started`, `cra_check_answered` (with verdict), `cra_check_pain`, and for the AI guide on the home page
-  `fit_check_asked`, `fit_check_answered` (with verdict), `fit_check_emailed`, and
+  `fit_check_asked`, `fit_check_answered` (with verdict), `fit_check_emailed`, for the "Ask our AI"
+  chat `ask_opened`, `ask_asked`, `ask_answered` (with kind), and
   `signup_clicked` (with place) for "Start free" links into the web app.
-- CRA check chat (every page except home, only when `PUBLIC_API_URL` is set): email first, then the
+- "Ask our AI" chat (every page, only when `PUBLIC_API_URL` is set): a "Questions? Ask our AI" pill in
+  the corner opens a chat that answers any question about Within24 (houndly-backend
+  `POST /public/ask`), with no email. On English pages its texts follow the browser's language.
+  Answers and questions are rendered as text; off-topic questions get a fixed text; the
+  conversation token lives in memory only. Its CRA suggestion opens the CRA check chat.
+- CRA check chat (every page except home, only when `PUBLIC_API_URL` is set; opened from the
+  "Ask our AI" chat, no launcher of its own): email first, then the
   AI check on the backend (houndly-backend `POST /public/cra-check/*`), then "what hurts most". The
   backend stores everything in its own PostgreSQL; the browser keeps nothing.
 - AI guide on the home page (hero, only when `PUBLIC_API_URL` is set): the visitor describes their

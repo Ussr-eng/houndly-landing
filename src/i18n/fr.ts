@@ -311,11 +311,11 @@ export const fr: UiStrings = {
   home: {
     title: 'Astreinte et notification d’incidents UE, petites équipes',
     description:
-      'L’astreinte pour toute l’équipe à un seul prix : 29 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
+      'L’astreinte pour toute l’équipe à un seul prix : 49 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
     heading: 'L’astreinte pour toute l’équipe.',
     headingMuted: 'Un seul prix.',
     intro:
-      '29 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
+      '49 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
     primary: 'Commencer gratuitement',
     secondary: 'Calculer vos délais de notification',
     status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
@@ -833,7 +833,7 @@ export const fr: UiStrings = {
       {
         id: 'price',
         heading: 'Un seul prix pour l’équipe',
-        text: 'Starter couvre jusqu’à 5 personnes d’astreinte pour 29 € par mois au total. Team couvre jusqu’à 20 personnes pour 99 €. Vous ne payez pas par personne. Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
+        text: 'Starter couvre jusqu’à 5 personnes d’astreinte pour 49 € par mois au total. Team couvre jusqu’à 20 personnes pour 149 €. Vous ne payez pas par personne. Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
         links: [{ label: 'Comparer les offres', href: '/pricing/' }],
       },
       {
@@ -1057,6 +1057,44 @@ export const fr: UiStrings = {
     backKit: 'Retour à l’Incident Kit',
     backPricing: 'Retour aux tarifs',
   },
+  askChat: {
+    launcherStrong: 'Des questions ?',
+    launcher: 'Demandez à notre IA',
+    launcherOpen: 'Ouvrir le chat avec notre IA',
+    hideLauncher: 'Masquer',
+    title: 'Demander à Within24',
+    subtitle: 'L’IA répond en quelques secondes, à toute heure',
+    close: 'Fermer le chat',
+    restart: 'Nouveau chat',
+    greeting:
+      'Bonjour ! Posez-moi vos questions sur Within24 : astreinte, escalade, migration depuis Opsgenie, délais de notification UE ou prix.',
+    suggestions: [
+      'Combien ça coûte ?',
+      'Pouvons-nous quitter Opsgenie ?',
+      'Comment fonctionne l’escalade ?',
+    ],
+    cra: 'Le CRA s’applique-t-il à mon produit ?',
+    label: 'Votre question',
+    placeholder: 'Posez votre question sur Within24…',
+    send: 'Envoyer',
+    note: 'Merci de ne partager ni mots de passe ni données personnelles.',
+    you: 'Vous',
+    ai: 'IA Within24',
+    thinking: 'L’IA répond',
+    offTopic:
+      'Je ne peux aider que sur Within24 : astreinte, alertes, migration depuis Opsgenie, délais de notification UE et prix. Que voulez-vous savoir ?',
+    left: 'Encore {n} questions sur {max} aujourd’hui',
+    count: '{n} sur {max} caractères',
+    errors: {
+      empty: 'Écrivez d’abord votre question.',
+      network: 'Pas de connexion. Vérifiez votre internet et réessayez.',
+      robot:
+        'Nous n’avons pas pu confirmer que vous n’êtes pas un robot. Rechargez la page et réessayez.',
+      tooMany: 'C’est la limite pour aujourd’hui. Revenez demain.',
+      full: 'Ce chat est assez long. Ouvrez un nouveau chat pour continuer.',
+      unavailable: 'L’IA n’est pas disponible pour le moment. Réessayez plus tard.',
+    },
+  },
   craCheck: {
     launcher: 'Le CRA s’applique-t-il à vous ?',
     launcherOpen: 'Ouvrir la vérification CRA',
@@ -1215,6 +1253,11 @@ export const fr: UiStrings = {
                   'Pour répondre à la question de savoir si Within24 convient à votre problème, pour vous envoyer par e-mail l’analyse complète que vous demandez, et pour décider quoi construire ensuite.',
                 ],
                 [
+                  'Chat « Demandez à notre IA » (le bouton dans le coin de la page)',
+                  'Les questions que vous saisissez, les réponses de l’IA, la page où vous l’avez utilisé, la langue du chat et l’heure. Ni e-mail ni nom.',
+                  'Pour répondre à vos questions sur Within24 et décider de ce que nous construisons ensuite.',
+                ],
+                [
                   'Chat d’aide de l’application web (app.within24.app)',
                   'L’e-mail de votre compte et votre espace de travail, les messages que vous écrivez, les images que vous joignez (réenregistrées sans localisation, données d’appareil photo ni autres détails du fichier), les réponses de l’IA, la page d’où vous écrivez, la langue de l’application et l’heure.',
                   'Pour répondre à votre question, permettre à l’équipe de corriger ce que vous signalez et de vous répondre par e-mail, et décider quoi construire ensuite.',
@@ -1250,6 +1293,7 @@ export const fr: UiStrings = {
               'Formulaires et e-mails : votre consentement (RGPD, article 6, paragraphe 1, point a), donné lorsque vous envoyez le formulaire et confirmez votre e-mail. Vous pouvez le retirer à tout moment avec le lien de désinscription présent dans chaque e-mail ou en nous écrivant.',
               'Vérification CRA : nous traitons ce que vous saisissez pour vous donner la réponse que vous demandez (RGPD, article 6, paragraphe 1, point b). Les e-mails après la vérification reposent sur votre consentement, donné lorsque vous confirmez votre adresse.',
               'Guide IA : nous traitons ce que vous saisissez, et votre e-mail lorsque vous demandez l’analyse complète, pour vous donner la réponse que vous demandez (RGPD, article 6, paragraphe 1, point b). Les e-mails d’accès anticipé reposent sur votre consentement, donné lorsque vous confirmez votre adresse.',
+              'Chat « Demandez à notre IA » : nous traitons ce que vous saisissez pour vous donner la réponse demandée (article 6, paragraphe 1, point b) du RGPD).',
               'Chat d’aide de l’application web : nous traitons vos messages et vos images pour vous répondre et vous assister dans le service que vous utilisez (RGPD, article 6, paragraphe 1, point b).',
               'Mesure d’audience, contrôle anti-robot et hébergement : notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à exploiter un site sûr et à savoir quelles pages sont utiles. Nous avons choisi une mesure d’audience sans cookies pour limiter l’atteinte à votre vie privée.',
             ],
@@ -1280,13 +1324,13 @@ export const fr: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Rédige les réponses de la vérification CRA, du guide IA et du chat d’aide de l’application web à partir de ce que vous saisissez et des images que vous joignez (modèle d’IA)',
+                  'Rédige les réponses de la vérification CRA, du guide IA, du chat « Demandez à notre IA » et du chat d’aide de l’application web à partir de ce que vous saisissez et des images que vous joignez (modèle d’IA)',
                   'Société aux États-Unis',
                   '[Politique de confidentialité d’Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],
                 [
                   'Hetzner Online GmbH',
-                  'Héberge notre serveur d’API et la base de données de la vérification CRA, du guide IA et du chat d’aide',
+                  'Héberge notre serveur d’API et la base de données de la vérification CRA, du guide IA, du chat « Demandez à notre IA » et du chat d’aide',
                   'Société en Allemagne ; notre serveur est dans l’UE (Allemagne ou Finlande)',
                   '[Politique de confidentialité de Hetzner](https://www.hetzner.com/legal/privacy-policy/)',
                 ],
@@ -1318,6 +1362,7 @@ export const fr: UiStrings = {
               'Vérification CRA : ce que vous saisissez, les réponses et votre e-mail sont supprimés 24 mois après votre dernière utilisation de la vérification, ou plus tôt sur demande.',
               'Guide IA : ce que vous saisissez et les réponses sont supprimés 24 mois après votre question, ou plus tôt sur demande.',
               'Chat d’aide : vos messages, les réponses et les images jointes sont supprimés 24 mois après le dernier message de la conversation, ou plus tôt sur demande. Les images jamais envoyées sont supprimées au bout d’un jour.',
+              'Chat « Demandez à notre IA » : vos questions et les réponses sont supprimées 24 mois après votre question, ou plus tôt si vous nous le demandez.',
               'Mesure d’audience : conservée sous forme de statistiques agrégées.',
               'Données d’hébergement et du contrôle anti-robot : conservées par Cloudflare pendant les durées prévues dans ses propres conditions.',
             ],

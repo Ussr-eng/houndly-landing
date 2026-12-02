@@ -7,6 +7,7 @@ import Analytics from '../components/Analytics.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LanguageHint from '../components/LanguageHint.astro';
+import AskChat from '../components/ask/AskChat';
 import CraCheck from '../components/cra-check/CraCheck';
 import { buildSeo } from '../lib/seo/build';
 import { allowIndexing, apiOrigin, site, siteUrl } from '../config/site';
@@ -124,8 +125,23 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
       <slot />
     </main>
     <Footer locale={locale} />
+    {api && (
+      <AskChat
+        client:idle
+        apiOrigin={api}
+        turnstileSiteKey={turnstileSiteKey}
+        locale={locale}
+        craCheck={!noCraChat}
+      />
+    )}
     {api && !noCraChat && (
-      <CraCheck client:idle apiOrigin={api} turnstileSiteKey={turnstileSiteKey} locale={locale} />
+      <CraCheck
+        client:idle
+        apiOrigin={api}
+        turnstileSiteKey={turnstileSiteKey}
+        locale={locale}
+        launcher={false}
+      />
     )}
   </body>
 </html>
