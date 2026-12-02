@@ -1198,11 +1198,11 @@ export const de: UiStrings = {
     description:
       'Welche personenbezogenen Daten Within24 erhebt, warum, welche Anbieter sie verarbeiten, wie lange wir sie speichern und wie Sie Ihre Rechte nutzen.',
     lastUpdated: 'Zuletzt aktualisiert',
-    updatedOn: '23. November 2026',
+    updatedOn: '2. Dezember 2026',
     translationNote:
       'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
     intro:
-      'Diese Erklärung beschreibt, welche personenbezogenen Daten Within24 auf within24.app erhebt, warum, und was Sie dagegen tun können. Zum Lesen der Website und zur Nutzung des Rechners brauchen wir keine personenbezogenen Daten. Ihre E-Mail erhalten wir nur, wenn Sie eines unserer Formulare senden die CRA-Prüfung nutzen oder die vollständige Analyse des KI-Guides anfordern. Diese Erklärung gilt auch für den Hilfe-Chat in unserer Web-App (app.within24.app).',
+      'Diese Erklärung beschreibt, welche personenbezogenen Daten Within24 auf within24.app erhebt, warum, und was Sie dagegen tun können. Zum Lesen der Website und zur Nutzung des Rechners brauchen wir keine personenbezogenen Daten. Ihre E-Mail erhalten wir nur, wenn Sie eines unserer Formulare senden die CRA-Prüfung nutzen oder die vollständige Analyse des KI-Guides anfordern. Diese Erklärung gilt auch für den Hilfe-Chat und das Aktivitätsprotokoll in unserer Web-App (app.within24.app).',
     sections: [
       {
         heading: 'Wer verantwortlich ist',
@@ -1260,6 +1260,11 @@ export const de: UiStrings = {
                   'Um Ihre Frage zu beantworten, damit das Team behebt, was Sie melden, und per E-Mail antwortet, und um zu entscheiden, was wir als Nächstes bauen.',
                 ],
                 [
+                  'Aktivitätsprotokoll in der Web-App (app.within24.app)',
+                  'Welche Seiten Sie öffnen, was Sie ändern (etwa „Team angelegt“ oder „Opsgenie-Import gestartet“), ob jeder Schritt geklappt hat, wie lange er dauerte und eine kurze Fehlermeldung, mit Ihrem Konto, Workspace und der Uhrzeit. Außerdem Fehler, die Ihr Browser in der App meldet, und ob Alarme an Sie zugestellt wurden. Nie, was Sie eintippen, Ihre API-Schlüssel oder Nachrichtentexte.',
+                  'Um Probleme schnell zu finden und zu beheben, Ihnen bei Fehlern zu helfen und zu sehen, wo Menschen hängen bleiben.',
+                ],
+                [
                   'Beide Formulare',
                   'Den Zeitpunkt Ihrer Anmeldung, welches Formular Sie genutzt haben und von welcher Seite Sie kamen, die Version des Einwilligungstextes und ob Sie gelegentliche Neuigkeiten wünschen.',
                   'Um Ihre Einwilligung nachzuweisen und Ihre Wahl zu respektieren.',
@@ -1290,6 +1295,7 @@ export const de: UiStrings = {
               'KI-Guide: Wir verarbeiten, was Sie eingeben, und Ihre E-Mail, wenn Sie die vollständige Analyse anfordern, um Ihnen die erbetene Antwort zu geben (Art. 6 Abs. 1 Buchst. b DSGVO). E-Mails zum frühen Zugang beruhen auf Ihrer Einwilligung, die Sie mit der Bestätigung Ihrer Adresse geben.',
               'Chat „Fragen Sie unsere KI“: Wir verarbeiten Ihre Eingaben, um Ihnen die gewünschte Antwort zu geben (Art. 6 Abs. 1 lit. b DSGVO).',
               'Hilfe-Chat in der Web-App: Wir verarbeiten Ihre Nachrichten und Bilder, um Ihnen zu antworten und Sie bei dem Dienst zu unterstützen, den Sie nutzen (Art. 6 Abs. 1 Buchst. b DSGVO).',
+              'Aktivitätsprotokoll in der Web-App: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einem zuverlässigen Dienst und schneller Fehlerbehebung. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
               'Analyse, Bot-Prüfung und Hosting: unser berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), eine sichere Website zu betreiben und zu erfahren, welche Seiten nützlich sind. Wir haben eine Analyse ohne Cookies gewählt, um Ihre Privatsphäre wenig zu belasten.',
             ],
           },
@@ -1357,6 +1363,7 @@ export const de: UiStrings = {
               'CRA-Prüfung: Was Sie eingeben, die Antworten und Ihre E-Mail werden 24 Monate nach Ihrer letzten Nutzung der Prüfung gelöscht oder früher, wenn Sie es verlangen.',
               'KI-Guide: Was Sie eingeben und die Antworten werden 24 Monate nach Ihrer Frage gelöscht oder früher, wenn Sie es verlangen.',
               'Hilfe-Chat: Ihre Nachrichten, die Antworten und angehängte Bilder werden 24 Monate nach der letzten Nachricht im Gespräch gelöscht oder früher, wenn Sie es verlangen. Bilder, die Sie nie senden, werden nach einem Tag gelöscht.',
+              'Aktivitätsprotokoll: wird nach 7 Tagen gelöscht und sofort, wenn Sie Ihr Konto löschen.',
               'Chat „Fragen Sie unsere KI“: Ihre Fragen und die Antworten werden 24 Monate nach Ihrer Frage gelöscht, oder früher, wenn Sie uns darum bitten.',
               'Analyse: als zusammengefasste Statistik gespeichert.',
               'Daten aus Hosting und Bot-Prüfung: von Cloudflare für die Fristen in den eigenen Bedingungen gespeichert.',
