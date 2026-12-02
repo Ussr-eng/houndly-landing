@@ -1288,6 +1288,9 @@ export const fr: UiStrings = {
           {
             p: 'Nous ne vendons pas vos données et nous ne les utilisons pas à des fins publicitaires.',
           },
+          {
+            p: 'Pour réagir vite, notre équipe reçoit dans un chat Telegram privé des alertes d’erreur et de courts résumés, rédigés par l’IA, des conversations avec nos chats IA (chat d’aide, « Demandez à notre IA », guide IA et vérification CRA). Ils ne contiennent ni noms, ni adresses e-mail, ni numéros de téléphone, ni noms d’entreprise.',
+          },
         ],
       },
       {

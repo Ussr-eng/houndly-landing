@@ -1292,6 +1292,9 @@ export const en = {
             },
           },
           { p: 'We do not sell your data, and we do not use it for advertising.' },
+          {
+            p: 'To react quickly, our team gets alerts about errors and short AI-written summaries of conversations with our AI chats (the help chat, “Ask our AI”, the AI guide and the CRA check) in a private Telegram chat. They contain no names, email addresses, phone numbers or company names.',
+          },
         ],
       },
       {

@@ -1266,6 +1266,9 @@ export const pl: UiStrings = {
             },
           },
           { p: 'Nie sprzedajemy Twoich danych i nie używamy ich do reklamy.' },
+          {
+            p: 'Aby szybko reagować, nasz zespół otrzymuje na prywatnym czacie w Telegramie powiadomienia o błędach i krótkie, napisane przez AI podsumowania rozmów z naszymi czatami AI (czat pomocy, „Zapytaj nasze AI”, przewodnik AI i sprawdzenie CRA). Nie zawierają imion, adresów e-mail, numerów telefonów ani nazw firm.',
+          },
         ],
       },
       {

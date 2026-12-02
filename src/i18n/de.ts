@@ -1283,6 +1283,9 @@ export const de: UiStrings = {
             },
           },
           { p: 'Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung.' },
+          {
+            p: 'Damit wir schnell reagieren können, erhält unser Team Fehlermeldungen und kurze, von KI geschriebene Zusammenfassungen von Gesprächen mit unseren KI-Chats (Hilfe-Chat, „Fragen Sie unsere KI“, KI-Guide und CRA-Prüfung) in einem privaten Telegram-Chat. Sie enthalten keine Namen, E-Mail-Adressen, Telefonnummern oder Firmennamen.',
+          },
         ],
       },
       {
