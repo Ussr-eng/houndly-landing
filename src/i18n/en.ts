@@ -1203,15 +1203,15 @@ export const en = {
     description:
       'What personal data Within24 collects, why, which providers process it, how long we keep it and how to use your rights.',
     lastUpdated: 'Last updated',
-    updatedOn: '23 November 2026',
+    updatedOn: '2 December 2026',
     // Shown on translations only (not on the English page): the English text is the binding one.
     translationNote:
       'This is a translation. If it differs from the English version, the English version applies.',
-    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23
+    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) await the owner's OK
     // in the pull request. Provider facts checked against the pages linked below. Inline links
     // use [text](https://…).
     intro:
-      'This policy explains what personal data Within24 collects on within24.app, why, and what you can do about it. Reading the site and using the calculator need no personal data. We collect your email only when you send one of our forms, use the CRA check, or ask for the full analysis of the AI guide. This policy also covers the help chat in our web app (app.within24.app).',
+      'This policy explains what personal data Within24 collects on within24.app, why, and what you can do about it. Reading the site and using the calculator need no personal data. We collect your email only when you send one of our forms, use the CRA check, or ask for the full analysis of the AI guide. This policy also covers the help chat and the activity log in our web app (app.within24.app).',
     sections: [
       {
         heading: 'Who is responsible',
@@ -1269,6 +1269,11 @@ export const en = {
                   'To answer your question, to let the team fix what you report and reply by email, and to decide what to build next.',
                 ],
                 [
+                  'Activity log in the web app (app.within24.app)',
+                  'Which pages you open, what you change (such as “team created” or “Opsgenie import started”), whether each step worked, how long it took and a short error message, with your account, workspace and the time. Also errors your browser hits in the app, and whether alerts sent to you were delivered. Never what you type, your API keys or the texts of messages.',
+                  'To find and fix problems quickly, to help you when something fails, and to see where people get stuck.',
+                ],
+                [
                   'Both forms',
                   'The time you signed up, which form you used and the page you came from, the version of the consent text, and whether you asked for occasional news.',
                   'To prove your consent and respect your choices.',
@@ -1287,6 +1292,9 @@ export const en = {
             },
           },
           { p: 'We do not sell your data, and we do not use it for advertising.' },
+          {
+            p: 'To react quickly, our team gets alerts about errors and short AI-written summaries of conversations with our AI chats (the help chat, “Ask our AI”, the AI guide and the CRA check) in a private Telegram chat. They contain no names, email addresses, phone numbers or company names.',
+          },
         ],
       },
       {
@@ -1298,6 +1306,7 @@ export const en = {
               'CRA check: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)). Emails after the check rely on your consent, given when you confirm your address.',
               'AI guide: we process what you type, and your email when you ask for the full analysis, to give you the answer you ask for (GDPR Article 6(1)(b)). Early-access emails rely on your consent, given when you confirm your address.',
               'Help chat in the web app: we process your messages and images to answer you and support you in the service you use (GDPR Article 6(1)(b)).',
+              'Activity log in the web app: our legitimate interest (GDPR Article 6(1)(f)) in running a reliable service and fixing errors quickly. You can object at any time by writing to us.',
               '“Ask our AI” chat: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)).',
               'Analytics, bot check and hosting: our legitimate interest (GDPR Article 6(1)(f)) in running a secure site and learning which pages are useful. We chose cookieless analytics to keep this light on your privacy.',
             ],
@@ -1366,6 +1375,7 @@ export const en = {
               'CRA check: what you type, the answers and your email are deleted 24 months after you last used the check, or earlier when you ask us.',
               'AI guide: what you type and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Help chat: your messages, the answers and the images you attach are deleted 24 months after the last message in the conversation, or earlier when you ask us. Images you never send are deleted after a day.',
+              'Activity log: deleted after 7 days, and at once when you delete your account.',
               '“Ask our AI” chat: your questions and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Analytics: kept as aggregate statistics.',
               'Hosting and bot check data: kept by Cloudflare for the periods in its own terms.',

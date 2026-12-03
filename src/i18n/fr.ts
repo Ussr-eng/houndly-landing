@@ -1201,11 +1201,11 @@ export const fr: UiStrings = {
     description:
       'Quelles données personnelles Within24 collecte, pourquoi, quels prestataires les traitent, combien de temps nous les gardons et comment exercer vos droits.',
     lastUpdated: 'Dernière mise à jour',
-    updatedOn: '23 novembre 2026',
+    updatedOn: '2 décembre 2026',
     translationNote:
       'Ceci est une traduction. En cas de divergence avec la version anglaise, la version anglaise prévaut.',
     intro:
-      'Cette politique explique quelles données personnelles Within24 collecte sur within24.app, pourquoi, et ce que vous pouvez faire à ce sujet. Lire le site et utiliser le calculateur ne nécessitent aucune donnée personnelle. Nous ne collectons votre e-mail que lorsque vous envoyez l’un de nos formulaires, utilisez la vérification CRA ou demandez l’analyse complète du guide IA. Cette politique couvre aussi le chat d’aide de notre application web (app.within24.app).',
+      'Cette politique explique quelles données personnelles Within24 collecte sur within24.app, pourquoi, et ce que vous pouvez faire à ce sujet. Lire le site et utiliser le calculateur ne nécessitent aucune donnée personnelle. Nous ne collectons votre e-mail que lorsque vous envoyez l’un de nos formulaires, utilisez la vérification CRA ou demandez l’analyse complète du guide IA. Cette politique couvre aussi le chat d’aide et le journal d’activité de notre application web (app.within24.app).',
     sections: [
       {
         heading: 'Qui est responsable',
@@ -1263,6 +1263,11 @@ export const fr: UiStrings = {
                   'Pour répondre à votre question, permettre à l’équipe de corriger ce que vous signalez et de vous répondre par e-mail, et décider quoi construire ensuite.',
                 ],
                 [
+                  'Journal d’activité de l’application web (app.within24.app)',
+                  'Les pages que vous ouvrez, ce que vous modifiez (par exemple « équipe créée » ou « import Opsgenie lancé »), si chaque étape a réussi, sa durée et un court message d’erreur, avec votre compte, votre espace de travail et l’heure. Aussi les erreurs rencontrées par votre navigateur dans l’application, et si les alertes qui vous sont envoyées ont été remises. Jamais ce que vous saisissez, vos clés d’API ni le texte des messages.',
+                  'Pour trouver et corriger vite les problèmes, vous aider quand quelque chose échoue et voir où les gens bloquent.',
+                ],
+                [
                   'Les deux formulaires',
                   'L’heure de votre inscription, le formulaire utilisé et la page d’où vous venez, la version du texte de consentement, et si vous avez demandé des nouvelles occasionnelles.',
                   'Pour prouver votre consentement et respecter vos choix.',
@@ -1283,6 +1288,9 @@ export const fr: UiStrings = {
           {
             p: 'Nous ne vendons pas vos données et nous ne les utilisons pas à des fins publicitaires.',
           },
+          {
+            p: 'Pour réagir vite, notre équipe reçoit dans un chat Telegram privé des alertes d’erreur et de courts résumés, rédigés par l’IA, des conversations avec nos chats IA (chat d’aide, « Demandez à notre IA », guide IA et vérification CRA). Ils ne contiennent ni noms, ni adresses e-mail, ni numéros de téléphone, ni noms d’entreprise.',
+          },
         ],
       },
       {
@@ -1295,6 +1303,7 @@ export const fr: UiStrings = {
               'Guide IA : nous traitons ce que vous saisissez, et votre e-mail lorsque vous demandez l’analyse complète, pour vous donner la réponse que vous demandez (RGPD, article 6, paragraphe 1, point b). Les e-mails d’accès anticipé reposent sur votre consentement, donné lorsque vous confirmez votre adresse.',
               'Chat « Demandez à notre IA » : nous traitons ce que vous saisissez pour vous donner la réponse demandée (article 6, paragraphe 1, point b) du RGPD).',
               'Chat d’aide de l’application web : nous traitons vos messages et vos images pour vous répondre et vous assister dans le service que vous utilisez (RGPD, article 6, paragraphe 1, point b).',
+              'Journal d’activité de l’application web : notre intérêt légitime (article 6(1)(f) du RGPD) à faire fonctionner un service fiable et à corriger vite les erreurs. Vous pouvez vous y opposer à tout moment en nous écrivant.',
               'Mesure d’audience, contrôle anti-robot et hébergement : notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à exploiter un site sûr et à savoir quelles pages sont utiles. Nous avons choisi une mesure d’audience sans cookies pour limiter l’atteinte à votre vie privée.',
             ],
           },
@@ -1362,6 +1371,7 @@ export const fr: UiStrings = {
               'Vérification CRA : ce que vous saisissez, les réponses et votre e-mail sont supprimés 24 mois après votre dernière utilisation de la vérification, ou plus tôt sur demande.',
               'Guide IA : ce que vous saisissez et les réponses sont supprimés 24 mois après votre question, ou plus tôt sur demande.',
               'Chat d’aide : vos messages, les réponses et les images jointes sont supprimés 24 mois après le dernier message de la conversation, ou plus tôt sur demande. Les images jamais envoyées sont supprimées au bout d’un jour.',
+              'Journal d’activité : supprimé après 7 jours, et aussitôt si vous supprimez votre compte.',
               'Chat « Demandez à notre IA » : vos questions et les réponses sont supprimées 24 mois après votre question, ou plus tôt si vous nous le demandez.',
               'Mesure d’audience : conservée sous forme de statistiques agrégées.',
               'Données d’hébergement et du contrôle anti-robot : conservées par Cloudflare pendant les durées prévues dans ses propres conditions.',
