@@ -46,11 +46,11 @@ export const de: UiStrings = {
     },
   },
   consent: {
-    label: 'Cookie-Auswahl',
-    text: 'Dürfen wir Google-Ads-Cookies verwenden? Sie zeigen uns nur, welche Anzeigen Menschen zu Within24 bringen. Ohne Ihre Erlaubnis wird nichts gesetzt.',
-    allow: 'Werbe-Cookies erlauben',
-    deny: 'Nicht erlauben',
-    privacy: 'Datenschutzerklärung',
+    title: 'Werbe-Cookies',
+    text: 'Nur um zu sehen, welche Anzeigen Menschen zu Within24 bringen. Ohne Ihre Erlaubnis lädt nichts von Google.',
+    allow: 'Erlauben',
+    deny: 'Ablehnen',
+    privacy: 'Details',
   },
   footer: {
     cookieSettings: 'Cookie-Einstellungen',
@@ -1279,7 +1279,7 @@ export const de: UiStrings = {
                 ],
                 [
                   'Google Ads (nur wenn Sie Werbe-Cookies erlauben)',
-                  'Erst nachdem Sie im Banner „Werbe-Cookies erlauben“ gedrückt haben: Das Google-Tag setzt Werbe-Cookies und teilt Google die Seiten mit, die Sie sehen, den Anzeigenklick, über den Sie gekommen sind (falls vorhanden), und dass Sie „Kostenlos starten“ gedrückt oder eines unserer Formulare oder die CRA-Prüfung gesendet haben, zusammen mit Ihrer IP-Adresse und Browserdaten. Ihre E-Mail, Ihren Namen oder Ihre Eingaben senden wir nie an Google. Wenn Sie es nicht erlauben, lädt nichts von Google.',
+                  'Erst nachdem Sie im Banner „Erlauben“ gedrückt haben: Das Google-Tag setzt Werbe-Cookies und teilt Google die Seiten mit, die Sie sehen, den Anzeigenklick, über den Sie gekommen sind (falls vorhanden), und dass Sie „Kostenlos starten“ gedrückt oder eines unserer Formulare oder die CRA-Prüfung gesendet haben, zusammen mit Ihrer IP-Adresse und Browserdaten. Ihre E-Mail, Ihren Namen oder Ihre Eingaben senden wir nie an Google. Wenn Sie es nicht erlauben, lädt nichts von Google.',
                   'Um zu erfahren, welche Anzeigen Menschen bringen, die sich registrieren oder frühen Zugang anfragen, und kein Geld mehr für Anzeigen auszugeben, die das nicht tun.',
                 ],
                 [
@@ -1315,7 +1315,7 @@ export const de: UiStrings = {
               'Hilfe-Chat in der Web-App: Wir verarbeiten Ihre Nachrichten und Bilder, um Ihnen zu antworten und Sie bei dem Dienst zu unterstützen, den Sie nutzen (Art. 6 Abs. 1 Buchst. b DSGVO).',
               'Aktivitätsprotokoll in der Web-App: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einem zuverlässigen Dienst und schneller Fehlerbehebung. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
               'Analyse, Bot-Prüfung und Hosting: unser berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), eine sichere Website zu betreiben und zu erfahren, welche Seiten nützlich sind. Wir haben eine Analyse ohne Cookies gewählt, um Ihre Privatsphäre wenig zu belasten.',
-              'Google Ads: Ihre Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO), die Sie mit „Werbe-Cookies erlauben“ im Banner geben. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen.',
+              'Google Ads: Ihre Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO), die Sie mit „Erlauben“ im Banner geben. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen.',
             ],
           },
         ],
@@ -1413,7 +1413,7 @@ export const de: UiStrings = {
         id: 'cookies',
         blocks: [
           {
-            p: 'Within24 setzt keine eigenen Cookies. Nur wenn Sie im Banner „Werbe-Cookies erlauben“ drücken, lädt das Google-Tag und setzt Werbe-Cookies wie _gcl_au, die nach höchstens 90 Tagen ablaufen; Google kann außerdem Cookies auf eigenen Domains setzen, aufgeführt in den [Cookie-Informationen von Google](https://business.safety.google/adscookies/). Wenn Sie sie nicht erlauben, lädt nichts von Google. Sie können Ihre Antwort jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Der lokale Speicher Ihres Browsers enthält Ihre Sprache, Ihre Antwort im Banner und geschlossene Hinweise; das erreicht uns nie. Das Analysewerkzeug arbeitet ohne Cookies. Wenn ein Formular lädt, kann die Bot-Prüfung von Cloudflare unbedingt erforderliche Sicherheits-Cookies setzen, wie in der [Cookie-Liste von Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) beschrieben.',
+            p: 'Within24 setzt keine eigenen Cookies. Nur wenn Sie im Banner „Erlauben“ drücken, lädt das Google-Tag und setzt Werbe-Cookies wie _gcl_au, die nach höchstens 90 Tagen ablaufen; Google kann außerdem Cookies auf eigenen Domains setzen, aufgeführt in den [Cookie-Informationen von Google](https://business.safety.google/adscookies/). Wenn Sie sie nicht erlauben, lädt nichts von Google. Sie können Ihre Antwort jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Der lokale Speicher Ihres Browsers enthält Ihre Sprache, Ihre Antwort im Banner und geschlossene Hinweise; das erreicht uns nie. Das Analysewerkzeug arbeitet ohne Cookies. Wenn ein Formular lädt, kann die Bot-Prüfung von Cloudflare unbedingt erforderliche Sicherheits-Cookies setzen, wie in der [Cookie-Liste von Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) beschrieben.',
           },
         ],
       },

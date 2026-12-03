@@ -46,11 +46,11 @@ export const pl: UiStrings = {
     },
   },
   consent: {
-    label: 'Wybór plików cookie',
-    text: 'Czy możemy używać plików cookie Google Ads? Mówią nam tylko, które reklamy przyprowadzają ludzi do Within24. Bez twojej zgody nic nie zapisujemy.',
-    allow: 'Zezwól na reklamowe pliki cookie',
-    deny: 'Nie zezwalaj',
-    privacy: 'Polityka prywatności',
+    title: 'Reklamowe pliki cookie',
+    text: 'Tylko po to, by wiedzieć, które reklamy przyprowadzają ludzi do Within24. Bez twojej zgody nic od Google się nie ładuje.',
+    allow: 'Zezwól',
+    deny: 'Odrzuć',
+    privacy: 'Szczegóły',
   },
   footer: {
     cookieSettings: 'Ustawienia cookie',
@@ -1262,7 +1262,7 @@ export const pl: UiStrings = {
                 ],
                 [
                   'Google Ads (tylko jeśli zezwolisz na reklamowe pliki cookie)',
-                  'Dopiero gdy klikniesz w banerze „Zezwól na reklamowe pliki cookie”: tag Google ustawia reklamowe pliki cookie i przekazuje Google strony, które oglądasz, kliknięcie reklamy, z której do nas trafiłeś (jeśli było), oraz informację, że kliknąłeś „Zacznij za darmo” lub wysłałeś któryś z naszych formularzy albo sprawdzenie CRA, razem z Twoim adresem IP i danymi przeglądarki. Nigdy nie wysyłamy Google Twojego e-maila, imienia ani tego, co wpisujesz. Jeśli nie zezwolisz, nic od Google się nie ładuje.',
+                  'Dopiero gdy klikniesz w banerze „Zezwól”: tag Google ustawia reklamowe pliki cookie i przekazuje Google strony, które oglądasz, kliknięcie reklamy, z której do nas trafiłeś (jeśli było), oraz informację, że kliknąłeś „Zacznij za darmo” lub wysłałeś któryś z naszych formularzy albo sprawdzenie CRA, razem z Twoim adresem IP i danymi przeglądarki. Nigdy nie wysyłamy Google Twojego e-maila, imienia ani tego, co wpisujesz. Jeśli nie zezwolisz, nic od Google się nie ładuje.',
                   'Aby wiedzieć, które reklamy przyprowadzają osoby, które się rejestrują lub proszą o wczesny dostęp, i przestać płacić za te, które tego nie robią.',
                 ],
                 [
@@ -1298,7 +1298,7 @@ export const pl: UiStrings = {
               'Czat pomocy w aplikacji internetowej: przetwarzamy Twoje wiadomości i obrazy, aby Ci odpowiedzieć i wspierać Cię w usłudze, z której korzystasz (art. 6 ust. 1 lit. b) RODO).',
               'Dziennik aktywności w aplikacji internetowej: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w niezawodnym działaniu usługi i szybkim naprawianiu błędów. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
               'Analityka, kontrola botów i hosting: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f) RODO) w prowadzeniu bezpiecznego serwisu i w wiedzy, które strony są przydatne. Wybraliśmy analitykę bez plików cookie, aby jak najmniej ingerować w Twoją prywatność.',
-              'Google Ads: Twoja zgoda (art. 6 ust. 1 lit. a) RODO), wyrażona przyciskiem „Zezwól na reklamowe pliki cookie” w banerze. Możesz ją w każdej chwili wycofać przez „Ustawienia cookie” na dole każdej strony.',
+              'Google Ads: Twoja zgoda (art. 6 ust. 1 lit. a) RODO), wyrażona przyciskiem „Zezwól” w banerze. Możesz ją w każdej chwili wycofać przez „Ustawienia cookie” na dole każdej strony.',
             ],
           },
         ],
@@ -1396,7 +1396,7 @@ export const pl: UiStrings = {
         id: 'cookies',
         blocks: [
           {
-            p: 'Within24 nie ustawia własnych plików cookie. Tylko jeśli klikniesz w banerze „Zezwól na reklamowe pliki cookie”, ładuje się tag Google i ustawia reklamowe pliki cookie, takie jak _gcl_au, które wygasają najpóźniej po 90 dniach; Google może też ustawiać pliki cookie we własnych domenach, wymienione w [informacjach Google o plikach cookie](https://business.safety.google/adscookies/). Jeśli nie zezwolisz, nic od Google się nie ładuje. Odpowiedź możesz zmienić w każdej chwili przez „Ustawienia cookie” na dole każdej strony. Pamięć lokalna (local storage) Twojej przeglądarki przechowuje Twój język, odpowiedź w banerze i zamknięte podpowiedzi; to nigdy do nas nie trafia. Narzędzie analityczne działa bez plików cookie. Gdy ładuje się formularz, kontrola botów Cloudflare może ustawić niezbędne pliki cookie bezpieczeństwa, opisane na [liście plików cookie Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
+            p: 'Within24 nie ustawia własnych plików cookie. Tylko jeśli klikniesz w banerze „Zezwól”, ładuje się tag Google i ustawia reklamowe pliki cookie, takie jak _gcl_au, które wygasają najpóźniej po 90 dniach; Google może też ustawiać pliki cookie we własnych domenach, wymienione w [informacjach Google o plikach cookie](https://business.safety.google/adscookies/). Jeśli nie zezwolisz, nic od Google się nie ładuje. Odpowiedź możesz zmienić w każdej chwili przez „Ustawienia cookie” na dole każdej strony. Pamięć lokalna (local storage) Twojej przeglądarki przechowuje Twój język, odpowiedź w banerze i zamknięte podpowiedzi; to nigdy do nas nie trafia. Narzędzie analityczne działa bez plików cookie. Gdy ładuje się formularz, kontrola botów Cloudflare może ustawić niezbędne pliki cookie bezpieczeństwa, opisane na [liście plików cookie Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
           },
         ],
       },

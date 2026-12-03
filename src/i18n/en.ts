@@ -53,11 +53,11 @@ export const en = {
     },
   },
   consent: {
-    label: 'Cookie choice',
-    text: 'May we use Google Ads cookies? They only tell us which ads bring people to Within24. Nothing is set unless you allow it.',
-    allow: 'Allow ad cookies',
-    deny: 'Don’t allow',
-    privacy: 'Privacy policy',
+    title: 'Ad cookies',
+    text: 'Only to see which ads bring people to Within24. Nothing from Google loads until you allow it.',
+    allow: 'Allow',
+    deny: 'Decline',
+    privacy: 'Details',
   },
   footer: {
     cookieSettings: 'Cookie settings',
@@ -1290,7 +1290,7 @@ export const en = {
                 ],
                 [
                   'Google Ads (only if you allow ad cookies)',
-                  'Only after you press “Allow ad cookies” in the banner: the Google tag sets advertising cookies and tells Google the pages you see, the ad click that brought you here (if any), and that you pressed “Start free” or sent one of our forms or the CRA check, together with your IP address and browser details. We never send Google your email, your name or what you type. If you do not allow it, nothing from Google loads.',
+                  'Only after you press “Allow” in the banner: the Google tag sets advertising cookies and tells Google the pages you see, the ad click that brought you here (if any), and that you pressed “Start free” or sent one of our forms or the CRA check, together with your IP address and browser details. We never send Google your email, your name or what you type. If you do not allow it, nothing from Google loads.',
                   'To learn which ads bring people who sign up or ask for early access, and stop paying for ads that do not.',
                 ],
                 [
@@ -1326,7 +1326,7 @@ export const en = {
               'Activity log in the web app: our legitimate interest (GDPR Article 6(1)(f)) in running a reliable service and fixing errors quickly. You can object at any time by writing to us.',
               '“Ask our AI” chat: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)).',
               'Analytics, bot check and hosting: our legitimate interest (GDPR Article 6(1)(f)) in running a secure site and learning which pages are useful. We chose cookieless analytics to keep this light on your privacy.',
-              'Google Ads: your consent (GDPR Article 6(1)(a)), given with “Allow ad cookies” in the banner. You can withdraw it at any time with “Cookie settings” at the bottom of every page.',
+              'Google Ads: your consent (GDPR Article 6(1)(a)), given with “Allow” in the banner. You can withdraw it at any time with “Cookie settings” at the bottom of every page.',
             ],
           },
         ],
@@ -1424,7 +1424,7 @@ export const en = {
         id: 'cookies',
         blocks: [
           {
-            p: 'Within24 sets no cookies of its own. Only if you press “Allow ad cookies” in the banner does the Google tag load and set advertising cookies such as _gcl_au, which expire after 90 days at most; Google may also set cookies on its own domains, listed in [Google’s cookie information](https://business.safety.google/adscookies/). If you do not allow them, nothing from Google loads. You can change your answer at any time with “Cookie settings” at the bottom of every page. Your browser’s local storage keeps your language, your answer in the banner and the hints you closed; this never reaches us. The analytics tool works without cookies. When a form loads, Cloudflare’s bot check may set strictly necessary security cookies, as described in [Cloudflare’s cookie list](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
+            p: 'Within24 sets no cookies of its own. Only if you press “Allow” in the banner does the Google tag load and set advertising cookies such as _gcl_au, which expire after 90 days at most; Google may also set cookies on its own domains, listed in [Google’s cookie information](https://business.safety.google/adscookies/). If you do not allow them, nothing from Google loads. You can change your answer at any time with “Cookie settings” at the bottom of every page. Your browser’s local storage keeps your language, your answer in the banner and the hints you closed; this never reaches us. The analytics tool works without cookies. When a form loads, Cloudflare’s bot check may set strictly necessary security cookies, as described in [Cloudflare’s cookie list](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
           },
         ],
       },

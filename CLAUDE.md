@@ -35,7 +35,7 @@ Every page must be fully readable by Google without running JavaScript.
 - Styling: plain CSS with custom properties (design tokens in one file). No UI kit.
 - Hosting: Cloudflare Pages. Analytics: a cookieless, privacy-friendly tool (Plausible or Umami).
 - Google Ads (owner decision, 2026-12-03): conversion tag (gtag.js) only when `PUBLIC_GOOGLE_ADS_ID` is set,
-  and only after the visitor presses "Allow ad cookies" in the consent banner (Consent Mode v2, basic mode:
+  and only after the visitor presses "Allow" in the ad cookies banner (Consent Mode v2, basic mode:
   nothing from Google loads before consent; ad personalisation and analytics storage stay denied).
   Conversions: `signup_clicked` (sign-up label), `waitlist_submitted`, `kit_requested`, `fit_check_emailed`,
   `cra_check_started` (lead label). The banner and "Cookie settings" in the footer exist only while it is on.

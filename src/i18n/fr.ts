@@ -46,11 +46,11 @@ export const fr: UiStrings = {
     },
   },
   consent: {
-    label: 'Choix des cookies',
-    text: 'Pouvons-nous utiliser les cookies Google Ads ? Ils nous indiquent seulement quelles annonces amènent des visiteurs sur Within24. Rien n’est déposé sans votre accord.',
-    allow: 'Autoriser les cookies publicitaires',
+    title: 'Cookies publicitaires',
+    text: 'Uniquement pour savoir quelles annonces amènent des visiteurs sur Within24. Rien de Google ne se charge sans votre accord.',
+    allow: 'Autoriser',
     deny: 'Refuser',
-    privacy: 'Politique de confidentialité',
+    privacy: 'En savoir plus',
   },
   footer: {
     cookieSettings: 'Paramètres des cookies',
@@ -1282,7 +1282,7 @@ export const fr: UiStrings = {
                 ],
                 [
                   'Google Ads (seulement si vous autorisez les cookies publicitaires)',
-                  'Seulement après avoir cliqué sur « Autoriser les cookies publicitaires » dans la bannière : la balise Google dépose des cookies publicitaires et indique à Google les pages que vous voyez, le clic sur une annonce qui vous a amené ici (le cas échéant), et le fait que vous avez cliqué sur « Commencer gratuitement » ou envoyé l’un de nos formulaires ou la vérification CRA, avec votre adresse IP et les données de votre navigateur. Nous n’envoyons jamais à Google votre e-mail, votre nom ni ce que vous saisissez. Si vous refusez, rien de Google ne se charge.',
+                  'Seulement après avoir cliqué sur « Autoriser » dans la bannière : la balise Google dépose des cookies publicitaires et indique à Google les pages que vous voyez, le clic sur une annonce qui vous a amené ici (le cas échéant), et le fait que vous avez cliqué sur « Commencer gratuitement » ou envoyé l’un de nos formulaires ou la vérification CRA, avec votre adresse IP et les données de votre navigateur. Nous n’envoyons jamais à Google votre e-mail, votre nom ni ce que vous saisissez. Si vous refusez, rien de Google ne se charge.',
                   'Pour savoir quelles annonces amènent des personnes qui s’inscrivent ou demandent un accès anticipé, et cesser de payer pour celles qui n’en amènent pas.',
                 ],
                 [
@@ -1318,7 +1318,7 @@ export const fr: UiStrings = {
               'Chat d’aide de l’application web : nous traitons vos messages et vos images pour vous répondre et vous assister dans le service que vous utilisez (RGPD, article 6, paragraphe 1, point b).',
               'Journal d’activité de l’application web : notre intérêt légitime (article 6(1)(f) du RGPD) à faire fonctionner un service fiable et à corriger vite les erreurs. Vous pouvez vous y opposer à tout moment en nous écrivant.',
               'Mesure d’audience, contrôle anti-robot et hébergement : notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à exploiter un site sûr et à savoir quelles pages sont utiles. Nous avons choisi une mesure d’audience sans cookies pour limiter l’atteinte à votre vie privée.',
-              'Google Ads : votre consentement (RGPD, article 6, paragraphe 1, point a), donné avec « Autoriser les cookies publicitaires » dans la bannière. Vous pouvez le retirer à tout moment avec « Paramètres des cookies » en bas de chaque page.',
+              'Google Ads : votre consentement (RGPD, article 6, paragraphe 1, point a), donné avec « Autoriser » dans la bannière. Vous pouvez le retirer à tout moment avec « Paramètres des cookies » en bas de chaque page.',
             ],
           },
         ],
@@ -1416,7 +1416,7 @@ export const fr: UiStrings = {
         id: 'cookies',
         blocks: [
           {
-            p: 'Within24 ne dépose aucun cookie propre. Ce n’est que si vous cliquez sur « Autoriser les cookies publicitaires » dans la bannière que la balise Google se charge et dépose des cookies publicitaires comme _gcl_au, qui expirent au bout de 90 jours au plus ; Google peut aussi déposer des cookies sur ses propres domaines, listés dans les [informations de Google sur les cookies](https://business.safety.google/adscookies/). Si vous refusez, rien de Google ne se charge. Vous pouvez changer votre réponse à tout moment avec « Paramètres des cookies » en bas de chaque page. Le stockage local de votre navigateur conserve votre langue, votre réponse dans la bannière et les messages que vous avez fermés ; cela ne nous parvient jamais. L’outil de mesure d’audience fonctionne sans cookies. Lorsqu’un formulaire se charge, le contrôle anti-robot de Cloudflare peut déposer des cookies de sécurité strictement nécessaires, décrits dans la [liste des cookies de Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
+            p: 'Within24 ne dépose aucun cookie propre. Ce n’est que si vous cliquez sur « Autoriser » dans la bannière que la balise Google se charge et dépose des cookies publicitaires comme _gcl_au, qui expirent au bout de 90 jours au plus ; Google peut aussi déposer des cookies sur ses propres domaines, listés dans les [informations de Google sur les cookies](https://business.safety.google/adscookies/). Si vous refusez, rien de Google ne se charge. Vous pouvez changer votre réponse à tout moment avec « Paramètres des cookies » en bas de chaque page. Le stockage local de votre navigateur conserve votre langue, votre réponse dans la bannière et les messages que vous avez fermés ; cela ne nous parvient jamais. L’outil de mesure d’audience fonctionne sans cookies. Lorsqu’un formulaire se charge, le contrôle anti-robot de Cloudflare peut déposer des cookies de sécurité strictement nécessaires, décrits dans la [liste des cookies de Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
           },
         ],
       },
