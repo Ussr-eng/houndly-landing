@@ -43,8 +43,8 @@ function parts(text: string): Part[] {
     </p>
     <p>{s.intro}</p>
     {s.sections.map((section) => (
-      <section aria-labelledby={slug(section.heading)}>
-        <h2 id={slug(section.heading)}>{section.heading}</h2>
+      <section aria-labelledby={section.id ?? slug(section.heading)}>
+        <h2 id={section.id ?? slug(section.heading)}>{section.heading}</h2>
         {section.blocks.map((block) =>
           'p' in block ? (
             <p>{parts(block.p).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</p>

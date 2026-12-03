@@ -33,7 +33,12 @@ Every page must be fully readable by Google without running JavaScript.
 - Dates and time zones: Luxon (IANA zones, DST-safe). Never use raw `Date` arithmetic for deadlines.
 - Tests: Vitest for the rules module and calculator logic.
 - Styling: plain CSS with custom properties (design tokens in one file). No UI kit.
-- Hosting: Cloudflare Pages. Analytics: a cookieless, privacy-friendly tool (Plausible or Umami) — no cookie banner needed.
+- Hosting: Cloudflare Pages. Analytics: a cookieless, privacy-friendly tool (Plausible or Umami).
+- Google Ads (owner decision, 2026-12-03): conversion tag (gtag.js) only when `PUBLIC_GOOGLE_ADS_ID` is set,
+  and only after the visitor presses "Allow" in the ad cookies banner (Consent Mode v2, basic mode:
+  nothing from Google loads before consent; ad personalisation and analytics storage stay denied).
+  Conversions: `signup_clicked` (sign-up label), `waitlist_submitted`, `kit_requested`, `fit_check_emailed`,
+  `cra_check_started` (lead label). The banner and "Cookie settings" in the footer exist only while it is on.
 - Package manager: pnpm. Pin exact dependency versions.
 
 ## SEO rules (non-negotiable)
@@ -120,8 +125,8 @@ Every page must be fully readable by Google without running JavaScript.
   shows the limit from the third question on);
   text that is not about the visitor's problem gets the `off_topic` verdict and a fixed text.
   Everything from the visitor or the model is rendered as text, never as HTML.
-- No tracking cookies, no third-party scripts beyond the analytics tool and the form provider
-  (Turnstile). The only other host the browser talks to is our backend API.
+- No tracking cookies without consent, no third-party scripts beyond the analytics tool, the form provider
+  (Turnstile) and the Google Ads tag after consent. The only other host the browser talks to is our backend API.
 
 ## Design direction
 

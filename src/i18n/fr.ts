@@ -45,7 +45,15 @@ export const fr: UiStrings = {
       faq: 'Réponses courtes',
     },
   },
+  consent: {
+    title: 'Cookies publicitaires',
+    text: 'Uniquement pour savoir quelles annonces amènent des visiteurs sur Within24. Rien de Google ne se charge sans votre accord.',
+    allow: 'Autoriser',
+    deny: 'Refuser',
+    privacy: 'En savoir plus',
+  },
   footer: {
+    cookieSettings: 'Paramètres des cookies',
     rulesVersion: 'Règles {version}',
     rulesUnverified: 'pas encore vérifiées par rapport aux textes officiels',
     rulesVerified: 'vérifiées le {date}',
@@ -1201,7 +1209,7 @@ export const fr: UiStrings = {
     description:
       'Quelles données personnelles Within24 collecte, pourquoi, quels prestataires les traitent, combien de temps nous les gardons et comment exercer vos droits.',
     lastUpdated: 'Dernière mise à jour',
-    updatedOn: '2 décembre 2026',
+    updatedOn: '3 décembre 2026',
     translationNote:
       'Ceci est une traduction. En cas de divergence avec la version anglaise, la version anglaise prévaut.',
     intro:
@@ -1273,6 +1281,11 @@ export const fr: UiStrings = {
                   'Pour prouver votre consentement et respecter vos choix.',
                 ],
                 [
+                  'Google Ads (seulement si vous autorisez les cookies publicitaires)',
+                  'Seulement après avoir cliqué sur « Autoriser » dans la bannière : la balise Google dépose des cookies publicitaires et indique à Google les pages que vous voyez, le clic sur une annonce qui vous a amené ici (le cas échéant), et le fait que vous avez cliqué sur « Commencer gratuitement » ou envoyé l’un de nos formulaires ou la vérification CRA, avec votre adresse IP et les données de votre navigateur. Nous n’envoyons jamais à Google votre e-mail, votre nom ni ce que vous saisissez. Si vous refusez, rien de Google ne se charge.',
+                  'Pour savoir quelles annonces amènent des personnes qui s’inscrivent ou demandent un accès anticipé, et cesser de payer pour celles qui n’en amènent pas.',
+                ],
+                [
                   'Contrôle anti-robot (Cloudflare Turnstile)',
                   'Votre adresse IP, votre empreinte TLS et l’agent utilisateur de votre navigateur, traités par Cloudflare.',
                   'Pour tenir le spam à l’écart des formulaires.',
@@ -1286,7 +1299,7 @@ export const fr: UiStrings = {
             },
           },
           {
-            p: 'Nous ne vendons pas vos données et nous ne les utilisons pas à des fins publicitaires.',
+            p: 'Nous ne vendons pas vos données. Nous ne les utilisons à des fins publicitaires que comme le décrit la ligne Google Ads, et seulement avec votre consentement.',
           },
           {
             p: 'Pour réagir vite, notre équipe reçoit dans un chat Telegram privé des alertes d’erreur et de courts résumés, rédigés par l’IA, des conversations avec nos chats IA (chat d’aide, « Demandez à notre IA », guide IA et vérification CRA). Ils ne contiennent ni noms, ni adresses e-mail, ni numéros de téléphone, ni noms d’entreprise.',
@@ -1305,6 +1318,7 @@ export const fr: UiStrings = {
               'Chat d’aide de l’application web : nous traitons vos messages et vos images pour vous répondre et vous assister dans le service que vous utilisez (RGPD, article 6, paragraphe 1, point b).',
               'Journal d’activité de l’application web : notre intérêt légitime (article 6(1)(f) du RGPD) à faire fonctionner un service fiable et à corriger vite les erreurs. Vous pouvez vous y opposer à tout moment en nous écrivant.',
               'Mesure d’audience, contrôle anti-robot et hébergement : notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à exploiter un site sûr et à savoir quelles pages sont utiles. Nous avons choisi une mesure d’audience sans cookies pour limiter l’atteinte à votre vie privée.',
+              'Google Ads : votre consentement (RGPD, article 6, paragraphe 1, point a), donné avec « Autoriser » dans la bannière. Vous pouvez le retirer à tout moment avec « Paramètres des cookies » en bas de chaque page.',
             ],
           },
         ],
@@ -1313,7 +1327,7 @@ export const fr: UiStrings = {
         heading: 'Prestataires',
         blocks: [
           {
-            p: 'Ces prestataires traitent des données pour notre compte. Personne d’autre ne les reçoit.',
+            p: 'Ces prestataires traitent des données pour notre compte. Google ne reçoit des données que si vous autorisez les cookies publicitaires, et les utilise en tant que responsable distinct selon les [conditions de protection des données Google Ads](https://business.safety.google/adscontrollerterms/). Personne d’autre ne les reçoit.',
           },
           {
             table: {
@@ -1349,6 +1363,12 @@ export const fr: UiStrings = {
                   'UE et États-Unis',
                   '[Politique de confidentialité d’Umami](https://umami.is/privacy)',
                 ],
+                [
+                  'Google Ireland Limited',
+                  'Mesure quelles annonces amènent des inscriptions (Google Ads), seulement si vous autorisez les cookies publicitaires',
+                  'Société en Irlande ; Google peut traiter des données aux États-Unis',
+                  '[Règles de confidentialité de Google](https://policies.google.com/privacy), [Comment Google utilise les données des sites](https://policies.google.com/technologies/partner-sites)',
+                ],
               ],
             },
           },
@@ -1358,7 +1378,7 @@ export const fr: UiStrings = {
         heading: 'Transferts hors de l’UE',
         blocks: [
           {
-            p: 'Certains prestataires traitent des données aux États-Unis ou ailleurs hors de l’UE. Cloudflare s’appuie sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) et, à défaut, sur les clauses contractuelles types de la Commission européenne. Pour Brevo, Anthropic et Umami, les garanties sont décrites dans leurs politiques de confidentialité et leurs conditions de traitement des données.',
+            p: 'Certains prestataires traitent des données aux États-Unis ou ailleurs hors de l’UE. Cloudflare s’appuie sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) et, à défaut, sur les clauses contractuelles types de la Commission européenne. Pour Brevo, Anthropic et Umami, les garanties sont décrites dans leurs politiques de confidentialité et leurs conditions de traitement des données. Pour Google, les garanties sont décrites dans ses règles de confidentialité et les conditions de protection des données Google Ads.',
           },
         ],
       },
@@ -1374,6 +1394,7 @@ export const fr: UiStrings = {
               'Journal d’activité : supprimé après 7 jours, et aussitôt si vous supprimez votre compte.',
               'Chat « Demandez à notre IA » : vos questions et les réponses sont supprimées 24 mois après votre question, ou plus tôt si vous nous le demandez.',
               'Mesure d’audience : conservée sous forme de statistiques agrégées.',
+              'Google Ads : les cookies de ce site expirent au bout de 90 jours au plus ; Google conserve les données publicitaires pendant les durées prévues dans ses propres conditions. Votre réponse dans la bannière cookies reste 6 mois dans votre navigateur, puis nous vous redemandons.',
               'Données d’hébergement et du contrôle anti-robot : conservées par Cloudflare pendant les durées prévues dans ses propres conditions.',
             ],
           },
@@ -1392,9 +1413,10 @@ export const fr: UiStrings = {
       },
       {
         heading: 'Cookies',
+        id: 'cookies',
         blocks: [
           {
-            p: 'Within24 ne dépose aucun cookie et n’enregistre rien dans le stockage local de votre navigateur. L’outil de mesure d’audience fonctionne sans cookies, il n’y a donc pas de bannière cookies. Lorsqu’un formulaire se charge, le contrôle anti-robot de Cloudflare peut déposer des cookies de sécurité strictement nécessaires, décrits dans la [liste des cookies de Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
+            p: 'Within24 ne dépose aucun cookie propre. Ce n’est que si vous cliquez sur « Autoriser » dans la bannière que la balise Google se charge et dépose des cookies publicitaires comme _gcl_au, qui expirent au bout de 90 jours au plus ; Google peut aussi déposer des cookies sur ses propres domaines, listés dans les [informations de Google sur les cookies](https://business.safety.google/adscookies/). Si vous refusez, rien de Google ne se charge. Vous pouvez changer votre réponse à tout moment avec « Paramètres des cookies » en bas de chaque page. Le stockage local de votre navigateur conserve votre langue, votre réponse dans la bannière et les messages que vous avez fermés ; cela ne nous parvient jamais. L’outil de mesure d’audience fonctionne sans cookies. Lorsqu’un formulaire se charge, le contrôle anti-robot de Cloudflare peut déposer des cookies de sécurité strictement nécessaires, décrits dans la [liste des cookies de Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
           },
         ],
       },

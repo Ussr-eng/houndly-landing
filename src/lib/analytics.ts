@@ -1,6 +1,9 @@
 // Typed, provider-agnostic analytics. Safe to call anywhere: it does nothing on the server,
 // in dev, or when the provider script is missing or blocked. Events sent before the script
-// has loaded are queued (see enqueue) and sent once it loads.
+// has loaded are queued (see enqueue) and sent once it loads. Some events also count as Google
+// Ads conversions (src/lib/ads.ts), only once the visitor allowed ad cookies.
+
+import { reportConversion } from './ads';
 
 export interface AnalyticsEvents {
   calculator_opened: undefined;
@@ -123,6 +126,7 @@ export function track<E extends AnalyticsEvent>(...args: TrackArgs<E>): void {
   const [event, props] = args as [E, Props | undefined];
   try {
     if (typeof window === 'undefined') return;
+    reportConversion(event);
     if (!deliver(event, props)) enqueue(event, props);
   } catch {
     // Analytics must never break the page.

@@ -37,6 +37,46 @@ export const site = {
     // TODO(verify): Umami Cloud's collect endpoint host (check the dashboard snippet).
     connectSrc: ['https://cloud.umami.is'],
   },
+  // Google Ads conversion tag (gtag.js). It loads only after the visitor allows ad cookies in
+  // the consent banner (Consent Mode v2, basic mode), and only when PUBLIC_GOOGLE_ADS_ID is set.
+  // Hosts from Google's CSP guide (developers.google.com/tag-platform/security/guides/csp,
+  // "Google Ads"). google.<TLD> must be listed one by one: the EU countries we advertise in.
+  googleAds: {
+    scriptSrc: 'https://www.googletagmanager.com/gtag/js',
+    scriptHosts: [
+      'https://www.googletagmanager.com',
+      'https://www.googleadservices.com',
+      'https://www.google.com',
+    ],
+    connectHosts: [
+      'https://www.googletagmanager.com',
+      'https://www.googleadservices.com',
+      'https://googleads.g.doubleclick.net',
+      'https://pagead2.googlesyndication.com',
+      'https://ad.doubleclick.net',
+      'https://www.google.com',
+    ],
+    frameHosts: ['https://www.googletagmanager.com'],
+    googleTlds: [
+      'de',
+      'fr',
+      'pl',
+      'nl',
+      'be',
+      'at',
+      'ch',
+      'es',
+      'it',
+      'ie',
+      'pt',
+      'se',
+      'dk',
+      'fi',
+      'cz',
+      'lu',
+      'co.uk',
+    ],
+  },
   turnstile: {
     scriptSrc: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
     origin: 'https://challenges.cloudflare.com',
@@ -78,4 +118,59 @@ export function appSignInUrl(locale: string): string {
 /** PUBLIC_ALLOW_INDEXING=true turns indexing on (launch, L5). Anything else means off. */
 export function allowIndexing(): boolean {
   return parseAllowIndexing(import.meta.env?.PUBLIC_ALLOW_INDEXING as string | undefined);
+}
+
+export interface GoogleAdsConfig {
+  /** The Google Ads tag ID, e.g. AW-123456789. */
+  id: string;
+  /** Conversion label for "Start free" (sign-up), or null when not set up. */
+  signupLabel: string | null;
+  /** Conversion label for leads (early access, Incident Kit, AI analysis, CRA check), or null. */
+  leadLabel: string | null;
+}
+
+/**
+ * Google Ads, on only in production builds with PUBLIC_GOOGLE_ADS_ID set (AW-…). With it unset
+ * there is no consent banner, no tag and no extra CSP hosts.
+ */
+export function googleAds(): GoogleAdsConfig | null {
+  const env = import.meta.env ?? {};
+  return parseGoogleAds({
+    id: env.PUBLIC_GOOGLE_ADS_ID as string | undefined,
+    signupLabel: env.PUBLIC_GOOGLE_ADS_SIGNUP_LABEL as string | undefined,
+    leadLabel: env.PUBLIC_GOOGLE_ADS_LEAD_LABEL as string | undefined,
+    prod: !!env.PROD,
+  });
+}
+
+export function parseGoogleAds(raw: {
+  id: string | undefined;
+  signupLabel: string | undefined;
+  leadLabel: string | undefined;
+  prod: boolean;
+}): GoogleAdsConfig | null {
+  const id = raw.id?.trim();
+  if (!raw.prod || !id || !/^AW-\d+$/.test(id)) return null;
+  const label = (v: string | undefined) => {
+    const x = v?.trim();
+    return x && /^[\w-]+$/.test(x) ? x : null;
+  };
+  return { id, signupLabel: label(raw.signupLabel), leadLabel: label(raw.leadLabel) };
+}
+
+/** Every host the Google Ads tag needs, per CSP directive. */
+export function googleAdsCspHosts(): {
+  script: string[];
+  connect: string[];
+  img: string[];
+  frame: string[];
+} {
+  const g = site.googleAds;
+  const tlds = g.googleTlds.map((tld) => `https://www.google.${tld}`);
+  return {
+    script: [...g.scriptHosts],
+    connect: [...g.connectHosts, ...tlds],
+    img: [...g.connectHosts.filter((h) => h !== 'https://ad.doubleclick.net'), ...tlds],
+    frame: [...g.frameHosts],
+  };
 }

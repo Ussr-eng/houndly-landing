@@ -45,7 +45,15 @@ export const pl: UiStrings = {
       faq: 'Krótkie odpowiedzi',
     },
   },
+  consent: {
+    title: 'Reklamowe pliki cookie',
+    text: 'Tylko po to, by wiedzieć, które reklamy przyprowadzają ludzi do Within24. Bez twojej zgody nic od Google się nie ładuje.',
+    allow: 'Zezwól',
+    deny: 'Odrzuć',
+    privacy: 'Szczegóły',
+  },
   footer: {
+    cookieSettings: 'Ustawienia cookie',
     rulesVersion: 'Reguły {version}',
     rulesUnverified: 'jeszcze niesprawdzone z tekstami urzędowymi',
     rulesVerified: 'sprawdzone {date}',
@@ -1181,7 +1189,7 @@ export const pl: UiStrings = {
     description:
       'Jakie dane osobowe zbiera Within24, po co, którzy dostawcy je przetwarzają, jak długo je przechowujemy i jak skorzystać ze swoich praw.',
     lastUpdated: 'Ostatnia aktualizacja',
-    updatedOn: '2 grudnia 2026',
+    updatedOn: '3 grudnia 2026',
     translationNote:
       'To jest tłumaczenie. Jeśli różni się od wersji angielskiej, obowiązuje wersja angielska.',
     intro:
@@ -1253,6 +1261,11 @@ export const pl: UiStrings = {
                   'Aby udokumentować Twoją zgodę i szanować Twoje wybory.',
                 ],
                 [
+                  'Google Ads (tylko jeśli zezwolisz na reklamowe pliki cookie)',
+                  'Dopiero gdy klikniesz w banerze „Zezwól”: tag Google ustawia reklamowe pliki cookie i przekazuje Google strony, które oglądasz, kliknięcie reklamy, z której do nas trafiłeś (jeśli było), oraz informację, że kliknąłeś „Zacznij za darmo” lub wysłałeś któryś z naszych formularzy albo sprawdzenie CRA, razem z Twoim adresem IP i danymi przeglądarki. Nigdy nie wysyłamy Google Twojego e-maila, imienia ani tego, co wpisujesz. Jeśli nie zezwolisz, nic od Google się nie ładuje.',
+                  'Aby wiedzieć, które reklamy przyprowadzają osoby, które się rejestrują lub proszą o wczesny dostęp, i przestać płacić za te, które tego nie robią.',
+                ],
+                [
                   'Kontrola botów (Cloudflare Turnstile)',
                   'Twój adres IP, odcisk TLS i identyfikator przeglądarki (user agent), przetwarzane przez Cloudflare.',
                   'Aby chronić formularze przed spamem.',
@@ -1265,7 +1278,9 @@ export const pl: UiStrings = {
               ],
             },
           },
-          { p: 'Nie sprzedajemy Twoich danych i nie używamy ich do reklamy.' },
+          {
+            p: 'Nie sprzedajemy Twoich danych. Do reklamy używamy ich tylko tak, jak opisuje wiersz Google Ads, i tylko za Twoją zgodą.',
+          },
           {
             p: 'Aby szybko reagować, nasz zespół otrzymuje na prywatnym czacie w Telegramie powiadomienia o błędach i krótkie, napisane przez AI podsumowania rozmów z naszymi czatami AI (czat pomocy, „Zapytaj nasze AI”, przewodnik AI i sprawdzenie CRA). Nie zawierają imion, adresów e-mail, numerów telefonów ani nazw firm.',
           },
@@ -1283,6 +1298,7 @@ export const pl: UiStrings = {
               'Czat pomocy w aplikacji internetowej: przetwarzamy Twoje wiadomości i obrazy, aby Ci odpowiedzieć i wspierać Cię w usłudze, z której korzystasz (art. 6 ust. 1 lit. b) RODO).',
               'Dziennik aktywności w aplikacji internetowej: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w niezawodnym działaniu usługi i szybkim naprawianiu błędów. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
               'Analityka, kontrola botów i hosting: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f) RODO) w prowadzeniu bezpiecznego serwisu i w wiedzy, które strony są przydatne. Wybraliśmy analitykę bez plików cookie, aby jak najmniej ingerować w Twoją prywatność.',
+              'Google Ads: Twoja zgoda (art. 6 ust. 1 lit. a) RODO), wyrażona przyciskiem „Zezwól” w banerze. Możesz ją w każdej chwili wycofać przez „Ustawienia cookie” na dole każdej strony.',
             ],
           },
         ],
@@ -1291,7 +1307,7 @@ export const pl: UiStrings = {
         heading: 'Dostawcy usług',
         blocks: [
           {
-            p: 'Ci dostawcy przetwarzają dane w naszym imieniu. Nikt inny ich nie otrzymuje.',
+            p: 'Ci dostawcy przetwarzają dane w naszym imieniu. Google otrzymuje dane tylko wtedy, gdy zezwolisz na reklamowe pliki cookie, i wykorzystuje je jako odrębny administrator na podstawie [warunków ochrony danych Google Ads](https://business.safety.google/adscontrollerterms/). Nikt inny ich nie otrzymuje.',
           },
           {
             table: {
@@ -1327,6 +1343,12 @@ export const pl: UiStrings = {
                   'UE i USA',
                   '[Polityka prywatności Umami](https://umami.is/privacy)',
                 ],
+                [
+                  'Google Ireland Limited',
+                  'Mierzy, które reklamy przynoszą rejestracje (Google Ads), tylko jeśli zezwolisz na reklamowe pliki cookie',
+                  'Spółka w Irlandii; Google może przetwarzać dane w USA',
+                  '[Polityka prywatności Google](https://policies.google.com/privacy), [Jak Google korzysta z danych z witryn](https://policies.google.com/technologies/partner-sites)',
+                ],
               ],
             },
           },
@@ -1336,7 +1358,7 @@ export const pl: UiStrings = {
         heading: 'Przekazywanie danych poza UE',
         blocks: [
           {
-            p: 'Niektórzy dostawcy przetwarzają dane w USA lub w innych miejscach poza UE. Cloudflare opiera się na ramach ochrony danych UE–USA (Data Privacy Framework), a zapasowo na standardowych klauzulach umownych Komisji Europejskiej. W przypadku Brevo, Anthropic i Umami zabezpieczenia opisują ich polityki prywatności i warunki przetwarzania danych.',
+            p: 'Niektórzy dostawcy przetwarzają dane w USA lub w innych miejscach poza UE. Cloudflare opiera się na ramach ochrony danych UE–USA (Data Privacy Framework), a zapasowo na standardowych klauzulach umownych Komisji Europejskiej. W przypadku Brevo, Anthropic i Umami zabezpieczenia opisują ich polityki prywatności i warunki przetwarzania danych. W przypadku Google zabezpieczenia opisują jego polityka prywatności i warunki ochrony danych Google Ads.',
           },
         ],
       },
@@ -1352,6 +1374,7 @@ export const pl: UiStrings = {
               'Dziennik aktywności: usuwany po 7 dniach, a po usunięciu Twojego konta od razu.',
               'Czat „Zapytaj nasze AI”: Twoje pytania i odpowiedzi usuwamy 24 miesiące po zadaniu pytania albo wcześniej, jeśli o to poprosisz.',
               'Analityka: przechowywana jako zbiorcze statystyki.',
+              'Google Ads: pliki cookie w tym serwisie wygasają najpóźniej po 90 dniach; Google przechowuje dane reklamowe przez okresy określone w jego warunkach. Twoja odpowiedź w banerze cookie zostaje w przeglądarce przez 6 miesięcy, potem pytamy ponownie.',
               'Dane hostingu i kontroli botów: przechowywane przez Cloudflare przez okresy określone w jego warunkach.',
             ],
           },
@@ -1370,9 +1393,10 @@ export const pl: UiStrings = {
       },
       {
         heading: 'Pliki cookie',
+        id: 'cookies',
         blocks: [
           {
-            p: 'Within24 nie ustawia plików cookie i niczego nie zapisuje w pamięci lokalnej (local storage) Twojej przeglądarki. Narzędzie analityczne działa bez plików cookie, więc nie ma banera cookie. Gdy ładuje się formularz, kontrola botów Cloudflare może ustawić niezbędne pliki cookie bezpieczeństwa, opisane na [liście plików cookie Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
+            p: 'Within24 nie ustawia własnych plików cookie. Tylko jeśli klikniesz w banerze „Zezwól”, ładuje się tag Google i ustawia reklamowe pliki cookie, takie jak _gcl_au, które wygasają najpóźniej po 90 dniach; Google może też ustawiać pliki cookie we własnych domenach, wymienione w [informacjach Google o plikach cookie](https://business.safety.google/adscookies/). Jeśli nie zezwolisz, nic od Google się nie ładuje. Odpowiedź możesz zmienić w każdej chwili przez „Ustawienia cookie” na dole każdej strony. Pamięć lokalna (local storage) Twojej przeglądarki przechowuje Twój język, odpowiedź w banerze i zamknięte podpowiedzi; to nigdy do nas nie trafia. Narzędzie analityczne działa bez plików cookie. Gdy ładuje się formularz, kontrola botów Cloudflare może ustawić niezbędne pliki cookie bezpieczeństwa, opisane na [liście plików cookie Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
           },
         ],
       },
