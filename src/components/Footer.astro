@@ -1,5 +1,5 @@
 ---
-import { appSignInUrl, site } from '../config/site';
+import { appSignInUrl, googleAds, site } from '../config/site';
 import type { Locale } from '../i18n/config';
 import { localizedPath } from '../i18n/config';
 import { fill, t } from '../i18n';
@@ -20,6 +20,8 @@ const rulesLine = [
     : s.footer.rulesUnverified,
 ].join(' · ');
 // backend_commit is null while rules are edited in this repository (see CLAUDE.md).
+// "Cookie settings" reopens the consent banner; it exists only while Google Ads is on.
+const ads = googleAds() !== null;
 const commit = (lock.backend_commit as string | null)?.slice(0, 7);
 const cra = localizedPath(locale, '/cra/');
 const oncall = localizedPath(locale, '/on-call/');
@@ -90,6 +92,13 @@ const columns = [
       >
         {rulesLine}
       </p>
+      {ads && (
+        <p>
+          <button type="button" class="site-footer__cookies" data-consent-open>
+            {s.footer.cookieSettings}
+          </button>
+        </p>
+      )}
       <p>
         © {new Date().getFullYear()} {site.name}
       </p>
@@ -125,6 +134,18 @@ const columns = [
   }
   .site-footer p {
     margin: 0;
+  }
+  .site-footer__cookies {
+    padding: 0;
+    font: inherit;
+    color: var(--muted);
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .site-footer__cookies:hover {
+    color: var(--accent);
   }
   .site-footer__links {
     display: grid;

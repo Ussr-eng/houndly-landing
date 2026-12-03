@@ -5,6 +5,8 @@ export type PrivacyBlock =
   { p: string } | { ul: string[] } | { table: { head: string[]; rows: string[][] } };
 export interface PrivacySection {
   heading: string;
+  /** Anchor for links into the policy (the cookie banner links to #cookies in every language). */
+  id?: string;
   blocks: PrivacyBlock[];
 }
 
@@ -50,7 +52,15 @@ export const en = {
       faq: 'Short answers',
     },
   },
+  consent: {
+    label: 'Cookie choice',
+    text: 'May we use Google Ads cookies? They only tell us which ads bring people to Within24. Nothing is set unless you allow it.',
+    allow: 'Allow ad cookies',
+    deny: 'Don’t allow',
+    privacy: 'Privacy policy',
+  },
   footer: {
+    cookieSettings: 'Cookie settings',
     rulesVersion: 'Rules {version}',
     rulesUnverified: 'not yet verified against the official texts',
     rulesVerified: 'verified {date}',
@@ -1203,11 +1213,11 @@ export const en = {
     description:
       'What personal data Within24 collects, why, which providers process it, how long we keep it and how to use your rights.',
     lastUpdated: 'Last updated',
-    updatedOn: '2 December 2026',
+    updatedOn: '3 December 2026',
     // Shown on translations only (not on the English page): the English text is the binding one.
     translationNote:
       'This is a translation. If it differs from the English version, the English version applies.',
-    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) await the owner's OK
+    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK
     // in the pull request. Provider facts checked against the pages linked below. Inline links
     // use [text](https://…).
     intro:
@@ -1279,6 +1289,11 @@ export const en = {
                   'To prove your consent and respect your choices.',
                 ],
                 [
+                  'Google Ads (only if you allow ad cookies)',
+                  'Only after you press “Allow ad cookies” in the banner: the Google tag sets advertising cookies and tells Google the pages you see, the ad click that brought you here (if any), and that you pressed “Start free” or sent one of our forms or the CRA check, together with your IP address and browser details. We never send Google your email, your name or what you type. If you do not allow it, nothing from Google loads.',
+                  'To learn which ads bring people who sign up or ask for early access, and stop paying for ads that do not.',
+                ],
+                [
                   'Bot check (Cloudflare Turnstile)',
                   'Your IP address, TLS fingerprint and browser user agent, processed by Cloudflare.',
                   'To keep spam out of the forms.',
@@ -1291,7 +1306,9 @@ export const en = {
               ],
             },
           },
-          { p: 'We do not sell your data, and we do not use it for advertising.' },
+          {
+            p: 'We do not sell your data. We use it for advertising only as the Google Ads row describes, and only with your consent.',
+          },
           {
             p: 'To react quickly, our team gets alerts about errors and short AI-written summaries of conversations with our AI chats (the help chat, “Ask our AI”, the AI guide and the CRA check) in a private Telegram chat. They contain no names, email addresses, phone numbers or company names.',
           },
@@ -1309,6 +1326,7 @@ export const en = {
               'Activity log in the web app: our legitimate interest (GDPR Article 6(1)(f)) in running a reliable service and fixing errors quickly. You can object at any time by writing to us.',
               '“Ask our AI” chat: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)).',
               'Analytics, bot check and hosting: our legitimate interest (GDPR Article 6(1)(f)) in running a secure site and learning which pages are useful. We chose cookieless analytics to keep this light on your privacy.',
+              'Google Ads: your consent (GDPR Article 6(1)(a)), given with “Allow ad cookies” in the banner. You can withdraw it at any time with “Cookie settings” at the bottom of every page.',
             ],
           },
         ],
@@ -1317,7 +1335,7 @@ export const en = {
         heading: 'Service providers',
         blocks: [
           {
-            p: 'These providers process data for us. No one else receives it.',
+            p: 'These providers process data for us. Google receives data only if you allow ad cookies, and uses it as a separate controller under the [Google Ads data protection terms](https://business.safety.google/adscontrollerterms/). No one else receives it.',
           },
           {
             table: {
@@ -1353,6 +1371,12 @@ export const en = {
                   'EU and USA',
                   '[Umami privacy policy](https://umami.is/privacy)',
                 ],
+                [
+                  'Google Ireland Limited',
+                  'Measures which ads bring sign-ups (Google Ads), only if you allow ad cookies',
+                  'Company in Ireland; Google may process data in the USA',
+                  '[Google privacy policy](https://policies.google.com/privacy), [How Google uses data from sites](https://policies.google.com/technologies/partner-sites)',
+                ],
               ],
             },
           },
@@ -1362,7 +1386,7 @@ export const en = {
         heading: 'Transfers outside the EU',
         blocks: [
           {
-            p: 'Some providers process data in the USA or elsewhere outside the EU. Cloudflare relies on the EU–US Data Privacy Framework and, as a fallback, the European Commission’s standard contractual clauses. For Brevo, Anthropic and Umami, the safeguards are set out in their privacy policies and data processing terms.',
+            p: 'Some providers process data in the USA or elsewhere outside the EU. Cloudflare relies on the EU–US Data Privacy Framework and, as a fallback, the European Commission’s standard contractual clauses. For Brevo, Anthropic and Umami, the safeguards are set out in their privacy policies and data processing terms. For Google, the safeguards are set out in its privacy policy and the Google Ads data protection terms.',
           },
         ],
       },
@@ -1378,6 +1402,7 @@ export const en = {
               'Activity log: deleted after 7 days, and at once when you delete your account.',
               '“Ask our AI” chat: your questions and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Analytics: kept as aggregate statistics.',
+              'Google Ads: the cookies on this site expire after 90 days at most; Google keeps ad data for the periods in its own terms. Your answer in the cookie banner stays in your browser for 6 months, then we ask again.',
               'Hosting and bot check data: kept by Cloudflare for the periods in its own terms.',
             ],
           },
@@ -1396,9 +1421,10 @@ export const en = {
       },
       {
         heading: 'Cookies',
+        id: 'cookies',
         blocks: [
           {
-            p: 'Within24 sets no cookies and stores nothing in your browser’s local storage. The analytics tool works without cookies, so there is no cookie banner. When a form loads, Cloudflare’s bot check may set strictly necessary security cookies, as described in [Cloudflare’s cookie list](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
+            p: 'Within24 sets no cookies of its own. Only if you press “Allow ad cookies” in the banner does the Google tag load and set advertising cookies such as _gcl_au, which expire after 90 days at most; Google may also set cookies on its own domains, listed in [Google’s cookie information](https://business.safety.google/adscookies/). If you do not allow them, nothing from Google loads. You can change your answer at any time with “Cookie settings” at the bottom of every page. Your browser’s local storage keeps your language, your answer in the banner and the hints you closed; this never reaches us. The analytics tool works without cookies. When a form loads, Cloudflare’s bot check may set strictly necessary security cookies, as described in [Cloudflare’s cookie list](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).',
           },
         ],
       },

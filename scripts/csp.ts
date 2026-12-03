@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildCsp, inlineScripts, insertCsp, originOf } from '../src/lib/csp.ts';
-import { site } from '../src/config/site.ts';
+import { googleAdsCspHosts, parseGoogleAds, site } from '../src/config/site.ts';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
 
@@ -30,13 +30,28 @@ const turnstile = site.turnstile.origin;
 const api = process.env['PUBLIC_API_URL']?.trim();
 // The home page's "Start for free" field opens the web app's sign-in page.
 const app = new URL(process.env['PUBLIC_APP_URL']?.trim() || 'https://app.within24.app').origin;
+// Google Ads: hosts only when the tag is on (PUBLIC_GOOGLE_ADS_ID set; builds here are production).
+const ads = parseGoogleAds({
+  id: process.env['PUBLIC_GOOGLE_ADS_ID'],
+  signupLabel: undefined,
+  leadLabel: undefined,
+  prod: true,
+})
+  ? googleAdsCspHosts()
+  : { script: [], connect: [], img: [], frame: [] };
 const mode = process.env['CSP_MODE'] === 'report' ? 'report' : 'enforce';
 const policy = buildCsp({
   reportOnly: mode === 'report',
   scriptHashes: [...hashes],
-  scriptHosts: [originOf(site.analytics.scriptSrc), turnstile],
-  connectHosts: [...site.analytics.connectSrc, turnstile, ...(api ? [originOf(api)] : [])],
-  frameHosts: [turnstile],
+  scriptHosts: [originOf(site.analytics.scriptSrc), turnstile, ...ads.script],
+  connectHosts: [
+    ...site.analytics.connectSrc,
+    turnstile,
+    ...(api ? [originOf(api)] : []),
+    ...ads.connect,
+  ],
+  frameHosts: [turnstile, ...ads.frame],
+  imgHosts: ads.img,
   formHosts: [app],
 });
 const header =

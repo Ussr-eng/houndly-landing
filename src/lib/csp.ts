@@ -7,6 +7,8 @@ export interface CspSources {
   scriptHosts: string[];
   connectHosts: string[];
   frameHosts: string[];
+  /** Hosts images (tracking pixels) may load from besides this site. */
+  imgHosts?: string[];
   /** Hosts forms may submit to besides this site (the web app's sign-in page). */
   formHosts?: string[];
   /** Report-only policies must not contain upgrade-insecure-requests (browsers warn). */
@@ -38,7 +40,7 @@ export function buildCsp(sources: CspSources): string {
     ["script-src 'self'", ...hashes, ...uniq(sources.scriptHosts)].join(' '),
     // Inline <style> (inlined CSS, font faces) and React style attributes (timeline positions).
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    ["img-src 'self' data:", ...uniq(sources.imgHosts ?? [])].join(' '),
     "font-src 'self'",
     ["connect-src 'self'", ...uniq(sources.connectHosts)].join(' '),
     sources.frameHosts.length

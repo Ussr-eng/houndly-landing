@@ -45,7 +45,15 @@ export const de: UiStrings = {
       faq: 'Kurze Antworten',
     },
   },
+  consent: {
+    label: 'Cookie-Auswahl',
+    text: 'Dürfen wir Google-Ads-Cookies verwenden? Sie zeigen uns nur, welche Anzeigen Menschen zu Within24 bringen. Ohne Ihre Erlaubnis wird nichts gesetzt.',
+    allow: 'Werbe-Cookies erlauben',
+    deny: 'Nicht erlauben',
+    privacy: 'Datenschutzerklärung',
+  },
   footer: {
+    cookieSettings: 'Cookie-Einstellungen',
     rulesVersion: 'Regeln {version}',
     rulesUnverified: 'noch nicht anhand der offiziellen Texte geprüft',
     rulesVerified: 'geprüft am {date}',
@@ -1198,7 +1206,7 @@ export const de: UiStrings = {
     description:
       'Welche personenbezogenen Daten Within24 erhebt, warum, welche Anbieter sie verarbeiten, wie lange wir sie speichern und wie Sie Ihre Rechte nutzen.',
     lastUpdated: 'Zuletzt aktualisiert',
-    updatedOn: '2. Dezember 2026',
+    updatedOn: '3. Dezember 2026',
     translationNote:
       'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
     intro:
@@ -1270,6 +1278,11 @@ export const de: UiStrings = {
                   'Um Ihre Einwilligung nachzuweisen und Ihre Wahl zu respektieren.',
                 ],
                 [
+                  'Google Ads (nur wenn Sie Werbe-Cookies erlauben)',
+                  'Erst nachdem Sie im Banner „Werbe-Cookies erlauben“ gedrückt haben: Das Google-Tag setzt Werbe-Cookies und teilt Google die Seiten mit, die Sie sehen, den Anzeigenklick, über den Sie gekommen sind (falls vorhanden), und dass Sie „Kostenlos starten“ gedrückt oder eines unserer Formulare oder die CRA-Prüfung gesendet haben, zusammen mit Ihrer IP-Adresse und Browserdaten. Ihre E-Mail, Ihren Namen oder Ihre Eingaben senden wir nie an Google. Wenn Sie es nicht erlauben, lädt nichts von Google.',
+                  'Um zu erfahren, welche Anzeigen Menschen bringen, die sich registrieren oder frühen Zugang anfragen, und kein Geld mehr für Anzeigen auszugeben, die das nicht tun.',
+                ],
+                [
                   'Bot-Prüfung (Cloudflare Turnstile)',
                   'Ihre IP-Adresse, TLS-Fingerabdruck und Browser-User-Agent, verarbeitet von Cloudflare.',
                   'Um Spam aus den Formularen fernzuhalten.',
@@ -1282,7 +1295,9 @@ export const de: UiStrings = {
               ],
             },
           },
-          { p: 'Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung.' },
+          {
+            p: 'Wir verkaufen Ihre Daten nicht. Für Werbung nutzen wir sie nur wie in der Zeile „Google Ads“ beschrieben und nur mit Ihrer Einwilligung.',
+          },
           {
             p: 'Damit wir schnell reagieren können, erhält unser Team Fehlermeldungen und kurze, von KI geschriebene Zusammenfassungen von Gesprächen mit unseren KI-Chats (Hilfe-Chat, „Fragen Sie unsere KI“, KI-Guide und CRA-Prüfung) in einem privaten Telegram-Chat. Sie enthalten keine Namen, E-Mail-Adressen, Telefonnummern oder Firmennamen.',
           },
@@ -1300,6 +1315,7 @@ export const de: UiStrings = {
               'Hilfe-Chat in der Web-App: Wir verarbeiten Ihre Nachrichten und Bilder, um Ihnen zu antworten und Sie bei dem Dienst zu unterstützen, den Sie nutzen (Art. 6 Abs. 1 Buchst. b DSGVO).',
               'Aktivitätsprotokoll in der Web-App: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einem zuverlässigen Dienst und schneller Fehlerbehebung. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
               'Analyse, Bot-Prüfung und Hosting: unser berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), eine sichere Website zu betreiben und zu erfahren, welche Seiten nützlich sind. Wir haben eine Analyse ohne Cookies gewählt, um Ihre Privatsphäre wenig zu belasten.',
+              'Google Ads: Ihre Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO), die Sie mit „Werbe-Cookies erlauben“ im Banner geben. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen.',
             ],
           },
         ],
@@ -1308,7 +1324,7 @@ export const de: UiStrings = {
         heading: 'Dienstleister',
         blocks: [
           {
-            p: 'Diese Anbieter verarbeiten Daten für uns. Sonst erhält niemand die Daten.',
+            p: 'Diese Anbieter verarbeiten Daten für uns. Google erhält Daten nur, wenn Sie Werbe-Cookies erlauben, und nutzt sie als eigenständig Verantwortlicher nach den [Datenschutzbedingungen für Google Ads](https://business.safety.google/adscontrollerterms/). Sonst erhält niemand die Daten.',
           },
           {
             table: {
@@ -1344,6 +1360,12 @@ export const de: UiStrings = {
                   'EU und USA',
                   '[Datenschutzerklärung von Umami](https://umami.is/privacy)',
                 ],
+                [
+                  'Google Ireland Limited',
+                  'Misst, welche Anzeigen Registrierungen bringen (Google Ads), nur wenn Sie Werbe-Cookies erlauben',
+                  'Unternehmen in Irland; Google kann Daten in den USA verarbeiten',
+                  '[Datenschutzerklärung von Google](https://policies.google.com/privacy), [Wie Google Daten von Websites nutzt](https://policies.google.com/technologies/partner-sites)',
+                ],
               ],
             },
           },
@@ -1353,7 +1375,7 @@ export const de: UiStrings = {
         heading: 'Übermittlungen außerhalb der EU',
         blocks: [
           {
-            p: 'Einige Anbieter verarbeiten Daten in den USA oder anderswo außerhalb der EU. Cloudflare stützt sich auf das EU-US Data Privacy Framework und ersatzweise auf die Standardvertragsklauseln der Europäischen Kommission. Für Brevo, Anthropic und Umami sind die Garantien in ihren Datenschutzerklärungen und Auftragsverarbeitungsbedingungen beschrieben.',
+            p: 'Einige Anbieter verarbeiten Daten in den USA oder anderswo außerhalb der EU. Cloudflare stützt sich auf das EU-US Data Privacy Framework und ersatzweise auf die Standardvertragsklauseln der Europäischen Kommission. Für Brevo, Anthropic und Umami sind die Garantien in ihren Datenschutzerklärungen und Auftragsverarbeitungsbedingungen beschrieben. Für Google sind die Garantien in seiner Datenschutzerklärung und den Datenschutzbedingungen für Google Ads beschrieben.',
           },
         ],
       },
@@ -1369,6 +1391,7 @@ export const de: UiStrings = {
               'Aktivitätsprotokoll: wird nach 7 Tagen gelöscht und sofort, wenn Sie Ihr Konto löschen.',
               'Chat „Fragen Sie unsere KI“: Ihre Fragen und die Antworten werden 24 Monate nach Ihrer Frage gelöscht, oder früher, wenn Sie uns darum bitten.',
               'Analyse: als zusammengefasste Statistik gespeichert.',
+              'Google Ads: Die Cookies auf dieser Website laufen nach höchstens 90 Tagen ab; Google speichert Werbedaten für die Fristen in den eigenen Bedingungen. Ihre Antwort im Cookie-Banner bleibt 6 Monate in Ihrem Browser, danach fragen wir erneut.',
               'Daten aus Hosting und Bot-Prüfung: von Cloudflare für die Fristen in den eigenen Bedingungen gespeichert.',
             ],
           },
@@ -1387,9 +1410,10 @@ export const de: UiStrings = {
       },
       {
         heading: 'Cookies',
+        id: 'cookies',
         blocks: [
           {
-            p: 'Within24 setzt keine Cookies und speichert nichts im lokalen Speicher Ihres Browsers. Das Analysewerkzeug arbeitet ohne Cookies, daher gibt es kein Cookie-Banner. Wenn ein Formular lädt, kann die Bot-Prüfung von Cloudflare unbedingt erforderliche Sicherheits-Cookies setzen, wie in der [Cookie-Liste von Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) beschrieben.',
+            p: 'Within24 setzt keine eigenen Cookies. Nur wenn Sie im Banner „Werbe-Cookies erlauben“ drücken, lädt das Google-Tag und setzt Werbe-Cookies wie _gcl_au, die nach höchstens 90 Tagen ablaufen; Google kann außerdem Cookies auf eigenen Domains setzen, aufgeführt in den [Cookie-Informationen von Google](https://business.safety.google/adscookies/). Wenn Sie sie nicht erlauben, lädt nichts von Google. Sie können Ihre Antwort jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Der lokale Speicher Ihres Browsers enthält Ihre Sprache, Ihre Antwort im Banner und geschlossene Hinweise; das erreicht uns nie. Das Analysewerkzeug arbeitet ohne Cookies. Wenn ein Formular lädt, kann die Bot-Prüfung von Cloudflare unbedingt erforderliche Sicherheits-Cookies setzen, wie in der [Cookie-Liste von Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) beschrieben.',
           },
         ],
       },

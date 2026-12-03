@@ -1,0 +1,79 @@
+---
+// Cookie banner for Google Ads (Consent Mode v2, basic mode): rendered only when Google Ads is
+// on (PUBLIC_GOOGLE_ADS_ID), hidden in the HTML and shown by consent.ts until the visitor
+// answers. It floats at the bottom, so nothing on the page moves. Both answers are one click.
+import { googleAds, site } from '../config/site';
+import { localizedPath, type Locale } from '../i18n/config';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ads = googleAds();
+const s = t(locale).consent;
+---
+
+{ads && (
+  <section
+    class="consent"
+    data-consent
+    data-ads-id={ads.id}
+    data-signup-label={ads.signupLabel ?? ''}
+    data-lead-label={ads.leadLabel ?? ''}
+    data-script-src={site.googleAds.scriptSrc}
+    aria-label={s.label}
+    hidden
+  >
+    <p>
+      {s.text} <a href={localizedPath(locale, '/privacy/') + '#cookies'}>{s.privacy}</a>
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="button" data-consent-allow>
+        {s.allow}
+      </button>
+      <button type="button" class="button" data-consent-deny>
+        {s.deny}
+      </button>
+    </div>
+  </section>
+)}
+
+<script>
+  import { enhanceConsent } from '../scripts/consent';
+  enhanceConsent();
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    z-index: 60;
+    display: grid;
+    gap: var(--space-3);
+    width: min(calc(100% - 2 * var(--space-4)), 30rem);
+    padding: var(--space-4);
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--control-radius);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent p {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+  .consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .consent__actions .button {
+    flex: 1 1 10rem;
+  }
+</style>
