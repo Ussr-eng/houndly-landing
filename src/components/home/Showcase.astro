@@ -8,12 +8,15 @@ import type { Locale } from '../../i18n/config';
 
 interface Props {
   locale: Locale;
+  /** Screens in order; the home page's set by default. */
+  ids?: ScreenId[];
+  /** Index of the screen shown first; the CRA clocks on the home page. */
+  first?: number;
 }
 
-const { locale } = Astro.props;
+const homeIds: ScreenId[] = ['incidents', 'oncall', 'escalation', 'clocks', 'import'];
+const { locale, ids = homeIds, first = Math.max(0, ids.indexOf('clocks')) } = Astro.props;
 const s = t(locale).home.showcase;
-const ids: ScreenId[] = ['incidents', 'oncall', 'escalation', 'clocks', 'import'];
-const first = ids.indexOf('clocks');
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 

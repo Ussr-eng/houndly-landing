@@ -6,8 +6,8 @@ locale: ru
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-17
-dateModified: 2026-11-17
-lastVerified: 2026-11-16
+dateModified: 2026-12-04
+lastVerified: 2026-12-04
 sources:
   - title: Opsgenie migration to Jira Service Management
     url: https://www.atlassian.com/software/opsgenie/migration
@@ -25,7 +25,7 @@ Atlassian закрывает Opsgenie и переводит клиентов н�
 - **4 июня 2025, конец продаж.** С этой даты нельзя сменить редакцию Opsgenie или добавить сайты. Докупать места можно до конца поддержки.
 - **5 апреля 2027, конец поддержки.** Opsgenie отключают, доступа больше нет. Все данные, которые вы не перенесли, удаляются.
 
-Atlassian называет вторую дату «end of support». В других местах её называют end of life, или EOL. Это один и тот же день.
+Atlassian называет вторую дату «end of support». В других местах её называют end of life, или EOL. Это один и тот же день. Сам Atlassian предлагает переезд в Jira Service Management: его инструмент переносит большую часть настроек, и Opsgenie можно использовать параллельно ещё 120 дней.
 
 ## Шаг 1. Инвентаризация: что Opsgenie делает для вас сейчас
 
@@ -51,4 +51,4 @@ Atlassian называет вторую дату «end of support». В друг
 
 ## Если вы делаете ПО, которое продаётся в ЕС
 
-Переезд — хороший момент добавить юридические сроки. По Cyber Resilience Act активно эксплуатируемая уязвимость запускает 24-часовой срок отчётности (ст. 14(2)(a)). Мы строим Within24 так, чтобы он импортировал графики из Opsgenie и вёл эти сроки рядом с оповещением. См. [Within24 как альтернатива Opsgenie для небольших команд](/opsgenie-alternative/).
+Переезд — хороший момент добавить юридические сроки. По Cyber Resilience Act активно эксплуатируемая уязвимость запускает 24-часовой срок отчётности (ст. 14(2)(a)). Within24 импортирует настройки Opsgenie в один шаг и ведёт эти сроки рядом с оповещением. См. [как работает импорт из Opsgenie](/opsgenie-import/), [Within24 и Opsgenie](/opsgenie-vs-within24/) и [что заканчивается 5 апреля 2027](/opsgenie-end-of-support/).

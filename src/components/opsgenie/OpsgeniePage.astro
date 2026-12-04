@@ -1,0 +1,600 @@
+---
+// The frame of the three Opsgenie pages: the home page's night look (dotted hero with a glow,
+// the "Start for free" email field, product screens on the right), then the page's own sections
+// (the slot), folded questions and links to the other Opsgenie pages. Plain HTML: the screens
+// switch with the home page's script; without JavaScript the first one shows.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Showcase from '../home/Showcase.astro';
+import type { ScreenId } from '../home/ProductScreen.astro';
+import { article, breadcrumbList } from '../../lib/seo/jsonld';
+import { absoluteUrl } from '../../lib/seo/build';
+import { appSignInUrl, site, siteUrl } from '../../config/site';
+import { htmlLang, localizedPath, type Locale } from '../../i18n/config';
+import { t } from '../../i18n';
+import { og } from '../../i18n/opsgenie';
+import type { Hero, QA } from '../../i18n/opsgenie/types';
+import { opsgeniePaths, type OpsgeniePageId } from '../../lib/opsgenie';
+
+interface Props {
+  locale: Locale;
+  page: OpsgeniePageId;
+  hero: Hero;
+  faq: QA[];
+  screens: ScreenId[];
+  firstScreen?: number;
+  /** A link at the end of the hero note. */
+  noteLink?: { href: string; label: string };
+  datePublished: Date;
+  dateModified: Date;
+}
+
+const {
+  locale,
+  page,
+  hero,
+  faq,
+  screens,
+  firstScreen = 0,
+  noteLink,
+  datePublished,
+  dateModified,
+} = Astro.props;
+
+const all = t(locale);
+const c = og(locale).common;
+const start = all.home.start;
+const signIn = new URL(appSignInUrl(locale));
+const origin = siteUrl();
+const path = opsgeniePaths[page];
+const url = origin + localizedPath(locale, path);
+const crumbs = [{ name: all.breadcrumbs.home, url: origin + localizedPath(locale, '/') }];
+if (page !== 'end') {
+  crumbs.push({ name: c.breadcrumbHub, url: origin + localizedPath(locale, opsgeniePaths.end) });
+}
+crumbs.push({ name: hero.breadcrumb, url });
+
+const related = [
+  { id: 'end', href: opsgeniePaths.end, label: c.links.end },
+  { id: 'import', href: opsgeniePaths.import, label: c.links.import },
+  { id: 'vs', href: opsgeniePaths.vs, label: c.links.vs },
+  { id: 'plan', href: '/guides/opsgenie-migration/', label: c.links.plan },
+  { id: 'pricing', href: '/pricing/', label: c.links.pricing },
+].filter((l) => l.id !== page);
+---
+
+<BaseLayout
+  title={hero.title}
+  description={hero.description}
+  bleed
+  night
+  ogType="article"
+  jsonLd={[
+    article({
+      headline: hero.title,
+      description: hero.description,
+      url,
+      image: absoluteUrl(origin, site.defaultOgImage),
+      datePublished,
+      dateModified,
+      author: site.author,
+      publisher: { name: site.name, url: origin + '/' },
+      inLanguage: htmlLang[locale],
+    }),
+    breadcrumbList(crumbs),
+  ]}
+>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__dots" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <nav class="crumbs" aria-label={all.breadcrumbs.label}>
+          <ol>
+            {crumbs.slice(0, -1).map((crumb) => (
+              <li>
+                <a href={crumb.url.slice(origin.length)}>{crumb.name}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <h1 id="hero-heading">
+          {hero.heading} <span class="muted-h">{hero.headingMuted}</span>
+        </h1>
+        <p class="hero__intro">{hero.intro}</p>
+        <form
+          class="start"
+          action={signIn.origin + signIn.pathname}
+          method="get"
+          data-start={`opsgenie-${page}`}
+        >
+          <input type="hidden" name="lang" value={locale} />
+          <label for="start-email" class="visually-hidden">
+            {start.label}
+          </label>
+          <input
+            id="start-email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder={start.placeholder}
+          />
+          <button type="submit">{start.button}</button>
+        </form>
+        <ul class="perks">
+          {hero.perks.map((perk) => (
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3 8.5 3 3 7-7"></path>
+              </svg>
+              {perk}
+            </li>
+          ))}
+        </ul>
+        <p class="hero__note">
+          {hero.note}
+          {noteLink && (
+            <>
+              {' '}
+              <a href={localizedPath(locale, noteLink.href)}>{noteLink.label}</a>
+            </>
+          )}
+        </p>
+      </div>
+      <div class="hero__show">
+        <Showcase locale={locale} ids={screens} first={firstScreen} />
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  <section class="faq-band" aria-labelledby="faq-heading">
+    <div class="container faq-layout">
+      <h2 id="faq-heading">{c.faqHeading}</h2>
+      <div class="faq">
+        {faq.map((item) => (
+          <details class="faq__item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="related" aria-labelledby="related-heading">
+    <div class="container">
+      <h2 id="related-heading">{c.relatedHeading}</h2>
+      <ul>
+        {related.map((link) => (
+          <li>
+            <a href={localizedPath(locale, link.href)}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</BaseLayout>
+
+<script>
+  import { enhanceCompare, enhanceRail, enhanceShowcase, enhanceStart } from '../../scripts/home';
+  enhanceStart();
+  enhanceShowcase();
+  enhanceCompare();
+  enhanceRail();
+</script>
+
+<style>
+  /* The home page's night: the whole page is dark in both themes. */
+  :global(body.night) {
+    --bg: #0b0d12;
+  }
+
+  :global(html:has(body.night)) {
+    background: #0b0d12;
+  }
+
+  :global(.muted-h) {
+    color: #6f7685;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero__dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 0%, transparent 75%);
+  }
+
+  .hero__glow {
+    position: absolute;
+    top: 2.5rem;
+    right: -11rem;
+    width: 56rem;
+    height: 44rem;
+    background: radial-gradient(
+      closest-side,
+      rgb(53 99 240 / 0.28),
+      rgb(53 99 240 / 0.08) 55%,
+      transparent
+    );
+  }
+
+  .hero__inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3.5rem 7rem;
+    padding-block: 5rem 4rem;
+  }
+
+  .hero__copy {
+    flex: 1 1 26rem;
+    max-width: 34rem;
+    min-width: 0;
+  }
+
+  .hero__show {
+    flex: 1 1 34rem;
+    min-width: 0;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    color: #858b99;
+    font-size: 0.8125rem;
+    list-style: none;
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: #4d5361;
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  .hero h1 {
+    margin: 0 0 1.375rem;
+    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .hero__intro {
+    max-width: 42ch;
+    margin: 0 0 2.25rem;
+    color: #9aa0ad;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    font-weight: 300;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 31.25rem;
+    padding: 6px;
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 20px 40px rgb(0 0 0 / 0.35);
+  }
+
+  .start:focus-within {
+    border-color: rgb(138 168 255 / 0.6);
+  }
+
+  .start input {
+    flex: 1 1 13rem;
+    min-width: 0;
+    height: 3.125rem;
+    padding: 0 0.875rem;
+    color: var(--text);
+    font: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  .start input:focus-visible {
+    outline: none;
+  }
+
+  .start input::placeholder {
+    color: #858b99;
+  }
+
+  .start button {
+    flex: 0 0 auto;
+    height: 3.125rem;
+    padding: 0 1.375rem;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    background: linear-gradient(#3f6df5, #2f5be6);
+    border: 0;
+    border-radius: 8px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 6px 20px rgb(53 99 240 / 0.35);
+    cursor: pointer;
+  }
+
+  .start button:hover {
+    background: linear-gradient(#4a77f7, #3563f0);
+  }
+
+  @media (max-width: 30rem) {
+    .start button {
+      flex: 1 1 100%;
+    }
+  }
+
+  .perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.375rem;
+    margin: 1.125rem 0 0;
+    padding: 0;
+    color: #858b99;
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .perks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+  }
+
+  .perks svg {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2;
+  }
+
+  .hero__note {
+    max-width: 46ch;
+    margin: 2.5rem 0 0;
+    padding-top: 1.375rem;
+    color: #858b99;
+    font-size: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 0.07);
+  }
+
+  .hero__note a {
+    text-underline-offset: 3px;
+  }
+
+  /* Sections the pages put in the slot. */
+  :global(.og-band) {
+    padding-block: 5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  :global(.og-band h2) {
+    margin: 0 0 0.875rem;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  :global(.og-band h3) {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  :global(.og-lead) {
+    max-width: 52ch;
+    margin: 0 0 2.5rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    font-weight: 300;
+  }
+
+  :global(.og-muted) {
+    color: #9aa0ad;
+  }
+
+  :global(.og-small) {
+    margin: 1.25rem 0 0;
+    color: #858b99;
+    font-size: 0.875rem;
+  }
+
+  :global(.og-cards) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(.og-card) {
+    padding: 1.5rem;
+    background: rgb(255 255 255 / 0.025);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+  }
+
+  :global(.og-card p) {
+    margin: 0;
+    color: #9aa0ad;
+  }
+
+  :global(.og-card--ours) {
+    background: rgb(53 99 240 / 0.08);
+    border-color: rgb(138 168 255 / 0.35);
+  }
+
+  :global(.og-num) {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 1rem;
+    color: #8aa8ff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid rgb(138 168 255 / 0.35);
+    border-radius: 50%;
+  }
+
+  :global(.og-table-wrap) {
+    overflow-x: auto;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+  }
+
+  :global(.og-table) {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  :global(.og-table th),
+  :global(.og-table td) {
+    padding: 0.875rem 1.125rem;
+    text-align: start;
+    vertical-align: top;
+    border-top: 1px solid rgb(255 255 255 / 0.07);
+  }
+
+  :global(.og-table thead th) {
+    color: #858b99;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-top: 0;
+  }
+
+  :global(.og-table tbody th) {
+    font-weight: 500;
+  }
+
+  :global(.og-table td) {
+    color: #9aa0ad;
+  }
+
+  :global(.og-table .win) {
+    color: #5ee0a0;
+  }
+
+  .faq-band {
+    padding-block: 5rem 6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .faq-band h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 64rem) {
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 3rem;
+    }
+  }
+
+  .faq {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .faq summary {
+    min-height: 2.75rem;
+    padding-block: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .faq__item p {
+    max-width: var(--measure);
+    margin: 0 0 1.5rem;
+    color: #9aa0ad;
+  }
+
+  .related {
+    padding-block: 3rem 5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .related h2 {
+    margin: 0 0 1rem;
+    color: #858b99;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .related ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    color: var(--text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 8px;
+  }
+
+  .related a:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+
+  @media (max-width: 80rem) {
+    .hero__inner {
+      column-gap: 4.5rem;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .hero__inner {
+      padding-block: 3.5rem 3rem;
+    }
+    .hero__copy {
+      max-width: none;
+    }
+  }
+</style>

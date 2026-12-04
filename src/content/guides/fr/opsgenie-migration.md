@@ -6,8 +6,8 @@ locale: fr
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-22
-dateModified: 2026-11-22
-lastVerified: 2026-11-16
+dateModified: 2026-12-04
+lastVerified: 2026-12-04
 sources:
   - title: Opsgenie migration to Jira Service Management
     url: https://www.atlassian.com/software/opsgenie/migration
@@ -25,7 +25,7 @@ Atlassian ferme Opsgenie et transfère ses clients vers Jira Service Management.
 - **4 juin 2025, fin de commercialisation.** Depuis cette date, vous ne pouvez plus changer d’édition d’Opsgenie ni ajouter de sites. Vous pouvez encore acheter des licences supplémentaires jusqu’à la fin du support.
 - **5 avril 2027, fin du support.** Opsgenie est fermé et n’est plus accessible. Toutes les données que vous n’avez pas déplacées sont supprimées.
 
-Atlassian appelle la seconde date « end of support ». Vous la verrez aussi appelée fin de vie d’Opsgenie, ou EOL. C’est le même jour.
+Atlassian appelle la seconde date « end of support ». Vous la verrez aussi appelée fin de vie d’Opsgenie, ou EOL. C’est le même jour. La voie proposée par Atlassian est Jira Service Management : son outil de migration reprend l’essentiel de votre configuration, et vous pouvez garder Opsgenie 120 jours en parallèle.
 
 ## Étape 1. Inventoriez ce qu’Opsgenie fait pour vous aujourd’hui
 
@@ -51,4 +51,4 @@ Déclenchez une alerte de test la nuit avec la vraie personne d’astreinte. Vé
 
 ## Si vous développez des logiciels vendus dans l’UE
 
-La migration est un bon moment pour ajouter les délais légaux. Au titre du Cyber Resilience Act, une vulnérabilité activement exploitée déclenche un délai de notification de 24 heures (art. 14, paragraphe 2, point a). Nous construisons Within24 pour importer vos plannings Opsgenie et faire tourner ces délais à côté des alertes. Voir [Within24, alternative à Opsgenie pour petites équipes](/opsgenie-alternative/).
+La migration est un bon moment pour ajouter les délais légaux. Au titre du Cyber Resilience Act, une vulnérabilité activement exploitée déclenche un délai de notification de 24 heures (art. 14, paragraphe 2, point a). Within24 importe votre configuration Opsgenie en une étape et fait tourner ces délais à côté des alertes. Voir [comment fonctionne l’import Opsgenie](/opsgenie-import/), [Within24 vs Opsgenie](/opsgenie-vs-within24/) et [ce qui s’arrête le 5 avril 2027](/opsgenie-end-of-support/).

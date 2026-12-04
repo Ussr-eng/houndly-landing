@@ -37,7 +37,7 @@ export function enhanceStart(): void {
     event.preventDefault();
     const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value ?? '';
     const lang = form.querySelector<HTMLInputElement>('input[name="lang"]')?.value ?? 'en';
-    track('signup_clicked', { place: 'hero-form' });
+    track('signup_clicked', { place: form.dataset.start || 'hero-form' });
     window.location.assign(startUrl(form.action, lang, email));
   });
 }

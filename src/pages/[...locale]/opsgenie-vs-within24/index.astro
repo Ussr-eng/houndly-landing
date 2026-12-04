@@ -1,0 +1,89 @@
+---
+// Within24 vs Opsgenie for a small team. What Opsgenie offers comes from Atlassian's pages
+// (licensing and migration, checked 2026-12-04); no other vendor is named on the site.
+import OpsgeniePage from '../../../components/opsgenie/OpsgeniePage.astro';
+import PriceCompare from '../../../components/home/PriceCompare.astro';
+import { og } from '../../../i18n/opsgenie';
+import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
+import { opsgeniePaths } from '../../../lib/opsgenie';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = pageLocale(Astro.currentLocale);
+const o = og(locale);
+const s = o.vs;
+---
+
+<OpsgeniePage
+  locale={locale}
+  page="vs"
+  hero={s}
+  faq={s.faq}
+  screens={['oncall', 'escalation', 'incidents', 'clocks', 'import']}
+  noteLink={{ href: opsgeniePaths.import, label: o.common.links.import }}
+  datePublished={new Date('2026-12-04')}
+  dateModified={new Date('2026-12-04')}
+>
+  <section class="og-band" aria-labelledby="table-heading">
+    <div class="container">
+      <h2 id="table-heading">{s.table.heading}</h2>
+      <p class="og-lead">{s.table.intro}</p>
+      <div class="og-table-wrap">
+        <table class="og-table">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">{s.table.columns[1]}</th>
+              <th scope="col">{s.table.columns[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.table.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.what}</th>
+                <td>{row.them}</td>
+                <td class:list={{ win: row.usWins }}>{row.us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="og-band" aria-label={`${s.pick.them.title} · ${s.pick.us.title}`}>
+    <div class="container">
+      <ul class="og-cards">
+        <li class="og-card">
+          <h3>{s.pick.them.title}</h3>
+          <ul class="ticks">
+            {s.pick.them.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </li>
+        <li class="og-card og-card--ours">
+          <h3>{s.pick.us.title}</h3>
+          <ul class="ticks">
+            {s.pick.us.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <PriceCompare locale={locale} />
+</OpsgeniePage>
+
+<style>
+  .ticks {
+    margin: 0;
+    padding-left: 1.125rem;
+    color: #9aa0ad;
+  }
+
+  .ticks li + li {
+    margin-top: 0.5rem;
+  }
+</style>

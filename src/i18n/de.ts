@@ -418,7 +418,9 @@ export const de: UiStrings = {
         oncall: 'Wer Bereitschaft hat, mit Lücken, bevor die Nacht kommt',
         escalation: 'Sehen, was passiert, bevor es passiert',
         clocks: 'CRA-, NIS2- und DSGVO-Fristen starten mit dem Vorfall',
-        import: 'Ihr Opsgenie-Konto als Vorschau, bevor sich etwas ändert',
+        import: 'In einem Schritt importiert, mit Rückgängig',
+        importKey: 'Ein Lese-Schlüssel aus Opsgenie, einmal benutzt',
+        importSteps: 'Jeder Teil kommt nacheinander herüber',
       },
     },
     screens: {
@@ -466,14 +468,34 @@ export const de: UiStrings = {
         foot: 'Die Eskalation endet, sobald jemand auf „Ich übernehme“ tippt.',
       },
       import: {
-        lead: 'Vorschau. Nichts ändert sich, bis Sie auf Importieren drücken.',
+        lead: 'In einem Schritt importiert. Prüfen Sie, was anders übernommen wurde.',
         counts: ['Personen', 'Teams', 'Dienstpläne', 'Eskalationsrichtlinien'],
         rows: [
-          { name: 'Wöchentliche Rotation Backend', state: 'wird übernommen' },
+          { name: 'Wöchentliche Rotation Backend', state: 'übernommen' },
           { name: 'Grafana-Integration', state: 'neue Alarm-URL' },
-          { name: 'Zeitbeschränkung am Wochenende', state: 'von Hand prüfen' },
+          { name: 'Zeitbeschränkung am Wochenende', state: 'jetzt rund um die Uhr' },
         ],
-        button: 'Importieren',
+        button: 'Import rückgängig machen',
+      },
+      importKey: {
+        lead: 'Fügen Sie einen Lese-Schlüssel ein. Er wird einmal benutzt und nicht gespeichert.',
+        keyLabel: 'Opsgenie-API-Schlüssel',
+        key: '••••••••-••••-••••-7c1e',
+        region: 'Region',
+        regions: ['EU', 'US'],
+        button: 'Aus Opsgenie importieren',
+        hint: 'Meist unter einer Minute.',
+      },
+      importSteps: {
+        lead: 'Opsgenie wird gelesen und importiert…',
+        steps: [
+          { name: 'Personen', state: '14 · fertig' },
+          { name: 'Teams', state: '3 · fertig' },
+          { name: 'Dienstpläne', state: '5 · fertig' },
+          { name: 'Eskalationsrichtlinien', state: 'wird importiert' },
+          { name: 'Dienste (Alarmquellen)', state: 'wartet' },
+        ],
+        hint: 'Lassen Sie diese Seite offen.',
       },
     },
     worksWith: {
@@ -831,7 +853,7 @@ export const de: UiStrings = {
       {
         id: 'left-out',
         heading: 'Was wir weglassen',
-        text: 'Keine mobile App, keine SMS, keine Heartbeats und kein Servicekatalog. Ein kleines Team nutzt das selten. Wenn Sie darauf angewiesen sind, passt Jira Service Management oder ein größeres Werkzeug besser.',
+        text: 'Noch keine mobile App, keine SMS und kein Servicekatalog. Ein kleines Team nutzt das selten. Wenn Sie darauf angewiesen sind, passt Jira Service Management oder ein größeres Werkzeug besser.',
         links: [],
       },
       {

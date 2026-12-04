@@ -419,7 +419,9 @@ export const fr: UiStrings = {
         oncall: 'Qui est d’astreinte, avec les trous repérés avant la nuit',
         escalation: 'Voir ce qui se passera avant que cela arrive',
         clocks: 'Les délais CRA, NIS2 et RGPD démarrent avec l’incident',
-        import: 'Votre compte Opsgenie en aperçu, avant tout changement',
+        import: 'Importé en une étape, avec annulation',
+        importKey: 'Une clé en lecture seule d’Opsgenie, utilisée une fois',
+        importSteps: 'Chaque partie arrive, l’une après l’autre',
       },
     },
     screens: {
@@ -467,14 +469,34 @@ export const fr: UiStrings = {
         foot: 'L’escalade s’arrête dès que quelqu’un appuie sur « Je m’en occupe ».',
       },
       import: {
-        lead: 'Aperçu. Rien ne change tant que vous n’appuyez pas sur Importer.',
+        lead: 'Importé en une étape. Vérifiez ce qui a été repris autrement.',
         counts: ['personnes', 'équipes', 'plannings', 'politiques d’escalade'],
         rows: [
-          { name: 'Rotation hebdomadaire Backend', state: 'reprise' },
+          { name: 'Rotation hebdomadaire Backend', state: 'repris' },
           { name: 'Intégration Grafana', state: 'nouvelle URL d’alerte' },
-          { name: 'Restriction horaire du week-end', state: 'à vérifier à la main' },
+          { name: 'Restriction horaire du week-end', state: 'désormais 24 h sur 24' },
         ],
-        button: 'Importer',
+        button: 'Annuler l’import',
+      },
+      importKey: {
+        lead: 'Collez une clé en lecture seule. Elle sert une fois et n’est pas enregistrée.',
+        keyLabel: 'Clé API Opsgenie',
+        key: '••••••••-••••-••••-7c1e',
+        region: 'Région',
+        regions: ['EU', 'US'],
+        button: 'Importer depuis Opsgenie',
+        hint: 'En général moins d’une minute.',
+      },
+      importSteps: {
+        lead: 'Lecture d’Opsgenie et import…',
+        steps: [
+          { name: 'Personnes', state: '14 · fait' },
+          { name: 'Équipes', state: '3 · fait' },
+          { name: 'Plannings', state: '5 · fait' },
+          { name: 'Politiques d’escalade', state: 'import en cours' },
+          { name: 'Services (sources d’alertes)', state: 'en attente' },
+        ],
+        hint: 'Gardez cette page ouverte.',
       },
     },
     worksWith: {
@@ -835,7 +857,7 @@ export const fr: UiStrings = {
       {
         id: 'left-out',
         heading: 'Ce que nous laissons de côté',
-        text: 'Pas d’application mobile, pas de SMS, pas de heartbeats ni de catalogue de services. Une petite équipe s’en sert rarement. Si vous en dépendez, Jira Service Management ou un outil plus grand vous conviendra mieux.',
+        text: 'Pas encore d’application mobile, de SMS ni de catalogue de services. Une petite équipe s’en sert rarement. Si vous en dépendez, Jira Service Management ou un outil plus grand vous conviendra mieux.',
         links: [],
       },
       {
