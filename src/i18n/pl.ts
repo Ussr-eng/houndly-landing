@@ -412,7 +412,7 @@ export const pl: UiStrings = {
         oncall: 'Kto ma dyżur, z lukami wykrytymi przed nocą',
         escalation: 'Zobacz, co się stanie, zanim się stanie',
         clocks: 'Terminy CRA, NIS2 i RODO startują razem z incydentem',
-        import: 'Twoje konto Opsgenie w podglądzie, zanim cokolwiek się zmieni',
+        import: 'Zaimportowane w jednym kroku, z cofnięciem',
       },
     },
     screens: {
@@ -460,14 +460,14 @@ export const pl: UiStrings = {
         foot: 'Eskalacja kończy się, gdy ktoś naciśnie „Przejmuję”.',
       },
       import: {
-        lead: 'Podgląd. Nic się nie zmieni, dopóki nie naciśniesz Importuj.',
+        lead: 'Zaimportowane w jednym kroku. Sprawdź, co przeszło inaczej.',
         counts: ['osoby', 'zespoły', 'grafiki', 'polityki eskalacji'],
         rows: [
-          { name: 'Tygodniowa rotacja Backend', state: 'przechodzi' },
+          { name: 'Tygodniowa rotacja Backend', state: 'przeszło' },
           { name: 'Integracja Grafana', state: 'nowy adres alertów' },
-          { name: 'Ograniczenie czasowe w weekend', state: 'sprawdź ręcznie' },
+          { name: 'Ograniczenie czasowe w weekend', state: 'teraz przez całą dobę' },
         ],
-        button: 'Importuj',
+        button: 'Cofnij import',
       },
     },
     worksWith: {
@@ -822,7 +822,7 @@ export const pl: UiStrings = {
       {
         id: 'left-out',
         heading: 'Czego nie robimy',
-        text: 'Bez aplikacji mobilnej, bez SMS, bez heartbeatów i bez katalogu usług. Mały zespół rzadko ich używa. Jeśli na nich polegasz, lepiej sprawdzi się Jira Service Management lub większe narzędzie.',
+        text: 'Na razie bez aplikacji mobilnej, bez SMS i bez katalogu usług. Mały zespół rzadko ich używa. Jeśli na nich polegasz, lepiej sprawdzi się Jira Service Management lub większe narzędzie.',
         links: [],
       },
       {

@@ -3,6 +3,8 @@ import { appSignInUrl, googleAds, site } from '../config/site';
 import type { Locale } from '../i18n/config';
 import { localizedPath } from '../i18n/config';
 import { fill, t } from '../i18n';
+import { og } from '../i18n/opsgenie';
+import { opsgeniePaths } from '../lib/opsgenie';
 import { currentRuleSet, verificationSummary } from '../lib/deadlines/rules';
 import lock from '../../rules.lock.json';
 
@@ -12,6 +14,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = t(locale);
+const o = og(locale).common;
 const verification = verificationSummary(currentRuleSet.rules);
 const rulesLine = [
   fill(s.footer.rulesVersion, { version: currentRuleSet.rule_set_version }),
@@ -36,6 +39,9 @@ const columns = [
         href: localizedPath(locale, '/opsgenie-alternative/'),
         label: s.footer.oncallLinks.opsgenie,
       },
+      { href: localizedPath(locale, opsgeniePaths.end), label: o.links.end },
+      { href: localizedPath(locale, opsgeniePaths.import), label: o.links.import },
+      { href: localizedPath(locale, opsgeniePaths.vs), label: o.links.vs },
     ],
   },
   {

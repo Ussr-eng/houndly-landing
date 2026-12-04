@@ -8,6 +8,8 @@ import { appSignInUrl, siteUrl } from '../../../config/site';
 import { t } from '../../../i18n';
 import { localizedPath } from '../../../i18n/config';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
+import { og } from '../../../i18n/opsgenie';
+import { opsgeniePaths } from '../../../lib/opsgenie';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
@@ -15,6 +17,21 @@ const locale = pageLocale(Astro.currentLocale);
 const all = t(locale);
 const s = all.opsgenieAlt;
 const path = '/opsgenie-alternative/';
+const ogc = og(locale).common.links;
+// The "move" section also points to the pages about the end of support and the import.
+const sections = s.sections.map((section) =>
+  section.id === 'move'
+    ? {
+        ...section,
+        links: [
+          { label: ogc.end, href: localizedPath(locale, opsgeniePaths.end) },
+          { label: ogc.import, href: localizedPath(locale, opsgeniePaths.import) },
+          { label: ogc.vs, href: localizedPath(locale, opsgeniePaths.vs) },
+          ...section.links,
+        ],
+      }
+    : section,
+);
 ---
 
 <BaseLayout
@@ -59,7 +76,7 @@ const path = '/opsgenie-alternative/';
       </table>
     </section>
 
-    {s.sections.map((section) => (
+    {sections.map((section) => (
       <section id={section.id} class="prose alt__section" aria-labelledby={`${section.id}-heading`}>
         <h2 id={`${section.id}-heading`}>{section.heading}</h2>
         <p>{section.text}</p>

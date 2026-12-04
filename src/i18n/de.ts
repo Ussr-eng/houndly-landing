@@ -418,7 +418,7 @@ export const de: UiStrings = {
         oncall: 'Wer Bereitschaft hat, mit Lücken, bevor die Nacht kommt',
         escalation: 'Sehen, was passiert, bevor es passiert',
         clocks: 'CRA-, NIS2- und DSGVO-Fristen starten mit dem Vorfall',
-        import: 'Ihr Opsgenie-Konto als Vorschau, bevor sich etwas ändert',
+        import: 'In einem Schritt importiert, mit Rückgängig',
       },
     },
     screens: {
@@ -466,14 +466,14 @@ export const de: UiStrings = {
         foot: 'Die Eskalation endet, sobald jemand auf „Ich übernehme“ tippt.',
       },
       import: {
-        lead: 'Vorschau. Nichts ändert sich, bis Sie auf Importieren drücken.',
+        lead: 'In einem Schritt importiert. Prüfen Sie, was anders übernommen wurde.',
         counts: ['Personen', 'Teams', 'Dienstpläne', 'Eskalationsrichtlinien'],
         rows: [
-          { name: 'Wöchentliche Rotation Backend', state: 'wird übernommen' },
+          { name: 'Wöchentliche Rotation Backend', state: 'übernommen' },
           { name: 'Grafana-Integration', state: 'neue Alarm-URL' },
-          { name: 'Zeitbeschränkung am Wochenende', state: 'von Hand prüfen' },
+          { name: 'Zeitbeschränkung am Wochenende', state: 'jetzt rund um die Uhr' },
         ],
-        button: 'Importieren',
+        button: 'Import rückgängig machen',
       },
     },
     worksWith: {
@@ -831,7 +831,7 @@ export const de: UiStrings = {
       {
         id: 'left-out',
         heading: 'Was wir weglassen',
-        text: 'Keine mobile App, keine SMS, keine Heartbeats und kein Servicekatalog. Ein kleines Team nutzt das selten. Wenn Sie darauf angewiesen sind, passt Jira Service Management oder ein größeres Werkzeug besser.',
+        text: 'Noch keine mobile App, keine SMS und kein Servicekatalog. Ein kleines Team nutzt das selten. Wenn Sie darauf angewiesen sind, passt Jira Service Management oder ein größeres Werkzeug besser.',
         links: [],
       },
       {

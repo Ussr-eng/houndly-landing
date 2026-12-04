@@ -422,7 +422,7 @@ export const en = {
         oncall: 'Who is on call, with gaps found before the night comes',
         escalation: 'See what happens before it happens',
         clocks: 'CRA, NIS2 and GDPR clocks start with the incident',
-        import: 'Your Opsgenie account, previewed before anything changes',
+        import: 'Imported in one step, with an undo',
       },
     },
     screens: {
@@ -470,14 +470,14 @@ export const en = {
         foot: 'Escalation stops when someone taps “I’m on it”.',
       },
       import: {
-        lead: 'Preview. Nothing changes until you press Import.',
+        lead: 'Imported in one step. Check what carried over differently.',
         counts: ['people', 'teams', 'schedules', 'escalation policies'],
         rows: [
-          { name: 'Backend weekly rotation', state: 'carries over' },
+          { name: 'Backend weekly rotation', state: 'carried over' },
           { name: 'Grafana integration', state: 'new alert URL' },
-          { name: 'Weekend time restriction', state: 'check by hand' },
+          { name: 'Weekend time restriction', state: 'around the clock now' },
         ],
-        button: 'Import',
+        button: 'Undo import',
       },
     },
     worksWith: {
@@ -828,7 +828,7 @@ export const en = {
         },
         {
           from: 'Notifications',
-          to: 'Phone calls, Telegram and email on every paid plan',
+          to: 'Phone calls, Telegram, Slack and email on every paid plan',
         },
         { from: 'Acknowledge', to: 'An "I\'m on it" button that stops the escalation' },
       ],
@@ -837,7 +837,7 @@ export const en = {
       {
         id: 'left-out',
         heading: 'What we leave out',
-        text: 'No mobile app, no SMS, no heartbeats and no service catalogue. A small team rarely uses them. If you depend on them, Jira Service Management or a larger tool will fit you better.',
+        text: 'No mobile app, no SMS and no service catalogue yet. A small team rarely uses them. If you depend on them, Jira Service Management or a larger tool will fit you better.',
         links: [],
       },
       {

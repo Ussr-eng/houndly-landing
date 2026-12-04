@@ -1,0 +1,20 @@
+---
+// Within24 vs Opsgenie for a small team. Opsgenie facts come from Atlassian's pages (checked
+// 2026-12-04); no other vendor is named on the site.
+import OpsgenieArticle from '../../../components/opsgenie/OpsgenieArticle.astro';
+import { og } from '../../../i18n/opsgenie';
+import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
+import { atlassianSources } from '../../../lib/opsgenie-sources';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = pageLocale(Astro.currentLocale);
+---
+
+<OpsgenieArticle
+  locale={locale}
+  page="vs"
+  article={og(locale).vs}
+  sources={atlassianSources}
+  datePublished={new Date('2026-12-04')}
+  dateModified={new Date('2026-12-04')}
+/>

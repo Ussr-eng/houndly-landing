@@ -1,0 +1,812 @@
+---
+// The frame of the three Opsgenie articles: the site's night palette, the home page's "Start for
+// free" email field beside the heading, a reading column with a table of contents beside it on wide
+// screens, a few cards, tables and notes, the home page's AI guide (only when PUBLIC_API_URL is
+// set; otherwise a sign-up box), folded questions, sources and links to the other Opsgenie pages.
+// Plain HTML throughout; the AI guide is the same React island as on the home page.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FitCheck from '../fit-check/FitCheck';
+import { article as articleLd, breadcrumbList } from '../../lib/seo/jsonld';
+import { absoluteUrl } from '../../lib/seo/build';
+import { apiOrigin, appSignInUrl, site, siteUrl } from '../../config/site';
+import { htmlLang, localizedPath, type Locale } from '../../i18n/config';
+import { t } from '../../i18n';
+import { og } from '../../i18n/opsgenie';
+import type { Article } from '../../i18n/opsgenie/types';
+import { opsgeniePaths, type OpsgeniePageId } from '../../lib/opsgenie';
+
+interface Props {
+  locale: Locale;
+  page: OpsgeniePageId;
+  article: Article;
+  sources?: { title: string; url: string }[];
+  datePublished: Date;
+  dateModified: Date;
+}
+
+const { locale, page, article, sources = [], datePublished, dateModified } = Astro.props;
+
+const all = t(locale);
+const c = og(locale).common;
+const origin = siteUrl();
+const path = opsgeniePaths[page];
+const url = origin + localizedPath(locale, path);
+const crumbs = [{ name: all.breadcrumbs.home, url: origin + localizedPath(locale, '/') }];
+if (page !== 'end') {
+  crumbs.push({ name: c.breadcrumbHub, url: origin + localizedPath(locale, opsgeniePaths.end) });
+}
+crumbs.push({ name: article.breadcrumb, url });
+
+const related = [
+  { id: 'end', href: opsgeniePaths.end, label: c.links.end },
+  { id: 'import', href: opsgeniePaths.import, label: c.links.import },
+  { id: 'vs', href: opsgeniePaths.vs, label: c.links.vs },
+  { id: 'plan', href: '/guides/opsgenie-migration/', label: c.links.plan },
+  { id: 'pricing', href: '/pricing/', label: c.links.pricing },
+].filter((l) => l.id !== page);
+
+const home = all.home;
+const api = apiOrigin();
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const signIn = new URL(appSignInUrl(locale));
+
+const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale, h));
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  bleed
+  night
+  noCraChat
+  ogType="article"
+  jsonLd={[
+    articleLd({
+      headline: article.title,
+      description: article.description,
+      url,
+      image: absoluteUrl(origin, site.defaultOgImage),
+      datePublished,
+      dateModified,
+      author: site.author,
+      publisher: { name: site.name, url: origin + '/' },
+      inLanguage: htmlLang[locale],
+    }),
+    breadcrumbList(crumbs),
+  ]}
+>
+  <header class="top">
+    <div class="top__glow" aria-hidden="true"></div>
+    <div class="container top__inner">
+      <div class="top__copy">
+        <nav class="crumbs" aria-label={all.breadcrumbs.label}>
+          <ol>
+            {crumbs.slice(0, -1).map((crumb) => (
+              <li>
+                <a href={crumb.url.slice(origin.length)}>{crumb.name}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <h1>{article.heading}</h1>
+        <p class="lead">{article.lead}</p>
+        <p class="checked">{article.checked}</p>
+        <slot name="top" />
+      </div>
+      <div class="start-box">
+        <p class="start-box__title">{c.cta.heading}</p>
+        <p class="start-box__text">{c.cta.text}</p>
+        <form class="start" action={signIn.origin + signIn.pathname} method="get" data-start>
+          <input type="hidden" name="lang" value={locale} />
+          <label for="start-email" class="visually-hidden">
+            {home.start.label}
+          </label>
+          <input
+            id="start-email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder={home.start.placeholder}
+          />
+          <button type="submit">{home.start.button}</button>
+        </form>
+        <ul class="perks">
+          {home.start.perks.map((perk) => (
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3 8.5 3 3 7-7" />
+              </svg>
+              {perk}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="container body">
+    <nav class="toc" aria-labelledby="toc-heading">
+      <p id="toc-heading" class="toc__title">
+        {c.toc}
+      </p>
+      <ol>
+        {article.sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.heading}</a>
+          </li>
+        ))}
+        <li>
+          <a href="#questions">{c.faqHeading}</a>
+        </li>
+      </ol>
+    </nav>
+
+    <article class="text">
+      {article.sections.map((section) => (
+        <section id={section.id} aria-labelledby={`${section.id}-h`}>
+          <h2 id={`${section.id}-h`}>{section.heading}</h2>
+          {section.blocks.map((block) => {
+            switch (block.kind) {
+              case 'p':
+                return <p>{block.text}</p>;
+              case 'note':
+                return <p class="note">{block.text}</p>;
+              case 'list':
+                return block.ordered ? (
+                  <ol class="list">
+                    {block.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ol>
+                ) : (
+                  <ul class="list">
+                    {block.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                );
+              case 'cards':
+                return (
+                  <ul class="cards">
+                    {block.cards.map((card, i) => (
+                      <li class:list={['card', { 'card--ours': i === block.ours }]}>
+                        <h3>{card.title}</h3>
+                        <p>{card.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              case 'table':
+                return (
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          {block.columns.map((col) => (col ? <th scope="col">{col}</th> : <td />))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row) => (
+                          <tr>
+                            {row.map((cell, i) =>
+                              i === 0 ? (
+                                <th scope="row">{cell}</th>
+                              ) : (
+                                <td class:list={{ win: block.win?.includes(i) }}>{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              case 'links':
+                return (
+                  <ul class="more">
+                    {block.links.map((link) => (
+                      <li>
+                        <a href={href(link.href)}>{link.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                );
+            }
+          })}
+        </section>
+      ))}
+
+      {api ? (
+        <section class="ask" aria-labelledby="ask-h">
+          <div class="ask__glow" aria-hidden="true" />
+          <div class="ask__inner">
+            <h2 id="ask-h">{home.ask.heading}</h2>
+            <p class="ask__text">{home.ask.text}</p>
+            <FitCheck
+              client:visible
+              apiOrigin={api}
+              turnstileSiteKey={turnstileSiteKey}
+              locale={locale}
+            />
+          </div>
+        </section>
+      ) : (
+        <aside class="cta" aria-labelledby="cta-h">
+          <h2 id="cta-h">{c.cta.heading}</h2>
+          <p>{c.cta.text}</p>
+          <a class="cta__button" href={appSignInUrl(locale)} data-signup={`opsgenie-${page}`}>
+            {c.cta.button}
+          </a>
+        </aside>
+      )}
+
+      <section id="questions" aria-labelledby="questions-h">
+        <h2 id="questions-h">{c.faqHeading}</h2>
+        <div class="faq">
+          {article.faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {sources.length > 0 && (
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">{c.sources}</h2>
+          <ul>
+            {sources.map((src) => (
+              <li>
+                <a href={src.url} rel="noopener">
+                  {src.title}
+                </a>{' '}
+                (Atlassian)
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <nav class="related" aria-labelledby="related-h">
+        <h2 id="related-h">{c.relatedHeading}</h2>
+        <ul>
+          {related.map((link) => (
+            <li>
+              <a href={localizedPath(locale, link.href)}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  import { enhanceStart } from '../../scripts/home';
+  enhanceStart('opsgenie-form');
+</script>
+
+<style>
+  /* The home page's night: the whole page is dark in both themes. */
+  :global(body.night) {
+    --bg: #0b0d12;
+  }
+
+  :global(html:has(body.night)) {
+    background: #0b0d12;
+  }
+
+  .top {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .top__glow {
+    position: absolute;
+    top: -12rem;
+    right: -10rem;
+    width: 48rem;
+    height: 32rem;
+    background: radial-gradient(closest-side, rgb(53 99 240 / 0.2), transparent);
+  }
+
+  .top__inner {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    padding-block: 3rem 3rem;
+  }
+
+  @media (min-width: 64rem) {
+    .top__inner {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+
+  /* The home page's "Start for free" field, in a quiet box beside the heading. */
+  .start-box {
+    padding: 1.5rem;
+    background: rgb(255 255 255 / 0.025);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 16px;
+  }
+
+  .start-box__title {
+    margin: 0 0 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .start-box__text {
+    margin: 0 0 1.125rem;
+    color: #9aa0ad;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 20px 40px rgb(0 0 0 / 0.35);
+  }
+
+  .start:focus-within {
+    border-color: rgb(138 168 255 / 0.6);
+  }
+
+  .start input {
+    flex: 1 1 11rem;
+    min-width: 0;
+    height: 3.125rem;
+    padding: 0 0.875rem;
+    color: var(--text);
+    font: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  .start input:focus-visible {
+    outline: none;
+  }
+
+  .start input::placeholder {
+    color: #858b99;
+  }
+
+  .start button {
+    flex: 0 0 auto;
+    height: 3.125rem;
+    padding: 0 1.375rem;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    background: linear-gradient(#3f6df5, #2f5be6);
+    border: 0;
+    border-radius: 8px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 6px 20px rgb(53 99 240 / 0.35);
+    cursor: pointer;
+  }
+
+  .start button:hover {
+    background: linear-gradient(#4a77f7, #3563f0);
+  }
+
+  @media (max-width: 30rem) {
+    .start button {
+      flex: 1 1 100%;
+    }
+  }
+
+  .perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.375rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    color: #858b99;
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .perks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+  }
+
+  .perks svg {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2;
+  }
+
+  /* The home page's AI guide, in the reading column. */
+  .ask {
+    position: relative;
+    margin-top: 3.5rem;
+    padding: 3.5rem 0 1rem;
+    overflow: hidden;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .ask__glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 46rem;
+    height: 22rem;
+    background: radial-gradient(closest-side, rgb(53 99 240 / 0.22), transparent);
+    transform: translate(-50%, -55%);
+    pointer-events: none;
+  }
+
+  .ask__inner {
+    position: relative;
+    text-align: center;
+  }
+
+  .text .ask h2 {
+    margin: 0 0 0.875rem;
+    font-size: clamp(1.625rem, 1.35rem + 1vw, 2.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .text .ask__text {
+    max-width: 46ch;
+    margin: 0 auto 2rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    font-weight: 300;
+  }
+
+  .text .ask + section {
+    margin-top: 3rem;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    color: #858b99;
+    font-size: 0.8125rem;
+    list-style: none;
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: #4d5361;
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  h1 {
+    max-width: 24ch;
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 62ch;
+    margin: 0;
+    color: #b4b9c4;
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    line-height: 1.55;
+  }
+
+  .checked {
+    margin: 1.25rem 0 0;
+    color: #858b99;
+    font-size: 0.875rem;
+  }
+
+  .body {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem 5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .body {
+      grid-template-columns: 15rem minmax(0, 46rem);
+      gap: 4rem;
+    }
+    .toc {
+      position: sticky;
+      top: calc(var(--header-h, 4rem) + 1.5rem);
+      align-self: start;
+    }
+  }
+
+  .toc__title {
+    margin: 0 0 0.75rem;
+    color: #858b99;
+    font-size: 0.8125rem;
+  }
+
+  .toc ol {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    list-style: none;
+    border-left: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .toc a {
+    display: block;
+    padding: 0.375rem 0 0.375rem 0.875rem;
+    color: #9aa0ad;
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 63.99rem) {
+    .toc {
+      padding: 1.125rem 1.25rem;
+      background: rgb(255 255 255 / 0.025);
+      border: 1px solid rgb(255 255 255 / 0.08);
+      border-radius: 12px;
+    }
+    .toc ol {
+      border: 0;
+    }
+    .toc a {
+      padding-left: 0;
+    }
+  }
+
+  .text section {
+    scroll-margin-top: calc(var(--header-h, 4rem) + 1rem);
+  }
+
+  .text section + section,
+  .text .cta + section {
+    margin-top: 3rem;
+  }
+
+  .text h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .text p {
+    margin: 0 0 1rem;
+    color: #b4b9c4;
+    line-height: 1.65;
+  }
+
+  .list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    color: #b4b9c4;
+    line-height: 1.6;
+  }
+
+  .list li::marker {
+    color: #8aa8ff;
+  }
+
+  .text .note {
+    padding: 1rem 1.125rem;
+    color: #cfd3db;
+    background: rgb(242 182 75 / 0.06);
+    border-left: 3px solid #f2b64b;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    padding: 1.125rem 1.25rem;
+    background: rgb(255 255 255 / 0.025);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+  }
+
+  .card h3 {
+    margin: 0 0 0.375rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .text .card p {
+    margin: 0;
+    color: #9aa0ad;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .card--ours {
+    background: rgb(53 99 240 / 0.08);
+    border-color: rgb(138 168 255 / 0.35);
+  }
+
+  .table-wrap {
+    margin: 0 0 1rem;
+    overflow-x: auto;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 30rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: start;
+    vertical-align: top;
+    border-top: 1px solid rgb(255 255 255 / 0.07);
+  }
+
+  thead th,
+  thead td {
+    color: #858b99;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-top: 0;
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  tbody td {
+    color: #9aa0ad;
+  }
+
+  td.win {
+    color: #5ee0a0;
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .more a {
+    text-underline-offset: 3px;
+  }
+
+  .cta {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background: rgb(53 99 240 / 0.08);
+    border: 1px solid rgb(138 168 255 / 0.3);
+    border-radius: 12px;
+  }
+
+  .text .cta h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .cta__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(#3f6df5, #2f5be6);
+    border-radius: 8px;
+  }
+
+  .cta__button:hover {
+    background: linear-gradient(#4a77f7, #3563f0);
+  }
+
+  .faq {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .faq details {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .faq summary {
+    min-height: 2.75rem;
+    padding-block: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .faq details p {
+    margin: 0 0 1.25rem;
+  }
+
+  .sources ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #9aa0ad;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .related {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .text .related h2 {
+    color: #858b99;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .related ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    color: var(--text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 8px;
+  }
+
+  .related a:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+</style>

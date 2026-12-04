@@ -29,15 +29,15 @@ export function startUrl(action: string, lang: string, email: string): string {
   return url.toString();
 }
 
-/** "Start for free" in the hero: count the click and open sign-up with the address filled in. */
-export function enhanceStart(): void {
+/** "Start for free" email field (home hero, Opsgenie articles): count the click and open sign-up with the address filled in. */
+export function enhanceStart(place = 'hero-form'): void {
   const form = document.querySelector<HTMLFormElement>('[data-start]');
   if (!form) return;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value ?? '';
     const lang = form.querySelector<HTMLInputElement>('input[name="lang"]')?.value ?? 'en';
-    track('signup_clicked', { place: 'hero-form' });
+    track('signup_clicked', { place });
     window.location.assign(startUrl(form.action, lang, email));
   });
 }
