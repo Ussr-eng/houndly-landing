@@ -413,8 +413,6 @@ export const pl: UiStrings = {
         escalation: 'Zobacz, co się stanie, zanim się stanie',
         clocks: 'Terminy CRA, NIS2 i RODO startują razem z incydentem',
         import: 'Zaimportowane w jednym kroku, z cofnięciem',
-        importKey: 'Klucz tylko do odczytu z Opsgenie, użyty raz',
-        importSteps: 'Każda część przechodzi, jedna po drugiej',
       },
     },
     screens: {
@@ -470,26 +468,6 @@ export const pl: UiStrings = {
           { name: 'Ograniczenie czasowe w weekend', state: 'teraz przez całą dobę' },
         ],
         button: 'Cofnij import',
-      },
-      importKey: {
-        lead: 'Wklej klucz tylko do odczytu. Jest użyty raz i nie jest zapisywany.',
-        keyLabel: 'Klucz API Opsgenie',
-        key: '••••••••-••••-••••-7c1e',
-        region: 'Region',
-        regions: ['EU', 'US'],
-        button: 'Importuj z Opsgenie',
-        hint: 'Zwykle poniżej minuty.',
-      },
-      importSteps: {
-        lead: 'Czytamy Opsgenie i importujemy…',
-        steps: [
-          { name: 'Osoby', state: '14 · gotowe' },
-          { name: 'Zespoły', state: '3 · gotowe' },
-          { name: 'Grafiki', state: '5 · gotowe' },
-          { name: 'Polityki eskalacji', state: 'importujemy' },
-          { name: 'Usługi (źródła alertów)', state: 'czeka' },
-        ],
-        hint: 'Nie zamykaj tej strony.',
       },
     },
     worksWith: {

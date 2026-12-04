@@ -420,8 +420,6 @@ export const fr: UiStrings = {
         escalation: 'Voir ce qui se passera avant que cela arrive',
         clocks: 'Les délais CRA, NIS2 et RGPD démarrent avec l’incident',
         import: 'Importé en une étape, avec annulation',
-        importKey: 'Une clé en lecture seule d’Opsgenie, utilisée une fois',
-        importSteps: 'Chaque partie arrive, l’une après l’autre',
       },
     },
     screens: {
@@ -477,26 +475,6 @@ export const fr: UiStrings = {
           { name: 'Restriction horaire du week-end', state: 'désormais 24 h sur 24' },
         ],
         button: 'Annuler l’import',
-      },
-      importKey: {
-        lead: 'Collez une clé en lecture seule. Elle sert une fois et n’est pas enregistrée.',
-        keyLabel: 'Clé API Opsgenie',
-        key: '••••••••-••••-••••-7c1e',
-        region: 'Région',
-        regions: ['EU', 'US'],
-        button: 'Importer depuis Opsgenie',
-        hint: 'En général moins d’une minute.',
-      },
-      importSteps: {
-        lead: 'Lecture d’Opsgenie et import…',
-        steps: [
-          { name: 'Personnes', state: '14 · fait' },
-          { name: 'Équipes', state: '3 · fait' },
-          { name: 'Plannings', state: '5 · fait' },
-          { name: 'Politiques d’escalade', state: 'import en cours' },
-          { name: 'Services (sources d’alertes)', state: 'en attente' },
-        ],
-        hint: 'Gardez cette page ouverte.',
       },
     },
     worksWith: {

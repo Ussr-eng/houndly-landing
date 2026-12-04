@@ -419,8 +419,6 @@ export const de: UiStrings = {
         escalation: 'Sehen, was passiert, bevor es passiert',
         clocks: 'CRA-, NIS2- und DSGVO-Fristen starten mit dem Vorfall',
         import: 'In einem Schritt importiert, mit Rückgängig',
-        importKey: 'Ein Lese-Schlüssel aus Opsgenie, einmal benutzt',
-        importSteps: 'Jeder Teil kommt nacheinander herüber',
       },
     },
     screens: {
@@ -476,26 +474,6 @@ export const de: UiStrings = {
           { name: 'Zeitbeschränkung am Wochenende', state: 'jetzt rund um die Uhr' },
         ],
         button: 'Import rückgängig machen',
-      },
-      importKey: {
-        lead: 'Fügen Sie einen Lese-Schlüssel ein. Er wird einmal benutzt und nicht gespeichert.',
-        keyLabel: 'Opsgenie-API-Schlüssel',
-        key: '••••••••-••••-••••-7c1e',
-        region: 'Region',
-        regions: ['EU', 'US'],
-        button: 'Aus Opsgenie importieren',
-        hint: 'Meist unter einer Minute.',
-      },
-      importSteps: {
-        lead: 'Opsgenie wird gelesen und importiert…',
-        steps: [
-          { name: 'Personen', state: '14 · fertig' },
-          { name: 'Teams', state: '3 · fertig' },
-          { name: 'Dienstpläne', state: '5 · fertig' },
-          { name: 'Eskalationsrichtlinien', state: 'wird importiert' },
-          { name: 'Dienste (Alarmquellen)', state: 'wartet' },
-        ],
-        hint: 'Lassen Sie diese Seite offen.',
       },
     },
     worksWith: {

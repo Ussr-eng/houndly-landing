@@ -1,122 +1,18 @@
 ---
-// How the one-step Opsgenie import works, in the words the app itself uses (houndly-app
-// src/i18n, "Import from Opsgenie"): the key, the steps, what carries over differently, the new
-// alert URLs and the undo.
-import OpsgeniePage from '../../../components/opsgenie/OpsgeniePage.astro';
+// How the one-step Opsgenie import works, in the words the web app itself uses (houndly-app,
+// "Import from Opsgenie"): the key, the steps, what is imported and how, the alert URLs, the undo.
+import OpsgenieArticle from '../../../components/opsgenie/OpsgenieArticle.astro';
 import { og } from '../../../i18n/opsgenie';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
-const s = og(locale).import;
-const st = s.steps;
 ---
 
-<OpsgeniePage
+<OpsgenieArticle
   locale={locale}
   page="import"
-  hero={s}
-  faq={s.faq}
-  screens={['importKey', 'importSteps', 'import']}
+  article={og(locale).import}
   datePublished={new Date('2026-12-04')}
   dateModified={new Date('2026-12-04')}
->
-  <section class="og-band" aria-labelledby="how-heading">
-    <div class="container">
-      <h2 id="how-heading">{st.heading}</h2>
-      <ol class="flow">
-        <li class="og-card">
-          <span class="og-num" aria-hidden="true">
-            1
-          </span>
-          <h3>{st.key.title}</h3>
-          <ol class="sub">
-            {st.key.items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ol>
-          <p class="after">{st.key.after}</p>
-        </li>
-        <li class="og-card">
-          <span class="og-num" aria-hidden="true">
-            2
-          </span>
-          <h3>{st.watch.title}</h3>
-          <p>{st.watch.text}</p>
-        </li>
-        <li class="og-card">
-          <span class="og-num" aria-hidden="true">
-            3
-          </span>
-          <h3>{st.check.title}</h3>
-          <p>{st.check.text}</p>
-          <div class="og-table-wrap">
-            <table class="og-table">
-              <thead>
-                <tr>
-                  <th scope="col">{st.check.columns[0]}</th>
-                  <th scope="col">{st.check.columns[1]}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {st.check.rows.map(([from, to]) => (
-                  <tr>
-                    <th scope="row">{from}</th>
-                    <td>{to}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </li>
-        <li class="og-card">
-          <span class="og-num" aria-hidden="true">
-            4
-          </span>
-          <h3>{st.point.title}</h3>
-          <p>{st.point.text}</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="og-band" aria-labelledby="undo-heading">
-    <div class="container undo">
-      <h2 id="undo-heading">{s.undo.title}</h2>
-      <p class="og-lead">{s.undo.text}</p>
-    </div>
-  </section>
-</OpsgeniePage>
-
-<style>
-  .flow {
-    display: grid;
-    gap: 1rem;
-    max-width: 52rem;
-    margin: 2rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .flow p + .og-table-wrap {
-    margin-top: 1.25rem;
-  }
-
-  .sub {
-    margin: 0;
-    padding-left: 1.25rem;
-    color: #9aa0ad;
-  }
-
-  .sub li + li {
-    margin-top: 0.375rem;
-  }
-
-  .after {
-    margin-top: 1rem !important;
-  }
-
-  .undo .og-lead {
-    margin-bottom: 0;
-  }
-</style>
+/>

@@ -1,184 +1,98 @@
 ---
-// Opsgenie end of support: the dates (from Atlassian, checked 2026-12-04), a countdown, the three
-// ways out, the one-step import and the price per team. The hub of the Opsgenie pages.
-import OpsgeniePage from '../../../components/opsgenie/OpsgeniePage.astro';
-import PriceCompare from '../../../components/home/PriceCompare.astro';
-import FeatureRail from '../../../components/home/FeatureRail.astro';
-import { fill } from '../../../i18n';
-import { localizedPath } from '../../../i18n/config';
+// Opsgenie end of support: an article on the dates (from Atlassian, checked 2026-12-04), what
+// changes, the options and a timeline. The hub of the Opsgenie pages.
+import OpsgenieArticle from '../../../components/opsgenie/OpsgenieArticle.astro';
 import { og } from '../../../i18n/opsgenie';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
-import {
-  daysUntilOpsgenieEnd,
-  OPSGENIE_END_OF_SUPPORT,
-  opsgeniePaths,
-} from '../../../lib/opsgenie';
+import { daysUntilOpsgenieEnd } from '../../../lib/opsgenie';
+import { atlassianSources } from '../../../lib/opsgenie-sources';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
-const o = og(locale);
-const s = o.end;
+const s = og(locale).end;
 const days = daysUntilOpsgenieEnd(new Date());
 ---
 
-<OpsgeniePage
+<OpsgenieArticle
   locale={locale}
   page="end"
-  hero={s}
-  faq={s.faq}
-  screens={['importKey', 'importSteps', 'import', 'oncall', 'escalation']}
+  article={s}
+  sources={atlassianSources}
   datePublished={new Date('2026-12-04')}
   dateModified={new Date('2026-12-04')}
 >
-  <section class="og-band" aria-labelledby="dates-heading">
-    <div class="container dates">
-      <div class="count" data-countdown={OPSGENIE_END_OF_SUPPORT} data-over={s.countdown.over}>
-        <p class="count__label">{s.countdown.label}</p>
-        {days > 0 ? (
-          <p class="count__value">
-            <strong data-count-n>{days}</strong>
-            <span>{s.countdown.date}</span>
-          </p>
-        ) : (
-          <p class="count__value">{s.countdown.over}</p>
-        )}
-      </div>
-      <div>
-        <h2 id="dates-heading">{s.dates.heading}</h2>
-        <dl class="timeline">
-          {s.dates.rows.map((row) => (
-            <div>
-              <dt>{row.date}</dt>
-              <dd>{row.what}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="og-small">
-          {s.dates.alias}{' '}
-          <a
-            href="https://www.atlassian.com/blog/company-news/evolution-of-it-operations"
-            rel="noopener"
-          >
-            {o.common.source}
-          </a>
-        </p>
-        <p class="og-small">{fill(o.common.checked, { date: o.common.checkedDate })}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="og-band" aria-labelledby="ways-heading">
-    <div class="container">
-      <h2 id="ways-heading">{s.ways.heading}</h2>
-      <p class="og-lead">{s.ways.intro}</p>
-      <ul class="og-cards">
-        {s.ways.cards.map((card, i) => (
-          <li class:list={['og-card', { 'og-card--ours': i === s.ways.ours }]}>
-            <h3>{card.title}</h3>
-            <p>{card.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="og-band" aria-labelledby="steps-heading">
-    <div class="container">
-      <h2 id="steps-heading">{s.steps.heading}</h2>
-      <p class="og-lead">{s.steps.intro}</p>
-      <ol class="og-cards">
-        {s.steps.items.map((item, i) => (
-          <li class="og-card">
-            <span class="og-num" aria-hidden="true">
-              {i + 1}
-            </span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="og-small">
-        <a href={localizedPath(locale, opsgeniePaths.import)}>{s.steps.more}</a>
-      </p>
-    </div>
-  </section>
-
-  <FeatureRail locale={locale} />
-
-  <PriceCompare locale={locale} />
-</OpsgeniePage>
+  <ul class="stats" slot="top">
+    <li>
+      <strong>{s.stats.sale.value}</strong>
+      <span>{s.stats.sale.label}</span>
+    </li>
+    <li>
+      <strong>{s.stats.support.value}</strong>
+      <span>{s.stats.support.label}</span>
+    </li>
+    <li class="stats__left" data-countdown data-over={s.stats.left.over}>
+      {days > 0 ? (
+        <>
+          <strong data-days>{days}</strong>
+          <span>{s.stats.left.label}</span>
+        </>
+      ) : (
+        <span>{s.stats.left.over}</span>
+      )}
+    </li>
+  </ul>
+</OpsgenieArticle>
 
 <script>
-  import { enhanceCountdown } from '../../../scripts/opsgenie';
-  enhanceCountdown();
+  // Bring the number of days up to date in the visitor's own time zone. It changes once a day
+  // at most, so nothing is announced to screen readers.
+  import { daysUntilOpsgenieEnd } from '../../../lib/opsgenie';
+  const box = document.querySelector<HTMLElement>('[data-countdown]');
+  const number = box?.querySelector<HTMLElement>('[data-days]');
+  if (box && number) {
+    const days = daysUntilOpsgenieEnd(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (days > 0) number.textContent = String(days);
+    else box.textContent = box.dataset['over'] ?? '';
+  }
 </script>
 
 <style>
-  .dates {
+  .stats {
     display: grid;
-    gap: 3rem;
-    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem;
+    max-width: 46rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  @media (min-width: 56rem) {
-    .dates {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-      gap: 5rem;
-    }
+  .stats li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    background: rgb(255 255 255 / 0.025);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
   }
 
-  .count {
-    padding: 2rem;
-    background: rgb(53 99 240 / 0.08);
-    border: 1px solid rgb(138 168 255 / 0.3);
-    border-radius: 16px;
+  .stats strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
-  .count__label {
-    margin: 0 0 0.75rem;
+  .stats span {
     color: #858b99;
     font-size: 0.875rem;
   }
 
-  .count__value {
-    margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.3;
+  .stats__left {
+    background: rgb(53 99 240 / 0.08) !important;
+    border-color: rgb(138 168 255 / 0.35) !important;
   }
 
-  .count__value strong {
-    display: block;
-    font-size: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.04em;
+  .stats__left strong {
     font-variant-numeric: tabular-nums;
-  }
-
-  .timeline {
-    margin: 1.5rem 0 0;
-    border-top: 1px solid rgb(255 255 255 / 0.08);
-  }
-
-  .timeline div {
-    display: grid;
-    gap: 0.25rem 2rem;
-    padding-block: 1.125rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
-  }
-
-  @media (min-width: 40rem) {
-    .timeline div {
-      grid-template-columns: 9rem minmax(0, 1fr);
-    }
-  }
-
-  .timeline dt {
-    font-weight: 600;
-  }
-
-  .timeline dd {
-    margin: 0;
-    color: #9aa0ad;
   }
 </style>

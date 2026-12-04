@@ -423,8 +423,6 @@ export const en = {
         escalation: 'See what happens before it happens',
         clocks: 'CRA, NIS2 and GDPR clocks start with the incident',
         import: 'Imported in one step, with an undo',
-        importKey: 'A read-only key from Opsgenie, used once',
-        importSteps: 'Each part comes over, one after another',
       },
     },
     screens: {
@@ -480,26 +478,6 @@ export const en = {
           { name: 'Weekend time restriction', state: 'around the clock now' },
         ],
         button: 'Undo import',
-      },
-      importKey: {
-        lead: 'Paste a read-only key. It is used once and not saved.',
-        keyLabel: 'Opsgenie API key',
-        key: '••••••••-••••-••••-7c1e',
-        region: 'Region',
-        regions: ['EU', 'US'],
-        button: 'Import from Opsgenie',
-        hint: 'Usually under a minute.',
-      },
-      importSteps: {
-        lead: 'Reading Opsgenie and importing…',
-        steps: [
-          { name: 'People', state: '14 · done' },
-          { name: 'Teams', state: '3 · done' },
-          { name: 'Schedules', state: '5 · done' },
-          { name: 'Escalation policies', state: 'importing' },
-          { name: 'Services (alert sources)', state: 'waiting' },
-        ],
-        hint: 'Keep this page open.',
       },
     },
     worksWith: {
