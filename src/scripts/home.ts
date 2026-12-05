@@ -4,6 +4,7 @@
 // state in the query (see src/lib/calculator/query.ts); forward them with the query intact.
 
 import { track } from '../lib/analytics';
+import { currentSource, withSource } from '../lib/signup-source';
 
 const CALCULATOR_KEYS = ['aware', 'country', 'events', 'fix', 'sub', 'rules'];
 
@@ -38,7 +39,13 @@ export function enhanceStart(place = 'hero-form'): void {
     const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value ?? '';
     const lang = form.querySelector<HTMLInputElement>('input[name="lang"]')?.value ?? 'en';
     track('signup_clicked', { place });
-    window.location.assign(startUrl(form.action, lang, email));
+    let url = startUrl(form.action, lang, email);
+    try {
+      url = withSource(url, currentSource(place));
+    } catch {
+      // Never stop the sign-up: the plain address still works.
+    }
+    window.location.assign(url);
   });
 }
 

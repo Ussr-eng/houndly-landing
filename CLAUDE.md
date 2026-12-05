@@ -107,7 +107,12 @@ Every page must be fully readable by Google without running JavaScript.
   `cra_check_opened`, `cra_check_started`, `cra_check_answered` (with verdict), `cra_check_pain`, and for the AI guide on the home page
   `fit_check_asked`, `fit_check_answered` (with verdict), `fit_check_emailed`, for the "Ask our AI"
   chat `ask_opened`, `ask_asked`, `ask_answered` (with kind), and
-  `signup_clicked` (with place) for "Start free" links into the web app.
+  `signup_clicked` (with place) for "Start free" links into the web app, and for what visitors
+  look at (each once per page view): `faq_opened` (question), `section_viewed`, `article_read`
+  (depth 25/50/75/100), `nav_clicked`, `outbound_clicked` (host), `language_switched`.
+- "Start free" links carry where the visit came from (`src/lib/signup-source.ts`: page, place,
+  external referrer host, utm parameters, gclid) in the query to the web app's sign-in page; the
+  backend keeps it with the new workspace. No cookie or storage for it.
 - "Ask our AI" chat (every page, only when `PUBLIC_API_URL` is set): a "Questions? Ask our AI" pill in
   the corner opens a chat that answers any question about Within24 (houndly-backend
   `POST /public/ask`), with no email. On English pages its texts follow the browser's language.

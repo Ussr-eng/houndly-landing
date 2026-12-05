@@ -1189,7 +1189,7 @@ export const pl: UiStrings = {
     description:
       'Jakie dane osobowe zbiera Within24, po co, którzy dostawcy je przetwarzają, jak długo je przechowujemy i jak skorzystać ze swoich praw.',
     lastUpdated: 'Ostatnia aktualizacja',
-    updatedOn: '3 grudnia 2026',
+    updatedOn: '5 grudnia 2026',
     translationNote:
       'To jest tłumaczenie. Jeśli różni się od wersji angielskiej, obowiązuje wersja angielska.',
     intro:
@@ -1256,6 +1256,11 @@ export const pl: UiStrings = {
                   'Aby szybko znajdować i naprawiać problemy, pomóc Ci, gdy coś się nie uda, i widzieć, gdzie ludzie utykają.',
                 ],
                 [
+                  'Skąd przyszła Twoja rejestracja i pierwsze kroki Twojej przestrzeni (aplikacja internetowa)',
+                  'Gdy naciśniesz „Zacznij za darmo”: strona i przycisk, których użyłeś, witryna, która Cię do nas skierowała, oraz parametry kampanii w adresie (utm, identyfikator kliknięcia Google Ads), zapisane z Twoją nową przestrzenią. Dla każdej przestrzeni: kiedy pierwszy raz wykonała każdy krok (np. „rejestracja”, „pierwszy alert”, „pierwsze potwierdzenie”), które strony aplikacji otworzyła i w które dni. Nigdy to, co wpisujesz.',
+                  'Aby wiedzieć, które strony i reklamy przyprowadzają osoby naprawdę korzystające z Within24 i gdzie nowe zespoły się zatrzymują.',
+                ],
+                [
                   'Oba formularze',
                   'Czas zapisu, użyty formularz i strona, z której przyszedłeś, wersja tekstu zgody oraz to, czy prosiłeś o okazjonalne nowości.',
                   'Aby udokumentować Twoją zgodę i szanować Twoje wybory.',
@@ -1297,6 +1302,7 @@ export const pl: UiStrings = {
               'Czat „Zapytaj nasze AI”: przetwarzamy to, co wpisujesz, aby udzielić odpowiedzi, o którą prosisz (art. 6 ust. 1 lit. b RODO).',
               'Czat pomocy w aplikacji internetowej: przetwarzamy Twoje wiadomości i obrazy, aby Ci odpowiedzieć i wspierać Cię w usłudze, z której korzystasz (art. 6 ust. 1 lit. b) RODO).',
               'Dziennik aktywności w aplikacji internetowej: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w niezawodnym działaniu usługi i szybkim naprawianiu błędów. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
+              'Źródło rejestracji i pierwsze kroki przestrzeni: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w tym, by wiedzieć, które strony i reklamy pomagają i gdzie nowe zespoły się zatrzymują. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
               'Analityka, kontrola botów i hosting: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f) RODO) w prowadzeniu bezpiecznego serwisu i w wiedzy, które strony są przydatne. Wybraliśmy analitykę bez plików cookie, aby jak najmniej ingerować w Twoją prywatność.',
               'Google Ads: Twoja zgoda (art. 6 ust. 1 lit. a) RODO), wyrażona przyciskiem „Zezwól” w banerze. Możesz ją w każdej chwili wycofać przez „Ustawienia cookie” na dole każdej strony.',
             ],
@@ -1372,6 +1378,7 @@ export const pl: UiStrings = {
               'Przewodnik AI: to, co wpisujesz, i odpowiedzi usuwamy 24 miesiące po zadaniu pytania lub wcześniej na Twoją prośbę.',
               'Czat pomocy: Twoje wiadomości, odpowiedzi i dołączone obrazy usuwamy 24 miesiące po ostatniej wiadomości w rozmowie lub wcześniej na Twoją prośbę. Obrazy, których nie wyślesz, usuwamy po jednym dniu.',
               'Dziennik aktywności: usuwany po 7 dniach, a po usunięciu Twojego konta od razu.',
+              'Źródło rejestracji i pierwsze kroki przestrzeni: przechowywane, dopóki przestrzeń istnieje, i usuwane razem z nią.',
               'Czat „Zapytaj nasze AI”: Twoje pytania i odpowiedzi usuwamy 24 miesiące po zadaniu pytania albo wcześniej, jeśli o to poprosisz.',
               'Analityka: przechowywana jako zbiorcze statystyki.',
               'Google Ads: pliki cookie w tym serwisie wygasają najpóźniej po 90 dniach; Google przechowuje dane reklamowe przez okresy określone w jego warunkach. Twoja odpowiedź w banerze cookie zostaje w przeglądarce przez 6 miesięcy, potem pytamy ponownie.',

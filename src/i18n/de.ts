@@ -1206,7 +1206,7 @@ export const de: UiStrings = {
     description:
       'Welche personenbezogenen Daten Within24 erhebt, warum, welche Anbieter sie verarbeiten, wie lange wir sie speichern und wie Sie Ihre Rechte nutzen.',
     lastUpdated: 'Zuletzt aktualisiert',
-    updatedOn: '3. Dezember 2026',
+    updatedOn: '5. Dezember 2026',
     translationNote:
       'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
     intro:
@@ -1273,6 +1273,11 @@ export const de: UiStrings = {
                   'Um Probleme schnell zu finden und zu beheben, Ihnen bei Fehlern zu helfen und zu sehen, wo Menschen hängen bleiben.',
                 ],
                 [
+                  'Woher Ihre Anmeldung kam und die ersten Schritte Ihres Arbeitsbereichs (Web-App)',
+                  'Wenn Sie auf „Kostenlos starten“ drücken: die Seite und Schaltfläche, die Sie genutzt haben, die Website, die Sie zu uns geschickt hat, und die Kampagnenparameter in der Adresse (utm, Klick-ID von Google Ads), gespeichert mit Ihrem neuen Arbeitsbereich. Für jeden Arbeitsbereich: wann er jeden Schritt zum ersten Mal gemacht hat (etwa „angemeldet“, „erster Alarm“, „erste Bestätigung“), welche Seiten der App er geöffnet hat und an welchen Tagen. Nie, was Sie eingeben.',
+                  'Um zu erfahren, welche Seiten und Anzeigen Menschen bringen, die Within24 wirklich nutzen, und wo neue Teams hängen bleiben.',
+                ],
+                [
                   'Beide Formulare',
                   'Den Zeitpunkt Ihrer Anmeldung, welches Formular Sie genutzt haben und von welcher Seite Sie kamen, die Version des Einwilligungstextes und ob Sie gelegentliche Neuigkeiten wünschen.',
                   'Um Ihre Einwilligung nachzuweisen und Ihre Wahl zu respektieren.',
@@ -1314,6 +1319,7 @@ export const de: UiStrings = {
               'Chat „Fragen Sie unsere KI“: Wir verarbeiten Ihre Eingaben, um Ihnen die gewünschte Antwort zu geben (Art. 6 Abs. 1 lit. b DSGVO).',
               'Hilfe-Chat in der Web-App: Wir verarbeiten Ihre Nachrichten und Bilder, um Ihnen zu antworten und Sie bei dem Dienst zu unterstützen, den Sie nutzen (Art. 6 Abs. 1 Buchst. b DSGVO).',
               'Aktivitätsprotokoll in der Web-App: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einem zuverlässigen Dienst und schneller Fehlerbehebung. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
+              'Herkunft der Anmeldung und erste Schritte des Arbeitsbereichs: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO), zu erfahren, welche Seiten und Anzeigen helfen und wo neue Teams hängen bleiben. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
               'Analyse, Bot-Prüfung und Hosting: unser berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), eine sichere Website zu betreiben und zu erfahren, welche Seiten nützlich sind. Wir haben eine Analyse ohne Cookies gewählt, um Ihre Privatsphäre wenig zu belasten.',
               'Google Ads: Ihre Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO), die Sie mit „Erlauben“ im Banner geben. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen.',
             ],
@@ -1389,6 +1395,7 @@ export const de: UiStrings = {
               'KI-Guide: Was Sie eingeben und die Antworten werden 24 Monate nach Ihrer Frage gelöscht oder früher, wenn Sie es verlangen.',
               'Hilfe-Chat: Ihre Nachrichten, die Antworten und angehängte Bilder werden 24 Monate nach der letzten Nachricht im Gespräch gelöscht oder früher, wenn Sie es verlangen. Bilder, die Sie nie senden, werden nach einem Tag gelöscht.',
               'Aktivitätsprotokoll: wird nach 7 Tagen gelöscht und sofort, wenn Sie Ihr Konto löschen.',
+              'Herkunft der Anmeldung und erste Schritte des Arbeitsbereichs: gespeichert, solange der Arbeitsbereich besteht, und mit ihm gelöscht.',
               'Chat „Fragen Sie unsere KI“: Ihre Fragen und die Antworten werden 24 Monate nach Ihrer Frage gelöscht, oder früher, wenn Sie uns darum bitten.',
               'Analyse: als zusammengefasste Statistik gespeichert.',
               'Google Ads: Die Cookies auf dieser Website laufen nach höchstens 90 Tagen ab; Google speichert Werbedaten für die Fristen in den eigenen Bedingungen. Ihre Antwort im Cookie-Banner bleibt 6 Monate in Ihrem Browser, danach fragen wir erneut.',
