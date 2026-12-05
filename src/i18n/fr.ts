@@ -1281,6 +1281,11 @@ export const fr: UiStrings = {
                   'Pour savoir quelles pages et annonces amènent des personnes qui utilisent vraiment Within24, et où les nouvelles équipes bloquent.',
                 ],
                 [
+                  'Comment votre espace utilise Within24, et les notes de notre équipe à ce sujet (application web)',
+                  'Chaque jour, des comptages pour votre espace : pages ouvertes, modifications, alertes, incidents, appels et accusés de réception, délai d’accusé de réception, erreurs. Pour aider notre équipe, un modèle d’IA (Anthropic) lit ces comptages avec vos réponses de configuration, l’origine de votre inscription, vos conversations dans le chat d’aide et, si vous avez utilisé le même e-mail sur notre site, votre vérification CRA, le guide IA et vos réponses d’accès anticipé, et rédige une courte note pour notre équipe : ce que vous êtes venu chercher, où vous avez bloqué et ce que nous pouvons faire pour vous. Nous ne gardons pas la note dans notre base de données. Une fois par semaine, les notes sur les quelques espaces qui ont le plus besoin d’aide vont dans le chat Telegram privé de notre équipe, avec le numéro de l’espace, sans votre e-mail ni votre nom. Les notes ne sont jamais montrées hors de notre équipe et ne décident jamais rien seules à votre sujet.',
+                  'Pour voir quelles équipes ont besoin d’aide, vous écrire quand vous bloquez et décider quoi construire ensuite.',
+                ],
+                [
                   'Les deux formulaires',
                   'L’heure de votre inscription, le formulaire utilisé et la page d’où vous venez, la version du texte de consentement, et si vous avez demandé des nouvelles occasionnelles.',
                   'Pour prouver votre consentement et respecter vos choix.',
@@ -1323,6 +1328,7 @@ export const fr: UiStrings = {
               'Chat d’aide de l’application web : nous traitons vos messages et vos images pour vous répondre et vous assister dans le service que vous utilisez (RGPD, article 6, paragraphe 1, point b).',
               'Journal d’activité de l’application web : notre intérêt légitime (article 6(1)(f) du RGPD) à faire fonctionner un service fiable et à corriger vite les erreurs. Vous pouvez vous y opposer à tout moment en nous écrivant.',
               'Origine de l’inscription et premières étapes de l’espace : notre intérêt légitime (article 6, paragraphe 1, point f) du RGPD) à savoir quelles pages et annonces aident et où les nouvelles équipes bloquent. Vous pouvez vous y opposer à tout moment en nous écrivant.',
+              'Utilisation de votre espace et notes de notre équipe : notre intérêt légitime (article 6, paragraphe 1, point f) du RGPD) à aider nos clients à réussir et à construire ce dont ils ont besoin. Vous pouvez vous y opposer à tout moment en nous écrivant.',
               'Mesure d’audience, contrôle anti-robot et hébergement : notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à exploiter un site sûr et à savoir quelles pages sont utiles. Nous avons choisi une mesure d’audience sans cookies pour limiter l’atteinte à votre vie privée.',
               'Google Ads : votre consentement (RGPD, article 6, paragraphe 1, point a), donné avec « Autoriser » dans la bannière. Vous pouvez le retirer à tout moment avec « Paramètres des cookies » en bas de chaque page.',
             ],
@@ -1353,7 +1359,7 @@ export const fr: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Rédige les réponses de la vérification CRA, du guide IA, du chat « Demandez à notre IA » et du chat d’aide de l’application web à partir de ce que vous saisissez et des images que vous joignez (modèle d’IA)',
+                  'Rédige les réponses de la vérification CRA, du guide IA, du chat « Demandez à notre IA » et du chat d’aide de l’application web à partir de ce que vous saisissez et des images que vous joignez, ainsi que de courtes notes pour notre équipe sur l’utilisation d’un espace (modèle d’IA)',
                   'Société aux États-Unis',
                   '[Politique de confidentialité d’Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],
@@ -1399,6 +1405,7 @@ export const fr: UiStrings = {
               'Chat d’aide : vos messages, les réponses et les images jointes sont supprimés 24 mois après le dernier message de la conversation, ou plus tôt sur demande. Les images jamais envoyées sont supprimées au bout d’un jour.',
               'Journal d’activité : supprimé après 7 jours, et aussitôt si vous supprimez votre compte.',
               'Origine de l’inscription et premières étapes de l’espace : conservées tant que l’espace existe, supprimées avec lui.',
+              'Comptages d’utilisation quotidiens de votre espace : conservés tant que l’espace existe, supprimés avec lui. Les notes IA ne sont pas gardées dans notre base de données ; celles envoyées au chat Telegram de notre équipe y restent.',
               'Chat « Demandez à notre IA » : vos questions et les réponses sont supprimées 24 mois après votre question, ou plus tôt si vous nous le demandez.',
               'Mesure d’audience : conservée sous forme de statistiques agrégées.',
               'Google Ads : les cookies de ce site expirent au bout de 90 jours au plus ; Google conserve les données publicitaires pendant les durées prévues dans ses propres conditions. Votre réponse dans la bannière cookies reste 6 mois dans votre navigateur, puis nous vous redemandons.',

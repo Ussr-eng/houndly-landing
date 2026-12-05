@@ -1278,6 +1278,11 @@ export const de: UiStrings = {
                   'Um zu erfahren, welche Seiten und Anzeigen Menschen bringen, die Within24 wirklich nutzen, und wo neue Teams hängen bleiben.',
                 ],
                 [
+                  'Wie Ihr Arbeitsbereich Within24 nutzt, und Notizen unseres Teams dazu (Web-App)',
+                  'Jeden Tag Zahlen für Ihren Arbeitsbereich: geöffnete Seiten, Änderungen, Alarme, Vorfälle, Anrufe und Bestätigungen, Zeit bis zur Bestätigung, Fehler. Um unserem Team zu helfen, liest ein KI-Modell (Anthropic) diese Zahlen zusammen mit Ihren Antworten bei der Einrichtung, der Herkunft Ihrer Anmeldung, Ihren Gesprächen im Hilfe-Chat und, wenn Sie auf unserer Website dieselbe E-Mail genutzt haben, Ihrer CRA-Prüfung, dem KI-Guide und Ihren Antworten zum frühen Zugang, und schreibt eine kurze Notiz für unser Team: wofür Sie gekommen sind, wo Sie hängen geblieben sind und was wir für Sie tun können. Wir speichern die Notiz nicht in unserer Datenbank. Einmal pro Woche gehen die Notizen zu den wenigen Arbeitsbereichen, die am meisten Hilfe brauchen, in den privaten Telegram-Chat unseres Teams, mit der Nummer des Arbeitsbereichs, ohne Ihre E-Mail oder Ihren Namen. Notizen werden nie außerhalb unseres Teams gezeigt und entscheiden nie allein etwas über Sie.',
+                  'Um zu sehen, welche Teams Hilfe brauchen, Ihnen zu schreiben, wenn Sie hängen bleiben, und zu entscheiden, was wir als Nächstes bauen.',
+                ],
+                [
                   'Beide Formulare',
                   'Den Zeitpunkt Ihrer Anmeldung, welches Formular Sie genutzt haben und von welcher Seite Sie kamen, die Version des Einwilligungstextes und ob Sie gelegentliche Neuigkeiten wünschen.',
                   'Um Ihre Einwilligung nachzuweisen und Ihre Wahl zu respektieren.',
@@ -1320,6 +1325,7 @@ export const de: UiStrings = {
               'Hilfe-Chat in der Web-App: Wir verarbeiten Ihre Nachrichten und Bilder, um Ihnen zu antworten und Sie bei dem Dienst zu unterstützen, den Sie nutzen (Art. 6 Abs. 1 Buchst. b DSGVO).',
               'Aktivitätsprotokoll in der Web-App: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einem zuverlässigen Dienst und schneller Fehlerbehebung. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
               'Herkunft der Anmeldung und erste Schritte des Arbeitsbereichs: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO), zu erfahren, welche Seiten und Anzeigen helfen und wo neue Teams hängen bleiben. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
+              'Nutzung Ihres Arbeitsbereichs und Notizen unseres Teams: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO), Kunden zum Erfolg zu verhelfen und zu bauen, was sie brauchen. Sie können jederzeit widersprechen, indem Sie uns schreiben.',
               'Analyse, Bot-Prüfung und Hosting: unser berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), eine sichere Website zu betreiben und zu erfahren, welche Seiten nützlich sind. Wir haben eine Analyse ohne Cookies gewählt, um Ihre Privatsphäre wenig zu belasten.',
               'Google Ads: Ihre Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO), die Sie mit „Erlauben“ im Banner geben. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen.',
             ],
@@ -1350,7 +1356,7 @@ export const de: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Schreibt die Antworten der CRA-Prüfung, des KI-Guides, des Chats „Fragen Sie unsere KI“ und des Hilfe-Chats in der Web-App aus Ihren Eingaben und angehängten Bildern (KI-Modell)',
+                  'Schreibt die Antworten der CRA-Prüfung, des KI-Guides, des Chats „Fragen Sie unsere KI“ und des Hilfe-Chats in der Web-App aus Ihren Eingaben und angehängten Bildern sowie kurze Notizen für unser Team, wie ein Arbeitsbereich Within24 nutzt (KI-Modell)',
                   'Unternehmen in den USA',
                   '[Datenschutzerklärung von Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],
@@ -1396,6 +1402,7 @@ export const de: UiStrings = {
               'Hilfe-Chat: Ihre Nachrichten, die Antworten und angehängte Bilder werden 24 Monate nach der letzten Nachricht im Gespräch gelöscht oder früher, wenn Sie es verlangen. Bilder, die Sie nie senden, werden nach einem Tag gelöscht.',
               'Aktivitätsprotokoll: wird nach 7 Tagen gelöscht und sofort, wenn Sie Ihr Konto löschen.',
               'Herkunft der Anmeldung und erste Schritte des Arbeitsbereichs: gespeichert, solange der Arbeitsbereich besteht, und mit ihm gelöscht.',
+              'Tägliche Nutzungszahlen Ihres Arbeitsbereichs: gespeichert, solange der Arbeitsbereich besteht, und mit ihm gelöscht. Die KI-Notizen werden nicht in unserer Datenbank gespeichert; die an den Telegram-Chat unseres Teams gesendeten bleiben dort.',
               'Chat „Fragen Sie unsere KI“: Ihre Fragen und die Antworten werden 24 Monate nach Ihrer Frage gelöscht, oder früher, wenn Sie uns darum bitten.',
               'Analyse: als zusammengefasste Statistik gespeichert.',
               'Google Ads: Die Cookies auf dieser Website laufen nach höchstens 90 Tagen ab; Google speichert Werbedaten für die Fristen in den eigenen Bedingungen. Ihre Antwort im Cookie-Banner bleibt 6 Monate in Ihrem Browser, danach fragen wir erneut.',
