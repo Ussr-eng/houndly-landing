@@ -26,6 +26,8 @@ export const de: OpsgenieStrings = {
       'Opsgenie wird am 5. April 2027 abgeschaltet, nicht umgezogene Daten werden gelöscht. Die Termine, was sich ändert, Ihre Optionen und der Umzug.',
     breadcrumb: 'Opsgenie End of Support',
     heading: 'Opsgenie End of Support: was sich am 5. April 2027 ändert',
+    ogHighlight: '5. April 2027',
+    ogAccent: 'amber',
     lead: 'Atlassian stellt Opsgenie ein. Der Verkauf endete am 4. Juni 2025, und am 5. April 2027 wird das Produkt abgeschaltet und alle nicht umgezogenen Daten werden gelöscht. Was das für ein Bereitschaftsteam bedeutet und wie Sie rechtzeitig umziehen.',
     checked:
       'Zuletzt geprüft am 4. Dezember 2026 anhand der Ankündigung, der Migrationsseite und der Lizenzseite von Atlassian.',
@@ -225,6 +227,7 @@ export const de: OpsgenieStrings = {
       'Schritt für Schritt: ein Opsgenie-API-Schlüssel nur zum Lesen, was importiert wird, was sich ändert, neue Alarm-URLs und das Zurücknehmen.',
     breadcrumb: 'Opsgenie-Import',
     heading: 'So importieren Sie Ihre Opsgenie-Einrichtung in Within24',
+    ogHighlight: 'in Within24',
     lead: 'Der Import liest Ihr Opsgenie-Konto einmal und legt Personen, Teams, Dienstpläne, Eskalationsrichtlinien und Alarmquellen in einem Schritt an. Meist dauert das unter einer Minute, und Sie können es rückgängig machen.',
     checked: 'Zuletzt geprüft am 4. Dezember 2026 anhand der aktuellen Version der App.',
     sections: [

@@ -237,8 +237,10 @@ export const pl: UiStrings = {
   },
   pricing: {
     title: 'Cennik',
+    // <title> and the link preview; the page heading stays the short title.
+    metaTitle: 'Cennik: dyżury dla całego zespołu w jednej cenie',
     description:
-      'Plany dla zespołów, które muszą na czas zgłaszać incydenty z CRA, NIS2 i RODO. Pierwszy miesiąc za darmo z 10 połączeniami, bez karty.',
+      '49 € miesięcznie do 5 osób, 149 € do 20. Telefony, eskalacja i terminy zgłoszeń w UE w cenie. Pierwszy miesiąc za darmo z 10 połączeniami, bez karty.',
     intro:
       'Pierwszy miesiąc jest bezpłatny i obejmuje 10 połączeń. Potem wybierz plan, aby kontynuować: wszystko, co skonfigurowano, zostaje.',
     perMonth: '/ mies.',

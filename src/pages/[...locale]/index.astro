@@ -24,7 +24,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
 const signIn = new URL(appSignInUrl(locale));
 ---
 
-<BaseLayout title={s.title} description={s.description} bleed night noCraChat>
+<BaseLayout
+  title={s.title}
+  description={s.description}
+  ogCard={{
+    kicker: s.start.perks.join(' · '),
+    headline: `${s.heading} ${s.headingMuted}`,
+    highlight: s.headingMuted,
+    sub: s.intro,
+  }}
+  bleed
+  night
+  noCraChat
+>
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero__dots" aria-hidden="true"></div>
     <div class="hero__glow" aria-hidden="true"></div>

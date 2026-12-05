@@ -240,8 +240,10 @@ export const de: UiStrings = {
   },
   pricing: {
     title: 'Preise',
+    // <title> and the link preview; the page heading stays the short title.
+    metaTitle: 'Preise: Bereitschaft für das ganze Team zu einem Preis',
     description:
-      'Pläne für Teams, die Vorfälle nach CRA, NIS2 und DSGVO fristgerecht melden müssen. Erster Monat gratis mit 10 Anrufen, ohne Karte.',
+      '49 € im Monat für bis zu 5 Personen, 149 € für bis zu 20. Anrufe, Eskalation und EU-Meldefristen inklusive. Erster Monat gratis mit 10 Anrufen.',
     intro:
       'Der erste Monat ist gratis und enthält 10 Anrufe. Danach wählen Sie einen Tarif, um weiterzumachen: alles Eingerichtete bleibt erhalten.',
     perMonth: '/ Monat',

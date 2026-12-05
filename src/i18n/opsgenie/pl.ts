@@ -26,6 +26,8 @@ export const pl: OpsgenieStrings = {
       'Opsgenie zostanie wyłączone 5 kwietnia 2027, a nieprzeniesione dane usunięte. Daty, co się zmienia, jakie masz wyjścia i jak zdążyć z przeprowadzką.',
     breadcrumb: 'Koniec wsparcia Opsgenie',
     heading: 'Koniec wsparcia Opsgenie: co się zmienia 5 kwietnia 2027',
+    ogHighlight: '5 kwietnia 2027',
+    ogAccent: 'amber',
     lead: 'Atlassian wyłącza Opsgenie. Sprzedaż zakończyła się 4 czerwca 2025, a 5 kwietnia 2027 produkt zostanie wyłączony, a dane, których nie przeniesiesz, usunięte. Oto co to oznacza dla zespołu dyżurnego i jak zdążyć z przeprowadzką.',
     checked:
       'Sprawdzone 4 grudnia 2026 na podstawie ogłoszenia Atlassian, strony o migracji i strony o licencjach.',
@@ -222,6 +224,7 @@ export const pl: OpsgenieStrings = {
       'Krok po kroku: klucz API Opsgenie tylko do odczytu, co jest importowane, co przechodzi inaczej, nowe adresy URL alertów i jak cofnąć import.',
     breadcrumb: 'Import z Opsgenie',
     heading: 'Jak zaimportować konfigurację Opsgenie do Within24',
+    ogHighlight: 'do Within24',
     lead: 'Import raz odczytuje Twoje konto Opsgenie i w jednym kroku tworzy osoby, zespoły, grafiki, polityki eskalacji i źródła alertów. Zwykle trwa to mniej niż minutę i możesz go cofnąć.',
     checked: 'Sprawdzone 4 grudnia 2026 na aktualnej wersji aplikacji.',
     sections: [

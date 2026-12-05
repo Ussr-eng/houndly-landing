@@ -58,6 +58,11 @@ Every page must be fully readable by Google without running JavaScript.
    no layout shift, images as AVIF/WebP with width/height set.
 8. Every guide shows "Last verified: <date>" and a sources list with links to official texts
    (EUR-Lex, ENISA, European Commission, national authorities).
+9. Link previews: every page in every language gets its own 1200×630 `og:image`, drawn after the
+   build (`scripts/og-images.ts`, `src/lib/og/`) in the "poster" look (owner pick 2026-12-06):
+   brand, a short label, the headline with one part in colour, a short line, the domain. A page
+   describes its preview with BaseLayout's `ogCard` (gaps come from the title and description).
+   Preview images are never committed.
 
 ## Deadline rules (shared with the backend)
 

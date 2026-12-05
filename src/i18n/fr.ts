@@ -241,8 +241,10 @@ export const fr: UiStrings = {
   },
   pricing: {
     title: 'Tarifs',
+    // <title> and the link preview; the page heading stays the short title.
+    metaTitle: 'Tarifs : l’astreinte pour toute l’équipe, un seul prix',
     description:
-      'Des offres pour les équipes qui doivent notifier à temps les incidents CRA, NIS2 et RGPD. Premier mois gratuit avec 10 appels, sans carte.',
+      '49 € par mois jusqu’à 5 personnes, 149 € jusqu’à 20. Appels, escalade et délais de notification UE inclus. Premier mois gratuit avec 10 appels.',
     intro:
       'Le premier mois est gratuit et inclut 10 appels. Ensuite, choisissez une offre pour continuer : tout ce que vous avez configuré est conservé.',
     perMonth: '/ mois',

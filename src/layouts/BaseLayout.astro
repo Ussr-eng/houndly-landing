@@ -11,6 +11,7 @@ import Consent from '../components/Consent.astro';
 import AskChat from '../components/ask/AskChat';
 import CraCheck from '../components/cra-check/CraCheck';
 import { buildSeo } from '../lib/seo/build';
+import { OG_CARD_META, completeCard, ogImagePath, type OgCard } from '../lib/og/card';
 import { allowIndexing, apiOrigin, site, siteUrl } from '../config/site';
 import { isNoindexByDesign } from '../config/indexing';
 import {
@@ -35,9 +36,15 @@ interface Props {
   neutralPath?: string;
   /** Public locales this page exists in (hreflang, switcher); default: every public locale. */
   translations?: readonly Locale[];
+  /** A ready 1200×630 image instead of the drawn link preview (rarely needed). */
   ogImage?: string;
-  /** Alt text for ogImage; defaults to the site-wide one. */
+  /** Alt text for ogImage; defaults to the preview's headline. */
   ogImageAlt?: string;
+  /**
+   * The link preview drawn for this page (src/lib/og/card.ts). Gaps are filled from the title
+   * and description; the label defaults to the page's menu section.
+   */
+  ogCard?: Partial<OgCard>;
   ogType?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
@@ -55,8 +62,9 @@ const {
   locale = pageLocale(Astro.currentLocale),
   neutralPath,
   translations = publicLocales,
-  ogImage = site.defaultOgImage,
-  ogImageAlt = site.ogImageAlt,
+  ogImage,
+  ogImageAlt,
+  ogCard,
   ogType = 'website',
   noindex = false,
   jsonLd = [],
@@ -67,13 +75,35 @@ const {
 
 const path = Astro.url.pathname === '/404.html' ? '/404/' : normalizePath(Astro.url.pathname);
 const neutral = neutralPath ?? splitLocale(path).path;
+const s = t(locale);
+
+// The link preview: drawn after the build by scripts/og-images.ts from the card in the
+// w24-og-card meta tag (removed from the HTML once drawn).
+const own = splitLocale(path);
+const sectionLabel: Record<string, string> = {
+  '/on-call/': s.nav.oncall,
+  '/cra/': s.nav.reporting,
+  '/opsgenie-alternative/': s.nav.opsgenie,
+  '/deadlines/': s.nav.calculator,
+  '/guides/': s.nav.guides,
+  '/incident-kit/': s.nav.kit,
+  '/pricing/': s.nav.pricing,
+  '/faq/': s.nav.faq,
+  '/early-access/': s.nav.earlyAccess,
+};
+const card = completeCard(ogCard, {
+  title,
+  description,
+  kicker: sectionLabel[own.path] ?? s.home.start.perks.join(' · '),
+});
+const image = ogImage ?? ogImagePath(own.locale === defaultLocale ? '' : own.locale, own.path);
 const seo = buildSeo({
   title,
   description,
   path,
   origin: siteUrl(),
-  ogImage,
-  ogImageAlt,
+  ogImage: image,
+  ogImageAlt: ogImageAlt ?? card.headline,
   ogType,
   ogLocale: ogLocale[locale],
   siteName: site.name,
@@ -84,7 +114,6 @@ const seo = buildSeo({
   defaultLocale,
   neutralPath: neutral,
 });
-const s = t(locale);
 // This page in each language it exists in, for the switcher and the browser-language hint.
 // Status pages have no translations to offer. A hidden locale sees itself in the switcher;
 // public pages never link to it.
@@ -111,6 +140,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo seo={seo} jsonLd={jsonLd} />
+    {!ogImage && <meta name={OG_CARD_META} content={JSON.stringify(card)} />}
     <Analytics />
   </head>
   <body class:list={[{ night }]}>

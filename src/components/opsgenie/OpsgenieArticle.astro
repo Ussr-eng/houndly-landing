@@ -8,6 +8,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FitCheck from '../fit-check/FitCheck';
 import { article as articleLd, breadcrumbList } from '../../lib/seo/jsonld';
 import { absoluteUrl } from '../../lib/seo/build';
+import { firstSentence, ogImagePath } from '../../lib/og/card';
 import { apiOrigin, appSignInUrl, site, siteUrl } from '../../config/site';
 import { htmlLang, localizedPath, type Locale } from '../../i18n/config';
 import { t } from '../../i18n';
@@ -60,12 +61,19 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
   night
   noCraChat
   ogType="article"
+  ogCard={{
+    kicker: article.breadcrumb,
+    headline: article.heading,
+    highlight: article.ogHighlight,
+    accent: article.ogAccent,
+    sub: firstSentence(article.lead),
+  }}
   jsonLd={[
     articleLd({
       headline: article.title,
       description: article.description,
       url,
-      image: absoluteUrl(origin, site.defaultOgImage),
+      image: absoluteUrl(origin, ogImagePath(locale === 'en' ? '' : locale, path)),
       datePublished,
       dateModified,
       author: site.author,

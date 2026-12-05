@@ -6,6 +6,7 @@ import { join, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { isNoindexByDesign } from '../src/config/indexing.ts';
 import { inlineScripts } from '../src/lib/csp.ts';
+import { OG_CARD_META } from '../src/lib/og/card.ts';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
 const TITLE_MAX = 60;
@@ -122,6 +123,12 @@ for (const file of files) {
   for (const n of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
     if (!metaContent(html, 'name', n)) fail(`missing ${n}`);
   }
+  // The link preview is drawn by scripts/og-images.ts, which also removes its card tag.
+  const ogImage = metaContent(html, 'property', 'og:image');
+  if (ogImage && !existsSync(join(DIST, decodeURI(new URL(ogImage).pathname))))
+    fail(`og:image not in dist/: ${new URL(ogImage).pathname}`);
+  if (metaContent(html, 'name', OG_CARD_META) !== null)
+    fail('link preview card left in the HTML (run the full `pnpm build`)');
 
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {

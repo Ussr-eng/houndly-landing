@@ -244,8 +244,10 @@ export const en = {
   },
   pricing: {
     title: 'Pricing',
+    // <title> and the link preview; the page heading stays the short title.
+    metaTitle: 'Pricing: on-call for the whole team at one price',
     description:
-      'Plans for teams that must report CRA, NIS2 and GDPR incidents on time. First month free with 10 phone calls, no card.',
+      '€49 a month for up to 5 people, €149 for up to 20. Phone calls, escalation and EU reporting clocks included. First month free with 10 calls, no card.',
     intro:
       'The first month is free and includes 10 phone calls. After it, choose a plan to keep going: everything you set up is kept.',
     perMonth: '/ month',

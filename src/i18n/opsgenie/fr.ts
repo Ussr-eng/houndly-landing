@@ -26,6 +26,8 @@ export const fr: OpsgenieStrings = {
       'Opsgenie s’arrête le 5 avril 2027 et les données non migrées sont supprimées. Les dates, ce qui change, vos options et comment migrer à temps.',
     breadcrumb: 'Fin du support d’Opsgenie',
     heading: 'Fin du support d’Opsgenie : ce qui change le 5 avril 2027',
+    ogHighlight: '5 avril 2027',
+    ogAccent: 'amber',
     lead: 'Atlassian arrête Opsgenie. La vente a pris fin le 4 juin 2025, et le 5 avril 2027 le produit est coupé et toutes les données non migrées sont supprimées. Voici ce que cela veut dire pour une équipe d’astreinte, et comment migrer à temps.',
     checked:
       'Vérifié le 4 décembre 2026 dans l’annonce, la page de migration et la page de licences d’Atlassian.',
@@ -225,6 +227,7 @@ export const fr: OpsgenieStrings = {
       'Étape par étape : une clé API Opsgenie en lecture seule, ce qui est importé, ce qui change, les nouvelles URL d’alerte et comment annuler l’import.',
     breadcrumb: 'Import Opsgenie',
     heading: 'Comment importer votre configuration Opsgenie dans Within24',
+    ogHighlight: 'dans Within24',
     lead: 'L’import lit votre compte Opsgenie une fois et crée les personnes, équipes, plannings, politiques d’escalade et sources d’alertes en une étape. Cela prend en général moins d’une minute, et vous pouvez l’annuler.',
     checked: 'Vérifié le 4 décembre 2026 dans la version actuelle de l’application.',
     sections: [

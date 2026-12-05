@@ -51,6 +51,10 @@ export interface Article {
   description: string;
   breadcrumb: string;
   heading: string;
+  /** Part of the heading drawn in colour on the link preview (src/lib/og/card.ts). */
+  ogHighlight?: string;
+  /** Amber for a date that matters; blue otherwise. */
+  ogAccent?: 'blue' | 'amber';
   lead: string;
   /** "Last checked ..." line under the lead. */
   checked: string;
