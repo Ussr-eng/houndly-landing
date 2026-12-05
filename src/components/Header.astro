@@ -166,7 +166,9 @@ const icons: Record<string, string> = {
 
 <script>
   import { enhanceSignupLinks } from '../scripts/signup';
+  import { enhanceIntent } from '../scripts/intent';
   enhanceSignupLinks();
+  enhanceIntent();
 
   // Publish the header's real height as --header-h, so anchors and sticky panels such as the
   // calculator result sit just below it.

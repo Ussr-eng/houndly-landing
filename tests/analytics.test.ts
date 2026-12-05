@@ -46,6 +46,12 @@ describe('track', () => {
         'ask_asked',
         'ask_answered',
         'signup_clicked',
+        'faq_opened',
+        'section_viewed',
+        'article_read',
+        'nav_clicked',
+        'outbound_clicked',
+        'language_switched',
       ].sort(),
     );
   });

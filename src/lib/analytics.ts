@@ -30,6 +30,14 @@ export interface AnalyticsEvents {
   ask_answered: { kind: string };
   /** A "Start free" link into the web app; place: header, hero, plan-starter, ... */
   signup_clicked: { place: string };
+  /** What a visitor looks at (src/scripts/intent.ts), each at most once per page view. */
+  faq_opened: { q: string; page: string };
+  section_viewed: { section: string; page: string };
+  /** depth: 25, 50, 75 or 100 (percent of the article above the bottom of the screen). */
+  article_read: { depth: string; page: string };
+  nav_clicked: { to: string; where: string; page: string };
+  outbound_clicked: { host: string; page: string };
+  language_switched: { to: string; page: string };
 }
 
 export type AnalyticsEvent = keyof AnalyticsEvents;
@@ -53,6 +61,12 @@ export const analyticsEvents = [
   'ask_asked',
   'ask_answered',
   'signup_clicked',
+  'faq_opened',
+  'section_viewed',
+  'article_read',
+  'nav_clicked',
+  'outbound_clicked',
+  'language_switched',
 ] as const satisfies readonly AnalyticsEvent[];
 
 type Props = Record<string, string>;

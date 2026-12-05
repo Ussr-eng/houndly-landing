@@ -1213,11 +1213,11 @@ export const en = {
     description:
       'What personal data Within24 collects, why, which providers process it, how long we keep it and how to use your rights.',
     lastUpdated: 'Last updated',
-    updatedOn: '3 December 2026',
+    updatedOn: '5 December 2026',
     // Shown on translations only (not on the English page): the English text is the binding one.
     translationNote:
       'This is a translation. If it differs from the English version, the English version applies.',
-    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK
+    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK; the sign-up source and workspace steps parts (2026-12-05) await the owner’s OK
     // in the pull request. Provider facts checked against the pages linked below. Inline links
     // use [text](https://…).
     intro:
@@ -1284,6 +1284,11 @@ export const en = {
                   'To find and fix problems quickly, to help you when something fails, and to see where people get stuck.',
                 ],
                 [
+                  'Where you signed up from, and your workspace’s first steps (web app)',
+                  'When you press “Start free”: the site page and button you used, the site that sent you to us, and the ad campaign parameters in the address (utm, Google Ads click id), kept with your new workspace. For each workspace: the first time it did each step (such as “signed up”, “first alert”, “first acknowledge”), which app pages it has opened and on which days. Never what you type.',
+                  'To learn which pages and ads bring people who really use Within24, and where new teams get stuck.',
+                ],
+                [
                   'Both forms',
                   'The time you signed up, which form you used and the page you came from, the version of the consent text, and whether you asked for occasional news.',
                   'To prove your consent and respect your choices.',
@@ -1324,6 +1329,7 @@ export const en = {
               'AI guide: we process what you type, and your email when you ask for the full analysis, to give you the answer you ask for (GDPR Article 6(1)(b)). Early-access emails rely on your consent, given when you confirm your address.',
               'Help chat in the web app: we process your messages and images to answer you and support you in the service you use (GDPR Article 6(1)(b)).',
               'Activity log in the web app: our legitimate interest (GDPR Article 6(1)(f)) in running a reliable service and fixing errors quickly. You can object at any time by writing to us.',
+              'Where you signed up from and your workspace’s first steps: our legitimate interest (GDPR Article 6(1)(f)) in learning which pages and ads help people and where new teams get stuck. You can object at any time by writing to us.',
               '“Ask our AI” chat: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)).',
               'Analytics, bot check and hosting: our legitimate interest (GDPR Article 6(1)(f)) in running a secure site and learning which pages are useful. We chose cookieless analytics to keep this light on your privacy.',
               'Google Ads: your consent (GDPR Article 6(1)(a)), given with “Allow” in the banner. You can withdraw it at any time with “Cookie settings” at the bottom of every page.',
@@ -1400,6 +1406,7 @@ export const en = {
               'AI guide: what you type and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Help chat: your messages, the answers and the images you attach are deleted 24 months after the last message in the conversation, or earlier when you ask us. Images you never send are deleted after a day.',
               'Activity log: deleted after 7 days, and at once when you delete your account.',
+              'Where you signed up from and your workspace’s first steps: kept while the workspace exists, deleted with it.',
               '“Ask our AI” chat: your questions and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Analytics: kept as aggregate statistics.',
               'Google Ads: the cookies on this site expire after 90 days at most; Google keeps ad data for the periods in its own terms. Your answer in the cookie banner stays in your browser for 6 months, then we ask again.',

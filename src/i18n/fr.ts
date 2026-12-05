@@ -1209,7 +1209,7 @@ export const fr: UiStrings = {
     description:
       'Quelles données personnelles Within24 collecte, pourquoi, quels prestataires les traitent, combien de temps nous les gardons et comment exercer vos droits.',
     lastUpdated: 'Dernière mise à jour',
-    updatedOn: '3 décembre 2026',
+    updatedOn: '5 décembre 2026',
     translationNote:
       'Ceci est une traduction. En cas de divergence avec la version anglaise, la version anglaise prévaut.',
     intro:
@@ -1276,6 +1276,11 @@ export const fr: UiStrings = {
                   'Pour trouver et corriger vite les problèmes, vous aider quand quelque chose échoue et voir où les gens bloquent.',
                 ],
                 [
+                  'D’où vient votre inscription, et les premières étapes de votre espace (application web)',
+                  'Quand vous appuyez sur « Commencer gratuitement » : la page et le bouton utilisés, le site qui vous a envoyé chez nous et les paramètres de campagne dans l’adresse (utm, identifiant de clic Google Ads), conservés avec votre nouvel espace. Pour chaque espace : la première fois qu’il a franchi chaque étape (comme « inscrit », « première alerte », « premier accusé de réception »), les pages de l’application qu’il a ouvertes et les jours d’utilisation. Jamais ce que vous saisissez.',
+                  'Pour savoir quelles pages et annonces amènent des personnes qui utilisent vraiment Within24, et où les nouvelles équipes bloquent.',
+                ],
+                [
                   'Les deux formulaires',
                   'L’heure de votre inscription, le formulaire utilisé et la page d’où vous venez, la version du texte de consentement, et si vous avez demandé des nouvelles occasionnelles.',
                   'Pour prouver votre consentement et respecter vos choix.',
@@ -1317,6 +1322,7 @@ export const fr: UiStrings = {
               'Chat « Demandez à notre IA » : nous traitons ce que vous saisissez pour vous donner la réponse demandée (article 6, paragraphe 1, point b) du RGPD).',
               'Chat d’aide de l’application web : nous traitons vos messages et vos images pour vous répondre et vous assister dans le service que vous utilisez (RGPD, article 6, paragraphe 1, point b).',
               'Journal d’activité de l’application web : notre intérêt légitime (article 6(1)(f) du RGPD) à faire fonctionner un service fiable et à corriger vite les erreurs. Vous pouvez vous y opposer à tout moment en nous écrivant.',
+              'Origine de l’inscription et premières étapes de l’espace : notre intérêt légitime (article 6, paragraphe 1, point f) du RGPD) à savoir quelles pages et annonces aident et où les nouvelles équipes bloquent. Vous pouvez vous y opposer à tout moment en nous écrivant.',
               'Mesure d’audience, contrôle anti-robot et hébergement : notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à exploiter un site sûr et à savoir quelles pages sont utiles. Nous avons choisi une mesure d’audience sans cookies pour limiter l’atteinte à votre vie privée.',
               'Google Ads : votre consentement (RGPD, article 6, paragraphe 1, point a), donné avec « Autoriser » dans la bannière. Vous pouvez le retirer à tout moment avec « Paramètres des cookies » en bas de chaque page.',
             ],
@@ -1392,6 +1398,7 @@ export const fr: UiStrings = {
               'Guide IA : ce que vous saisissez et les réponses sont supprimés 24 mois après votre question, ou plus tôt sur demande.',
               'Chat d’aide : vos messages, les réponses et les images jointes sont supprimés 24 mois après le dernier message de la conversation, ou plus tôt sur demande. Les images jamais envoyées sont supprimées au bout d’un jour.',
               'Journal d’activité : supprimé après 7 jours, et aussitôt si vous supprimez votre compte.',
+              'Origine de l’inscription et premières étapes de l’espace : conservées tant que l’espace existe, supprimées avec lui.',
               'Chat « Demandez à notre IA » : vos questions et les réponses sont supprimées 24 mois après votre question, ou plus tôt si vous nous le demandez.',
               'Mesure d’audience : conservée sous forme de statistiques agrégées.',
               'Google Ads : les cookies de ce site expirent au bout de 90 jours au plus ; Google conserve les données publicitaires pendant les durées prévues dans ses propres conditions. Votre réponse dans la bannière cookies reste 6 mois dans votre navigateur, puis nous vous redemandons.',
