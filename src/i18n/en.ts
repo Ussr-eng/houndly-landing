@@ -1217,7 +1217,7 @@ export const en = {
     // Shown on translations only (not on the English page): the English text is the binding one.
     translationNote:
       'This is a translation. If it differs from the English version, the English version applies.',
-    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK; the sign-up source and workspace steps parts (2026-12-05) await the owner’s OK
+    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK; the sign-up source and workspace steps parts (2026-12-05) were approved with PR #50; the usage counts and AI notes parts (2026-12-05) await the owner’s OK
     // in the pull request. Provider facts checked against the pages linked below. Inline links
     // use [text](https://…).
     intro:
@@ -1289,6 +1289,11 @@ export const en = {
                   'To learn which pages and ads bring people who really use Within24, and where new teams get stuck.',
                 ],
                 [
+                  'How your workspace uses Within24, and our team’s notes on it (web app)',
+                  'Each day, counts for your workspace: pages opened, changes made, alerts, incidents, calls and acknowledgements, time to acknowledge, errors. To help our team, an AI model (Anthropic) reads these counts together with your set-up answers, where you signed up from, your help chat conversations and, if you used the same email on our site, your CRA check, AI guide and early-access answers, and writes a short note for our team: what you came for, where you got stuck and what we could do for you. We do not keep the note in our database. Once a week the notes on the few workspaces that need help most go to our team’s private Telegram chat, by workspace number, without your email or name. Notes are never shown outside our team and never decide anything about you on their own.',
+                  'To see which teams need help, to write to you when you are stuck, and to decide what to build next.',
+                ],
+                [
                   'Both forms',
                   'The time you signed up, which form you used and the page you came from, the version of the consent text, and whether you asked for occasional news.',
                   'To prove your consent and respect your choices.',
@@ -1330,6 +1335,7 @@ export const en = {
               'Help chat in the web app: we process your messages and images to answer you and support you in the service you use (GDPR Article 6(1)(b)).',
               'Activity log in the web app: our legitimate interest (GDPR Article 6(1)(f)) in running a reliable service and fixing errors quickly. You can object at any time by writing to us.',
               'Where you signed up from and your workspace’s first steps: our legitimate interest (GDPR Article 6(1)(f)) in learning which pages and ads help people and where new teams get stuck. You can object at any time by writing to us.',
+              'How your workspace uses Within24 and our team’s notes on it: our legitimate interest (GDPR Article 6(1)(f)) in helping customers succeed and building what they need. You can object at any time by writing to us.',
               '“Ask our AI” chat: we process what you type to give you the answer you ask for (GDPR Article 6(1)(b)).',
               'Analytics, bot check and hosting: our legitimate interest (GDPR Article 6(1)(f)) in running a secure site and learning which pages are useful. We chose cookieless analytics to keep this light on your privacy.',
               'Google Ads: your consent (GDPR Article 6(1)(a)), given with “Allow” in the banner. You can withdraw it at any time with “Cookie settings” at the bottom of every page.',
@@ -1361,7 +1367,7 @@ export const en = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Writes the answers of the CRA check, the AI guide, the “Ask our AI” chat and the help chat in the web app from what you type and the images you attach (AI model)',
+                  'Writes the answers of the CRA check, the AI guide, the “Ask our AI” chat and the help chat in the web app from what you type and the images you attach, and short notes for our team on how a workspace uses Within24 (AI model)',
                   'Company in the USA',
                   '[Anthropic privacy policy](https://www.anthropic.com/legal/privacy)',
                 ],
@@ -1407,6 +1413,7 @@ export const en = {
               'Help chat: your messages, the answers and the images you attach are deleted 24 months after the last message in the conversation, or earlier when you ask us. Images you never send are deleted after a day.',
               'Activity log: deleted after 7 days, and at once when you delete your account.',
               'Where you signed up from and your workspace’s first steps: kept while the workspace exists, deleted with it.',
+              'Daily usage counts of your workspace: kept while the workspace exists, deleted with it. The AI notes are not kept in our database; those sent to our team’s Telegram chat stay there.',
               '“Ask our AI” chat: your questions and the answers are deleted 24 months after you asked, or earlier when you ask us.',
               'Analytics: kept as aggregate statistics.',
               'Google Ads: the cookies on this site expire after 90 days at most; Google keeps ad data for the periods in its own terms. Your answer in the cookie banner stays in your browser for 6 months, then we ask again.',

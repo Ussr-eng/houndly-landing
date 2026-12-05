@@ -1261,6 +1261,11 @@ export const pl: UiStrings = {
                   'Aby wiedzieć, które strony i reklamy przyprowadzają osoby naprawdę korzystające z Within24 i gdzie nowe zespoły się zatrzymują.',
                 ],
                 [
+                  'Jak Twoja przestrzeń korzysta z Within24 i notatki naszego zespołu na ten temat (aplikacja internetowa)',
+                  'Każdego dnia liczby dla Twojej przestrzeni: otwarte strony, zmiany, alerty, incydenty, połączenia i potwierdzenia, czas do potwierdzenia, błędy. Aby pomóc naszemu zespołowi, model AI (Anthropic) czyta te liczby razem z Twoimi odpowiedziami z konfiguracji, źródłem rejestracji, rozmowami w czacie pomocy oraz, jeśli użyłeś tego samego e-maila na naszej stronie, sprawdzeniem CRA, przewodnikiem AI i odpowiedziami z wczesnego dostępu, i pisze krótką notatkę dla naszego zespołu: po co przyszedłeś, gdzie się zatrzymałeś i co możemy dla Ciebie zrobić. Nie przechowujemy notatki w naszej bazie danych. Raz w tygodniu notatki o kilku przestrzeniach, które najbardziej potrzebują pomocy, trafiają na prywatny czat naszego zespołu w Telegramie, z numerem przestrzeni, bez Twojego e-maila i imienia. Notatki nigdy nie są pokazywane poza naszym zespołem i nigdy same niczego o Tobie nie rozstrzygają.',
+                  'Aby widzieć, którym zespołom potrzebna jest pomoc, napisać do Ciebie, gdy utkniesz, i zdecydować, co budować dalej.',
+                ],
+                [
                   'Oba formularze',
                   'Czas zapisu, użyty formularz i strona, z której przyszedłeś, wersja tekstu zgody oraz to, czy prosiłeś o okazjonalne nowości.',
                   'Aby udokumentować Twoją zgodę i szanować Twoje wybory.',
@@ -1303,6 +1308,7 @@ export const pl: UiStrings = {
               'Czat pomocy w aplikacji internetowej: przetwarzamy Twoje wiadomości i obrazy, aby Ci odpowiedzieć i wspierać Cię w usłudze, z której korzystasz (art. 6 ust. 1 lit. b) RODO).',
               'Dziennik aktywności w aplikacji internetowej: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w niezawodnym działaniu usługi i szybkim naprawianiu błędów. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
               'Źródło rejestracji i pierwsze kroki przestrzeni: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w tym, by wiedzieć, które strony i reklamy pomagają i gdzie nowe zespoły się zatrzymują. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
+              'Korzystanie z przestrzeni i notatki naszego zespołu: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w pomaganiu klientom w osiąganiu celów i budowaniu tego, czego potrzebują. Możesz w każdej chwili wnieść sprzeciw, pisząc do nas.',
               'Analityka, kontrola botów i hosting: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f) RODO) w prowadzeniu bezpiecznego serwisu i w wiedzy, które strony są przydatne. Wybraliśmy analitykę bez plików cookie, aby jak najmniej ingerować w Twoją prywatność.',
               'Google Ads: Twoja zgoda (art. 6 ust. 1 lit. a) RODO), wyrażona przyciskiem „Zezwól” w banerze. Możesz ją w każdej chwili wycofać przez „Ustawienia cookie” na dole każdej strony.',
             ],
@@ -1333,7 +1339,7 @@ export const pl: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów (model AI)',
+                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów oraz krótkie notatki dla naszego zespołu o tym, jak przestrzeń korzysta z Within24 (model AI)',
                   'Spółka w USA',
                   '[Polityka prywatności Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],
@@ -1379,6 +1385,7 @@ export const pl: UiStrings = {
               'Czat pomocy: Twoje wiadomości, odpowiedzi i dołączone obrazy usuwamy 24 miesiące po ostatniej wiadomości w rozmowie lub wcześniej na Twoją prośbę. Obrazy, których nie wyślesz, usuwamy po jednym dniu.',
               'Dziennik aktywności: usuwany po 7 dniach, a po usunięciu Twojego konta od razu.',
               'Źródło rejestracji i pierwsze kroki przestrzeni: przechowywane, dopóki przestrzeń istnieje, i usuwane razem z nią.',
+              'Dzienne liczby korzystania z przestrzeni: przechowywane, dopóki przestrzeń istnieje, i usuwane razem z nią. Notatki AI nie są przechowywane w naszej bazie danych; te wysłane na czat Telegram naszego zespołu tam pozostają.',
               'Czat „Zapytaj nasze AI”: Twoje pytania i odpowiedzi usuwamy 24 miesiące po zadaniu pytania albo wcześniej, jeśli o to poprosisz.',
               'Analityka: przechowywana jako zbiorcze statystyki.',
               'Google Ads: pliki cookie w tym serwisie wygasają najpóźniej po 90 dniach; Google przechowuje dane reklamowe przez okresy określone w jego warunkach. Twoja odpowiedź w banerze cookie zostaje w przeglądarce przez 6 miesięcy, potem pytamy ponownie.',
