@@ -259,6 +259,13 @@ export const pl: UiStrings = {
     oncallOnly:
       'Potrzebujesz tylko dyżurów? Każdy plan działa bez części CRA: zegary prawne startują dopiero, gdy oznaczysz incydent jako podlegający zgłoszeniu.',
     recommended: 'Polecany',
+    perTeamMonth: '/ mies. za zespół',
+    planSize: 'Do {people} osób dyżurnych · {calls} połączeń miesięcznie',
+    included: 'W cenie',
+    everythingIn: 'Wszystko z planu {plan}, a do tego',
+    perks: ['Pierwszy miesiąc za darmo', '10 połączeń w cenie', 'Bez karty'],
+    freeTools: 'Darmowe narzędzia',
+    freeToolsText: 'Kalkulator terminów i poradniki. Bez rejestracji.',
     plans: {
       free: {
         name: 'Free',
@@ -269,11 +276,9 @@ export const pl: UiStrings = {
         name: 'Starter',
         description: 'Dla jednego małego zespołu produktowego.',
         features: [
-          'Do 5 osób dyżurnych',
           '1 produkt',
           'Webhooki alertów',
           'Eskalacja przez połączenie, Telegram i e-mail',
-          'Do 100 połączeń miesięcznie',
           'Import z Opsgenie',
           'Zegary CRA, NIS2 i RODO',
           'Projekty każdego zgłoszenia od AI',
@@ -283,9 +288,7 @@ export const pl: UiStrings = {
         name: 'Team',
         description: 'Dla zespołów z działem wsparcia i kilkoma produktami.',
         features: [
-          'Do 20 osób dyżurnych',
           'Bez limitu produktów',
-          'Do 500 połączeń miesięcznie',
           'Wstępna ocena każdego alertu przez AI',
           'Przycisk „Zadzwoń do programisty” dla wsparcia',
           'Eksport audytowy',

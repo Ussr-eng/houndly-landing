@@ -1,7 +1,11 @@
 ---
-// Plan columns. Used on /pricing/, the home page, /on-call/ and /opsgenie-alternative/.
-// "Start free with {plan}" opens sign-up in the web app; src/scripts/pricing.ts counts the click
-// as buy_clicked {plan}, so interest per plan stays measurable while no payment exists.
+// Plans (2026-12-06 redesign, variant A): the paid plans as two cards with the price, the
+// plan's size (people on call, calls a month) and the button together at the top, what is
+// included below a hairline; Team lists only what it adds to Starter. The free tools are a strip
+// under the cards: they are not a plan you sign up for.
+// Used on /pricing/, /on-call/ and /opsgenie-alternative/. "Start free with {plan}" opens sign-up
+// in the web app; src/scripts/pricing.ts counts the click as buy_clicked {plan}, so interest per
+// plan stays measurable while no payment exists.
 import { plans } from '../config/pricing';
 import { appSignInUrl } from '../config/site';
 import { localizedPath } from '../i18n/config';
@@ -17,48 +21,121 @@ interface Props {
 const { headingLevel } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const s = t(locale).pricing;
-const price = (amount: number) => `€${amount}`;
+const paid = plans.filter((plan) => plan.action === 'signup');
+const free = plans.find((plan) => plan.action === 'calculator');
 ---
 
-<ul class="plans">
-  {plans.map((plan) => {
-    const copy = s.plans[plan.id];
-    return (
-      <li class:list={['plan', { 'plan--highlighted': plan.highlighted }]}>
-        {plan.highlighted && <p class="plan-flag">{s.recommended}</p>}
-        <Heading class="plan-name">{copy.name}</Heading>
-        <p class="plan-price">
-          <span class="plan-amount">{price(plan.price)}</span>
-          {plan.price > 0 && ` ${s.perMonth}`}
-        </p>
-        {plan.action === 'signup' && <p class="plan-note">{s.noPayment}</p>}
-        <p>{copy.description}</p>
-        <ul class="plan-features">
-          {copy.features.map((feature) => (
-            <li>{feature}</li>
-          ))}
-        </ul>
-        {plan.action === 'signup' ? (
-          <a
-            class:list={['button', { 'button--secondary': !plan.highlighted }]}
-            href={appSignInUrl(locale)}
-            data-choose-plan={plan.id}
-            data-signup={`plan-${plan.id}`}
-          >
-            {fill(s.choose, { plan: copy.name })}
-          </a>
-        ) : (
-          <a class="button button--secondary" href={localizedPath(locale, '/deadlines/')}>
-            {s.useCalculator}
-          </a>
-        )}
+<div class="plans">
+  <ul class="plans-perks">
+    {s.perks.map((perk) => (
+      <li>
+        <svg class="plans-check" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 8.5l3 3 6-7" />
+        </svg>
+        {perk}
       </li>
-    );
-  })}
-</ul>
+    ))}
+  </ul>
+
+  <ul class="plans-cards">
+    {paid.map((plan, i) => {
+      const copy = s.plans[plan.id];
+      const previous = i > 0 ? paid[i - 1] : undefined;
+      return (
+        <li class:list={['plan', { 'plan--highlighted': plan.highlighted }]}>
+          <div class="plan-head">
+            <div class="plan-top">
+              <Heading class="plan-name">{copy.name}</Heading>
+              {plan.highlighted && <p class="plan-flag">{s.recommended}</p>}
+            </div>
+            <p class="plan-desc">{copy.description}</p>
+            <p class="plan-price">
+              <span class="plan-amount">€{plan.price}</span>
+              <span class="plan-period">{s.perTeamMonth}</span>
+            </p>
+            <p class="plan-size">
+              {fill(s.planSize, {
+                people: plan.peopleOnCall ?? 0,
+                calls: plan.callsPerMonth ?? 0,
+              })}
+            </p>
+            <a
+              class:list={['button', { 'button--secondary': !plan.highlighted }]}
+              href={appSignInUrl(locale)}
+              data-choose-plan={plan.id}
+              data-signup={`plan-${plan.id}`}
+            >
+              {fill(s.choose, { plan: copy.name })}
+            </a>
+          </div>
+          <div class="plan-body">
+            <p class="plan-included">
+              {previous ? fill(s.everythingIn, { plan: s.plans[previous.id].name }) : s.included}
+            </p>
+            <ul class="plan-features">
+              {copy.features.map((feature) => (
+                <li>
+                  <svg class="plans-check" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  {free && (
+    <div class="plans-free">
+      <p>
+        <strong>{s.freeTools}</strong> <span>{s.freeToolsText}</span>
+      </p>
+      <a class="button button--secondary" href={localizedPath(locale, '/deadlines/')}>
+        {s.useCalculator}
+      </a>
+    </div>
+  )}
+</div>
 
 <style>
   .plans {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .plans-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .plans-perks li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .plans-check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--ok);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .plans-cards {
     display: grid;
     gap: var(--space-4);
     margin: 0;
@@ -67,40 +144,42 @@ const price = (amount: number) => `€${amount}`;
   }
 
   @media (min-width: 48rem) {
-    .plans {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .plans-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
     }
   }
 
-  /* Bordered columns; the highlighted plan gets the brand border and a raised surface. */
   .plan {
     display: flex;
     flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* The recommended plan: a blue edge and a soft glow, like the AI guide box on the home page. */
+  .plan--highlighted {
+    background: linear-gradient(180deg, rgb(53 99 240 / 0.14), var(--surface) 45%);
+    border-color: rgb(138 168 255 / 0.55);
+    box-shadow:
+      0 0 0 1px rgb(53 99 240 / 0.35),
+      0 1.5rem 4rem rgb(30 60 200 / 0.22);
+  }
+
+  .plan-head {
+    display: grid;
     gap: var(--space-2);
     padding: var(--space-6);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
   }
 
-  .plan--highlighted {
-    background: var(--surface);
-    border: 2px solid var(--brand);
-    box-shadow: var(--shadow-panel);
-  }
-
-  .plan p {
-    margin: 0;
-  }
-
-  .plan-flag {
-    align-self: flex-start;
-    padding: 0 var(--space-2);
-    color: var(--accent);
-    font-size: var(--fs-sm);
-    font-weight: var(--weight-bold);
-    border: 1px solid currentColor;
-    border-radius: var(--control-radius);
+  .plan-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-height: 2rem;
   }
 
   .plan-name {
@@ -108,35 +187,101 @@ const price = (amount: number) => `€${amount}`;
     font-size: var(--fs-lg);
   }
 
-  .plan-price {
-    font-size: var(--fs-md);
+  .plan-flag {
+    margin: 0;
+    padding: 0.1rem 0.6rem;
+    color: #dfe6ff;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    background: rgb(53 99 240 / 0.35);
+    border: 1px solid rgb(138 168 255 / 0.45);
+    border-radius: 999px;
+  }
+
+  .plan-desc {
+    margin: 0;
     color: var(--muted);
   }
 
+  .plan-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    margin: var(--space-3) 0 0;
+  }
+
   .plan-amount {
-    font-size: var(--fs-2xl);
+    font-size: clamp(2.75rem, 2.2rem + 2.2vw, 3.5rem);
     font-weight: var(--weight-heavy);
-    line-height: 1.1;
-    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
   }
 
-  .plan-note {
+  .plan-period {
+    color: var(--muted);
+  }
+
+  .plan-size {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .plan .button {
+    width: 100%;
+  }
+
+  .plan-body {
+    flex: 1;
+    padding: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .plan-included {
+    margin: 0 0 var(--space-4);
     color: var(--muted);
     font-size: var(--fs-sm);
   }
 
   .plan-features {
-    flex: 1;
-    margin: var(--space-2) 0 var(--space-4);
-    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .plan-features li + li {
-    margin-top: var(--space-1);
+  .plan-features li {
+    display: flex;
+    gap: var(--space-2);
   }
 
-  .plan .button {
-    width: 100%;
+  .plan-features .plans-check {
+    margin-top: 0.2rem;
+  }
+
+  .plans-free {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+
+  .plans-free p {
+    margin: 0;
+  }
+
+  .plans-free span {
+    color: var(--muted);
+  }
+
+  .plans-free strong {
+    margin-right: var(--space-2);
   }
 </style>

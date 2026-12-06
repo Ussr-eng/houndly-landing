@@ -13,8 +13,10 @@ export interface Plan {
   highlighted: boolean;
   /** 'signup' opens sign-up in the web app; 'calculator' links to the calculator. */
   action: 'signup' | 'calculator';
-  /** How many people can be on call; matches the plan's feature list in en.ts. */
+  /** How many people can be on call (the plan's size line in en.ts pricing.planSize). */
   peopleOnCall: number | null;
+  /** Phone calls a month included (the same size line). */
+  callsPerMonth: number | null;
 }
 
 export const plans: readonly Plan[] = [
@@ -25,6 +27,7 @@ export const plans: readonly Plan[] = [
     highlighted: false,
     action: 'calculator',
     peopleOnCall: null,
+    callsPerMonth: null,
   },
   {
     id: 'starter',
@@ -33,6 +36,7 @@ export const plans: readonly Plan[] = [
     highlighted: false,
     action: 'signup',
     peopleOnCall: 5,
+    callsPerMonth: 100,
   },
   {
     id: 'team',
@@ -41,6 +45,7 @@ export const plans: readonly Plan[] = [
     highlighted: true,
     action: 'signup',
     peopleOnCall: 20,
+    callsPerMonth: 500,
   },
 ];
 

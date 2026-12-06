@@ -264,6 +264,13 @@ export const fr: UiStrings = {
     oncallOnly:
       'Besoin uniquement d’astreinte ? Chaque offre fonctionne sans la partie CRA : les délais légaux ne démarrent que si vous marquez un incident comme à notifier.',
     recommended: 'Recommandé',
+    perTeamMonth: '/ mois pour l’équipe',
+    planSize: 'Jusqu’à {people} personnes d’astreinte · {calls} appels par mois',
+    included: 'Inclus',
+    everythingIn: 'Tout ce qu’offre {plan}, plus',
+    perks: ['Premier mois gratuit', '10 appels inclus', 'Sans carte bancaire'],
+    freeTools: 'Outils gratuits',
+    freeToolsText: 'Calculateur de délais et guides. Sans inscription.',
     plans: {
       free: {
         name: 'Free',
@@ -274,11 +281,9 @@ export const fr: UiStrings = {
         name: 'Starter',
         description: 'Pour une petite équipe produit.',
         features: [
-          'Jusqu’à 5 personnes d’astreinte',
           '1 produit',
           'Webhooks d’alerte',
           'Escalade par appel, Telegram et e-mail',
-          'Jusqu’à 100 appels par mois',
           'Import depuis Opsgenie',
           'Délais CRA, NIS2 et RGPD',
           'Brouillons IA de chaque rapport',
@@ -288,9 +293,7 @@ export const fr: UiStrings = {
         name: 'Team',
         description: 'Pour les équipes avec un support et plusieurs produits.',
         features: [
-          'Jusqu’à 20 personnes d’astreinte',
           'Produits illimités',
-          'Jusqu’à 500 appels par mois',
           'Tri IA de chaque alerte',
           'Bouton « Appeler un développeur » pour le support',
           'Export d’audit',

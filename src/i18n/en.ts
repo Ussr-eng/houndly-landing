@@ -266,6 +266,13 @@ export const en = {
     oncallOnly:
       'Need only on-call? Every plan works without the CRA part: legal clocks start only when you mark an incident as reportable.',
     recommended: 'Recommended',
+    perTeamMonth: '/ month for the team',
+    planSize: 'Up to {people} people on call · {calls} calls a month',
+    included: 'Included',
+    everythingIn: 'Everything in {plan}, plus',
+    perks: ['First month free', '10 phone calls included', 'No card'],
+    freeTools: 'Free tools',
+    freeToolsText: 'Deadline calculator and guides. No sign-up.',
     plans: {
       free: {
         name: 'Free',
@@ -276,11 +283,9 @@ export const en = {
         name: 'Starter',
         description: 'For one small product team.',
         features: [
-          'Up to 5 people on call',
           '1 product',
           'Alert webhooks',
           'Escalation by phone call, Telegram and email',
-          'Up to 100 phone calls a month',
           'Opsgenie import',
           'CRA, NIS2 and GDPR clocks',
           'AI drafts of every report',
@@ -290,9 +295,7 @@ export const en = {
         name: 'Team',
         description: 'For teams with support staff and several products.',
         features: [
-          'Up to 20 people on call',
           'Unlimited products',
-          'Up to 500 phone calls a month',
           'AI triage of every alert',
           '"Call a developer" button for support',
           'Audit export',
