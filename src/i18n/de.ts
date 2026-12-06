@@ -262,6 +262,13 @@ export const de: UiStrings = {
     oncallOnly:
       'Sie brauchen nur On-Call? Jeder Plan funktioniert ohne den CRA-Teil: Gesetzliche Fristen starten erst, wenn Sie einen Vorfall als meldepflichtig markieren.',
     recommended: 'Empfohlen',
+    perTeamMonth: '/ Monat fürs Team',
+    planSize: 'Bis zu {people} Personen in Bereitschaft · {calls} Anrufe im Monat',
+    included: 'Enthalten',
+    everythingIn: 'Alles aus {plan}, dazu',
+    perks: ['Erster Monat gratis', '10 Anrufe inklusive', 'Keine Kreditkarte'],
+    freeTools: 'Kostenlose Werkzeuge',
+    freeToolsText: 'Fristenrechner und Leitfäden. Ohne Anmeldung.',
     plans: {
       free: {
         name: 'Free',
@@ -272,11 +279,9 @@ export const de: UiStrings = {
         name: 'Starter',
         description: 'Für ein kleines Produktteam.',
         features: [
-          'Bis zu 5 Personen in Bereitschaft',
           '1 Produkt',
           'Alarm-Webhooks',
           'Eskalation per Anruf, Telegram und E-Mail',
-          'Bis zu 100 Anrufe im Monat',
           'Import aus Opsgenie',
           'Fristen nach CRA, NIS2 und DSGVO',
           'KI-Entwürfe jeder Meldung',
@@ -286,9 +291,7 @@ export const de: UiStrings = {
         name: 'Team',
         description: 'Für Teams mit Support und mehreren Produkten.',
         features: [
-          'Bis zu 20 Personen in Bereitschaft',
           'Unbegrenzt viele Produkte',
-          'Bis zu 500 Anrufe im Monat',
           'KI-Triage jedes Alarms',
           'Knopf „Entwickler anrufen“ für den Support',
           'Audit-Export',
