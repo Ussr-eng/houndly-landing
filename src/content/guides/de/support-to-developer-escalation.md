@@ -38,4 +38,4 @@ Schreiben Sie auf, dass es in Ordnung ist, einen Entwickler versehentlich zu wec
 
 „Ich sehe die Daten eines anderen Kunden“ kann das erste Anzeichen einer ausgenutzten Schwachstelle sein. Nach dem Cyber Resilience Act beginnt die 24-Stunden-Frist, wenn der Hersteller Kenntnis erlangt (Art. 14 Abs. 2 Buchst. a). Ein Support-Ticket kann dieser Moment sein, deshalb muss es schnell bei einem Engineer ankommen. Siehe [was als meldepflichtig zählt](/guides/cra-what-to-report/).
 
-Ein Knopf „Entwickler anrufen“ für den Support kommt bald in den Team-Tarif von Within24. [Tarife ansehen](/pricing/).
+Im Team-Tarif von Within24 hat der Support einen Knopf „Entwickler anrufen“: Dienst wählen, in einem Satz sagen, was los ist, und die Eskalation weckt den Entwickler in Bereitschaft. [Tarife ansehen](/pricing/).

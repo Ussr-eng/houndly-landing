@@ -38,4 +38,4 @@ Le support voit souvent un problème avant la supervision : un client écrit qu
 
 « Je vois les données d’un autre client » peut être le premier signe d’une vulnérabilité exploitée. Au titre du Cyber Resilience Act, le délai de 24 heures commence lorsque le fabricant en prend connaissance (art. 14, paragraphe 2, point a). Un ticket de support peut être ce moment : il doit donc parvenir vite à un ingénieur. Voir [ce qui doit être notifié](/guides/cra-what-to-report/).
 
-Un bouton « Appeler un développeur » pour le support arrive bientôt dans l’offre Team de Within24. [Voir les offres](/pricing/).
+Dans l’offre Team de Within24, le support dispose d’un bouton « Appeler un développeur » : il choisit le service, dit en une phrase ce qui ne va pas, et l’escalade réveille le développeur d’astreinte. [Voir les offres](/pricing/).
