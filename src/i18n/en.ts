@@ -1030,76 +1030,223 @@ export const en = {
       'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20: rotas, escalation, one price per team, hosted in the EU. First month free.',
     breadcrumb: 'Opsgenie alternative',
     heading: 'An Opsgenie alternative for small teams',
+    highlight: 'Opsgenie alternative',
     intro:
-      'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20 people: a weekly rota, escalation until someone taps "I\'m on it", and one price for the whole team.',
+      'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20 people: bring your rotas and escalation policies over in one step, check who would be woken, and pay one price for the whole team.',
     primary: 'Start free',
+    secondary: 'See pricing',
     status: 'First month free, 10 phone calls included. No card needed.',
-    keep: {
-      heading: 'What you keep from Opsgenie',
-      columns: { from: 'In Opsgenie', to: 'In Within24' },
+    onPage: 'On this page',
+    importMap: {
+      title: 'What the import brings over',
+      columns: ['In Opsgenie', 'In Within24'],
       rows: [
-        {
-          from: 'Schedules and rotations',
-          to: 'A weekly rota, a backup person, swaps when someone is away',
-        },
-        {
-          from: 'Escalation policies',
-          to: 'Steps with a person, a rota or a team, and a delay between them',
-        },
-        {
-          from: 'Integrations',
-          to: 'One alert webhook for Grafana, Sentry, New Relic and anything that can send HTTP',
-        },
-        {
-          from: 'Notifications',
-          to: 'Phone calls, Telegram, Slack and email on every paid plan',
-        },
-        { from: 'Acknowledge', to: 'An "I\'m on it" button that stops the escalation' },
+        ['Users', 'People'],
+        ['Teams', 'Teams with their members'],
+        ['Schedules', 'Schedules, one per rotation'],
+        ['Overrides', 'Overrides'],
+        ['Escalation policies', 'Escalation policies'],
+        ['Integrations', 'Alert sources with new alert URLs'],
+        ['Heartbeats', 'Set up again under Heartbeats'],
       ],
     },
     sections: [
       {
-        id: 'left-out',
-        heading: 'What we leave out',
-        text: 'No mobile app, no SMS and no service catalogue yet. A small team rarely uses them. If you depend on them, Jira Service Management or a larger tool will fit you better.',
-        links: [],
+        id: 'import',
+        nav: 'Import',
+        heading: 'Bring your setup over in one step',
+        paragraphs: [
+          'Paste a read-only Opsgenie API key, and Within24 creates your people, teams, schedules, escalation policies and alert sources in one step. It usually takes under a minute.',
+        ],
+        points: [
+          {
+            lead: 'The key is used once.',
+            text: 'It reads your account and is then forgotten. We do not store it, and you can delete it in Opsgenie afterwards.',
+          },
+          {
+            lead: 'You see what changed on the way.',
+            text: 'Opsgenie and Within24 do not match one to one, so the import ends with a short list of everything that carried over differently.',
+          },
+          {
+            lead: 'Undo import.',
+            text: 'One button removes everything the import created. What was in your workspace before stays.',
+          },
+        ],
+        after: [],
+        links: [{ label: 'How the Opsgenie import works', href: '/opsgenie-import/' }],
       },
       {
-        id: 'price',
-        heading: 'One price for the team',
-        text: 'Starter covers up to 5 people on call for €49 a month in total. Team covers up to 20 for €149. You do not pay per person. Early-access teams keep this price for 12 months after launch.',
-        links: [{ label: 'Compare plans', href: '/pricing/' }],
-      },
-      {
-        id: 'move',
-        heading: 'Move in a week',
-        text: 'Import your schedules and escalation rules, point your alerts at both tools for a week, test the 3 a.m. path with the real on-call person, then switch Opsgenie off.',
+        id: 'rotas',
+        nav: 'Rotas',
+        heading: 'Your rotas, on a calendar',
+        paragraphs: [
+          'Each Opsgenie rotation becomes its own schedule with the same people. The calendar shows the next four weeks and every stretch when nobody is on call, before it happens.',
+        ],
+        points: [
+          {
+            lead: 'Edit on the calendar.',
+            text: 'Drag a handoff, pick who covers a stretch, or drag one shift onto another to swap. Nothing is saved until you press Save.',
+          },
+          {
+            lead: 'Everyone handles their own time.',
+            text: 'Each person can give a shift away or take one over, and sees their shifts in Google Calendar, Apple Calendar or Outlook.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Opsgenie end of support: dates and a one-week migration plan',
-            href: '/guides/opsgenie-migration/',
+            label: 'Read the guide: on-call rotation for small teams',
+            href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'eu',
-        heading: 'Hosted in the EU',
-        text: 'Within24 runs on servers in the EU. Alerts, rotas and incident history stay there.',
+        id: 'escalation',
+        nav: 'Escalation',
+        heading: 'Escalation you can test',
+        paragraphs: [
+          'Your policies come over with their steps and waits, up to 10 steps and 5 repeats. Each step reaches whoever is on call in a rotation, a named person or a whole team, by Telegram, email or a phone call.',
+        ],
+        points: [
+          {
+            lead: 'Check what happens.',
+            text: 'Pick a time, say Saturday 03:00, and see who would be called, when and how. Nobody is woken by the check.',
+          },
+          {
+            lead: 'See the weak spots.',
+            text: 'A step with nobody on call, or a person without a phone number, shows up before the night it matters.',
+          },
+          {
+            lead: 'Two rules change.',
+            text: '“If not closed” steps stop when someone acknowledges, and “team admins” in a policy become every member of the team.',
+          },
+        ],
+        after: [],
+        links: [
+          {
+            label: 'Read the guide: escalation policy for small teams',
+            href: '/guides/escalation-policy/',
+          },
+        ],
+      },
+      {
+        id: 'alerts',
+        nav: 'Alerts',
+        heading: 'Alerts from the same tools, in one list',
+        paragraphs: [
+          'Each Opsgenie integration becomes an alert source with its own alert URL and escalation policy. Paste the new URL into Grafana, Prometheus Alertmanager, Sentry or anything that can send JSON.',
+        ],
+        points: [
+          {
+            lead: 'Priority P1 to P5.',
+            text: 'Taken from the alert, or from its severity when the alert has none.',
+          },
+          {
+            lead: 'Repeats are counted, not re-sent.',
+            text: 'When the same alert fires again while the incident is open, it is counted on that incident.',
+          },
+          {
+            lead: 'Snooze, notes, pass on.',
+            text: 'Snooze an incident for a while, leave a note for whoever takes over, or pass it on to the next step. Acknowledge or close many at once.',
+          },
+        ],
+        after: [],
+        links: [{ label: 'Set-up for each monitoring tool', href: '/on-call/#monitoring' }],
+      },
+      {
+        id: 'answer',
+        nav: 'Answering',
+        heading: 'Woken by a phone call, Telegram, Slack or Teams',
+        paragraphs: [
+          'Phone calls are included in every paid plan, in each person’s language. Press 1 to take the incident, 2 to pass it on.',
+        ],
+        points: [
+          {
+            lead: 'Telegram and email.',
+            text: 'A Telegram message with an Acknowledge button, and an email with a link.',
+          },
+          {
+            lead: 'Slack and Microsoft Teams.',
+            text: 'Each incident appears in your channel with Acknowledge and Close buttons.',
+          },
+          {
+            lead: 'No mobile app or SMS yet.',
+            text: 'If your team depends on them, say so in the app: it decides what we build next.',
+          },
+        ],
+        after: [],
         links: [],
       },
       {
         id: 'legal',
-        heading: 'If you sell software in the EU',
-        text: 'Mark an incident as reportable and the CRA, NIS2 and GDPR clocks start next to the paging. Until then, an alert is just an alert.',
+        nav: 'EU',
+        heading: 'Hosted in the EU, with legal clocks if you need them',
+        paragraphs: [
+          'Within24 runs on servers in the EU, and alerts, rotas and incident history stay there.',
+          'If you sell software in the EU, mark an incident as reportable and the CRA, NIS2 and GDPR clocks start next to the paging. Until then, an alert is just an alert.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'What the CRA asks of you', href: '/cra/' },
           { label: 'Calculate your reporting deadlines', href: '/deadlines/' },
         ],
       },
     ],
-    form: {
+    notYet: {
+      heading: 'What does not come over',
+      lead: 'So you can plan the move:',
+      items: [
+        'Heartbeats: set them up again under Heartbeats. Each gets a new URL.',
+        'Integrations to another Opsgenie account (MSP sub-accounts).',
+        'No SMS, mobile app or Jira integration yet.',
+        'Within24 does not watch your servers. It takes alerts from the tools that do.',
+      ],
+    },
+    setup: {
+      heading: 'Move in a week',
+      steps: [
+        'Sign up with your work email and run the import with a read-only Opsgenie key.',
+        'Read the list of what carried over differently and adjust rotations and policies.',
+        'Add the new alert URLs to your monitoring next to Opsgenie, so both tools get every alert.',
+        'For a week, check that both wake the same person, and test the 3 a.m. path with the real person on call.',
+        'Switch Opsgenie off and delete the API key there.',
+      ],
+      foot: 'Opsgenie is switched off on 5 April 2027, and data that has not been moved is deleted.',
+    },
+    pricing: { heading: 'Pricing', intro: 'Phone calls are included in both plans.' },
+    faq: {
+      heading: 'Questions',
+      items: [
+        {
+          q: 'Can I try Within24 while Opsgenie still runs?',
+          a: 'Yes. Import, point your alerts at both tools for a week, and switch Opsgenie off when nothing differs.',
+        },
+        {
+          q: 'Is my Opsgenie API key stored?',
+          a: 'No. It is used to read your account during the import and then dropped. You can delete the key in Opsgenie afterwards.',
+        },
+        {
+          q: 'Do I have to move to Jira Service Management?',
+          a: 'No. It is the path Atlassian offers, not a requirement. You can move to any on-call tool.',
+        },
+        {
+          q: 'What happens to my data if I do nothing?',
+          a: 'Atlassian deletes Opsgenie data that has not been moved when it switches the product off on 5 April 2027.',
+        },
+        {
+          q: 'Are phone calls included?',
+          a: 'Yes. Starter includes 100 calls a month and Team 500, as fair use. If you reach the number, the owners get one email and the calls keep going. The first free month includes 10 calls.',
+        },
+        {
+          q: 'Does Within24 work for a team larger than 20?',
+          a: 'The plans cover up to 20 people on call. Write to us if you are larger.',
+        },
+      ],
+    },
+    next: {
       heading: 'Bring your Opsgenie setup over',
-      text: 'Sign up, then import people, teams, schedules and escalation policies from Opsgenie in the app. The result shows what carried over differently, and Undo import removes everything it created. The first month is free.',
+      text: 'Sign up with your work email and run the import. The first month is free, with 10 phone calls and no card.',
     },
   },
   cra: {
