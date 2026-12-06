@@ -1,7 +1,8 @@
 ---
 // "What happens at 3 a.m.": a row of cards, each with a small scene drawn in HTML. The row
 // scrolls sideways (swipe on a phone, arrows on a desktop). Cards carry data-module so the AI
-// guide can light up the ones that cover the visitor's problem (src/lib/fit-check/api.ts).
+// guide can light up the ones that cover the visitor's problem (src/lib/fit-check/api.ts). Each
+// card's title links to its section of /on-call/ (or the Opsgenie and CRA pages).
 import { t } from '../../i18n';
 import { localizedPath, type Locale } from '../../i18n/config';
 
@@ -57,7 +58,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.calls.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#alert`}>{f.calls.title}</a>
+        </h3>
         <p>{f.calls.text}</p>
       </div>
     </li>
@@ -92,7 +95,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.rota.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#rotas`}>{f.rota.title}</a>
+        </h3>
         <p>{f.rota.text}</p>
       </div>
     </li>
@@ -109,7 +114,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.escalation.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#escalation`}>{f.escalation.title}</a>
+        </h3>
         <p>{f.escalation.text}</p>
       </div>
     </li>
@@ -139,7 +146,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.opsgenie.title}</h3>
+        <h3>
+          <a href={localizedPath(locale, '/opsgenie-alternative/')}>{f.opsgenie.title}</a>
+        </h3>
         <p>{f.opsgenie.text}</p>
       </div>
     </li>
@@ -167,7 +176,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.clocks.title}</h3>
+        <h3>
+          <a href={localizedPath(locale, '/cra/')}>{f.clocks.title}</a>
+        </h3>
         <p>{f.clocks.text}</p>
       </div>
     </li>
@@ -187,7 +198,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.chat.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#answer`}>{f.chat.title}</a>
+        </h3>
         <p>{f.chat.text}</p>
       </div>
     </li>
@@ -333,6 +346,17 @@ const moved = [
     margin: 0 0 0.375rem;
     font-size: 1.125rem;
     font-weight: 500;
+  }
+
+  /* Each card's title leads to its part of /on-call/ (or the Opsgenie and CRA pages). */
+  .feat h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feat h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .feat__copy p {
