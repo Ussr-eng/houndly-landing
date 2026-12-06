@@ -258,6 +258,7 @@ export const pl: UiStrings = {
       'Używasz już PagerDuty albo Opsgenie? Starter z nimi współpracuje: wysyłaj alerty przez webhook.',
     oncallOnly:
       'Potrzebujesz tylko dyżurów? Każdy plan działa bez części CRA: zegary prawne startują dopiero, gdy oznaczysz incydent jako podlegający zgłoszeniu.',
+    soonLabel: 'Wkrótce',
     recommended: 'Polecany',
     perTeamMonth: '/ mies. za zespół',
     planSize: 'Do {people} osób dyżurnych · {calls} połączeń miesięcznie',
@@ -271,6 +272,7 @@ export const pl: UiStrings = {
         name: 'Free',
         description: 'Narzędzia, by ustalić, co Cię dotyczy.',
         features: ['Kalkulator terminów', 'Poradniki'],
+        soon: [],
       },
       starter: {
         name: 'Starter',
@@ -283,15 +285,15 @@ export const pl: UiStrings = {
           'Zegary CRA, NIS2 i RODO',
           'Projekty każdego zgłoszenia od AI',
         ],
+        soon: [],
       },
       team: {
         name: 'Team',
         description: 'Dla zespołów z działem wsparcia i kilkoma produktami.',
-        features: [
-          'Bez limitu produktów',
+        features: ['Bez limitu produktów', 'Eksport audytowy'],
+        soon: [
           'Wstępna ocena każdego alertu przez AI',
           'Przycisk „Zadzwoń do programisty” dla wsparcia',
-          'Eksport audytowy',
         ],
       },
     },
@@ -326,7 +328,7 @@ export const pl: UiStrings = {
       '49 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
     primary: 'Zacznij za darmo',
     secondary: 'Oblicz terminy zgłoszeń',
-    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+    status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     guide: {
       label: 'Opisz swój problem. W kilka sekund zobaczysz, czy go rozwiązujemy.',
       hint: 'Enter wysyła pytanie. Shift+Enter zaczyna nową linię.',
@@ -519,8 +521,8 @@ export const pl: UiStrings = {
       },
       opsgenie: {
         title: 'Odejdź z Opsgenie',
-        text: 'Wklej klucz tylko do odczytu i sprawdź podgląd. Nic się nie zmieni, dopóki nie naciśniesz Importuj.',
-        preview: 'Podgląd w Within24',
+        text: 'Zaimportuj osoby, grafiki i eskalację w jednym kroku. Cofnij import usuwa wszystko, jeśli zmienisz zdanie.',
+        preview: 'Within24',
       },
       clocks: {
         title: 'Terminy zgłoszeń w UE',
@@ -586,8 +588,8 @@ export const pl: UiStrings = {
           a: 'Tak. Zegary prawne startują dopiero, gdy oznaczysz incydent jako podlegający zgłoszeniu.',
         },
         {
-          q: 'Kiedy będę mógł z tego korzystać?',
-          a: 'Teraz budujemy rdzeń produktu i będziemy wprowadzać zespoły z wczesnego dostępu w małych grupach.',
+          q: 'Czy mogę zacząć już dziś?',
+          a: 'Tak. Zarejestruj się służbowym adresem e-mail: pierwszy miesiąc jest za darmo, z 10 połączeniami i bez karty. Potem wybierz plan; wszystko, co skonfigurujesz, zostaje.',
         },
       ],
     },
@@ -718,76 +720,365 @@ export const pl: UiStrings = {
     ],
   },
   oncall: {
-    title: 'Dyżury dla małych zespołów z terminami UE w środku',
+    title: 'Grafiki dyżurów i eskalacja dla małych zespołów',
     description:
-      'Grafiki, eskalacja, połączenia i przycisk „Zadzwoń do programisty” dla wsparcia. Działa obok PagerDuty lub zastępuje Opsgenie. Wczesny dostęp.',
+      'Grafiki w kalendarzu, testowalna eskalacja, telefony w języku każdej osoby, przyciski w Slacku i Teams. Dla zespołów od 3 do 20. Pierwszy miesiąc gratis.',
     breadcrumb: 'Dyżury',
     heading: 'Dyżury, które budzą właściwą osobę',
+    highlight: 'właściwą osobę',
     intro:
-      'Dla zespołów od 3 do 20 inżynierów. Alerty przychodzą przez webhook, a Within24 dzwoni do osoby dyżurnej i eskaluje w dół grafiku, aż ktoś stuknie „Zajmuję się tym”.',
-    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+      'Dla zespołów od 3 do 20 inżynierów. Twój monitoring wysyła alert, Within24 sprawdza, kto ma dyżur, i próbuje dalej (Telegram, e-mail, potem telefon, potem kolejna osoba), aż ktoś go przejmie.',
+    status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     primary: 'Zacznij za darmo',
+    secondary: 'Zobacz cennik',
+    onPage: 'Na tej stronie',
     sections: [
       {
-        id: 'alerts',
-        heading: 'Jak alert dociera do człowieka',
-        text: 'Webhook przychodzi z Grafany, Sentry, New Relic, PagerDuty lub Opsgenie. Within24 najpierw wysyła Telegram i e-mail, a potem dzwoni, jeśli nikt nie odpowiada (połączenia w każdym płatnym planie). Po ustalonym czasie przechodzi do następnej osoby.',
-        links: [
-          { label: 'Polityka eskalacji dla małych zespołów', href: '/guides/escalation-policy/' },
+        id: 'alert',
+        nav: 'Gdy przychodzi alert',
+        heading: 'Co się dzieje, gdy przychodzi alert',
+        paragraphs: ['Przykład: alert P1 w nocy i polityka eskalacji z trzema krokami.'],
+        points: [
+          {
+            lead: '03:12',
+            text: 'Grafana wysyła alert na adres alertów Twojej usługi Checkout. Within24 otwiera incydent P1: „Checkout API: 5xx above 5%”.',
+          },
+          {
+            lead: '03:12',
+            text: 'Mia ma dyżur w tym tygodniu. Dostaje wiadomość na Telegramie z przyciskiem Acknowledge i e-mail. Incydent pojawia się też na Twoim kanale w Slacku lub Teams.',
+          },
+          {
+            lead: '03:17',
+            text: 'Nikt nie potwierdził, więc Within24 dzwoni do Mii. Połączenie podaje priorytet, usługę i to, co się zepsuło, w języku Mii. Mia naciska 1, aby przejąć, albo 2, aby przekazać dalej.',
+          },
+          {
+            lead: '03:19',
+            text: 'Mia naciska 1. Eskalacja się zatrzymuje, nikt więcej nie jest budzony, a historia zapisuje, kto został powiadomiony, jak i kto przejął incydent.',
+          },
         ],
+        after: [
+          'Gdyby Mia nie odebrała, kolejny krok zadzwoniłby do całego zespołu Backend. Gdy nikt nie odpowie na ostatni krok, polityka może zacząć od nowa, a właściciele przestrzeni roboczej dostają ostatni telefon. Powtórzenie tego samego alertu trafia do otwartego incydentu: nikogo nie budzi drugi raz.',
+        ],
+        links: [],
       },
       {
         id: 'rotas',
-        heading: 'Grafiki, które mały zespół utrzyma',
-        text: 'Tygodniowa rotacja, osoba zapasowa i zamiany, gdy ktoś jest nieobecny.',
+        nav: 'Grafiki',
+        heading: 'Grafiki, które same znajdują luki',
+        paragraphs: [
+          'Ustaw rotację raz. Dyżury zmieniają się co tydzień, codziennie albo co kilka godzin, a jeden dyżur może trwać 12 godzin lub dwa tygodnie. Wybierasz godzinę przekazania i jej strefę czasową; przy zmianie czasu przekazanie zostaje o tej samej godzinie lokalnej.',
+          'Kalendarz pokazuje najbliższe cztery tygodnie i wypisuje każdy okres bez dyżuru, zanim nastąpi.',
+        ],
+        points: [
+          {
+            lead: 'Edycja w kalendarzu.',
+            text: 'Przeciągnij osobę na moment, w którym przejmuje dyżur, zaznacz okres i wybierz zastępstwo, albo upuść jeden dyżur na drugi, aby je zamienić. Cofnij wycofuje jeden krok, a nic nie jest zapisane przed naciśnięciem Zapisz.',
+          },
+          {
+            lead: 'Każdy zarządza swoim czasem.',
+            text: 'Każda osoba może oddać swój dyżur albo przejąć cudzy. Właściciele zmieniają kolejność rotacji.',
+          },
+          {
+            lead: 'Dyżury we własnym kalendarzu.',
+            text: 'Każda osoba dostaje prywatny link do swoich dyżurów dla Kalendarza Google, Kalendarza Apple lub Outlooka. Zamiany pojawiają się tam same.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Rotacja dyżurów w małym zespole',
+            label: 'Przeczytaj poradnik: grafik dyżurów dla małych zespołów',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'support',
-        heading: 'Wsparcie może obudzić programistę',
-        text: 'Dział wsparcia dostaje przycisk „Zadzwoń do programisty”: bez pisania reguł alertów i szukania numerów telefonów.',
+        id: 'escalation',
+        nav: 'Eskalacja',
+        heading: 'Eskalacja, którą możesz przetestować',
+        paragraphs: [
+          'Polityka to lista kroków. Każdy krok dociera do osoby dyżurnej w rotacji, do wskazanej osoby albo do całego zespołu, przez Telegram, e-mail lub telefon, a potem czeka kilka minut, aż ktoś przejmie incydent. Jeśli nikt tego nie zrobi, polityka może przejść jeszcze kilka razy, zanim właściciele dostaną ostatni telefon.',
+        ],
+        points: [
+          {
+            lead: 'Sprawdź, co się stanie.',
+            text: 'Wybierz godzinę, na przykład sobotę 03:00, i zobacz, kto zostałby wezwany, kiedy i jak. Sprawdzenie nikogo nie budzi.',
+          },
+          {
+            lead: 'Zobacz słabe punkty.',
+            text: 'Sprawdzenie pokazuje krok, w którym nikt nie ma dyżuru, albo osobę, do której nie da się zadzwonić, bo brakuje jej numeru.',
+          },
+          {
+            lead: 'Przetestuj prawdziwą ścieżkę.',
+            text: 'Gdy wszystko się zgadza, wyślij alert testowy z usługi i zobacz, jak dociera do osoby dyżurnej.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Jak dział wsparcia może dotrzeć do dyżurnego programisty',
-            href: '/guides/support-to-developer-escalation/',
+            label: 'Przeczytaj poradnik: polityka eskalacji dla małych zespołów',
+            href: '/guides/escalation-policy/',
           },
         ],
       },
       {
-        id: 'opsgenie',
-        heading: 'Przejście z Opsgenie',
-        text: 'Zaimportuj grafiki i reguły eskalacji w dowolnym płatnym planie, uruchom oba narzędzia równolegle przez tydzień, a potem się przełącz.',
+        id: 'incidents',
+        nav: 'Incydenty',
+        heading: 'Wszystkie incydenty na jednej liście',
+        paragraphs: [
+          'Każda monitorowana usługa, na przykład Checkout albo baza danych, ma własny adres alertów i własną politykę eskalacji. Wszystko, co wysyłają, trafia na jedną listę.',
+        ],
+        points: [
+          {
+            lead: 'Powtórzenia są liczone, nie wysyłane ponownie.',
+            text: 'Gdy ten sam alert przychodzi znowu, a incydent jest otwarty, jest liczony przy tym incydencie, zamiast budzić kogoś dwanaście razy.',
+          },
+          {
+            lead: 'Priorytet P1 do P5.',
+            text: 'Brany z alertu albo z jego wagi, gdy alert go nie ma.',
+          },
+          {
+            lead: 'Widoki i filtry.',
+            text: 'Moje, niepotwierdzone, odłożone i zamknięte. Potwierdzaj lub zamykaj wiele incydentów naraz.',
+          },
+          {
+            lead: 'Odkładanie, notatki, przekazywanie.',
+            text: 'Odłóż incydent na chwilę: gdy czas minie, eskalacja zaczyna się znów od pierwszego kroku. Zostaw notatkę dla osoby, która przejmie, albo przekaż incydent do kolejnego kroku.',
+          },
+          {
+            lead: 'Pełna historia.',
+            text: 'Każda wysłana wiadomość, czy dotarła, i kto co zrobił i kiedy.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'answer',
+        nav: 'Odpowiadanie',
+        heading: 'Odpowiadaj tam, gdzie właśnie jesteś',
+        paragraphs: [],
+        points: [
+          {
+            lead: 'Telefon.',
+            text: 'W języku każdej osoby, z priorytetem, usługą i powodem połączenia. Naciśnij 1, aby przejąć, 2, aby przekazać dalej.',
+          },
+          {
+            lead: 'Telegram i e-mail.',
+            text: 'Wiadomość na Telegramie z przyciskiem Acknowledge i e-mail z linkiem.',
+          },
+          {
+            lead: 'Slack i Microsoft Teams.',
+            text: 'Każdy incydent pojawia się na Twoim kanale z przyciskami Acknowledge, Close i Open in Within24, a wiadomość aktualizuje się, gdy ktoś go przejmie.',
+          },
+        ],
+        after: [
+          'Kanał to dodatkowe miejsce do śledzenia incydentów: osobę dyżurną nadal budzi telefon, Telegram lub e-mail. Kto nie ma numeru telefonu, dostaje Telegram i e-mail zamiast połączenia, a każdy może wysłać sobie alert testowy ze swojego profilu.',
+        ],
+        links: [],
+      },
+      {
+        id: 'heartbeats',
+        nav: 'Heartbeats',
+        heading: 'Heartbeats dla zadań, które cicho przestają działać',
+        paragraphs: [
+          'Kopia zapasowa, która przestała się uruchamiać, nigdy nie wyśle alertu. Daj każdemu zaplanowanemu zadaniu tajny adres URL i wywołuj go na końcu każdego przebiegu; wystarczy jedna linia z curl. Jeśli wywołanie nie przyjdzie na czas, Within24 otwiera incydent i eskaluje jak zwykle, a kolejny udany przebieg go zamyka.',
+        ],
+        points: [
+          {
+            lead: 'Zgłoś błąd.',
+            text: 'Wywołanie adresu z /fail od razu wysyła alert.',
+          },
+          {
+            lead: 'Okna ciszy.',
+            text: 'Bez alertów w nocy lub w weekendy. Wywołanie pominięte w oknie wysyła alert, gdy okno się skończy.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'response-times',
+        nav: 'Czasy reakcji',
+        heading: 'Zobacz, jak szybko reaguje Twój zespół',
+        paragraphs: [
+          'Czas do potwierdzenia (MTTA) i czas do rozwiązania (MTTR), średnia i mediana, za ostatnie 7, 30 lub 90 dni albo 12 miesięcy.',
+        ],
+        points: [
+          {
+            lead: 'Poza godzinami pracy.',
+            text: 'Udział incydentów przed 08:00, od 20:00 lub w weekendy.',
+          },
+          {
+            lead: 'Kto dźwiga ciężar.',
+            text: 'Tabele według usługi, priorytetu i osoby, która potwierdziła. Przydatne, gdy oceniasz, czy grafik jest sprawiedliwy.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'monitoring',
+        nav: 'Narzędzia monitoringu',
+        heading: 'Działa z Twoim monitoringiem',
+        paragraphs: [
+          'Każda usługa dostaje adres alertów. Wklej go do narzędzia, które ją obserwuje.',
+        ],
+        points: [
+          { lead: 'Grafana.', text: 'Dodaj punkt kontaktowy typu webhook z adresem alertów.' },
+          { lead: 'Prometheus Alertmanager.', text: 'Receiver typu webhook z adresem alertów.' },
+          {
+            lead: 'Sentry.',
+            text: 'Integracja WebHooks i akcja w regule alertu. Powtórzenia jednego issue z Sentry są liczone przy jednym incydencie.',
+          },
+          {
+            lead: 'Wszystko inne.',
+            text: 'Zabbix, New Relic, Uptime Kuma albo własne skrypty: wyślij JSON z tytułem i wagą. Ten sam tytuł ze statusem „resolve” zamyka incydent.',
+          },
+          { lead: 'Używasz PagerDuty?', text: 'Within24 może działać obok niego.' },
+        ],
+        after: [
+          'Odchodzisz z Opsgenie? Zostanie wyłączony 5 kwietnia 2027. Zaimportuj osoby, zespoły, rotacje i polityki eskalacji w jednym kroku kluczem API Opsgenie, użytym raz i nigdy nie zapisanym. Wynik pokazuje, co zostało przeniesione inaczej, a Cofnij import usuwa wszystko, co utworzył.',
+        ],
         links: [
           { label: 'Within24 jako alternatywa dla Opsgenie', href: '/opsgenie-alternative/' },
           {
-            label: 'Koniec wsparcia Opsgenie: daty i tygodniowy plan migracji',
+            label: 'Przeczytaj poradnik: koniec wsparcia Opsgenie i przeprowadzka w tydzień',
             href: '/guides/opsgenie-migration/',
           },
         ],
       },
       {
         id: 'legal',
+        nav: 'Zgłoszenia w UE',
         heading: 'Gdy incydent jest też sprawą prawną',
-        text: 'Oznacz incydent jako podlegający zgłoszeniu, a zegary CRA, NIS2 i RODO wystartują od chwili, w której się dowiedziałeś. Do tego czasu alert jest tylko alertem.',
+        paragraphs: [
+          'Oznacz incydent jako podlegający zgłoszeniu, a terminy CRA, NIS2 i RODO ruszą od chwili, w której się o nim dowiedziałeś, z projektem każdego raportu. Do tego czasu alert to po prostu alert.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'Czego wymaga od Ciebie CRA', href: '/cra/' },
-          { label: 'Oblicz terminy zgłoszeń', href: '/deadlines/' },
+          { label: 'Oblicz swoje terminy zgłoszeń', href: '/deadlines/' },
         ],
       },
     ],
+    visuals: {
+      alert: {
+        title: 'Checkout API: 5xx above 5%',
+        meta: 'Checkout · z Grafany',
+        label: 'Historia',
+        rows: [
+          { time: '03:12', text: 'Incydent otwarty z Grafany' },
+          { time: '03:12', text: 'Mia Novak: Telegram, e-mail · wysłane' },
+          { time: '03:17', text: 'Mia Novak: telefon · odebrany' },
+          { time: '03:19', text: 'Mia Novak nacisnęła 1: potwierdzone' },
+        ],
+        stopped: 'Eskalacja zatrzymana',
+      },
+      shifts: {
+        title: 'Twoje dyżury',
+        who: 'Mia Novak · Backend main',
+        rows: ['pon. 7 gru 09:00 do pon. 14 gru 09:00', 'pon. 4 sty 09:00 do pon. 11 sty 09:00'],
+        give: 'Oddaj',
+        calendar: 'Twoje dyżury w Twoim kalendarzu',
+        buttons: ['Dodaj do Kalendarza Google', 'Otwórz w Kalendarzu Apple', 'Kopiuj link'],
+      },
+      answer: {
+        call: 'Telefon',
+        callText:
+          '„Incydent o priorytecie P1 w usłudze Checkout: 5xx above 5%. Masz dyżur w Backend main. Naciśnij 1, aby przejąć. Naciśnij 2, aby przekazać dalej.”',
+        telegram: 'Telegram',
+        incident: 'P1 · Checkout API: 5xx above 5%',
+        acknowledge: 'Acknowledge',
+        slack: 'Slack · #incidents',
+        onCall: 'Mia Novak ma dyżur',
+        close: 'Close',
+        open: 'Open in Within24',
+      },
+      heartbeats: {
+        title: 'Heartbeats',
+        rows: [
+          {
+            name: 'Nocna kopia zapasowa',
+            every: 'co 24 h, potem 30 min czekania',
+            state: 'Pominięty',
+          },
+          { name: 'Eksport faktur', every: 'co godzinę, potem 10 min czekania', state: 'Działa' },
+          {
+            name: 'Reindeksacja wyszukiwarki',
+            every: 'co 6 h, potem 1 h czekania',
+            state: 'Wstrzymany',
+          },
+        ],
+      },
+      times: {
+        title: 'Czasy reakcji',
+        period: 'Ostatnie 30 dni',
+        tiles: [
+          { label: 'Czas do potwierdzenia', value: '4 min', note: 'mediana' },
+          { label: 'Czas do rozwiązania', value: '38 min', note: 'mediana' },
+          { label: 'Poza godzinami pracy', value: '31%', note: 'incydentów' },
+        ],
+        byPerson: 'Potwierdzone przez',
+      },
+    },
+    notYet: {
+      heading: 'Czego Within24 nie robi',
+      lead: 'Żeby łatwiej było zdecydować:',
+      items: [
+        'Nie monitoruje Twoich serwerów. Przyjmuje alerty od narzędzi, które to robią.',
+        'Na razie bez SMS-ów i aplikacji mobilnej: alerty przychodzą telefonem, Telegramem, e-mailem, w Slacku i Teams.',
+        'Na razie bez wspólnego kalendarza dyżurów całego zespołu; każda osoba ma własny.',
+        'Na razie bez integracji z Jirą.',
+      ],
+    },
+    setup: {
+      heading: 'Gotowe w około 15 minut',
+      steps: [
+        'Zarejestruj się służbowym e-mailem. Nie ma hasła: dostajesz link do logowania.',
+        'Dodaj swój numer telefonu i wykonaj darmowe połączenie testowe. Krótka konfiguracja tworzy adresy alertów, tygodniowy grafik z Tobą i domyślną politykę eskalacji.',
+        'Zaproś współpracowników. Każdy łączy Telegram i dodaje numer telefonu w swoim profilu.',
+        'Wklej adres alertów do Grafany, Alertmanagera, Sentry lub innego narzędzia.',
+        'Wyślij alert testowy i zobacz, jak dociera do osoby dyżurnej.',
+      ],
+      foot: 'Hosting w UE. Pierwszy miesiąc za darmo z 10 połączeniami, bez karty.',
+    },
     pricing: {
       heading: 'Cennik',
-      intro:
-        'Pierwszy miesiąc za darmo z 10 połączeniami, bez karty. Potem wybierz plan; konfiguracja zostaje.',
+      intro: 'Połączenia są w cenie obu planów.',
+    },
+    faq: {
+      heading: 'Pytania',
+      items: [
+        {
+          q: 'Czy musimy zrezygnować z PagerDuty?',
+          a: 'Nie. Within24 może działać obok: wysyłaj do niego wybrane alerty albo używaj go tylko do terminów zgłoszeń w UE.',
+        },
+        {
+          q: 'Co się dzieje, gdy osoba dyżurna śpi?',
+          a: 'Eskalacja nie czeka w nieskończoność. Po ustawionych minutach kolejny krok dociera do następnej osoby lub całego zespołu, a właściciele przestrzeni roboczej dostają ostatni telefon, jeśli nikt nie odpowie.',
+        },
+        {
+          q: 'Czy połączenia są w cenie?',
+          a: 'Tak. Starter obejmuje 100 połączeń miesięcznie, a Team 500, w ramach uczciwego użytkowania. Po dojściu do tej liczby właściciele dostają jeden e-mail, a połączenia dalej działają. Pierwszy darmowy miesiąc obejmuje 10 połączeń.',
+        },
+        {
+          q: 'Czy osoby dyżurne mogą same zarządzać swoimi dyżurami?',
+          a: 'Tak. Każdy może oddać dyżur, przejąć cudzy i widzieć swoje dyżury we własnym kalendarzu. Właściciele ustawiają rotacje i eskalację.',
+        },
+        {
+          q: 'Jak przenieść się z Opsgenie?',
+          a: 'Zaimportuj osoby, zespoły, rotacje i polityki eskalacji w jednym kroku, przez tydzień wysyłaj alerty do obu narzędzi, a potem wyłącz Opsgenie. Poradnik przeprowadzki zawiera cały plan.',
+        },
+        {
+          q: 'Gdzie są przechowywane nasze dane?',
+          a: 'Within24 działa na serwerach w UE. Polityka prywatności wymienia każdą usługę, która przetwarza dla nas dane, na przykład dostawców połączeń i e-maili.',
+        },
+      ],
     },
     next: {
-      heading: 'Dyżury, które znają zegary prawne',
-      text: 'Zarejestruj się służbowym e-mailem, potem ustaw grafik dyżurów i politykę eskalacji. Pierwszy miesiąc jest bezpłatny.',
+      heading: 'Uruchom dyżury dla swojego zespołu jeszcze dziś',
+      text: 'Zarejestruj się służbowym e-mailem. Pierwszy miesiąc jest darmowy, z 10 połączeniami i bez karty.',
     },
   },
   opsgenieAlt: {
@@ -799,7 +1090,7 @@ export const pl: UiStrings = {
     intro:
       'Opsgenie kończy działanie 5 kwietnia 2027 r. Within24 to dyżury dla zespołów od 3 do 20 osób: tygodniowy grafik, eskalacja, aż ktoś stuknie „Zajmuję się tym”, i jedna cena za cały zespół.',
     primary: 'Zacznij za darmo',
-    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+    status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     keep: {
       heading: 'Co zachowujesz z Opsgenie',
       columns: { from: 'W Opsgenie', to: 'W Within24' },
@@ -865,7 +1156,7 @@ export const pl: UiStrings = {
     ],
     form: {
       heading: 'Przenieś konfigurację z Opsgenie',
-      text: 'Zarejestruj się, a potem w aplikacji zaimportuj z Opsgenie osoby, zespoły, grafiki i polityki eskalacji. Nic się nie zmieni, dopóki nie zobaczysz podglądu. Pierwszy miesiąc jest bezpłatny.',
+      text: 'Zarejestruj się, a potem w aplikacji zaimportuj z Opsgenie osoby, zespoły, grafiki i polityki eskalacji. Wynik pokazuje, co zostało przeniesione inaczej, a Cofnij import usuwa wszystko, co utworzył. Pierwszy miesiąc jest bezpłatny.',
     },
   },
   cra: {
