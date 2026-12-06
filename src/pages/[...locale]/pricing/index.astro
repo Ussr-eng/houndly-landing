@@ -3,19 +3,27 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PlanList from '../../../components/PlanList.astro';
 import { fill, t } from '../../../i18n';
 import { starterPlan } from '../../../config/pricing';
+import { firstSentence } from '../../../lib/og/card';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
 
 const s = t(locale).pricing;
+// The link preview leads with the offer from the home page: "€49 a month for up to 5 people…".
+const offer = firstSentence(t(locale).home.intro);
+const price = /€\s?\d+|\d+\s?€/.exec(offer)?.[0];
 const perTeam = fill(s.perTeam, {
   people: starterPlan.peopleOnCall ?? 0,
   price: starterPlan.price,
 });
 ---
 
-<BaseLayout title={s.title} description={s.description}>
+<BaseLayout
+  title={s.metaTitle}
+  description={s.description}
+  ogCard={{ headline: offer, highlight: price, sub: s.noPayment }}
+>
   <div class="pricing">
     <div class="prose">
       <h1>{s.title}</h1>

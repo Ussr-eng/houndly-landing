@@ -26,6 +26,8 @@ export const en: OpsgenieStrings = {
       'Opsgenie shuts down on 5 April 2027 and unmoved data is deleted. The dates, what changes, your options, and how to move your on-call setup in time.',
     breadcrumb: 'Opsgenie end of support',
     heading: 'Opsgenie end of support: what changes on 5 April 2027',
+    ogHighlight: '5 April 2027',
+    ogAccent: 'amber',
     lead: 'Atlassian is shutting Opsgenie down. Sales stopped on 4 June 2025, and on 5 April 2027 the product is switched off and any data you have not moved is deleted. Here is what that means for an on-call team, and how to move in time.',
     checked:
       'Last checked on 4 December 2026 against Atlassian’s announcement, migration page and licensing page.',
@@ -222,6 +224,7 @@ export const en: OpsgenieStrings = {
       'Step by step: a read-only Opsgenie API key, what gets imported, what carries over differently, new alert URLs, and how to undo the import.',
     breadcrumb: 'Opsgenie import',
     heading: 'How to import your Opsgenie setup into Within24',
+    ogHighlight: 'into Within24',
     lead: 'The import reads your Opsgenie account once and creates people, teams, schedules, escalation policies and alert sources in one step. It usually takes under a minute, and you can undo it.',
     checked: 'Last checked on 4 December 2026 against the current version of the app.',
     sections: [

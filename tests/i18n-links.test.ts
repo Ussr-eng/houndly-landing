@@ -14,7 +14,7 @@ describe('localizeHref', () => {
   it.each([
     '/de/pricing/',
     '/api/subscribe',
-    '/og/default.png',
+    '/og/home.png',
     'https://eur-lex.europa.eu/',
     '//x/',
     '#top',

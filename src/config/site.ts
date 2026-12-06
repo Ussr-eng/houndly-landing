@@ -14,8 +14,6 @@ export const site = {
   tagline: 'EU incident reporting deadlines, calculated',
   defaultDescription:
     'Calculate CRA, NIS2 and GDPR incident reporting deadlines in your time zone. Free, no sign-up.',
-  defaultOgImage: '/og/default.png',
-  ogImageAlt: 'Within24: we take care of your CRA reporting',
   twitterHandle: null as string | null,
   // Shown in Article JSON-LD on guides.
   author: { name: 'Within24', url: null as string | null, type: 'Organization' as const },
