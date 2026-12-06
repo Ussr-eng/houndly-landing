@@ -316,8 +316,8 @@ export const en = {
       team: {
         name: 'Team',
         description: 'For teams with support staff and several products.',
-        features: ['Unlimited products', 'Audit export'],
-        soon: ['AI triage of every alert', '"Call a developer" button for support'],
+        features: ['Unlimited products', 'Audit export', '"Call a developer" button for support'],
+        soon: ['AI triage of every alert'],
       },
     },
     formHeading: 'Get early access',

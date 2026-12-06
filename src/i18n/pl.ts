@@ -309,11 +309,12 @@ export const pl: UiStrings = {
       team: {
         name: 'Team',
         description: 'Dla zespołów z działem wsparcia i kilkoma produktami.',
-        features: ['Bez limitu produktów', 'Eksport audytowy'],
-        soon: [
-          'Wstępna ocena każdego alertu przez AI',
+        features: [
+          'Bez limitu produktów',
+          'Eksport audytowy',
           'Przycisk „Zadzwoń do programisty” dla wsparcia',
         ],
+        soon: ['Wstępna ocena każdego alertu przez AI'],
       },
     },
     formHeading: 'Dołącz do wczesnego dostępu',
