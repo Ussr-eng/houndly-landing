@@ -449,58 +449,16 @@ export const en = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Incidents',
-        oncall: 'On call',
-        escalation: 'Escalation',
-        services: 'Services',
-        heartbeats: 'Heartbeats',
-        integrations: 'Integrations',
-        import: 'Import from Opsgenie',
-      },
-      onCallNow: 'On call now',
-      onCallNowValue: 'Mia Novak · until 18:15',
-      incidents: {
-        views: ['Nobody took it · 3', 'Mine', 'Snoozed'],
-        rows: [
-          { title: 'Checkout API: 5xx above 5%', meta: 'grafana · 14 alerts grouped' },
-          { title: 'Disk 91% on db-2', meta: 'zabbix · 12 min ago' },
-          { title: 'Backup job did not finish', meta: 'heartbeat · 40 min ago' },
-        ],
-        opened: 'Opened 12:09 · 6 min ago',
-        take: 'I’m on it',
-        pass: 'Pass on',
-        step: 'Escalation · step 2 of 3',
-        log: ['12:09 Mia Novak: Telegram, email · sent', '12:14 Mia Novak: phone call · ringing'],
-      },
-      oncall: {
-        edit: 'Edit on the calendar',
-        meta: 'Backend main · until Sat 18:15 · phone and Telegram ready',
-        gap: 'Nobody on call Fri 19:00 to Sat 09:00. Add a cover?',
-        gapLabel: 'gap',
-        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-        weeks: ['23–29 Nov', '30 Nov–6 Dec', '7–13 Dec', '14–20 Dec'],
-      },
       escalation: {
-        lead: 'What happens if an incident comes in at 03:00 tonight',
         rows: [
           { when: 'at once', who: 'Mia Novak', how: 'Telegram, email' },
           { when: 'after 5 min', who: 'Mia Novak', how: 'phone call' },
           { when: 'after 15 min', who: 'Team Backend', how: 'call, Telegram, email' },
           { when: 'after 30 min', who: 'Last call', how: 'workspace owners' },
         ],
-        warning: 'Sofia has no phone number',
-        foot: 'Escalation stops when someone taps “I’m on it”.',
       },
       import: {
-        lead: 'Imported in one step. Check what carried over differently.',
         counts: ['people', 'teams', 'schedules', 'escalation policies'],
-        rows: [
-          { name: 'Backend weekly rotation', state: 'carried over' },
-          { name: 'Grafana integration', state: 'new alert URL' },
-          { name: 'Weekend time restriction', state: 'around the clock now' },
-        ],
-        button: 'Undo import',
       },
     },
     worksWith: {
@@ -991,28 +949,8 @@ export const en = {
         ],
       },
     ],
-    // Example data for the small screens next to the sections.
+    // What people get outside the app, next to the "Answering" section (example data).
     visuals: {
-      alert: {
-        title: 'Checkout API: 5xx above 5%',
-        meta: 'Checkout · from Grafana',
-        label: 'Timeline',
-        rows: [
-          { time: '03:12', text: 'Incident opened from Grafana' },
-          { time: '03:12', text: 'Mia Novak: Telegram, email · sent' },
-          { time: '03:17', text: 'Mia Novak: phone call · answered' },
-          { time: '03:19', text: 'Mia Novak pressed 1: acknowledged' },
-        ],
-        stopped: 'Escalation stopped',
-      },
-      shifts: {
-        title: 'Your shifts',
-        who: 'Mia Novak · Backend main',
-        rows: ['Mon 7 Dec 09:00 to Mon 14 Dec 09:00', 'Mon 4 Jan 09:00 to Mon 11 Jan 09:00'],
-        give: 'Give away',
-        calendar: 'Your shifts in your calendar',
-        buttons: ['Add to Google Calendar', 'Open in Apple Calendar', 'Copy link'],
-      },
       answer: {
         call: 'Phone call',
         callText:
@@ -1024,24 +962,6 @@ export const en = {
         onCall: 'Mia Novak is on call',
         close: 'Close',
         open: 'Open in Within24',
-      },
-      heartbeats: {
-        title: 'Heartbeats',
-        rows: [
-          { name: 'Nightly backup', every: 'every 24 h, then wait 30 min', state: 'Missed' },
-          { name: 'Invoice export', every: 'every 1 h, then wait 10 min', state: 'Running' },
-          { name: 'Search reindex', every: 'every 6 h, then wait 1 h', state: 'Paused' },
-        ],
-      },
-      times: {
-        title: 'Response times',
-        period: 'Last 30 days',
-        tiles: [
-          { label: 'Time to acknowledge', value: '4 min', note: 'median' },
-          { label: 'Time to resolve', value: '38 min', note: 'median' },
-          { label: 'Out of hours', value: '31%', note: 'of incidents' },
-        ],
-        byPerson: 'Acknowledged by',
       },
     },
     notYet: {

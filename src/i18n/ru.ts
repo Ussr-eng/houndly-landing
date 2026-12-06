@@ -437,58 +437,16 @@ export const ru: UiStrings = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Инциденты',
-        oncall: 'Дежурства',
-        escalation: 'Эскалации',
-        services: 'Сервисы',
-        heartbeats: 'Heartbeats',
-        integrations: 'Интеграции',
-        import: 'Импорт из Opsgenie',
-      },
-      onCallNow: 'Сейчас дежурит',
-      onCallNowValue: 'Mia Novak · до 18:15',
-      incidents: {
-        views: ['Никто не взял · 3', 'Мои', 'Отложены'],
-        rows: [
-          { title: 'Checkout API: 5xx выше 5%', meta: 'grafana · 14 оповещений вместе' },
-          { title: 'Диск 91% на db-2', meta: 'zabbix · 12 мин назад' },
-          { title: 'Бэкап не завершился', meta: 'heartbeat · 40 мин назад' },
-        ],
-        opened: 'Открыт 12:09 · 6 мин назад',
-        take: 'Беру',
-        pass: 'Передать дальше',
-        step: 'Эскалация · шаг 2 из 3',
-        log: ['12:09 Mia Novak: Telegram, email · отправлено', '12:14 Mia Novak: звонок · звонит'],
-      },
-      oncall: {
-        edit: 'Править на графике',
-        meta: 'Backend main · до сб 18:15 · телефон и Telegram готовы',
-        gap: 'Никто не дежурит с пт 19:00 до сб 09:00. Добавить замену?',
-        gapLabel: 'дыра',
-        days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
-        weeks: ['23–29 нояб.', '30 нояб.–6 дек.', '7–13 дек.', '14–20 дек.'],
-      },
       escalation: {
-        lead: 'Что будет, если инцидент придёт сегодня в 03:00',
         rows: [
           { when: 'сразу', who: 'Mia Novak', how: 'Telegram, email' },
           { when: 'через 5 мин', who: 'Mia Novak', how: 'звонок' },
           { when: 'через 15 мин', who: 'Команда Backend', how: 'звонок, Telegram, email' },
           { when: 'через 30 мин', who: 'Последний звонок', how: 'владельцы пространства' },
         ],
-        warning: 'У Sofia нет номера телефона',
-        foot: 'Эскалация останавливается, когда кто-то нажимает «Беру».',
       },
       import: {
-        lead: 'Импортировано в один шаг. Проверьте, что перенеслось иначе.',
         counts: ['человек', 'команды', 'графиков', 'политики эскалации'],
-        rows: [
-          { name: 'Недельная ротация Backend', state: 'перенесено' },
-          { name: 'Интеграция Grafana', state: 'новый адрес оповещений' },
-          { name: 'Ограничение по времени на выходные', state: 'теперь круглосуточно' },
-        ],
-        button: 'Отменить импорт',
       },
     },
     worksWith: {
@@ -977,26 +935,6 @@ export const ru: UiStrings = {
       },
     ],
     visuals: {
-      alert: {
-        title: 'Checkout API: 5xx above 5%',
-        meta: 'Checkout · из Grafana',
-        label: 'История',
-        rows: [
-          { time: '03:12', text: 'Инцидент открыт из Grafana' },
-          { time: '03:12', text: 'Mia Novak: Telegram, почта · отправлено' },
-          { time: '03:17', text: 'Mia Novak: звонок · ответила' },
-          { time: '03:19', text: 'Mia Novak нажала 1: подтверждено' },
-        ],
-        stopped: 'Эскалация остановлена',
-      },
-      shifts: {
-        title: 'Ваши смены',
-        who: 'Mia Novak · Backend main',
-        rows: ['пн 7 дек 09:00 — пн 14 дек 09:00', 'пн 4 янв 09:00 — пн 11 янв 09:00'],
-        give: 'Отдать',
-        calendar: 'Ваши смены в вашем календаре',
-        buttons: ['Добавить в Google Календарь', 'Открыть в Apple Календаре', 'Скопировать ссылку'],
-      },
       answer: {
         call: 'Звонок',
         callText:
@@ -1008,28 +946,6 @@ export const ru: UiStrings = {
         onCall: 'Дежурит Mia Novak',
         close: 'Close',
         open: 'Open in Within24',
-      },
-      heartbeats: {
-        title: 'Heartbeats',
-        rows: [
-          { name: 'Ночной бэкап', every: 'каждые 24 ч, потом ждать 30 мин', state: 'Пропущен' },
-          { name: 'Выгрузка счетов', every: 'каждый час, потом ждать 10 мин', state: 'Работает' },
-          {
-            name: 'Переиндексация поиска',
-            every: 'каждые 6 ч, потом ждать 1 ч',
-            state: 'На паузе',
-          },
-        ],
-      },
-      times: {
-        title: 'Время реакции',
-        period: 'Последние 30 дней',
-        tiles: [
-          { label: 'Время до подтверждения', value: '4 мин', note: 'медиана' },
-          { label: 'Время до решения', value: '38 мин', note: 'медиана' },
-          { label: 'В нерабочее время', value: '31%', note: 'инцидентов' },
-        ],
-        byPerson: 'Кто подтверждал',
       },
     },
     notYet: {

@@ -15,6 +15,7 @@ const home = t(locale).home;
 const f = home.features;
 const sc = home.screens;
 const e = home.example;
+const answer = t(locale).oncall.visuals.answer;
 const times = ['03:00', '03:05', '03:06'];
 // People, schedules and escalation policies, as on the import preview.
 const moved = [
@@ -191,8 +192,8 @@ const moved = [
           </p>
           <p class="msg__text">{f.chat.message}</p>
           <p class="msg__actions">
-            <span class="btn btn--primary">{sc.incidents.take}</span>
-            <span class="btn">{sc.incidents.pass}</span>
+            <span class="btn btn--primary">{answer.acknowledge}</span>
+            <span class="btn">{answer.close}</span>
           </p>
         </div>
       </div>
@@ -482,21 +483,25 @@ const moved = [
     border-radius: 5px;
   }
 
+  /* The app's schedule colours (Mia, Lukas, Sofia) and its hatched "nobody" stretch. */
   .seg--a {
-    background: rgb(74 116 245 / 0.55);
+    color: #dbeafe;
+    background: #1e3a8a;
   }
 
   .seg--b {
-    background: rgb(139 120 240 / 0.5);
+    color: #e0e7ff;
+    background: #312e81;
   }
 
   .seg--c {
-    background: rgb(46 160 120 / 0.45);
+    color: #f3e8ff;
+    background: #581c87;
   }
 
   .seg--gap {
-    background: rgb(242 182 75 / 0.1);
-    border: 1px dashed #f2b64b;
+    background: repeating-linear-gradient(135deg, #3b1d0c 0 6px, transparent 6px 12px);
+    border: 1px dashed #ea580c;
   }
 
   .ladder {

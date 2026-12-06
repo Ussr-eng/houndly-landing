@@ -445,58 +445,16 @@ export const de: UiStrings = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Vorfälle',
-        oncall: 'Bereitschaft',
-        escalation: 'Eskalation',
-        services: 'Dienste',
-        heartbeats: 'Heartbeats',
-        integrations: 'Integrationen',
-        import: 'Import aus Opsgenie',
-      },
-      onCallNow: 'Jetzt in Bereitschaft',
-      onCallNowValue: 'Mia Novak · bis 18:15',
-      incidents: {
-        views: ['Niemand übernommen · 3', 'Meine', 'Zurückgestellt'],
-        rows: [
-          { title: 'Checkout-API: 5xx über 5 %', meta: 'grafana · 14 Alarme gebündelt' },
-          { title: 'Festplatte 91 % auf db-2', meta: 'zabbix · vor 12 Min.' },
-          { title: 'Backup-Job nicht beendet', meta: 'Heartbeat · vor 40 Min.' },
-        ],
-        opened: 'Geöffnet 12:09 · vor 6 Min.',
-        take: 'Ich übernehme',
-        pass: 'Weitergeben',
-        step: 'Eskalation · Schritt 2 von 3',
-        log: ['12:09 Mia Novak: Telegram, E-Mail · gesendet', '12:14 Mia Novak: Anruf · klingelt'],
-      },
-      oncall: {
-        edit: 'Im Kalender bearbeiten',
-        meta: 'Backend main · bis Sa 18:15 · Telefon und Telegram bereit',
-        gap: 'Niemand in Bereitschaft von Fr 19:00 bis Sa 09:00. Vertretung eintragen?',
-        gapLabel: 'Lücke',
-        days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
-        weeks: ['23.–29. Nov.', '30. Nov.–6. Dez.', '7.–13. Dez.', '14.–20. Dez.'],
-      },
       escalation: {
-        lead: 'Was passiert, wenn heute Nacht um 03:00 ein Vorfall eingeht',
         rows: [
           { when: 'sofort', who: 'Mia Novak', how: 'Telegram, E-Mail' },
           { when: 'nach 5 Min.', who: 'Mia Novak', how: 'Anruf' },
           { when: 'nach 15 Min.', who: 'Team Backend', how: 'Anruf, Telegram, E-Mail' },
           { when: 'nach 30 Min.', who: 'Letzter Anruf', how: 'Inhaber des Arbeitsbereichs' },
         ],
-        warning: 'Sofia hat keine Telefonnummer',
-        foot: 'Die Eskalation endet, sobald jemand auf „Ich übernehme“ tippt.',
       },
       import: {
-        lead: 'In einem Schritt importiert. Prüfen Sie, was anders übernommen wurde.',
         counts: ['Personen', 'Teams', 'Dienstpläne', 'Eskalationsrichtlinien'],
-        rows: [
-          { name: 'Wöchentliche Rotation Backend', state: 'übernommen' },
-          { name: 'Grafana-Integration', state: 'neue Alarm-URL' },
-          { name: 'Zeitbeschränkung am Wochenende', state: 'jetzt rund um die Uhr' },
-        ],
-        button: 'Import rückgängig machen',
       },
     },
     worksWith: {
@@ -987,26 +945,6 @@ export const de: UiStrings = {
       },
     ],
     visuals: {
-      alert: {
-        title: 'Checkout API: 5xx above 5%',
-        meta: 'Checkout · von Grafana',
-        label: 'Verlauf',
-        rows: [
-          { time: '03:12', text: 'Vorfall von Grafana eröffnet' },
-          { time: '03:12', text: 'Mia Novak: Telegram, E-Mail · gesendet' },
-          { time: '03:17', text: 'Mia Novak: Anruf · angenommen' },
-          { time: '03:19', text: 'Mia Novak hat 1 gedrückt: bestätigt' },
-        ],
-        stopped: 'Eskalation gestoppt',
-      },
-      shifts: {
-        title: 'Ihre Schichten',
-        who: 'Mia Novak · Backend main',
-        rows: ['Mo 7. Dez 09:00 bis Mo 14. Dez 09:00', 'Mo 4. Jan 09:00 bis Mo 11. Jan 09:00'],
-        give: 'Abgeben',
-        calendar: 'Ihre Schichten in Ihrem Kalender',
-        buttons: ['Zu Google Kalender hinzufügen', 'In Apple Kalender öffnen', 'Link kopieren'],
-      },
       answer: {
         call: 'Anruf',
         callText:
@@ -1018,24 +956,6 @@ export const de: UiStrings = {
         onCall: 'Mia Novak hat Bereitschaft',
         close: 'Close',
         open: 'Open in Within24',
-      },
-      heartbeats: {
-        title: 'Heartbeats',
-        rows: [
-          { name: 'Nächtliches Backup', every: 'alle 24 h, dann 30 Min warten', state: 'Verpasst' },
-          { name: 'Rechnungsexport', every: 'jede Stunde, dann 10 Min warten', state: 'Läuft' },
-          { name: 'Suchindex', every: 'alle 6 h, dann 1 h warten', state: 'Pausiert' },
-        ],
-      },
-      times: {
-        title: 'Reaktionszeiten',
-        period: 'Letzte 30 Tage',
-        tiles: [
-          { label: 'Zeit bis zur Bestätigung', value: '4 Min', note: 'Median' },
-          { label: 'Zeit bis zur Lösung', value: '38 Min', note: 'Median' },
-          { label: 'Außerhalb der Arbeitszeit', value: '31 %', note: 'der Vorfälle' },
-        ],
-        byPerson: 'Bestätigt von',
       },
     },
     notYet: {

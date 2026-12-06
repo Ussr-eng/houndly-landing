@@ -446,58 +446,16 @@ export const fr: UiStrings = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Incidents',
-        oncall: 'Astreinte',
-        escalation: 'Escalade',
-        services: 'Services',
-        heartbeats: 'Heartbeats',
-        integrations: 'Intégrations',
-        import: 'Import depuis Opsgenie',
-      },
-      onCallNow: 'D’astreinte maintenant',
-      onCallNowValue: 'Mia Novak · jusqu’à 18:15',
-      incidents: {
-        views: ['Personne ne l’a pris · 3', 'Les miens', 'En pause'],
-        rows: [
-          { title: 'API Checkout : 5xx au-dessus de 5 %', meta: 'grafana · 14 alertes regroupées' },
-          { title: 'Disque à 91 % sur db-2', meta: 'zabbix · il y a 12 min' },
-          { title: 'La sauvegarde ne s’est pas terminée', meta: 'heartbeat · il y a 40 min' },
-        ],
-        opened: 'Ouvert à 12:09 · il y a 6 min',
-        take: 'Je m’en occupe',
-        pass: 'Transmettre',
-        step: 'Escalade · étape 2 sur 3',
-        log: ['12:09 Mia Novak : Telegram, e-mail · envoyé', '12:14 Mia Novak : appel · sonne'],
-      },
-      oncall: {
-        edit: 'Modifier dans le calendrier',
-        meta: 'Backend main · jusqu’à sam. 18:15 · téléphone et Telegram prêts',
-        gap: 'Personne d’astreinte du ven. 19:00 au sam. 09:00. Ajouter un remplacement ?',
-        gapLabel: 'trou',
-        days: ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'],
-        weeks: ['23–29 nov.', '30 nov.–6 déc.', '7–13 déc.', '14–20 déc.'],
-      },
       escalation: {
-        lead: 'Ce qui se passe si un incident arrive à 03:00 cette nuit',
         rows: [
           { when: 'tout de suite', who: 'Mia Novak', how: 'Telegram, e-mail' },
           { when: 'après 5 min', who: 'Mia Novak', how: 'appel' },
           { when: 'après 15 min', who: 'Équipe Backend', how: 'appel, Telegram, e-mail' },
           { when: 'après 30 min', who: 'Dernier appel', how: 'propriétaires de l’espace' },
         ],
-        warning: 'Sofia n’a pas de numéro de téléphone',
-        foot: 'L’escalade s’arrête dès que quelqu’un appuie sur « Je m’en occupe ».',
       },
       import: {
-        lead: 'Importé en une étape. Vérifiez ce qui a été repris autrement.',
         counts: ['personnes', 'équipes', 'plannings', 'politiques d’escalade'],
-        rows: [
-          { name: 'Rotation hebdomadaire Backend', state: 'repris' },
-          { name: 'Intégration Grafana', state: 'nouvelle URL d’alerte' },
-          { name: 'Restriction horaire du week-end', state: 'désormais 24 h sur 24' },
-        ],
-        button: 'Annuler l’import',
       },
     },
     worksWith: {
@@ -991,29 +949,6 @@ export const fr: UiStrings = {
       },
     ],
     visuals: {
-      alert: {
-        title: 'Checkout API: 5xx above 5%',
-        meta: 'Checkout · depuis Grafana',
-        label: 'Historique',
-        rows: [
-          { time: '03:12', text: 'Incident ouvert depuis Grafana' },
-          { time: '03:12', text: 'Mia Novak : Telegram, e-mail · envoyés' },
-          { time: '03:17', text: 'Mia Novak : appel · décroché' },
-          { time: '03:19', text: 'Mia Novak a appuyé sur 1 : confirmé' },
-        ],
-        stopped: 'Escalade arrêtée',
-      },
-      shifts: {
-        title: 'Vos gardes',
-        who: 'Mia Novak · Backend main',
-        rows: [
-          'lun. 7 déc. 09:00 au lun. 14 déc. 09:00',
-          'lun. 4 janv. 09:00 au lun. 11 janv. 09:00',
-        ],
-        give: 'Céder',
-        calendar: 'Vos gardes dans votre calendrier',
-        buttons: ['Ajouter à Google Agenda', 'Ouvrir dans Apple Calendrier', 'Copier le lien'],
-      },
       answer: {
         call: 'Appel',
         callText:
@@ -1025,32 +960,6 @@ export const fr: UiStrings = {
         onCall: 'Mia Novak est d’astreinte',
         close: 'Close',
         open: 'Open in Within24',
-      },
-      heartbeats: {
-        title: 'Heartbeats',
-        rows: [
-          {
-            name: 'Sauvegarde de nuit',
-            every: 'toutes les 24 h, puis 30 min d’attente',
-            state: 'Manqué',
-          },
-          {
-            name: 'Export des factures',
-            every: 'toutes les heures, puis 10 min d’attente',
-            state: 'Actif',
-          },
-          { name: 'Réindexation', every: 'toutes les 6 h, puis 1 h d’attente', state: 'En pause' },
-        ],
-      },
-      times: {
-        title: 'Temps de réponse',
-        period: '30 derniers jours',
-        tiles: [
-          { label: 'Temps de confirmation', value: '4 min', note: 'médiane' },
-          { label: 'Temps de résolution', value: '38 min', note: 'médiane' },
-          { label: 'Hors heures', value: '31 %', note: 'des incidents' },
-        ],
-        byPerson: 'Confirmés par',
       },
     },
     notYet: {

@@ -27,15 +27,16 @@ const perTeam = fill(p.perTeam, {
   price: starterPlan.price,
 });
 
-// The screen next to each section: a full app screen (as on the home page) or a small scene.
+// The screen next to each section: the app's page for it (cropped to the page, without the
+// menu), or the messages people get outside the app.
 const visuals: Record<string, { screen: ScreenId } | { scene: VisualId }> = {
-  alert: { scene: 'alert' },
-  rotas: { scene: 'shifts' },
+  alert: { screen: 'incident' },
+  rotas: { screen: 'calendar' },
   escalation: { screen: 'escalation' },
   incidents: { screen: 'incidents' },
   answer: { scene: 'answer' },
-  heartbeats: { scene: 'heartbeats' },
-  'response-times': { scene: 'times' },
+  heartbeats: { screen: 'heartbeats' },
+  'response-times': { screen: 'times' },
   monitoring: { screen: 'import' },
   legal: { screen: 'clocks' },
 };
@@ -147,7 +148,7 @@ const onPage = [
           {visual && (
             <div class="part__visual">
               {'screen' in visual ? (
-                <ProductScreen id={visual.screen} locale={locale} />
+                <ProductScreen id={visual.screen} locale={locale} frame="main" />
               ) : (
                 <OncallVisual id={visual.scene} locale={locale} />
               )}

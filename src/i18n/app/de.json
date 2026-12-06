@@ -1,0 +1,331 @@
+{
+  "nav": {
+    "response": "Reaktion",
+    "compliance": "Compliance",
+    "team": "Team",
+    "incidents": "Vorfälle",
+    "onCall": "Bereitschaft",
+    "policies": "Eskalationsrichtlinien",
+    "services": "Services",
+    "heartbeats": "Heartbeats",
+    "stats": "Reaktionszeiten",
+    "reports": "Meldungen nach Gesetz",
+    "products": "Produkte und Gesetze",
+    "people": "Personen und Teams",
+    "opsgenie": "Import aus Opsgenie",
+    "integrations": "Integrationen",
+    "settings": "Einstellungen",
+    "trial": "Kostenlos testen bis 5. Januar",
+    "calls": "3 von 10 Anrufen in diesem Monat.",
+    "onCallNow": "Jetzt in Bereitschaft",
+    "onCallValue": "Mia Novak · bis Mo., 14. Dez., 09:00"
+  },
+  "inbox": {
+    "title": "Vorfälle",
+    "search": "Text oder Dienst",
+    "views": "Ansichten",
+    "view": [
+      ["Meine", "0"],
+      ["Niemand dran", "3"],
+      ["Zurückgestellt", "0"],
+      ["Alle offenen", "4"],
+      ["Geschlossen", ""]
+    ],
+    "rows": [
+      {
+        "prio": "P1",
+        "title": "Checkout API: 5xx above 5%",
+        "meta": "Checkout API · von grafana · ×14",
+        "state": "Niemand dran",
+        "ago": "vor 6 Min."
+      },
+      {
+        "prio": "P2",
+        "title": "Payment webhook latency over 2 s",
+        "meta": "Billing · von datadog",
+        "state": "Niemand dran",
+        "ago": "vor 22 Min."
+      },
+      {
+        "prio": "P3",
+        "title": "Disk 91% on db-2",
+        "meta": "Database · von alertmanager · ×3",
+        "state": "Niemand dran",
+        "ago": "vor 34 Min."
+      }
+    ],
+    "openPage": "Auf eigener Seite öffnen"
+  },
+  "incident": {
+    "back": "← Vorfälle",
+    "prio": "P1 · Kritisch",
+    "open": "Offen",
+    "acked": "Übernommen",
+    "meta": "Checkout API · von grafana · 14 Alarme",
+    "title": "Checkout API: 5xx above 5%",
+    "opened": "Geöffnet 03:12 (Europe/Berlin) · vor 6 Min.",
+    "acknowledge": "Übernehmen",
+    "passOn": "Weitergeben",
+    "close": "Vorfall schließen",
+    "priority": "Priorität",
+    "snoozeFor": "Zurückstellen für",
+    "snoozeHour": "1 Stunde",
+    "snooze": "Zurückstellen",
+    "ackHint": "Übernehmen Sie den Vorfall, um die Eskalation zu stoppen: Solange Sie daran arbeiten, wird niemand sonst angerufen.",
+    "lane": {
+      "title": "Was wann passiert",
+      "open": "Schritt 2 von 3 · nächster Schritt in 9 Min.",
+      "acked": "Mia Novak hat nach 7 Min. übernommen · Eskalation gestoppt",
+      "escalation": "Eskalation",
+      "now": "jetzt",
+      "steps": [
+        "Schritt 1: Bereitschaft in Backend on call · 03:12",
+        "Schritt 2: Bereitschaft in Backend on call · 03:17",
+        "Schritt 3: Team Backend · 03:27"
+      ]
+    },
+    "legal": "Gesetzliche Fristen",
+    "legalLead": "Wenn dieser Vorfall nach CRA, NIS2 oder DSGVO gemeldet werden muss, starten Sie die Fristen jetzt.",
+    "legalStart": "Gesetzliche Fristen starten",
+    "timeline": "Verlauf",
+    "events": [
+      ["03:12", "Durch einen Alarm von grafana geöffnet"],
+      ["03:12", "Schritt 1: Backend on call. Benachrichtigt: Mia Novak per Telegram, E-Mail"],
+      ["03:15", "Der Alarm kam erneut (insgesamt 14)"],
+      ["03:17", "Schritt 2: Backend on call. Benachrichtigt: Mia Novak per Anruf"],
+      ["03:19", "Mia Novak hat ihn übernommen am Telefon"]
+    ],
+    "notifications": "Benachrichtigungen",
+    "cols": ["Zeit", "Wer", "Kanal", "Ergebnis"],
+    "sent": [
+      ["03:12", "Mia Novak", "Telegram", "gesendet"],
+      ["03:12", "Mia Novak", "E-Mail", "gesendet"],
+      ["03:17", "Mia Novak", "Anruf", "gesendet"]
+    ]
+  },
+  "onCall": {
+    "title": "Wer hat Bereitschaft",
+    "newSchedule": "Neuer Dienstplan",
+    "now": [
+      {
+        "schedule": "Backend on call",
+        "initials": "MN",
+        "name": "Mia Novak",
+        "until": "bis Mo., 14. Dez., 09:00"
+      },
+      {
+        "schedule": "Platform nights",
+        "initials": "NJ",
+        "name": "Noah Jansen",
+        "until": "bis Mi., 9. Dez., 09:00"
+      }
+    ],
+    "ready": "Telegram ✓ · Telefon ✓",
+    "backend": {
+      "name": "Backend on call",
+      "rule": "Wöchentliche Übergabe Montag 09:00, Europe/Berlin · Mia Novak → Lukas Weber → Sofia Rossi"
+    },
+    "platform": {
+      "name": "Platform nights",
+      "rule": "2-Tage-Schichten ab 09:00, Europe/Berlin · Noah Jansen → Emma Laurent"
+    },
+    "edit": "Im Kalender bearbeiten",
+    "noGaps": "In den nächsten 4 Wochen hat immer jemand Bereitschaft.",
+    "days": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+    "weeks": ["7–13 Dez", "14–20 Dez", "21–27 Dez", "28 Dez–3 Jan"],
+    "overrideMark": " (Vertretung)"
+  },
+  "plan": {
+    "help": "Ziehen Sie eine Person aus der Reihe unten auf den Zeitpunkt, ab dem sie Dienst hat: Sie bekommt 12 Stunden ab dort (eine Lücke wird ganz gefüllt), danach passen Sie die Ränder an. Ziehen Sie über die Wochen, um einen Abschnitt zu markieren, und wählen Sie, wer ihn übernimmt. Ziehen Sie die Linie zwischen zwei Schichten, um die Übergabe zu verschieben. Tippen Sie auf eine Schicht, um sie ganz zu vergeben.",
+    "range": "Abschnitt markieren",
+    "swap": "Schichten tauschen",
+    "queue": "Reihenfolge der Rotation",
+    "queueHelp": "Ziehen Sie eine Person hier zwischen zwei andere, um sie in die Rotation aufzunehmen, oder verschieben Sie jemanden in der Reihe. Der Kalender zeigt die neuen Schichten sofort; gespeichert wird erst mit Speichern.",
+    "pending": "Was sich ändert",
+    "change": "Lukas Weber im Dienst von Sa., 12. Dez., 09:00 bis So., 13. Dez., 09:00 (neu)",
+    "save": "1 Änderung speichern",
+    "undo": "Rückgängig",
+    "leave": "Ohne Speichern verlassen"
+  },
+  "policies": {
+    "title": "Eskalationsrichtlinien",
+    "lead": "Wen wir in welcher Reihenfolge erreichen und wie lange wir warten, bis jemand den Vorfall übernimmt.",
+    "newPolicy": "Neue Richtlinie",
+    "name": "Backend main",
+    "usedBy": "Verwendet von Checkout API, Billing",
+    "hide": "Ausblenden",
+    "check": "Prüfen, was passiert",
+    "checkTitle": "Wenn niemand bestätigt: Backend main",
+    "checkLead": "Niemand wird angerufen. Hier sehen Sie nur, wer wann und wie angerufen würde.",
+    "checkAt": "Ein Vorfall kommt um",
+    "checkValue": "12.12.2026, 03:00",
+    "preview": [
+      {
+        "after": "sofort",
+        "at": "03:00",
+        "step": "Runde 1 · Schritt 1 · Backend on call",
+        "people": [["Mia Novak: Telegram, E-Mail", ""]]
+      },
+      {
+        "after": "nach 5 Min.",
+        "at": "03:05",
+        "step": "Runde 1 · Schritt 2 · Backend on call",
+        "people": [["Mia Novak: Anruf", ""]]
+      },
+      {
+        "after": "nach 15 Min.",
+        "at": "03:15",
+        "step": "Runde 1 · Schritt 3 · Backend",
+        "people": [
+          ["Mia Novak: Telegram, Anruf", ""],
+          ["Lukas Weber: Telegram, Anruf", ""],
+          ["Sofia Rossi: Telegram", "(erhält kein Anruf)"]
+        ]
+      }
+    ],
+    "steps": [
+      ["Schritt 1.", " Bereitschaft in Backend on call per Telegram, E-Mail", " · 5 Min. warten"],
+      ["Schritt 2.", " Bereitschaft in Backend on call per Anruf", " · 10 Min. warten"],
+      ["Schritt 3.", " Team Backend per Telegram, Anruf", " · 15 Min. warten"]
+    ],
+    "repeat": "Wenn niemand übernimmt, wieder bei Schritt 1 beginnen (1 weiteres Mal). Danach bekommen die Inhaber des Workspace einen letzten Anruf."
+  },
+  "heartbeats": {
+    "title": "Heartbeats",
+    "lead": "Ein geplanter Job, etwa ein Backup oder ein Cron-Task, ruft bei jedem Lauf seine URL auf. Kommt ein Aufruf nicht rechtzeitig, wecken wir die Bereitschaft seines Dienstes.",
+    "add": "Neuer Heartbeat",
+    "yours": "Ihre Heartbeats",
+    "edit": "Bearbeiten",
+    "urlStarts": "URL beginnt mit",
+    "rows": [
+      {
+        "name": "Nightly backup",
+        "state": "Verpasst",
+        "tone": "open",
+        "every": "Alle 1 Tag, dann 30 Min. mehr · alarmiert Database · P2",
+        "last": "Letzter Aufruf vor 1 Tag",
+        "url": "hb_7Kq"
+      },
+      {
+        "name": "Invoice export",
+        "state": "Läuft",
+        "tone": "plain",
+        "every": "Alle 1 Std., dann 10 Min. mehr · alarmiert Billing · P3",
+        "last": "Letzter Aufruf vor 12 Min. · alarmiert in 58 Min., wenn kein Aufruf kommt",
+        "url": "hb_2Pd"
+      },
+      {
+        "name": "Search reindex",
+        "state": "Pausiert",
+        "tone": "plain",
+        "every": "Alle 6 Std., dann 1 Std. mehr · alarmiert Checkout API · P4",
+        "last": "Letzter Aufruf vor 3 Tagen",
+        "url": "hb_9Xm"
+      }
+    ]
+  },
+  "stats": {
+    "title": "Reaktionszeiten",
+    "lead": "Wie schnell Ihr Team Vorfälle übernimmt und behebt.",
+    "periods": ["Letzte 7 Tage", "Letzte 30 Tage", "Letzte 90 Tage", "Letzte 12 Monate"],
+    "service": "Dienst",
+    "allServices": "Alle Dienste",
+    "tiles": [
+      ["Vorfälle", "43", ""],
+      ["Zeit bis zur Bestätigung", "4 Min.", "Median 3 Min."],
+      ["Zeit bis zur Lösung", "46 Min.", "Median 32 Min."],
+      ["Bestätigt", "95%", "41 von 43"],
+      ["Außerhalb der Arbeitszeit", "40%", "17 von 43"]
+    ],
+    "perDay": "Vorfälle pro Tag",
+    "axis": ["9 Nov", "13 Nov", "17 Nov", "21 Nov", "25 Nov", "29 Nov", "3 Dez", "7 Dez"],
+    "asTable": "Als Tabelle zeigen",
+    "byPerson": "Wer bestätigt hat",
+    "cols": ["Person", "Bestätigt", "Zeit bis zur Bestätigung", "Median"],
+    "people": [
+      ["Mia Novak", "16", "4 Min.", "3 Min."],
+      ["Lukas Weber", "13", "4 Min.", "3 Min."],
+      ["Sofia Rossi", "11", "5 Min.", "4 Min."]
+    ]
+  },
+  "opsgenie": {
+    "title": "Import aus Opsgenie",
+    "lead": "Übernehmen Sie Personen, Teams, Dienstpläne, Eskalationsrichtlinien und Alarmquellen aus Opsgenie. Fügen Sie einen API-Schlüssel ein und drücken Sie auf „Aus Opsgenie importieren“: Alles wird sofort angelegt, und Sie können es rückgängig machen.",
+    "last": "Letzter Import: 5. Dez. 2026, 11:25",
+    "counts": [
+      ["14", "Personen"],
+      ["3", "Teams"],
+      ["5", "Dienstpläne"],
+      ["4", "Eskalationsrichtlinien"],
+      ["6", "Dienste (Alarmquellen)"]
+    ],
+    "lastLead": "Um zu übernehmen, was sich seitdem in Opsgenie geändert hat, lesen Sie es erneut. Nur Neues wird angelegt.",
+    "notes": "Was anders übernommen wurde (3)",
+    "undo": "Import rückgängig machen",
+    "undoHint": "Löscht die Personen, Teams, Dienstpläne, Richtlinien und Services, die dieser Import angelegt hat. Was vorher da war, bleibt.",
+    "keyTitle": "Zugangsschlüssel aus Opsgenie",
+    "keySteps": [
+      "Öffnen Sie in Opsgenie Settings → API key management.",
+      "Legen Sie einen neuen API-Schlüssel mit Read- und Configuration-Zugriff an. Create, Update und Delete sind nicht nötig.",
+      "Fügen Sie ihn hier ein und wählen Sie, wo Ihr Opsgenie-Konto liegt."
+    ],
+    "keyLabel": "Opsgenie-API-Schlüssel",
+    "keyHint": "Wird einmal zum Lesen Ihres Kontos verwendet und danach vergessen: Wir speichern ihn nicht. Sie können den Schlüssel danach in Opsgenie löschen.",
+    "region": "Region",
+    "eu": "EU (app.eu.opsgenie.com)",
+    "us": "USA (app.opsgenie.com)",
+    "start": "Aus Opsgenie importieren"
+  },
+  "report": {
+    "back": "← Meldungen nach Gesetz",
+    "title": "Checkout API: card data in debug logs",
+    "meta": "Kenntnis Gestern 21:25 (Europe/Berlin) · Mo., 7. Dez., 20:25 UTC · Acme Pay",
+    "openIncident": "Vorfall öffnen",
+    "humanSubmits": "Within24 sendet nie etwas an eine Behörde. Sie reichen jede Meldung auf der Plattform der Behörde ein und markieren sie hier als gesendet.",
+    "clocks": "Fristen",
+    "laws": [
+      {
+        "name": "Cyber Resilience Act",
+        "what": "CRA: ein schwerwiegender Vorfall, der die Sicherheit unseres Produkts beeinträchtigt",
+        "stages": [
+          {
+            "name": "Frühwarnung",
+            "state": "Läuft",
+            "due": "21:25",
+            "utc": "Di., 8. Dez., 20:25 UTC",
+            "left": "noch 18 Std. 7 Min."
+          },
+          {
+            "name": "Meldung",
+            "state": "Läuft",
+            "due": "Do., 10. Dez., 21:25",
+            "utc": "Do., 10. Dez., 20:25 UTC",
+            "left": "noch 2 T. 18 Std."
+          },
+          {
+            "name": "Abschlussbericht",
+            "state": "Nicht gestartet",
+            "due": "",
+            "utc": "",
+            "left": "Beginnt, sobald eine Korrektur oder Abhilfe verfügbar ist. Datum unten eintragen."
+          }
+        ]
+      },
+      {
+        "name": "DSGVO",
+        "what": "DSGVO: eine Verletzung des Schutzes personenbezogener Daten",
+        "stages": [
+          {
+            "name": "Meldung",
+            "state": "Läuft",
+            "due": "Do., 10. Dez., 21:25",
+            "utc": "Do., 10. Dez., 20:25 UTC",
+            "left": "noch 2 T. 18 Std."
+          }
+        ]
+      }
+    ],
+    "write": "Meldung schreiben",
+    "markSent": "Als gesendet markieren"
+  }
+}

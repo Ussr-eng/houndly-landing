@@ -442,58 +442,16 @@ export const pl: UiStrings = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Incydenty',
-        oncall: 'Dyżury',
-        escalation: 'Eskalacja',
-        services: 'Usługi',
-        heartbeats: 'Heartbeats',
-        integrations: 'Integracje',
-        import: 'Import z Opsgenie',
-      },
-      onCallNow: 'Teraz dyżuruje',
-      onCallNowValue: 'Mia Novak · do 18:15',
-      incidents: {
-        views: ['Nikt nie przejął · 3', 'Moje', 'Odłożone'],
-        rows: [
-          { title: 'Checkout API: 5xx powyżej 5%', meta: 'grafana · 14 alertów razem' },
-          { title: 'Dysk 91% na db-2', meta: 'zabbix · 12 min temu' },
-          { title: 'Backup się nie zakończył', meta: 'heartbeat · 40 min temu' },
-        ],
-        opened: 'Otwarty 12:09 · 6 min temu',
-        take: 'Przejmuję',
-        pass: 'Przekaż dalej',
-        step: 'Eskalacja · krok 2 z 3',
-        log: ['12:09 Mia Novak: Telegram, e-mail · wysłano', '12:14 Mia Novak: telefon · dzwoni'],
-      },
-      oncall: {
-        edit: 'Edytuj w kalendarzu',
-        meta: 'Backend main · do sob. 18:15 · telefon i Telegram gotowe',
-        gap: 'Nikt nie dyżuruje od pt. 19:00 do sob. 09:00. Dodać zastępstwo?',
-        gapLabel: 'luka',
-        days: ['pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.', 'niedz.'],
-        weeks: ['23–29 lis', '30 lis–6 gru', '7–13 gru', '14–20 gru'],
-      },
       escalation: {
-        lead: 'Co się stanie, jeśli incydent przyjdzie dziś o 03:00',
         rows: [
           { when: 'od razu', who: 'Mia Novak', how: 'Telegram, e-mail' },
           { when: 'po 5 min', who: 'Mia Novak', how: 'telefon' },
           { when: 'po 15 min', who: 'Zespół Backend', how: 'telefon, Telegram, e-mail' },
           { when: 'po 30 min', who: 'Ostatnie wezwanie', how: 'właściciele przestrzeni' },
         ],
-        warning: 'Sofia nie ma numeru telefonu',
-        foot: 'Eskalacja kończy się, gdy ktoś naciśnie „Przejmuję”.',
       },
       import: {
-        lead: 'Zaimportowane w jednym kroku. Sprawdź, co przeszło inaczej.',
         counts: ['osoby', 'zespoły', 'grafiki', 'polityki eskalacji'],
-        rows: [
-          { name: 'Tygodniowa rotacja Backend', state: 'przeszło' },
-          { name: 'Integracja Grafana', state: 'nowy adres alertów' },
-          { name: 'Ograniczenie czasowe w weekend', state: 'teraz przez całą dobę' },
-        ],
-        button: 'Cofnij import',
       },
     },
     worksWith: {
@@ -982,26 +940,6 @@ export const pl: UiStrings = {
       },
     ],
     visuals: {
-      alert: {
-        title: 'Checkout API: 5xx above 5%',
-        meta: 'Checkout · z Grafany',
-        label: 'Historia',
-        rows: [
-          { time: '03:12', text: 'Incydent otwarty z Grafany' },
-          { time: '03:12', text: 'Mia Novak: Telegram, e-mail · wysłane' },
-          { time: '03:17', text: 'Mia Novak: telefon · odebrany' },
-          { time: '03:19', text: 'Mia Novak nacisnęła 1: potwierdzone' },
-        ],
-        stopped: 'Eskalacja zatrzymana',
-      },
-      shifts: {
-        title: 'Twoje dyżury',
-        who: 'Mia Novak · Backend main',
-        rows: ['pon. 7 gru 09:00 do pon. 14 gru 09:00', 'pon. 4 sty 09:00 do pon. 11 sty 09:00'],
-        give: 'Oddaj',
-        calendar: 'Twoje dyżury w Twoim kalendarzu',
-        buttons: ['Dodaj do Kalendarza Google', 'Otwórz w Kalendarzu Apple', 'Kopiuj link'],
-      },
       answer: {
         call: 'Telefon',
         callText:
@@ -1013,32 +951,6 @@ export const pl: UiStrings = {
         onCall: 'Mia Novak ma dyżur',
         close: 'Close',
         open: 'Open in Within24',
-      },
-      heartbeats: {
-        title: 'Heartbeats',
-        rows: [
-          {
-            name: 'Nocna kopia zapasowa',
-            every: 'co 24 h, potem 30 min czekania',
-            state: 'Pominięty',
-          },
-          { name: 'Eksport faktur', every: 'co godzinę, potem 10 min czekania', state: 'Działa' },
-          {
-            name: 'Reindeksacja wyszukiwarki',
-            every: 'co 6 h, potem 1 h czekania',
-            state: 'Wstrzymany',
-          },
-        ],
-      },
-      times: {
-        title: 'Czasy reakcji',
-        period: 'Ostatnie 30 dni',
-        tiles: [
-          { label: 'Czas do potwierdzenia', value: '4 min', note: 'mediana' },
-          { label: 'Czas do rozwiązania', value: '38 min', note: 'mediana' },
-          { label: 'Poza godzinami pracy', value: '31%', note: 'incydentów' },
-        ],
-        byPerson: 'Potwierdzone przez',
       },
     },
     notYet: {

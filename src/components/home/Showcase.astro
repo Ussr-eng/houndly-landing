@@ -12,7 +12,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = t(locale).home.showcase;
-const ids: ScreenId[] = ['incidents', 'oncall', 'escalation', 'clocks', 'import'];
+const ids = [
+  'incidents',
+  'oncall',
+  'escalation',
+  'clocks',
+  'import',
+] as const satisfies readonly ScreenId[];
 const first = ids.indexOf('clocks');
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
