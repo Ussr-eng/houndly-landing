@@ -258,6 +258,7 @@ export const pl: UiStrings = {
       'Używasz już PagerDuty albo Opsgenie? Starter z nimi współpracuje: wysyłaj alerty przez webhook.',
     oncallOnly:
       'Potrzebujesz tylko dyżurów? Każdy plan działa bez części CRA: zegary prawne startują dopiero, gdy oznaczysz incydent jako podlegający zgłoszeniu.',
+    soonLabel: 'Wkrótce',
     recommended: 'Polecany',
     perTeamMonth: '/ mies. za zespół',
     planSize: 'Do {people} osób dyżurnych · {calls} połączeń miesięcznie',
@@ -271,6 +272,7 @@ export const pl: UiStrings = {
         name: 'Free',
         description: 'Narzędzia, by ustalić, co Cię dotyczy.',
         features: ['Kalkulator terminów', 'Poradniki'],
+        soon: [],
       },
       starter: {
         name: 'Starter',
@@ -283,15 +285,15 @@ export const pl: UiStrings = {
           'Zegary CRA, NIS2 i RODO',
           'Projekty każdego zgłoszenia od AI',
         ],
+        soon: [],
       },
       team: {
         name: 'Team',
         description: 'Dla zespołów z działem wsparcia i kilkoma produktami.',
-        features: [
-          'Bez limitu produktów',
+        features: ['Bez limitu produktów', 'Eksport audytowy'],
+        soon: [
           'Wstępna ocena każdego alertu przez AI',
           'Przycisk „Zadzwoń do programisty” dla wsparcia',
-          'Eksport audytowy',
         ],
       },
     },
@@ -326,7 +328,7 @@ export const pl: UiStrings = {
       '49 € miesięcznie do 5 osób, nie za osobę. Telefony, eskalacja i terminy zgłoszeń w UE w cenie.',
     primary: 'Zacznij za darmo',
     secondary: 'Oblicz terminy zgłoszeń',
-    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+    status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     guide: {
       label: 'Opisz swój problem. W kilka sekund zobaczysz, czy go rozwiązujemy.',
       hint: 'Enter wysyła pytanie. Shift+Enter zaczyna nową linię.',
@@ -586,8 +588,8 @@ export const pl: UiStrings = {
           a: 'Tak. Zegary prawne startują dopiero, gdy oznaczysz incydent jako podlegający zgłoszeniu.',
         },
         {
-          q: 'Kiedy będę mógł z tego korzystać?',
-          a: 'Teraz budujemy rdzeń produktu i będziemy wprowadzać zespoły z wczesnego dostępu w małych grupach.',
+          q: 'Czy mogę zacząć już dziś?',
+          a: 'Tak. Zarejestruj się służbowym adresem e-mail: pierwszy miesiąc jest za darmo, z 10 połączeniami i bez karty. Potem wybierz plan; wszystko, co skonfigurujesz, zostaje.',
         },
       ],
     },
@@ -720,12 +722,12 @@ export const pl: UiStrings = {
   oncall: {
     title: 'Dyżury dla małych zespołów z terminami UE w środku',
     description:
-      'Grafiki, eskalacja, połączenia i przycisk „Zadzwoń do programisty” dla wsparcia. Działa obok PagerDuty lub zastępuje Opsgenie. Wczesny dostęp.',
+      'Grafiki, eskalacja i połączenia dla zespołów od 3 do 20 osób. Działa obok PagerDuty lub zastępuje Opsgenie. Pierwszy miesiąc za darmo, bez karty.',
     breadcrumb: 'Dyżury',
     heading: 'Dyżury, które budzą właściwą osobę',
     intro:
       'Dla zespołów od 3 do 20 inżynierów. Alerty przychodzą przez webhook, a Within24 dzwoni do osoby dyżurnej i eskaluje w dół grafiku, aż ktoś stuknie „Zajmuję się tym”.',
-    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+    status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     primary: 'Zacznij za darmo',
     sections: [
       {
@@ -750,7 +752,7 @@ export const pl: UiStrings = {
       {
         id: 'support',
         heading: 'Wsparcie może obudzić programistę',
-        text: 'Dział wsparcia dostaje przycisk „Zadzwoń do programisty”: bez pisania reguł alertów i szukania numerów telefonów.',
+        text: 'Wkrótce w planie Team: przycisk „Zadzwoń do programisty” dla działu wsparcia. Bez pisania reguł alertów i szukania numerów telefonów.',
         links: [
           {
             label: 'Jak dział wsparcia może dotrzeć do dyżurnego programisty',
@@ -799,7 +801,7 @@ export const pl: UiStrings = {
     intro:
       'Opsgenie kończy działanie 5 kwietnia 2027 r. Within24 to dyżury dla zespołów od 3 do 20 osób: tygodniowy grafik, eskalacja, aż ktoś stuknie „Zajmuję się tym”, i jedna cena za cały zespół.',
     primary: 'Zacznij za darmo',
-    status: 'Wczesny dostęp: za darmo, dopóki budujemy Within24.',
+    status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
     keep: {
       heading: 'Co zachowujesz z Opsgenie',
       columns: { from: 'W Opsgenie', to: 'W Within24' },

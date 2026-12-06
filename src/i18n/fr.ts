@@ -263,6 +263,7 @@ export const fr: UiStrings = {
       'Vous utilisez déjà PagerDuty ou Opsgenie ? Starter fonctionne avec : envoyez vos alertes par webhook.',
     oncallOnly:
       'Besoin uniquement d’astreinte ? Chaque offre fonctionne sans la partie CRA : les délais légaux ne démarrent que si vous marquez un incident comme à notifier.',
+    soonLabel: 'Bientôt',
     recommended: 'Recommandé',
     perTeamMonth: '/ mois pour l’équipe',
     planSize: 'Jusqu’à {people} personnes d’astreinte · {calls} appels par mois',
@@ -276,6 +277,7 @@ export const fr: UiStrings = {
         name: 'Free',
         description: 'Des outils pour savoir ce qui s’applique à vous.',
         features: ['Calculateur de délais', 'Guides'],
+        soon: [],
       },
       starter: {
         name: 'Starter',
@@ -288,16 +290,13 @@ export const fr: UiStrings = {
           'Délais CRA, NIS2 et RGPD',
           'Brouillons IA de chaque rapport',
         ],
+        soon: [],
       },
       team: {
         name: 'Team',
         description: 'Pour les équipes avec un support et plusieurs produits.',
-        features: [
-          'Produits illimités',
-          'Tri IA de chaque alerte',
-          'Bouton « Appeler un développeur » pour le support',
-          'Export d’audit',
-        ],
+        features: ['Produits illimités', 'Export d’audit'],
+        soon: ['Tri IA de chaque alerte', 'Bouton « Appeler un développeur » pour le support'],
       },
     },
     formHeading: 'Obtenir l’accès anticipé',
@@ -331,7 +330,7 @@ export const fr: UiStrings = {
       '49 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
     primary: 'Commencer gratuitement',
     secondary: 'Calculer vos délais de notification',
-    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+    status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     guide: {
       label: 'Décrivez votre problème. Voyez en quelques secondes si nous le résolvons.',
       hint: 'Entrée pour envoyer. Maj+Entrée pour aller à la ligne.',
@@ -596,8 +595,8 @@ export const fr: UiStrings = {
           a: 'Oui. Les délais légaux ne démarrent que si vous marquez un incident comme à notifier.',
         },
         {
-          q: 'Quand pourrai-je l’utiliser ?',
-          a: 'Nous construisons le cœur du produit en ce moment et accueillerons les équipes en accès anticipé par petits groupes.',
+          q: 'Puis-je commencer aujourd’hui ?',
+          a: 'Oui. Inscrivez-vous avec votre e-mail professionnel : le premier mois est gratuit, avec 10 appels et sans carte. Ensuite, choisissez une offre ; tout ce que vous avez configuré est conservé.',
         },
       ],
     },
@@ -730,12 +729,12 @@ export const fr: UiStrings = {
   oncall: {
     title: 'Astreinte pour petites équipes, délais UE intégrés',
     description:
-      'Plannings, escalade, appels et bouton « Appeler un développeur » pour le support. Fonctionne avec PagerDuty ou remplace Opsgenie. Accès anticipé.',
+      'Plannings, escalade et appels pour les équipes de 3 à 20. Fonctionne avec PagerDuty ou remplace Opsgenie. Premier mois gratuit, sans carte.',
     breadcrumb: 'Astreinte',
     heading: 'Une astreinte qui réveille la bonne personne',
     intro:
       'Pour les équipes de 3 à 20 ingénieurs. Les alertes arrivent par webhook, et Within24 appelle la personne d’astreinte et remonte le planning jusqu’à ce que quelqu’un appuie sur « Je m’en occupe ».',
-    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+    status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     primary: 'Commencer gratuitement',
     sections: [
       {
@@ -763,7 +762,7 @@ export const fr: UiStrings = {
       {
         id: 'support',
         heading: 'Le support peut réveiller un développeur',
-        text: 'Le support dispose d’un bouton « Appeler un développeur » : aucune règle d’alerte à écrire et aucun numéro à chercher.',
+        text: 'Bientôt dans l’offre Team : un bouton « Appeler un développeur » pour le support. Aucune règle d’alerte à écrire et aucun numéro à chercher.',
         links: [
           {
             label: 'Comment le support peut joindre le développeur d’astreinte',
@@ -812,7 +811,7 @@ export const fr: UiStrings = {
     intro:
       'Opsgenie ferme le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 personnes : un planning hebdomadaire, une escalade jusqu’à ce que quelqu’un appuie sur « Je m’en occupe », et un seul prix pour toute l’équipe.',
     primary: 'Commencer gratuitement',
-    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+    status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     keep: {
       heading: 'Ce que vous gardez d’Opsgenie',
       columns: { from: 'Dans Opsgenie', to: 'Dans Within24' },
