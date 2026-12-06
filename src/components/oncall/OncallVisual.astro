@@ -1,0 +1,494 @@
+---
+// Small scenes for /on-call/, drawn in HTML in the same look as the home page's product screens
+// (example data, not a calculation). Decorative to assistive tech: the section text next to
+// each one says what it shows.
+import { t } from '../../i18n';
+import type { Locale } from '../../i18n/config';
+
+export type VisualId = 'alert' | 'shifts' | 'answer' | 'heartbeats' | 'times';
+
+interface Props {
+  id: VisualId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const v = t(locale).oncall.visuals;
+const people = [
+  { name: 'Mia Novak', n: 12 },
+  { name: 'Lukas Weber', n: 9 },
+  { name: 'Sofia Rossi', n: 7 },
+];
+const most = Math.max(...people.map((p) => p.n));
+---
+
+<div class="vis" aria-hidden="true">
+  {id === 'alert' && (
+    <div class="panel">
+      <p class="tags">
+        <span class="prio">P1</span>
+        <span class="tag tag--ok">{v.alert.stopped}</span>
+      </p>
+      <p class="title">{v.alert.title}</p>
+      <small>{v.alert.meta}</small>
+      <p class="label">{v.alert.label}</p>
+      <ol class="timeline">
+        {v.alert.rows.map((row, i) => (
+          <li class:list={{ last: i === v.alert.rows.length - 1 }}>
+            <span class="mono">{row.time}</span>
+            <span>{row.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {id === 'shifts' && (
+    <div class="panel">
+      <p class="title">{v.shifts.title}</p>
+      <small>{v.shifts.who}</small>
+      <ul class="rows">
+        {v.shifts.rows.map((row) => (
+          <li>
+            <span class="mono">{row}</span>
+            <span class="btn">{v.shifts.give}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="label">{v.shifts.calendar}</p>
+      <p class="buttons">
+        {v.shifts.buttons.map((b, i) => (
+          <span class:list={['btn', { 'btn--primary': i === 0 }]}>{b}</span>
+        ))}
+      </p>
+    </div>
+  )}
+
+  {id === 'answer' && (
+    <div class="stack">
+      <div class="panel panel--msg">
+        <p class="from">
+          <span class="dot dot--call" />
+          {v.answer.call}
+          <span class="mono muted">03:17</span>
+        </p>
+        <p class="quote">{v.answer.callText}</p>
+        <p class="keys">
+          <span class="key">1</span>
+          <span class="key">2</span>
+        </p>
+      </div>
+      <div class="panel panel--msg">
+        <p class="from">
+          <span class="dot dot--tg" />
+          {v.answer.telegram}
+          <span class="mono muted">03:12</span>
+        </p>
+        <p>{v.answer.incident}</p>
+        <p class="buttons">
+          <span class="btn btn--wide">{v.answer.acknowledge}</span>
+        </p>
+      </div>
+      <div class="panel panel--msg">
+        <p class="from">
+          <span class="dot dot--slack" />
+          {v.answer.slack}
+          <span class="mono muted">03:12</span>
+        </p>
+        <p>
+          <strong>{v.answer.incident}</strong>
+        </p>
+        <small>{v.answer.onCall}</small>
+        <p class="buttons">
+          <span class="btn btn--primary">{v.answer.acknowledge}</span>
+          <span class="btn">{v.answer.close}</span>
+          <span class="btn">{v.answer.open}</span>
+        </p>
+      </div>
+    </div>
+  )}
+
+  {id === 'heartbeats' && (
+    <div class="panel">
+      <p class="title">{v.heartbeats.title}</p>
+      <ul class="rows rows--beats">
+        {v.heartbeats.rows.map((row, i) => (
+          <li>
+            <span>
+              <strong>{row.name}</strong>
+              <small>{row.every}</small>
+            </span>
+            <span class:list={['tag', ['tag--bad', 'tag--ok', 'tag--muted'][i]]}>{row.state}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="code mono">curl -fsS -m 10 --retry 3 https://api.within24.app/heartbeat/…</p>
+    </div>
+  )}
+
+  {id === 'times' && (
+    <div class="panel">
+      <p class="head">
+        <span class="title">{v.times.title}</span>
+        <span class="tag tag--muted">{v.times.period}</span>
+      </p>
+      <p class="tiles">
+        {v.times.tiles.map((tile) => (
+          <span class="tile">
+            <small>{tile.label}</small>
+            <strong>{tile.value}</strong>
+            <small>{tile.note}</small>
+          </span>
+        ))}
+      </p>
+      <p class="label">{v.times.byPerson}</p>
+      <ul class="bars">
+        {people.map((p) => (
+          <li>
+            <span>{p.name}</span>
+            <span class="bar">
+              <span style={`width: ${(p.n / most) * 100}%`} />
+            </span>
+            <span class="mono">{p.n}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<style>
+  .vis {
+    --s-bg: #0d0f14;
+    --s-line: rgb(255 255 255 / 0.07);
+    --s-line-2: rgb(255 255 255 / 0.11);
+    --s-text: #eceef3;
+    --s-muted: #a3a8b4;
+    --s-blue: #3563f0;
+
+    color: var(--s-text);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: start;
+  }
+
+  .vis p,
+  .vis ul,
+  .vis ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vis small {
+    display: block;
+    color: var(--s-muted);
+    font-size: 0.75rem;
+  }
+
+  .mono {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .muted {
+    color: var(--s-muted);
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.375rem;
+    background: var(--s-bg);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35);
+  }
+
+  .stack {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .panel--msg {
+    gap: 0.375rem;
+    padding: 1rem 1.125rem;
+  }
+
+  .title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .label {
+    margin-top: 0.75rem !important;
+    color: var(--s-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .tags,
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .head {
+    justify-content: space-between;
+  }
+
+  .prio {
+    padding: 0.0625rem 0.4375rem;
+    color: #ffd7d7;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    background: rgb(229 72 77 / 0.22);
+    border: 1px solid rgb(229 72 77 / 0.45);
+    border-radius: 5px;
+  }
+
+  .tag {
+    padding: 0.0625rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border: 1px solid var(--s-line-2);
+    border-radius: 999px;
+  }
+
+  .tag--ok {
+    color: #b6f0cb;
+    background: rgb(48 164 108 / 0.16);
+    border-color: rgb(48 164 108 / 0.4);
+  }
+
+  .tag--bad {
+    color: #ffd7d7;
+    background: rgb(229 72 77 / 0.16);
+    border-color: rgb(229 72 77 / 0.4);
+  }
+
+  .tag--muted {
+    color: var(--s-muted);
+  }
+
+  .timeline {
+    display: grid;
+    gap: 0;
+  }
+
+  .timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.75rem;
+    padding: 0 0 0.875rem 1.125rem;
+  }
+
+  .timeline li::before {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--s-bg);
+    border: 2px solid #8aa8ff;
+    border-radius: 50%;
+    content: '';
+  }
+
+  .timeline li::after {
+    position: absolute;
+    top: 1rem;
+    bottom: 0.125rem;
+    left: 0.2rem;
+    width: 2px;
+    background: var(--s-line-2);
+    content: '';
+  }
+
+  .timeline li.last {
+    padding-bottom: 0;
+  }
+
+  .timeline li.last::before {
+    background: #30a46c;
+    border-color: #30a46c;
+  }
+
+  .timeline li.last::after {
+    display: none;
+  }
+
+  .rows {
+    display: grid;
+    margin-top: 0.5rem !important;
+    border-top: 1px solid var(--s-line);
+  }
+
+  .rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--s-line);
+  }
+
+  .rows--beats strong {
+    font-weight: 500;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4375rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.3125rem 0.6875rem;
+    color: var(--s-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--s-line-2);
+    border-radius: 6px;
+  }
+
+  .btn--primary {
+    background: var(--s-blue);
+    border-color: var(--s-blue);
+  }
+
+  .btn--wide {
+    flex: 1;
+    text-align: center;
+  }
+
+  .from {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .from .mono {
+    margin-left: auto;
+  }
+
+  .dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+  }
+
+  .dot--call {
+    background: #30a46c;
+  }
+
+  .dot--tg {
+    background: #2aabee;
+  }
+
+  .dot--slack {
+    background: #e01e5a;
+  }
+
+  .quote {
+    color: #c5c9d3;
+    font-style: italic;
+  }
+
+  .keys {
+    display: flex;
+    gap: 0.4375rem;
+  }
+
+  .key {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid var(--s-line-2);
+    border-radius: 50%;
+  }
+
+  .key:first-child {
+    color: #fff;
+    background: #30a46c;
+    border-color: #30a46c;
+  }
+
+  .code {
+    margin-top: 0.5rem !important;
+    padding: 0.625rem 0.75rem;
+    overflow: hidden;
+    color: #c5c9d3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.25rem !important;
+  }
+
+  .tile {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.75rem;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+  }
+
+  .tile strong {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .bars {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .bars li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr 1.5rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .bar {
+    height: 0.5rem;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.05);
+    border-radius: 999px;
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #3563f0, #8aa8ff);
+    border-radius: inherit;
+  }
+
+  @media (max-width: 30rem) {
+    .tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

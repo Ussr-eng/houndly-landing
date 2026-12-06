@@ -6,7 +6,7 @@ locale: ru
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-17
-dateModified: 2026-11-17
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Регламент (ЕС) 2024/2847 (Cyber Resilience Act)
@@ -38,4 +38,4 @@ related: [escalation-policy, on-call-rotation-small-team, cra-what-to-report]
 
 «Я вижу данные другого клиента» может быть первым признаком эксплуатируемой уязвимости. По Cyber Resilience Act 24-часовой срок начинается, когда производитель узнаёт (ст. 14(2)(a)). Тикет в поддержке может быть этим моментом, поэтому он должен быстро дойти до инженера. См. [что подлежит отчётности](/guides/cra-what-to-report/).
 
-Мы встраиваем в Within24 кнопку «Позвать разработчика» для поддержки. [Записаться на ранний доступ](/early-access/).
+Кнопка «Позвать разработчика» для поддержки скоро появится в тарифе Team. [Посмотреть тарифы](/pricing/).

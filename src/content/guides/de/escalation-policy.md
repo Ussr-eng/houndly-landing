@@ -6,7 +6,7 @@ locale: de
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-17
-dateModified: 2026-11-17
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Verordnung (EU) 2024/2847 (Cyber Resilience Act)
@@ -19,18 +19,18 @@ Eine Eskalationsrichtlinie beantwortet eine Frage: Wenn die Person in Bereitscha
 
 ## Eine erste Richtlinie
 
-| Minuten nach dem Alarm | Wer                          | Wie                                |
-| ---------------------- | ---------------------------- | ---------------------------------- |
-| 0                      | Hauptperson in Bereitschaft  | Push-Benachrichtigung und Telegram |
-| 5                      | Hauptperson in Bereitschaft  | Anruf                              |
-| 15                     | Vertretung                   | Anruf                              |
-| 30                     | Engineering-Leitung oder CTO | Anruf                              |
+| Minuten nach dem Alarm | Wer                          | Wie                            |
+| ---------------------- | ---------------------------- | ------------------------------ |
+| 0                      | Hauptperson in Bereitschaft  | Telegram- oder Slack-Nachricht |
+| 5                      | Hauptperson in Bereitschaft  | Anruf                          |
+| 15                     | Vertretung                   | Anruf                          |
+| 30                     | Engineering-Leitung oder CTO | Anruf                          |
 
 Die Kette stoppt, sobald jemand „Ich übernehme“ tippt. Bestätigen heißt: Sie kümmern sich darum, nicht: Es ist behoben.
 
 ## Warum Anrufe
 
-Push-Benachrichtigungen und Chatnachrichten verschläft man leicht. Einen Anruf, der immer wieder klingelt, nicht. Nutzen Sie Anrufe für Alarme, die jemanden wecken müssen, und leisere Kanäle für alles andere.
+Chatnachrichten und E-Mails verschläft man leicht. Einen Anruf, der immer wieder klingelt, nicht. Nutzen Sie Anrufe für Alarme, die jemanden wecken müssen, und leisere Kanäle für alles andere.
 
 ## Verschiedene Alarme, verschiedene Geschwindigkeiten
 

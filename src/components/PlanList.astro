@@ -81,6 +81,16 @@ const free = plans.find((plan) => plan.action === 'calculator');
                   <span>{feature}</span>
                 </li>
               ))}
+              {copy.soon.map((feature) => (
+                <li class="plan-soon">
+                  <svg class="plans-check" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                  <span>
+                    {feature} <span class="plan-soon-tag">{s.soonLabel}</span>
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
         </li>
@@ -260,6 +270,23 @@ const free = plans.find((plan) => plan.action === 'calculator');
 
   .plan-features .plans-check {
     margin-top: 0.2rem;
+  }
+
+  /* Planned for the plan but not in the app yet: a dim check and a "Soon" tag. */
+  .plan-soon .plans-check {
+    color: var(--muted);
+  }
+
+  .plan-soon-tag {
+    display: inline-block;
+    margin-left: var(--space-2);
+    padding: 0 0.5rem;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    vertical-align: 0.1em;
+    border: 1px solid var(--border);
+    border-radius: 999px;
   }
 
   .plans-free {

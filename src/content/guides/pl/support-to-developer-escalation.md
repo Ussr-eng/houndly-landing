@@ -6,7 +6,7 @@ locale: pl
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-22
-dateModified: 2026-11-22
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Rozporządzenie (UE) 2024/2847 (Cyber Resilience Act)
@@ -38,4 +38,4 @@ Zapisz, że obudzenie programisty przez pomyłkę jest w porządku. Fałszywy al
 
 „Widzę dane innego klienta” może być pierwszym znakiem wykorzystanej podatności. Na podstawie Cyber Resilience Act 24-godzinny termin startuje, gdy producent powziął wiadomość (art. 14 ust. 2 lit. a)). Zgłoszenie do wsparcia może być tą chwilą, więc musi szybko trafić do inżyniera. Zobacz, [co podlega zgłoszeniu](/guides/cra-what-to-report/).
 
-Budujemy w Within24 przycisk „Zadzwoń do programisty” dla działu wsparcia. [Dołącz do wczesnego dostępu](/early-access/).
+Przycisk „Zadzwoń do programisty” dla działu wsparcia wkrótce pojawi się w planie Team w Within24. [Zobacz plany](/pricing/).

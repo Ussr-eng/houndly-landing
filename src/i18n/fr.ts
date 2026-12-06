@@ -96,6 +96,25 @@ export const fr: UiStrings = {
     published: 'Publié',
     updated: 'Mis à jour',
     readInThisLanguage: 'Lire ce guide en français',
+    readTime: '{n} min de lecture',
+    onPage: 'Sur cette page',
+    inShort: 'En bref',
+    keepReading: 'À lire ensuite',
+    startFree: 'Commencer gratuitement',
+    product: {
+      'on-call': {
+        heading: 'Mettre cela en place avec Within24',
+        text: 'Des rotations sur un calendrier qui montre les trous, une escalade à tester avant la nuit qui compte, et des appels dans la langue de chacun. Un prix pour l’équipe, le premier mois est offert.',
+        secondary: 'Comment fonctionne l’astreinte',
+        side: 'L’astreinte pour toute l’équipe à un seul prix. Premier mois offert, sans carte.',
+      },
+      law: {
+        heading: 'Les délais partent dès que vous savez',
+        text: 'Marquez un incident comme à déclarer dans Within24 et les délais CRA, NIS2 et RGPD démarrent à partir du moment où vous en avez eu connaissance, avec un brouillon de chaque rapport à vérifier et à envoyer.',
+        secondary: 'Calculer vos délais',
+        side: 'Les délais de déclaration intégrés à l’astreinte. Premier mois offert, sans carte.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'Calculateur des délais de notification d’incidents UE',
@@ -263,6 +282,7 @@ export const fr: UiStrings = {
       'Vous utilisez déjà PagerDuty ou Opsgenie ? Starter fonctionne avec : envoyez vos alertes par webhook.',
     oncallOnly:
       'Besoin uniquement d’astreinte ? Chaque offre fonctionne sans la partie CRA : les délais légaux ne démarrent que si vous marquez un incident comme à notifier.',
+    soonLabel: 'Bientôt',
     recommended: 'Recommandé',
     perTeamMonth: '/ mois pour l’équipe',
     planSize: 'Jusqu’à {people} personnes d’astreinte · {calls} appels par mois',
@@ -276,6 +296,7 @@ export const fr: UiStrings = {
         name: 'Free',
         description: 'Des outils pour savoir ce qui s’applique à vous.',
         features: ['Calculateur de délais', 'Guides'],
+        soon: [],
       },
       starter: {
         name: 'Starter',
@@ -288,16 +309,13 @@ export const fr: UiStrings = {
           'Délais CRA, NIS2 et RGPD',
           'Brouillons IA de chaque rapport',
         ],
+        soon: [],
       },
       team: {
         name: 'Team',
         description: 'Pour les équipes avec un support et plusieurs produits.',
-        features: [
-          'Produits illimités',
-          'Tri IA de chaque alerte',
-          'Bouton « Appeler un développeur » pour le support',
-          'Export d’audit',
-        ],
+        features: ['Produits illimités', 'Export d’audit'],
+        soon: ['Tri IA de chaque alerte', 'Bouton « Appeler un développeur » pour le support'],
       },
     },
     formHeading: 'Obtenir l’accès anticipé',
@@ -331,7 +349,7 @@ export const fr: UiStrings = {
       '49 € par mois jusqu’à 5 personnes, pas par personne. Appels, escalade et délais de notification UE inclus.',
     primary: 'Commencer gratuitement',
     secondary: 'Calculer vos délais de notification',
-    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+    status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     guide: {
       label: 'Décrivez votre problème. Voyez en quelques secondes si nous le résolvons.',
       hint: 'Entrée pour envoyer. Maj+Entrée pour aller à la ligne.',
@@ -526,8 +544,8 @@ export const fr: UiStrings = {
       },
       opsgenie: {
         title: 'Quitter Opsgenie',
-        text: 'Collez une clé en lecture seule et vérifiez l’aperçu. Rien ne change tant que vous n’appuyez pas sur Importer.',
-        preview: 'Aperçu dans Within24',
+        text: 'Importez personnes, plannings et escalade en une étape. Annuler l’import supprime tout si vous changez d’avis.',
+        preview: 'Within24',
       },
       clocks: {
         title: 'Délais de notification UE',
@@ -596,8 +614,8 @@ export const fr: UiStrings = {
           a: 'Oui. Les délais légaux ne démarrent que si vous marquez un incident comme à notifier.',
         },
         {
-          q: 'Quand pourrai-je l’utiliser ?',
-          a: 'Nous construisons le cœur du produit en ce moment et accueillerons les équipes en accès anticipé par petits groupes.',
+          q: 'Puis-je commencer aujourd’hui ?',
+          a: 'Oui. Inscrivez-vous avec votre e-mail professionnel : le premier mois est gratuit, avec 10 appels et sans carte. Ensuite, choisissez une offre ; tout ce que vous avez configuré est conservé.',
         },
       ],
     },
@@ -728,79 +746,370 @@ export const fr: UiStrings = {
     ],
   },
   oncall: {
-    title: 'Astreinte pour petites équipes, délais UE intégrés',
+    title: 'Plannings d’astreinte et escalade pour petites équipes',
     description:
-      'Plannings, escalade, appels et bouton « Appeler un développeur » pour le support. Fonctionne avec PagerDuty ou remplace Opsgenie. Accès anticipé.',
+      'Plannings sur un calendrier, escalade testable, appels dans la langue de chacun, boutons Slack et Teams. Pour les équipes de 3 à 20. Premier mois gratuit.',
     breadcrumb: 'Astreinte',
-    heading: 'Une astreinte qui réveille la bonne personne',
+    heading: 'L’astreinte qui réveille la bonne personne',
+    highlight: 'la bonne personne',
     intro:
-      'Pour les équipes de 3 à 20 ingénieurs. Les alertes arrivent par webhook, et Within24 appelle la personne d’astreinte et remonte le planning jusqu’à ce que quelqu’un appuie sur « Je m’en occupe ».',
-    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+      'Pour les équipes de 3 à 20 ingénieurs. Votre monitoring envoie une alerte, Within24 trouve qui est d’astreinte et insiste (Telegram, e-mail, puis un appel, puis la personne suivante) jusqu’à ce que quelqu’un la prenne.',
+    status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     primary: 'Commencer gratuitement',
+    secondary: 'Voir les tarifs',
+    onPage: 'Sur cette page',
     sections: [
       {
-        id: 'alerts',
-        heading: 'Comment une alerte atteint une personne',
-        text: 'Un webhook arrive de Grafana, Sentry, New Relic, PagerDuty ou Opsgenie. Within24 envoie d’abord un message Telegram et un e-mail, puis appelle si personne ne répond (appels sur toutes les offres payantes). Après un délai défini, il passe à la personne suivante.',
-        links: [
+        id: 'alert',
+        nav: 'Quand une alerte arrive',
+        heading: 'Ce qui se passe quand une alerte arrive',
+        paragraphs: [
+          'Un exemple : une alerte P1 la nuit et une politique d’escalade en trois étapes.',
+        ],
+        points: [
           {
-            label: 'Politique d’escalade pour petites équipes',
-            href: '/guides/escalation-policy/',
+            lead: '03:12',
+            text: 'Grafana envoie une alerte à l’URL d’alerte de votre service Checkout. Within24 ouvre un incident P1 : « Checkout API: 5xx above 5% ».',
+          },
+          {
+            lead: '03:12',
+            text: 'Mia est d’astreinte cette semaine. Elle reçoit un message Telegram avec un bouton Acknowledge et un e-mail. L’incident apparaît aussi dans votre canal Slack ou Teams.',
+          },
+          {
+            lead: '03:17',
+            text: 'Personne n’a confirmé, alors Within24 appelle Mia. L’appel donne la priorité, le service et ce qui est cassé, dans la langue de Mia. Elle appuie sur 1 pour le prendre, ou sur 2 pour le transmettre.',
+          },
+          {
+            lead: '03:19',
+            text: 'Mia appuie sur 1. L’escalade s’arrête, personne d’autre n’est réveillé, et l’historique garde qui a été prévenu, comment, et qui a pris l’incident.',
           },
         ],
+        after: [
+          'Si Mia n’avait pas répondu, l’étape suivante aurait appelé toute l’équipe Backend. Si personne ne répond à la dernière étape, la politique peut recommencer depuis le début, et les propriétaires de l’espace de travail reçoivent un dernier appel. Une répétition de la même alerte s’ajoute à l’incident ouvert : elle ne réveille personne une deuxième fois.',
+        ],
+        links: [],
       },
       {
         id: 'rotas',
-        heading: 'Des plannings qu’une petite équipe peut tenir',
-        text: 'Un roulement hebdomadaire, une personne en renfort et des échanges quand quelqu’un est absent.',
+        nav: 'Plannings',
+        heading: 'Des plannings qui trouvent leurs trous',
+        paragraphs: [
+          'Créez une rotation une fois. Les gardes changent chaque semaine, chaque jour ou toutes les quelques heures, et une garde peut durer 12 heures ou deux semaines. Vous choisissez l’heure de relève et son fuseau ; la relève garde la même heure locale au changement d’heure.',
+          'Le calendrier montre les quatre semaines à venir et liste chaque période sans personne d’astreinte, avant qu’elle n’arrive.',
+        ],
+        points: [
+          {
+            lead: 'Modifier sur le calendrier.',
+            text: 'Faites glisser une personne au moment où elle prend la relève, sélectionnez une période et choisissez qui la couvre, ou déposez une garde sur une autre pour échanger. Annuler revient d’une étape, et rien n’est enregistré avant Enregistrer.',
+          },
+          {
+            lead: 'Chacun gère son propre temps.',
+            text: 'Chaque personne peut céder une garde ou en reprendre une. Les propriétaires changent l’ordre de la rotation.',
+          },
+          {
+            lead: 'Les gardes dans votre propre calendrier.',
+            text: 'Chaque personne reçoit un lien privé vers ses gardes pour Google Agenda, Apple Calendrier ou Outlook. Les échanges y apparaissent d’eux-mêmes.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Roulement d’astreinte pour petites équipes',
+            label: 'Lire le guide : rotation d’astreinte pour petites équipes',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'support',
-        heading: 'Le support peut réveiller un développeur',
-        text: 'Le support dispose d’un bouton « Appeler un développeur » : aucune règle d’alerte à écrire et aucun numéro à chercher.',
+        id: 'escalation',
+        nav: 'Escalade',
+        heading: 'Une escalade que vous pouvez tester',
+        paragraphs: [
+          'Une politique est une liste d’étapes. Chaque étape joint la personne d’astreinte d’une rotation, une personne précise ou toute une équipe, par Telegram, e-mail ou appel, puis attend quelques minutes que quelqu’un prenne l’incident. Sinon, la politique peut repartir encore quelques fois avant que les propriétaires reçoivent un dernier appel.',
+        ],
+        points: [
+          {
+            lead: 'Vérifier ce qui se passe.',
+            text: 'Choisissez une heure, par exemple samedi 03:00, et voyez qui serait appelé, quand et comment. La vérification ne réveille personne.',
+          },
+          {
+            lead: 'Voir les points faibles.',
+            text: 'La vérification montre une étape sans personne d’astreinte, ou une personne qui ne peut pas être appelée parce que son numéro manque.',
+          },
+          {
+            lead: 'Tester le vrai parcours.',
+            text: 'Quand tout est bon, envoyez une alerte de test depuis le service et regardez-la arriver chez la personne d’astreinte.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Comment le support peut joindre le développeur d’astreinte',
-            href: '/guides/support-to-developer-escalation/',
+            label: 'Lire le guide : politique d’escalade pour petites équipes',
+            href: '/guides/escalation-policy/',
           },
         ],
       },
       {
-        id: 'opsgenie',
-        heading: 'Quitter Opsgenie',
-        text: 'Importez vos plannings et règles d’escalade sur toute offre payante, faites tourner les deux outils en parallèle pendant une semaine, puis basculez.',
-        links: [
-          { label: 'Within24, alternative à Opsgenie', href: '/opsgenie-alternative/' },
+        id: 'incidents',
+        nav: 'Incidents',
+        heading: 'Tous les incidents dans une seule liste',
+        paragraphs: [
+          'Chaque service que vous surveillez, comme Checkout ou la base de données, a sa propre URL d’alerte et sa propre politique d’escalade. Tout ce qu’ils envoient arrive dans une seule liste.',
+        ],
+        points: [
           {
-            label: 'Fin du support d’Opsgenie : dates et plan de migration en une semaine',
+            lead: 'Les répétitions sont comptées, pas renvoyées.',
+            text: 'Quand la même alerte revient alors que l’incident est ouvert, elle est comptée sur cet incident au lieu de réveiller quelqu’un douze fois.',
+          },
+          {
+            lead: 'Priorité P1 à P5.',
+            text: 'Reprise de l’alerte, ou de sa gravité quand l’alerte n’en a pas.',
+          },
+          {
+            lead: 'Vues et filtres.',
+            text: 'Les miens, non confirmés, mis en pause et clôturés. Confirmez ou clôturez plusieurs incidents à la fois.',
+          },
+          {
+            lead: 'Pause, notes, transmettre.',
+            text: 'Mettez un incident en pause un moment : à la fin, l’escalade reprend depuis la première étape. Laissez une note pour la relève, ou transmettez à l’étape suivante.',
+          },
+          {
+            lead: 'Un historique complet.',
+            text: 'Chaque message envoyé, s’il est bien arrivé, et qui a fait quoi et quand.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'answer',
+        nav: 'Répondre',
+        heading: 'Répondez où que vous soyez',
+        paragraphs: [],
+        points: [
+          {
+            lead: 'Appel.',
+            text: 'Dans la langue de chaque personne, avec la priorité, le service et la raison de l’appel. Appuyez sur 1 pour prendre l’incident, sur 2 pour le transmettre.',
+          },
+          {
+            lead: 'Telegram et e-mail.',
+            text: 'Un message Telegram avec un bouton Acknowledge, et un e-mail avec un lien.',
+          },
+          {
+            lead: 'Slack et Microsoft Teams.',
+            text: 'Chaque incident apparaît dans votre canal avec les boutons Acknowledge, Close et Open in Within24, et le message se met à jour quand quelqu’un le prend.',
+          },
+        ],
+        after: [
+          'Le canal est un endroit de plus pour suivre les incidents : la personne d’astreinte est toujours réveillée par appel, Telegram ou e-mail. Sans numéro de téléphone, on reçoit Telegram et e-mail au lieu d’un appel, et chacun peut s’envoyer une alerte de test depuis son profil.',
+        ],
+        links: [],
+      },
+      {
+        id: 'heartbeats',
+        nav: 'Heartbeats',
+        heading: 'Des heartbeats pour les tâches qui s’arrêtent en silence',
+        paragraphs: [
+          'Une sauvegarde qui ne tourne plus n’envoie jamais d’alerte. Donnez à chaque tâche planifiée une URL secrète et appelez-la à la fin de chaque exécution ; une ligne curl suffit. Si l’appel n’arrive pas à temps, Within24 ouvre un incident et escalade comme d’habitude, et la prochaine exécution réussie le clôture.',
+        ],
+        points: [
+          {
+            lead: 'Signaler un échec.',
+            text: 'Appeler l’URL avec /fail déclenche l’alerte tout de suite.',
+          },
+          {
+            lead: 'Plages de silence.',
+            text: 'Pas d’alerte la nuit ou le week-end. Un appel manqué pendant la plage alerte à sa fin.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'response-times',
+        nav: 'Temps de réponse',
+        heading: 'Voyez à quelle vitesse votre équipe répond',
+        paragraphs: [
+          'Temps de confirmation (MTTA) et temps de résolution (MTTR), moyenne et médiane, sur les 7, 30 ou 90 derniers jours ou 12 mois.',
+        ],
+        points: [
+          {
+            lead: 'Hors heures.',
+            text: 'La part des incidents arrivés avant 08:00, à partir de 20:00 ou le week-end.',
+          },
+          {
+            lead: 'Qui porte la charge.',
+            text: 'Des tableaux par service, par priorité et par personne qui a confirmé. Utile pour juger si le planning est équitable.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'monitoring',
+        nav: 'Outils de monitoring',
+        heading: 'Fonctionne avec votre monitoring',
+        paragraphs: [
+          'Chaque service reçoit une URL d’alerte. Collez-la dans l’outil qui le surveille.',
+        ],
+        points: [
+          { lead: 'Grafana.', text: 'Ajoutez un point de contact webhook avec l’URL d’alerte.' },
+          { lead: 'Prometheus Alertmanager.', text: 'Un receiver webhook avec l’URL d’alerte.' },
+          {
+            lead: 'Sentry.',
+            text: 'L’intégration WebHooks et une action dans une règle d’alerte. Les répétitions d’une même issue Sentry sont comptées sur un seul incident.',
+          },
+          {
+            lead: 'Tout le reste.',
+            text: 'Zabbix, New Relic, Uptime Kuma ou vos propres scripts : envoyez du JSON avec un titre et une gravité. Le même titre avec le statut « resolve » clôture l’incident.',
+          },
+          { lead: 'Vous utilisez PagerDuty ?', text: 'Within24 peut fonctionner à côté.' },
+        ],
+        after: [
+          'Vous quittez Opsgenie ? Il ferme le 5 avril 2027. Importez personnes, équipes, rotations et politiques d’escalade en une étape avec une clé API Opsgenie, utilisée une fois et jamais conservée. Le résultat liste ce qui a été repris différemment, et Annuler l’import supprime tout ce qu’il a créé.',
+        ],
+        links: [
+          { label: 'Within24 comme alternative à Opsgenie', href: '/opsgenie-alternative/' },
+          {
+            label: 'Lire le guide : fin du support d’Opsgenie et migration en une semaine',
             href: '/guides/opsgenie-migration/',
           },
         ],
       },
       {
         id: 'legal',
+        nav: 'Déclarations UE',
         heading: 'Quand un incident est aussi juridique',
-        text: 'Marquez un incident comme à notifier et les délais CRA, NIS2 et RGPD démarrent au moment où vous en avez pris connaissance. D’ici là, une alerte n’est qu’une alerte.',
+        paragraphs: [
+          'Marquez un incident comme à déclarer et les délais CRA, NIS2 et RGPD démarrent au moment où vous en avez eu connaissance, avec un brouillon de chaque rapport. D’ici là, une alerte n’est qu’une alerte.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'Ce que le CRA vous demande', href: '/cra/' },
           { label: 'Calculer vos délais de notification', href: '/deadlines/' },
         ],
       },
     ],
+    visuals: {
+      alert: {
+        title: 'Checkout API: 5xx above 5%',
+        meta: 'Checkout · depuis Grafana',
+        label: 'Historique',
+        rows: [
+          { time: '03:12', text: 'Incident ouvert depuis Grafana' },
+          { time: '03:12', text: 'Mia Novak : Telegram, e-mail · envoyés' },
+          { time: '03:17', text: 'Mia Novak : appel · décroché' },
+          { time: '03:19', text: 'Mia Novak a appuyé sur 1 : confirmé' },
+        ],
+        stopped: 'Escalade arrêtée',
+      },
+      shifts: {
+        title: 'Vos gardes',
+        who: 'Mia Novak · Backend main',
+        rows: [
+          'lun. 7 déc. 09:00 au lun. 14 déc. 09:00',
+          'lun. 4 janv. 09:00 au lun. 11 janv. 09:00',
+        ],
+        give: 'Céder',
+        calendar: 'Vos gardes dans votre calendrier',
+        buttons: ['Ajouter à Google Agenda', 'Ouvrir dans Apple Calendrier', 'Copier le lien'],
+      },
+      answer: {
+        call: 'Appel',
+        callText:
+          '« Incident de priorité P1 sur Checkout : 5xx above 5%. Vous êtes d’astreinte pour Backend main. Appuyez sur 1 pour le prendre. Appuyez sur 2 pour le transmettre. »',
+        telegram: 'Telegram',
+        incident: 'P1 · Checkout API: 5xx above 5%',
+        acknowledge: 'Acknowledge',
+        slack: 'Slack · #incidents',
+        onCall: 'Mia Novak est d’astreinte',
+        close: 'Close',
+        open: 'Open in Within24',
+      },
+      heartbeats: {
+        title: 'Heartbeats',
+        rows: [
+          {
+            name: 'Sauvegarde de nuit',
+            every: 'toutes les 24 h, puis 30 min d’attente',
+            state: 'Manqué',
+          },
+          {
+            name: 'Export des factures',
+            every: 'toutes les heures, puis 10 min d’attente',
+            state: 'Actif',
+          },
+          { name: 'Réindexation', every: 'toutes les 6 h, puis 1 h d’attente', state: 'En pause' },
+        ],
+      },
+      times: {
+        title: 'Temps de réponse',
+        period: '30 derniers jours',
+        tiles: [
+          { label: 'Temps de confirmation', value: '4 min', note: 'médiane' },
+          { label: 'Temps de résolution', value: '38 min', note: 'médiane' },
+          { label: 'Hors heures', value: '31 %', note: 'des incidents' },
+        ],
+        byPerson: 'Confirmés par',
+      },
+    },
+    notYet: {
+      heading: 'Ce que Within24 ne fait pas',
+      lead: 'Pour décider vite :',
+      items: [
+        'Il ne surveille pas vos serveurs. Il reçoit les alertes des outils qui le font.',
+        'Pas encore de SMS ni d’application mobile : les alertes arrivent par appel, Telegram, e-mail, Slack et Teams.',
+        'Pas encore de calendrier commun avec les gardes de toute l’équipe ; chaque personne a le sien.',
+        'Pas encore d’intégration Jira.',
+      ],
+    },
+    setup: {
+      heading: 'En place en 15 minutes environ',
+      steps: [
+        'Inscrivez-vous avec votre e-mail professionnel. Pas de mot de passe : vous recevez un lien de connexion.',
+        'Ajoutez votre numéro de téléphone et faites un appel de test gratuit. La courte configuration crée vos URL d’alerte, un planning hebdomadaire avec vous et une politique d’escalade par défaut.',
+        'Invitez vos collègues. Chacun relie Telegram et ajoute un numéro de téléphone dans son profil.',
+        'Collez l’URL d’alerte dans Grafana, Alertmanager, Sentry ou tout autre outil.',
+        'Envoyez une alerte de test et regardez-la arriver chez la personne d’astreinte.',
+      ],
+      foot: 'Hébergé dans l’UE. Premier mois gratuit avec 10 appels, sans carte.',
+    },
     pricing: {
       heading: 'Tarifs',
-      intro:
-        'Premier mois gratuit avec 10 appels, sans carte. Ensuite, choisissez une offre ; votre configuration est conservée.',
+      intro: 'Les appels sont inclus dans les deux formules.',
+    },
+    faq: {
+      heading: 'Questions',
+      items: [
+        {
+          q: 'Faut-il arrêter PagerDuty ?',
+          a: 'Non. Within24 peut fonctionner à côté : envoyez-lui les alertes que vous voulez, ou utilisez-le seulement pour les délais de notification UE.',
+        },
+        {
+          q: 'Que se passe-t-il si la personne d’astreinte dort ?',
+          a: 'L’escalade ne l’attend pas indéfiniment. Après les minutes choisies, l’étape suivante joint la personne suivante ou toute l’équipe, et les propriétaires de l’espace reçoivent un dernier appel si personne ne répond.',
+        },
+        {
+          q: 'Les appels sont-ils inclus ?',
+          a: 'Oui. Starter inclut 100 appels par mois et Team 500, en usage raisonnable. Une fois ce nombre atteint, les propriétaires reçoivent un e-mail et les appels continuent. Le premier mois gratuit inclut 10 appels.',
+        },
+        {
+          q: 'Les personnes d’astreinte peuvent-elles gérer leurs gardes ?',
+          a: 'Oui. Chacun peut céder une garde, en reprendre une et voir ses gardes dans son propre calendrier. Les propriétaires créent les rotations et l’escalade.',
+        },
+        {
+          q: 'Comment quitter Opsgenie ?',
+          a: 'Importez personnes, équipes, rotations et politiques d’escalade en une étape, envoyez vos alertes aux deux outils pendant une semaine, puis coupez Opsgenie. Le guide de migration donne le plan complet.',
+        },
+        {
+          q: 'Où sont conservées nos données ?',
+          a: 'Within24 tourne sur des serveurs dans l’UE. La politique de confidentialité liste chaque service qui traite des données pour nous, comme les fournisseurs d’appels et d’e-mails.',
+        },
+      ],
     },
     next: {
-      heading: 'Une astreinte qui connaît les délais légaux',
-      text: 'Inscrivez-vous avec votre e-mail professionnel, puis créez un planning d’astreinte et une politique d’escalade. Le premier mois est gratuit.',
+      heading: 'Mettez en place l’astreinte de votre équipe aujourd’hui',
+      text: 'Inscrivez-vous avec votre e-mail professionnel. Le premier mois est gratuit, avec 10 appels et sans carte.',
     },
   },
   opsgenieAlt: {
@@ -812,7 +1121,7 @@ export const fr: UiStrings = {
     intro:
       'Opsgenie ferme le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 personnes : un planning hebdomadaire, une escalade jusqu’à ce que quelqu’un appuie sur « Je m’en occupe », et un seul prix pour toute l’équipe.',
     primary: 'Commencer gratuitement',
-    status: 'Accès anticipé : gratuit pendant que nous construisons Within24.',
+    status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
     keep: {
       heading: 'Ce que vous gardez d’Opsgenie',
       columns: { from: 'Dans Opsgenie', to: 'Dans Within24' },
@@ -878,7 +1187,7 @@ export const fr: UiStrings = {
     ],
     form: {
       heading: 'Apportez votre configuration Opsgenie',
-      text: 'Inscrivez-vous, puis importez depuis Opsgenie, dans l’application, vos personnes, équipes, plannings et politiques d’escalade. Rien ne change avant que vous ayez vu l’aperçu. Le premier mois est gratuit.',
+      text: 'Inscrivez-vous, puis importez depuis Opsgenie, dans l’application, vos personnes, équipes, plannings et politiques d’escalade. Le résultat liste ce qui a été repris différemment, et Annuler l’import supprime tout ce qu’il a créé. Le premier mois est gratuit.',
     },
   },
   cra: {
