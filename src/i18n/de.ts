@@ -96,6 +96,25 @@ export const de: UiStrings = {
     published: 'Veröffentlicht',
     updated: 'Aktualisiert',
     readInThisLanguage: 'Diesen Leitfaden auf Deutsch lesen',
+    readTime: '{n} Min. Lesezeit',
+    onPage: 'Auf dieser Seite',
+    inShort: 'Kurz gesagt',
+    keepReading: 'Weiterlesen',
+    startFree: 'Kostenlos starten',
+    product: {
+      'on-call': {
+        heading: 'So setzen Sie das mit Within24 um',
+        text: 'Dienstpläne in einem Kalender, der Lücken zeigt, Eskalation, die Sie vor der entscheidenden Nacht testen können, und Anrufe in der Sprache jeder Person. Ein Preis für das Team, der erste Monat ist kostenlos.',
+        secondary: 'So funktioniert die Bereitschaft',
+        side: 'Bereitschaft für das ganze Team zu einem Preis. Erster Monat kostenlos, ohne Karte.',
+      },
+      law: {
+        heading: 'Die Fristen laufen ab dem Moment, in dem Sie es wissen',
+        text: 'Markieren Sie einen Vorfall in Within24 als meldepflichtig, und die Fristen nach CRA, NIS2 und DSGVO starten ab dem Zeitpunkt der Kenntnis, mit einem Entwurf jeder Meldung zum Prüfen und Einreichen.',
+        secondary: 'Fristen berechnen',
+        side: 'Meldefristen direkt in der Bereitschaft. Erster Monat kostenlos, ohne Karte.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'Rechner für EU-Meldefristen bei Vorfällen',

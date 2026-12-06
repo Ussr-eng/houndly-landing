@@ -104,6 +104,25 @@ export const en = {
     updated: 'Updated',
     // Link to this language's version from a guide in another language; written in this language.
     readInThisLanguage: 'Read this guide in English',
+    readTime: '{n} min read',
+    onPage: 'On this page',
+    inShort: 'In short',
+    keepReading: 'Keep reading',
+    startFree: 'Start free',
+    product: {
+      'on-call': {
+        heading: 'Put this into practice with Within24',
+        text: 'Rotas on a calendar that shows the gaps, escalation you can test before the night it matters, and phone calls in each person’s language. One price for the team, first month free.',
+        secondary: 'How on-call works',
+        side: 'On-call for the whole team at one price. First month free, no card.',
+      },
+      law: {
+        heading: 'Start the clocks the moment you know',
+        text: 'Mark an incident as reportable in Within24 and the CRA, NIS2 and GDPR clocks start from the moment you became aware, with a draft of each report for you to check and submit.',
+        secondary: 'Calculate your deadlines',
+        side: 'Reporting clocks built into on-call. First month free, no card.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'EU incident reporting deadline calculator',

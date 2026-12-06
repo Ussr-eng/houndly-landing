@@ -96,6 +96,25 @@ export const fr: UiStrings = {
     published: 'Publié',
     updated: 'Mis à jour',
     readInThisLanguage: 'Lire ce guide en français',
+    readTime: '{n} min de lecture',
+    onPage: 'Sur cette page',
+    inShort: 'En bref',
+    keepReading: 'À lire ensuite',
+    startFree: 'Commencer gratuitement',
+    product: {
+      'on-call': {
+        heading: 'Mettre cela en place avec Within24',
+        text: 'Des rotations sur un calendrier qui montre les trous, une escalade à tester avant la nuit qui compte, et des appels dans la langue de chacun. Un prix pour l’équipe, le premier mois est offert.',
+        secondary: 'Comment fonctionne l’astreinte',
+        side: 'L’astreinte pour toute l’équipe à un seul prix. Premier mois offert, sans carte.',
+      },
+      law: {
+        heading: 'Les délais partent dès que vous savez',
+        text: 'Marquez un incident comme à déclarer dans Within24 et les délais CRA, NIS2 et RGPD démarrent à partir du moment où vous en avez eu connaissance, avec un brouillon de chaque rapport à vérifier et à envoyer.',
+        secondary: 'Calculer vos délais',
+        side: 'Les délais de déclaration intégrés à l’astreinte. Premier mois offert, sans carte.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'Calculateur des délais de notification d’incidents UE',

@@ -96,6 +96,25 @@ export const pl: UiStrings = {
     published: 'Opublikowano',
     updated: 'Zaktualizowano',
     readInThisLanguage: 'Przeczytaj ten poradnik po polsku',
+    readTime: '{n} min czytania',
+    onPage: 'Na tej stronie',
+    inShort: 'W skrócie',
+    keepReading: 'Czytaj dalej',
+    startFree: 'Zacznij za darmo',
+    product: {
+      'on-call': {
+        heading: 'Wprowadź to w życie z Within24',
+        text: 'Grafiki dyżurów w kalendarzu, który pokazuje luki, eskalacja, którą przetestujesz przed nocą, gdy będzie potrzebna, i połączenia w języku każdej osoby. Jedna cena za zespół, pierwszy miesiąc za darmo.',
+        secondary: 'Jak działają dyżury',
+        side: 'Dyżury dla całego zespołu w jednej cenie. Pierwszy miesiąc za darmo, bez karty.',
+      },
+      law: {
+        heading: 'Terminy liczą się od chwili, gdy wiesz',
+        text: 'Oznacz incydent w Within24 jako podlegający zgłoszeniu, a terminy z CRA, NIS2 i RODO ruszą od chwili, gdy się o nim dowiedziałeś, z projektem każdego zgłoszenia do sprawdzenia i wysłania.',
+        secondary: 'Oblicz swoje terminy',
+        side: 'Terminy zgłoszeń wbudowane w dyżury. Pierwszy miesiąc za darmo, bez karty.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'Kalkulator terminów zgłaszania incydentów w UE',
