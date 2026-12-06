@@ -263,8 +263,10 @@ export const en = {
   },
   pricing: {
     title: 'Pricing',
-    // <title> and the link preview; the page heading stays the short title.
+    // <title> and the link preview; the breadcrumb and menus keep the short title.
     metaTitle: 'Pricing: on-call for the whole team at one price',
+    // The page heading on /pricing/.
+    heading: 'On-call for the whole team at one price',
     description:
       '€49 a month for up to 5 people, €149 for up to 20. Phone calls, escalation and EU reporting clocks included. First month free with 10 calls, no card.',
     intro:

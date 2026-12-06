@@ -259,8 +259,10 @@ export const de: UiStrings = {
   },
   pricing: {
     title: 'Preise',
-    // <title> and the link preview; the page heading stays the short title.
+    // <title> and the link preview; the breadcrumb and menus keep the short title.
     metaTitle: 'Preise: Bereitschaft für das ganze Team zu einem Preis',
+    // The page heading on /pricing/.
+    heading: 'Bereitschaft für das ganze Team zu einem Preis',
     description:
       '49 € im Monat für bis zu 5 Personen, 149 € für bis zu 20. Anrufe, Eskalation und EU-Meldefristen inklusive. Erster Monat gratis mit 10 Anrufen.',
     intro:

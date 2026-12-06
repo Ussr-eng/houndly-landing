@@ -254,8 +254,10 @@ export const ru: UiStrings = {
   },
   pricing: {
     title: 'Цены',
-    // <title> and the link preview; the page heading stays the short title.
+    // <title> and the link preview; the breadcrumb and menus keep the short title.
     metaTitle: 'Цены: дежурства для всей команды по одной цене',
+    // The page heading on /pricing/.
+    heading: 'Дежурства для всей команды по одной цене',
     description:
       '€49 в месяц до 5 человек, €149 до 20. Звонки, эскалация и сроки отчётов в ЕС включены. Первый месяц бесплатно, 10 звонков, без карты.',
     intro:

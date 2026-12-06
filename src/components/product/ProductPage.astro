@@ -6,6 +6,10 @@
 // picture is plain HTML, so the page reads without JavaScript. The page wraps it in BaseLayout
 // with `bleed` and `night`.
 import PlanList from '../PlanList.astro';
+import PageTop from '../page/PageTop.astro';
+import JumpNav from '../page/JumpNav.astro';
+import FaqBand from '../page/FaqBand.astro';
+import LastBand from '../page/LastBand.astro';
 import ProductScreen, { type ScreenId } from '../home/ProductScreen.astro';
 import OncallVisual, { type VisualId } from '../oncall/OncallVisual.astro';
 import { appSignInUrl } from '../../config/site';
@@ -82,39 +86,19 @@ const onPage = [
 ];
 ---
 
-<section class="top" aria-labelledby="top-heading">
-  <div class="top__dots" aria-hidden="true"></div>
-  <div class="top__glow" aria-hidden="true"></div>
-  <div class="container top__inner">
-    <h1 id="top-heading">{s.heading}</h1>
-    <p class="top__intro">{s.intro}</p>
-    <p class="top__actions">
-      <a class="cta" href={signUp} data-signup={`${signup}-top`}>
-        {s.primary}
-      </a>
-      <a class="ghost" href="#pricing">
-        {s.secondary}
-      </a>
-    </p>
-    <p class="top__status">{s.status}</p>
-    <div class="top__screen">
-      <ProductScreen id={hero} locale={locale} />
-    </div>
-  </div>
-</section>
+<PageTop
+  heading={s.heading}
+  intro={s.intro}
+  status={s.status}
+  actions={[
+    { label: s.primary, href: signUp, kind: 'cta', signup: `${signup}-top` },
+    { label: s.secondary, href: '#pricing', kind: 'ghost' },
+  ]}
+>
+  <ProductScreen id={hero} locale={locale} />
+</PageTop>
 
-<nav class="container jump" aria-labelledby="jump-label">
-  <p id="jump-label" class="jump__label">
-    {s.onPage}
-  </p>
-  <ul>
-    {onPage.map((item) => (
-      <li>
-        <a href={`#${item.id}`}>{item.label}</a>
-      </li>
-    ))}
-  </ul>
-</nav>
+<JumpNav label={s.onPage} items={onPage} />
 
 <section class="container works" aria-label={all.home.worksWith.label}>
   <p class="works__label">{all.home.worksWith.label}</p>
@@ -240,197 +224,19 @@ const onPage = [
   </p>
 </section>
 
-<section id="faq" class="faq-band" aria-labelledby="faq-heading">
-  <div class="container faq-layout">
-    <h2 id="faq-heading">{s.faq.heading}</h2>
-    <div class="faq">
-      {s.faq.items.map((item) => (
-        <details class="faq__item">
-          <summary>{item.q}</summary>
-          <p>{item.a}</p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
+<FaqBand heading={s.faq.heading} items={s.faq.items} />
 
-<section class="last" aria-labelledby="last-heading">
-  <div class="last__glow" aria-hidden="true"></div>
-  <div class="container last__inner">
-    <h2 id="last-heading">{s.next.heading}</h2>
-    <p>{s.next.text}</p>
-    <p class="top__actions">
-      <a class="cta" href={signUp} data-signup={`${signup}-bottom`}>
-        {s.primary}
-      </a>
-    </p>
-  </div>
-</section>
+<LastBand
+  heading={s.next.heading}
+  text={s.next.text}
+  actions={[{ label: s.primary, href: signUp, kind: 'cta', signup: `${signup}-bottom` }]}
+/>
 <script>
   import { enhancePlanButtons } from '../../scripts/pricing';
   enhancePlanButtons();
 </script>
 
 <style>
-  :global(body.night) {
-    --bg: #0b0d12;
-  }
-
-  :global(html:has(body.night)) {
-    background: #0b0d12;
-  }
-
-  .top {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .top__dots {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
-    background-size: 26px 26px;
-    mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 0%, transparent 75%);
-  }
-
-  .top__glow {
-    position: absolute;
-    top: 18rem;
-    left: 50%;
-    width: 70rem;
-    height: 40rem;
-    background: radial-gradient(
-      closest-side,
-      rgb(53 99 240 / 0.26),
-      rgb(53 99 240 / 0.07) 55%,
-      transparent
-    );
-    transform: translateX(-50%);
-  }
-
-  .top__inner {
-    position: relative;
-    padding-block: 6rem 4.5rem;
-    text-align: center;
-  }
-
-  .top h1 {
-    max-width: 18ch;
-    margin: 0 auto 1.375rem;
-    font-size: clamp(2.375rem, 1.5rem + 2.8vw, 3.75rem);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
-  .top__intro {
-    max-width: 44rem;
-    margin: 0 auto 2.25rem;
-    color: #9aa0ad;
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-    font-weight: 300;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-
-  .top__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin: 0;
-  }
-
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 1.375rem;
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    background: linear-gradient(#3f6df5, #2f5be6);
-    border-radius: 8px;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      0 6px 20px rgb(53 99 240 / 0.35);
-  }
-
-  .cta:hover {
-    background: linear-gradient(#4a77f7, #3563f0);
-  }
-
-  .ghost {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 1.125rem;
-    color: var(--text);
-    text-decoration: none;
-    background: rgb(255 255 255 / 0.03);
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: 8px;
-  }
-
-  .ghost:hover {
-    background: rgb(255 255 255 / 0.07);
-  }
-
-  .top__status {
-    margin: 1.125rem 0 0;
-    color: #858b99;
-    font-size: 0.875rem;
-  }
-
-  .top__screen {
-    max-width: 62rem;
-    margin: 3.5rem auto 0;
-    filter: drop-shadow(0 2.5rem 5rem rgb(0 0 0 / 0.5));
-  }
-
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.75rem 1.25rem;
-    padding-block: 1.5rem;
-    border-block: 1px solid rgb(255 255 255 / 0.06);
-  }
-
-  .jump__label {
-    margin: 0;
-    color: #858b99;
-    font-size: 0.8125rem;
-  }
-
-  .jump ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .jump a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding: 0 0.875rem;
-    color: #c5c9d3;
-    font-size: 0.875rem;
-    text-decoration: none;
-    background: rgb(255 255 255 / 0.03);
-    border: 1px solid rgb(255 255 255 / 0.09);
-    border-radius: 999px;
-  }
-
-  .jump a:hover {
-    color: var(--text);
-    border-color: rgb(138 168 255 / 0.5);
-  }
-
   .works {
     display: flex;
     flex-wrap: wrap;
@@ -506,8 +312,7 @@ const onPage = [
 
   .part h2,
   .plain h2,
-  .prices h2,
-  .last h2 {
+  .prices h2 {
     margin: 0 0 1rem;
     font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
     font-weight: 600;
@@ -715,84 +520,7 @@ const onPage = [
     font-size: var(--fs-sm);
   }
 
-  .faq-band {
-    padding-block: 5rem 6rem;
-    border-top: 1px solid rgb(255 255 255 / 0.06);
-    scroll-margin-top: calc(var(--header-h, 4rem) + 1rem);
-  }
-
-  .faq-band h2 {
-    margin: 0 0 2rem;
-    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-  }
-
-  @media (min-width: 64rem) {
-    .faq-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: 3rem;
-    }
-  }
-
-  .faq {
-    border-top: 1px solid rgb(255 255 255 / 0.08);
-  }
-
-  .faq__item {
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
-  }
-
-  .faq summary {
-    min-height: 2.75rem;
-    padding-block: 1rem;
-    font-size: 1.0625rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .faq__item p {
-    max-width: var(--measure);
-    margin: 0 0 1.5rem;
-    color: #9aa0ad;
-  }
-
-  .last {
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid rgb(255 255 255 / 0.06);
-  }
-
-  .last__glow {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 56rem;
-    height: 25rem;
-    background: radial-gradient(closest-side, rgb(53 99 240 / 0.22), transparent);
-    transform: translate(-50%, -55%);
-  }
-
-  .last__inner {
-    position: relative;
-    max-width: 50rem;
-    padding-block: 6rem;
-    text-align: center;
-  }
-
-  .last__inner > p:not(.top__actions) {
-    max-width: 46ch;
-    margin: 0 auto 2rem;
-    color: #9aa0ad;
-    font-size: 1.0625rem;
-    font-weight: 300;
-  }
-
   @media (max-width: 64rem) {
-    .top__inner {
-      padding-block: 4rem 3rem;
-    }
     .part__inner {
       padding-block: 3.5rem;
     }

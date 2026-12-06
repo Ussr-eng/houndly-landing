@@ -1,0 +1,66 @@
+---
+// "On this page": a row of links to the page's sections, under the hero.
+interface Props {
+  label: string;
+  items: readonly { id: string; label: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav class="container jump" aria-labelledby="jump-label">
+  <p id="jump-label" class="jump__label">
+    {label}
+  </p>
+  <ul>
+    {items.map((item) => (
+      <li>
+        <a href={`#${item.id}`}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .jump__label {
+    margin: 0;
+    color: #858b99;
+    font-size: 0.8125rem;
+  }
+
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    color: #c5c9d3;
+    font-size: 0.875rem;
+    text-decoration: none;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    border-radius: 999px;
+  }
+
+  .jump a:hover {
+    color: var(--text);
+    border-color: rgb(138 168 255 / 0.5);
+  }
+</style>

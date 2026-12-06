@@ -256,8 +256,10 @@ export const pl: UiStrings = {
   },
   pricing: {
     title: 'Cennik',
-    // <title> and the link preview; the page heading stays the short title.
+    // <title> and the link preview; the breadcrumb and menus keep the short title.
     metaTitle: 'Cennik: dyżury dla całego zespołu w jednej cenie',
+    // The page heading on /pricing/.
+    heading: 'Dyżury dla całego zespołu w jednej cenie',
     description:
       '49 € miesięcznie do 5 osób, 149 € do 20. Telefony, eskalacja i terminy zgłoszeń w UE w cenie. Pierwszy miesiąc za darmo z 10 połączeniami, bez karty.',
     intro:

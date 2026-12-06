@@ -1,0 +1,70 @@
+---
+// Folded questions: the heading on the left, the questions on the right on a computer. The
+// answers are in the HTML, so they read without JavaScript.
+interface Props {
+  heading: string;
+  items: readonly { q: string; a: string }[];
+  id?: string;
+}
+
+const { heading, items, id = 'faq' } = Astro.props;
+---
+
+<section id={id} class="faq-band" aria-labelledby={`${id}-heading`}>
+  <div class="container faq-layout">
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <div class="faq">
+      {items.map((item) => (
+        <details class="faq__item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-band {
+    padding-block: 5rem 6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+    scroll-margin-top: calc(var(--header-h, 4rem) + 1rem);
+  }
+
+  .faq-band h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 64rem) {
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 3rem;
+    }
+  }
+
+  .faq {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .faq summary {
+    min-height: 2.75rem;
+    padding-block: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .faq__item p {
+    max-width: var(--measure);
+    margin: 0 0 1.5rem;
+    color: #9aa0ad;
+  }
+</style>

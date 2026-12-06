@@ -1,0 +1,69 @@
+---
+// The buttons of a page's hero or last band: a solid blue "cta" and a quiet "ghost" next to it.
+// `signup` marks a link into the web app's sign-in for the signup_clicked event.
+export interface PageAction {
+  label: string;
+  href: string;
+  kind: 'cta' | 'ghost';
+  signup?: string;
+}
+
+interface Props {
+  actions: readonly PageAction[];
+}
+
+const { actions } = Astro.props;
+---
+
+<p class="actions">
+  {actions.map((a) => (
+    <a class={a.kind} href={a.href} data-signup={a.signup}>
+      {a.label}
+    </a>
+  ))}
+</p>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.375rem;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(#3f6df5, #2f5be6);
+    border-radius: 8px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 6px 20px rgb(53 99 240 / 0.35);
+  }
+
+  .cta:hover {
+    background: linear-gradient(#4a77f7, #3563f0);
+  }
+
+  .ghost {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    color: var(--text);
+    text-decoration: none;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 8px;
+  }
+
+  .ghost:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+</style>

@@ -1,10 +1,18 @@
 ---
 // The CRA overview: the law in detail, kept off the home page. Statements are checked against
 // the text of Regulation (EU) 2024/2847; the verification date is in src/i18n/en.ts (cra.verified).
+// Night look of the home and product pages (2026-12-07): the app's "Reports by law" page under the
+// heading, links to the sections, then the law in plain blocks, folded questions and the
+// calculator at the end.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CraFacts from '../../../components/cra/CraFacts.astro';
 import CraDates from '../../../components/cra/CraDates.astro';
 import CraReports from '../../../components/cra/CraReports.astro';
+import ProductScreen from '../../../components/home/ProductScreen.astro';
+import PageTop from '../../../components/page/PageTop.astro';
+import JumpNav from '../../../components/page/JumpNav.astro';
+import FaqBand from '../../../components/page/FaqBand.astro';
+import LastBand from '../../../components/page/LastBand.astro';
 import { breadcrumbList } from '../../../lib/seo/jsonld';
 import { appSignInUrl, siteUrl } from '../../../config/site';
 import { t } from '../../../i18n';
@@ -16,6 +24,9 @@ const locale = pageLocale(Astro.currentLocale);
 
 const all = t(locale);
 const s = all.cra;
+const links = all.footer.craLinks;
+const calculator = localizedPath(locale, '/deadlines/');
+const signUp = appSignInUrl(locale);
 ---
 
 <BaseLayout
@@ -27,156 +38,141 @@ const s = all.cra;
       { name: s.breadcrumb, url: siteUrl() + localizedPath(locale, '/cra/') },
     ]),
   ]}
+  bleed
+  night
 >
-  <div class="cra">
-    <div class="prose">
-      <h1>{s.title}</h1>
-      <p class="lead">{s.asks.intro}</p>
-      <p class="cra__status">{s.verified}</p>
-    </div>
+  <PageTop
+    heading={s.title}
+    intro={s.asks.intro}
+    status={s.verified}
+    actions={[
+      { label: s.next.calculator, href: calculator, kind: 'cta' },
+      { label: s.next.earlyAccess, href: signUp, kind: 'ghost', signup: 'cra-top' },
+    ]}
+  >
+    <ProductScreen id="clocks" locale={locale} />
+  </PageTop>
 
-    <section aria-labelledby="asks-heading">
-      <h2 id="asks-heading">{s.asks.heading}</h2>
-      <CraFacts refs />
-    </section>
+  <JumpNav
+    label={all.oncall.onPage}
+    items={[
+      { id: 'asks', label: links.asks },
+      { id: 'dates', label: links.dates },
+      { id: 'reports', label: links.reports },
+      { id: 'scope', label: links.scope },
+      { id: 'faq', label: s.faq.heading },
+    ]}
+  />
 
-    <section id="dates" aria-labelledby="dates-heading">
-      <h2 id="dates-heading">{s.asks.datesHeading}</h2>
-      <CraDates />
-    </section>
+  <section id="asks" class="container block" aria-labelledby="asks-heading">
+    <h2 id="asks-heading">{s.asks.heading}</h2>
+    <CraFacts refs />
+  </section>
 
-    <section id="reports" aria-labelledby="reports-heading">
-      <h2 id="reports-heading">{s.reports.heading}</h2>
-      <p class="cra__intro">{s.reports.intro}</p>
-      <CraReports detailed />
-    </section>
+  <section id="dates" class="container block" aria-labelledby="dates-heading">
+    <h2 id="dates-heading">{s.asks.datesHeading}</h2>
+    <CraDates />
+  </section>
 
-    <section id="scope" aria-labelledby="scope-heading">
-      <h2 id="scope-heading">{s.scope.heading}</h2>
-      <p class="cra__intro">{s.scope.intro}</p>
-      <table class="scope">
-        <thead>
+  <section id="reports" class="container block" aria-labelledby="reports-heading">
+    <h2 id="reports-heading">{s.reports.heading}</h2>
+    <p class="block__intro">{s.reports.intro}</p>
+    <CraReports detailed />
+  </section>
+
+  <section id="scope" class="container block" aria-labelledby="scope-heading">
+    <h2 id="scope-heading">{s.scope.heading}</h2>
+    <p class="block__intro">{s.scope.intro}</p>
+    <table class="scope">
+      <thead>
+        <tr>
+          <th scope="col">{s.scope.shipHeading}</th>
+          <th scope="col">{s.scope.usuallyHeading}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {s.scope.items.map((item) => (
           <tr>
-            <th scope="col">{s.scope.shipHeading}</th>
-            <th scope="col">{s.scope.usuallyHeading}</th>
+            <th scope="row">{item.name}</th>
+            <td>{item.text}</td>
           </tr>
-        </thead>
-        <tbody>
-          {s.scope.items.map((item) => (
-            <tr>
-              <th scope="row">{item.name}</th>
-              <td>{item.text}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="scope__link">
-        <a href="/deadlines/">{s.scope.link}</a>
-      </p>
-    </section>
-
-    <section aria-labelledby="faq-heading">
-      <h2 id="faq-heading">{s.faq.heading}</h2>
-      <dl class="faq">
-        {s.faq.items.map((item) => (
-          <div class="faq__item">
-            <dt>{item.q}</dt>
-            <dd>{item.a}</dd>
-          </div>
         ))}
-      </dl>
-    </section>
+      </tbody>
+    </table>
+    <p class="block__link">
+      <a href={calculator}>{s.scope.link}</a>
+    </p>
+  </section>
 
-    <section aria-labelledby="sources-heading">
-      <h2 id="sources-heading">{s.sourcesHeading}</h2>
-      <ul>
-        {s.sources.map((source) => (
-          <li>
-            <a href={source.url} rel="external">
-              {source.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+  <FaqBand heading={s.faq.heading} items={s.faq.items} />
 
-    <section class="cra__next" aria-labelledby="next-heading">
-      <h2 id="next-heading">{s.next.heading}</h2>
-      <div class="cra__actions">
-        <a class="button" href="/deadlines/">
-          {s.next.calculator}
-        </a>
-        <a class="button button--secondary" href={appSignInUrl(locale)} data-signup="cra">
-          {s.next.earlyAccess}
-        </a>
-      </div>
-    </section>
-  </div>
+  <section class="container sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">{s.sourcesHeading}</h2>
+    <ul>
+      {s.sources.map((source) => (
+        <li>
+          <a href={source.url} rel="external">
+            {source.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <LastBand
+    heading={s.next.heading}
+    actions={[
+      { label: s.next.calculator, href: calculator, kind: 'cta' },
+      { label: s.next.earlyAccess, href: signUp, kind: 'ghost', signup: 'cra' },
+    ]}
+  />
 </BaseLayout>
 
 <style>
-  .cra {
-    display: grid;
-    gap: var(--space-16);
-    margin-block: var(--space-4) var(--space-12);
+  .block {
+    padding-block: 5rem;
+    scroll-margin-top: calc(var(--header-h, 4rem) + 1rem);
   }
 
-  .cra section {
-    scroll-margin-top: var(--space-4);
+  .block + .block {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
   }
 
-  .cra h2 {
-    margin: 0 0 var(--space-8);
-    font-size: var(--fs-xl);
-    font-weight: var(--weight-heavy);
-    letter-spacing: -0.01em;
+  .block h2 {
+    margin: 0 0 2.5rem;
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  .cra__status {
-    margin: var(--space-4) 0 0;
-    color: var(--muted);
-    font-size: var(--fs-sm);
+  .block h2:has(+ .block__intro) {
+    margin-bottom: 1rem;
   }
 
-  .cra__intro {
+  .block__intro {
     max-width: var(--measure);
-    margin: calc(-1 * var(--space-6)) 0 var(--space-8);
-    color: var(--muted);
-    font-size: var(--fs-md);
+    margin: 0 0 2.5rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  .faq {
-    margin: 0;
-    border-top: 1px solid var(--border);
+  .block__link {
+    margin: 1.5rem 0 0;
   }
 
-  .faq__item {
-    padding-block: var(--space-6);
-    border-bottom: 1px solid var(--border);
+  .block__link a {
+    font-weight: 500;
+    text-underline-offset: 3px;
   }
 
-  .faq dt {
-    font-size: var(--fs-md);
-    font-weight: var(--weight-bold);
-  }
-
-  .faq dd {
-    max-width: var(--measure);
-    margin: var(--space-2) 0 0;
-    color: var(--muted);
-  }
-
-  .cra__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  /* Does it apply: a plain two-column table that stacks on phones. */
+  /* Does it apply: a two-column table that stacks on phones. */
   .scope {
     width: 100%;
     border-collapse: collapse;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
   }
 
   .scope thead {
@@ -197,31 +193,51 @@ const s = all.cra;
 
   .scope tr {
     display: block;
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--border);
+    padding-block: 1.125rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
 
   .scope tbody th {
-    font-weight: var(--weight-bold);
+    color: var(--text);
+    font-weight: 600;
   }
 
   .scope td {
-    margin-top: var(--space-1);
-    color: var(--muted);
+    margin-top: 0.25rem;
+    color: #9aa0ad;
   }
 
   @media (min-width: 48rem) {
     .scope tr {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: var(--space-8);
+      gap: 2rem;
     }
     .scope td {
       margin-top: 0;
     }
   }
 
-  .scope__link {
-    margin: var(--space-6) 0 0;
+  .sources {
+    padding-block: 0 4rem;
+  }
+
+  .sources h2 {
+    margin: 0 0 0.75rem;
+    color: #858b99;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .sources ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 64rem) {
+    .block {
+      padding-block: 3.5rem;
+    }
   }
 </style>
