@@ -265,6 +265,7 @@ export const en = {
       'Already on PagerDuty or Opsgenie? Starter works with it: send your alerts by webhook.',
     oncallOnly:
       'Need only on-call? Every plan works without the CRA part: legal clocks start only when you mark an incident as reportable.',
+    soonLabel: 'Soon',
     recommended: 'Recommended',
     perTeamMonth: '/ month for the team',
     planSize: 'Up to {people} people on call · {calls} calls a month',
@@ -278,6 +279,7 @@ export const en = {
         name: 'Free',
         description: 'Tools for working out what applies to you.',
         features: ['Deadline calculator', 'Guides'],
+        soon: [] as string[],
       },
       starter: {
         name: 'Starter',
@@ -290,16 +292,13 @@ export const en = {
           'CRA, NIS2 and GDPR clocks',
           'AI drafts of every report',
         ],
+        soon: [] as string[],
       },
       team: {
         name: 'Team',
         description: 'For teams with support staff and several products.',
-        features: [
-          'Unlimited products',
-          'AI triage of every alert',
-          '"Call a developer" button for support',
-          'Audit export',
-        ],
+        features: ['Unlimited products', 'Audit export'],
+        soon: ['AI triage of every alert', '"Call a developer" button for support'],
       },
     },
     formHeading: 'Get early access',
@@ -333,7 +332,7 @@ export const en = {
       '€49 a month for up to 5 people, not per person. Phone calls, escalation and EU reporting deadlines included.',
     primary: 'Start free',
     secondary: 'Calculate your reporting deadlines',
-    status: 'Early access: free to use while we build Within24.',
+    status: 'First month free, 10 phone calls included. No card needed.',
     // The AI guide in the hero (src/components/fit-check). The backend answers from its module
     // catalogue (houndly-backend app/fit_check/catalogue/within24.md); keep statuses in step.
     guide: {
@@ -601,8 +600,8 @@ export const en = {
           a: 'Yes. The legal clocks start only when you mark an incident as reportable.',
         },
         {
-          q: 'When can I use it?',
-          a: "We're building the core now and will onboard early-access teams in small groups.",
+          q: 'Can I start today?',
+          a: 'Yes. Sign up with your work email: the first month is free with 10 phone calls and no card. Then choose a plan; everything you set up is kept.',
         },
       ],
     },
@@ -736,12 +735,12 @@ export const en = {
   oncall: {
     title: 'On-call for small teams, with EU deadlines built in',
     description:
-      'Rotas, escalation, phone calls and a "Call a developer" button for support. Works alongside PagerDuty or replaces Opsgenie. Early access.',
+      'Rotas, escalation and phone calls for teams of 3 to 20. Works alongside PagerDuty or replaces Opsgenie. First month free, no card.',
     breadcrumb: 'On-call',
     heading: 'On-call that wakes the right person',
     intro:
       'For teams of 3 to 20 engineers. Alerts come in by webhook, and Within24 calls the person on call and escalates down the rota until someone taps "I\'m on it".',
-    status: 'Early access: free to use while we build Within24.',
+    status: 'First month free, 10 phone calls included. No card needed.',
     primary: 'Start free',
     sections: [
       {
@@ -764,7 +763,7 @@ export const en = {
       {
         id: 'support',
         heading: 'Support can wake a developer',
-        text: 'Support staff get a "Call a developer" button: no alert rules to write and no phone numbers to look up.',
+        text: 'Coming soon on the Team plan: a "Call a developer" button for support staff. No alert rules to write and no phone numbers to look up.',
         links: [
           {
             label: 'How support staff can reach the on-call developer',
@@ -808,13 +807,13 @@ export const en = {
   opsgenieAlt: {
     title: 'Opsgenie alternative for small teams',
     description:
-      'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20: rotas, escalation, one price per team, hosted in the EU. Early access.',
+      'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20: rotas, escalation, one price per team, hosted in the EU. First month free.',
     breadcrumb: 'Opsgenie alternative',
     heading: 'An Opsgenie alternative for small teams',
     intro:
       'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20 people: a weekly rota, escalation until someone taps "I\'m on it", and one price for the whole team.',
     primary: 'Start free',
-    status: 'Early access: free to use while we build Within24.',
+    status: 'First month free, 10 phone calls included. No card needed.',
     keep: {
       heading: 'What you keep from Opsgenie',
       columns: { from: 'In Opsgenie', to: 'In Within24' },

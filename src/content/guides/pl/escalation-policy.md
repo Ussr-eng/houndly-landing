@@ -6,7 +6,7 @@ locale: pl
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-22
-dateModified: 2026-11-22
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Rozporządzenie (UE) 2024/2847 (Cyber Resilience Act)
@@ -19,18 +19,18 @@ Polityka eskalacji odpowiada na jedno pytanie: jeśli osoba dyżurna nie reaguje
 
 ## Startowa polityka
 
-| Minuty po alercie | Kto                              | Jak                           |
-| ----------------- | -------------------------------- | ----------------------------- |
-| 0                 | Główna osoba dyżurna             | Powiadomienie push i Telegram |
-| 5                 | Główna osoba dyżurna             | Połączenie telefoniczne       |
-| 15                | Osoba zapasowa                   | Połączenie telefoniczne       |
-| 30                | Lider zespołu inżynierów lub CTO | Połączenie telefoniczne       |
+| Minuty po alercie | Kto                              | Jak                               |
+| ----------------- | -------------------------------- | --------------------------------- |
+| 0                 | Główna osoba dyżurna             | Wiadomość w Telegramie lub Slacku |
+| 5                 | Główna osoba dyżurna             | Połączenie telefoniczne           |
+| 15                | Osoba zapasowa                   | Połączenie telefoniczne           |
+| 30                | Lider zespołu inżynierów lub CTO | Połączenie telefoniczne           |
 
 Łańcuch zatrzymuje się, gdy tylko ktoś stuknie „Zajmuję się tym”. Potwierdzenie oznacza, że bierzesz sprawę na siebie, a nie że jest naprawiona.
 
 ## Dlaczego połączenia
 
-Przez powiadomienie push i wiadomość na czacie łatwo przespać. Przez dzwoniący bez przerwy telefon nie. Używaj połączeń dla alertów, które muszą kogoś obudzić, a cichszych kanałów dla reszty.
+Przez wiadomość na czacie i e-mail łatwo przespać. Przez dzwoniący bez przerwy telefon nie. Używaj połączeń dla alertów, które muszą kogoś obudzić, a cichszych kanałów dla reszty.
 
 ## Różne alerty, różne tempo
 

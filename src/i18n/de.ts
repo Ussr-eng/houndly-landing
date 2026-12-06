@@ -261,6 +261,7 @@ export const de: UiStrings = {
       'Sie nutzen schon PagerDuty oder Opsgenie? Starter funktioniert damit: Senden Sie Ihre Alarme per Webhook.',
     oncallOnly:
       'Sie brauchen nur On-Call? Jeder Plan funktioniert ohne den CRA-Teil: Gesetzliche Fristen starten erst, wenn Sie einen Vorfall als meldepflichtig markieren.',
+    soonLabel: 'Bald',
     recommended: 'Empfohlen',
     perTeamMonth: '/ Monat fürs Team',
     planSize: 'Bis zu {people} Personen in Bereitschaft · {calls} Anrufe im Monat',
@@ -274,6 +275,7 @@ export const de: UiStrings = {
         name: 'Free',
         description: 'Werkzeuge, um herauszufinden, was für Sie gilt.',
         features: ['Fristenrechner', 'Leitfäden'],
+        soon: [],
       },
       starter: {
         name: 'Starter',
@@ -286,16 +288,13 @@ export const de: UiStrings = {
           'Fristen nach CRA, NIS2 und DSGVO',
           'KI-Entwürfe jeder Meldung',
         ],
+        soon: [],
       },
       team: {
         name: 'Team',
         description: 'Für Teams mit Support und mehreren Produkten.',
-        features: [
-          'Unbegrenzt viele Produkte',
-          'KI-Triage jedes Alarms',
-          'Knopf „Entwickler anrufen“ für den Support',
-          'Audit-Export',
-        ],
+        features: ['Unbegrenzt viele Produkte', 'Audit-Export'],
+        soon: ['KI-Triage jedes Alarms', 'Knopf „Entwickler anrufen“ für den Support'],
       },
     },
     formHeading: 'Frühen Zugang sichern',
@@ -330,7 +329,7 @@ export const de: UiStrings = {
       '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe, Eskalation und EU-Meldefristen inklusive.',
     primary: 'Kostenlos starten',
     secondary: 'Ihre Meldefristen berechnen',
-    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+    status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     // Der KI-Guide im Hero (src/components/fit-check).
     guide: {
       label: 'Beschreiben Sie Ihr Problem. In Sekunden sehen Sie, ob wir es lösen.',
@@ -592,8 +591,8 @@ export const de: UiStrings = {
           a: 'Ja. Die gesetzlichen Fristen starten erst, wenn Sie einen Vorfall als meldepflichtig markieren.',
         },
         {
-          q: 'Wann kann ich es nutzen?',
-          a: 'Wir bauen gerade den Kern und nehmen Teams aus dem frühen Zugang in kleinen Gruppen auf.',
+          q: 'Kann ich heute starten?',
+          a: 'Ja. Melden Sie sich mit Ihrer Arbeits-E-Mail an: Der erste Monat ist gratis, mit 10 Anrufen und ohne Kreditkarte. Danach wählen Sie einen Tarif; alles Eingerichtete bleibt erhalten.',
         },
       ],
     },
@@ -726,12 +725,12 @@ export const de: UiStrings = {
   oncall: {
     title: 'On-Call für kleine Teams, mit EU-Fristen eingebaut',
     description:
-      'Dienstpläne, Eskalation, Anrufe und ein Knopf „Entwickler anrufen“ für den Support. Arbeitet neben PagerDuty oder ersetzt Opsgenie. Früher Zugang.',
+      'Dienstpläne, Eskalation und Anrufe für Teams von 3 bis 20. Arbeitet neben PagerDuty oder ersetzt Opsgenie. Erster Monat gratis, ohne Kreditkarte.',
     breadcrumb: 'On-Call',
     heading: 'On-Call, der die richtige Person weckt',
     intro:
       'Für Teams mit 3 bis 20 Engineers. Alarme kommen per Webhook, und Within24 ruft die Person in Bereitschaft an und eskaliert entlang des Dienstplans, bis jemand „Ich übernehme“ tippt.',
-    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+    status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     primary: 'Kostenlos starten',
     sections: [
       {
@@ -756,7 +755,7 @@ export const de: UiStrings = {
       {
         id: 'support',
         heading: 'Der Support kann einen Entwickler wecken',
-        text: 'Der Support bekommt einen Knopf „Entwickler anrufen“: keine Alarmregeln schreiben, keine Telefonnummern suchen.',
+        text: 'Bald im Team-Tarif: ein Knopf „Entwickler anrufen“ für den Support. Keine Alarmregeln schreiben, keine Telefonnummern suchen.',
         links: [
           {
             label: 'Wie der Support den Entwickler in Bereitschaft erreicht',
@@ -805,7 +804,7 @@ export const de: UiStrings = {
     intro:
       'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist On-Call für Teams von 3 bis 20 Personen: ein wöchentlicher Dienstplan, Eskalation, bis jemand „Ich übernehme“ tippt, und ein Preis für das ganze Team.',
     primary: 'Kostenlos starten',
-    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+    status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     keep: {
       heading: 'Was Sie von Opsgenie behalten',
       columns: { from: 'In Opsgenie', to: 'In Within24' },

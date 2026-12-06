@@ -5,7 +5,7 @@ slug: escalation-policy
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-10-27
-dateModified: 2026-10-27
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Regulation (EU) 2024/2847 (Cyber Resilience Act)
@@ -18,18 +18,18 @@ An escalation policy answers one question: if the person on call does not respon
 
 ## A starting policy
 
-| Minutes after the alert | Who                     | How                            |
-| ----------------------- | ----------------------- | ------------------------------ |
-| 0                       | Primary on call         | Push notification and Telegram |
-| 5                       | Primary on call         | Phone call                     |
-| 15                      | Backup                  | Phone call                     |
-| 30                      | Engineering lead or CTO | Phone call                     |
+| Minutes after the alert | Who                     | How                       |
+| ----------------------- | ----------------------- | ------------------------- |
+| 0                       | Primary on call         | Telegram or Slack message |
+| 5                       | Primary on call         | Phone call                |
+| 15                      | Backup                  | Phone call                |
+| 30                      | Engineering lead or CTO | Phone call                |
 
 The chain stops as soon as someone taps "I'm on it". Acknowledging means you own it, not that it is fixed.
 
 ## Why phone calls
 
-Push notifications and chat messages are easy to sleep through. A phone call that keeps ringing is not. Use calls for alerts that must wake someone, and quieter channels for everything else.
+Chat messages and emails are easy to sleep through. A phone call that keeps ringing is not. Use calls for alerts that must wake someone, and quieter channels for everything else.
 
 ## Different alerts, different speeds
 

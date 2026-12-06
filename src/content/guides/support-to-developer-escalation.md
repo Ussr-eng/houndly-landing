@@ -5,7 +5,7 @@ slug: support-to-developer-escalation
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-10-27
-dateModified: 2026-10-27
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Regulation (EU) 2024/2847 (Cyber Resilience Act)
@@ -37,4 +37,4 @@ Write down that waking a developer by mistake is fine. The cost of a false alarm
 
 "I can see another customer's data" may be the first sign of an exploited vulnerability. Under the Cyber Resilience Act, the 24-hour clock starts when the manufacturer becomes aware (Art. 14(2)(a)). A support ticket can be that moment, so it must reach an engineer fast. See [what counts as reportable](/guides/cra-what-to-report/).
 
-We are building a "Call a developer" button for support staff into Within24. [Join early access](/early-access/).
+A "Call a developer" button for support staff is coming soon to the Within24 Team plan. [See the plans](/pricing/).
