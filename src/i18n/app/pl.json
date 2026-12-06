@@ -1,0 +1,331 @@
+{
+  "nav": {
+    "response": "Reagowanie",
+    "compliance": "Zgodność",
+    "team": "Zespół",
+    "incidents": "Incydenty",
+    "onCall": "Dyżury",
+    "policies": "Polityki eskalacji",
+    "services": "Usługi",
+    "heartbeats": "Heartbeaty",
+    "stats": "Czasy reakcji",
+    "reports": "Zgłoszenia według prawa",
+    "products": "Produkty i prawo",
+    "people": "Ludzie i zespoły",
+    "opsgenie": "Import z Opsgenie",
+    "integrations": "Integracje",
+    "settings": "Ustawienia",
+    "trial": "Okres próbny do 5 stycznia",
+    "calls": "3 z 10 połączeń w tym miesiącu.",
+    "onCallNow": "Teraz na dyżurze",
+    "onCallValue": "Mia Novak · do pon., 14 gru, 09:00"
+  },
+  "inbox": {
+    "title": "Incydenty",
+    "search": "Tekst lub usługa",
+    "views": "Widoki",
+    "view": [
+      ["Moje", "0"],
+      ["Nikt go nie wziął", "3"],
+      ["Odłożone", "0"],
+      ["Wszystkie otwarte", "4"],
+      ["Zamknięte", ""]
+    ],
+    "rows": [
+      {
+        "prio": "P1",
+        "title": "Checkout API: 5xx above 5%",
+        "meta": "Checkout API · z grafana · ×14",
+        "state": "Nikt go nie wziął",
+        "ago": "6 min temu"
+      },
+      {
+        "prio": "P2",
+        "title": "Payment webhook latency over 2 s",
+        "meta": "Billing · z datadog",
+        "state": "Nikt go nie wziął",
+        "ago": "22 min temu"
+      },
+      {
+        "prio": "P3",
+        "title": "Disk 91% on db-2",
+        "meta": "Database · z alertmanager · ×3",
+        "state": "Nikt go nie wziął",
+        "ago": "34 min temu"
+      }
+    ],
+    "openPage": "Otwórz na osobnej stronie"
+  },
+  "incident": {
+    "back": "← Incydenty",
+    "prio": "P1 · Krytyczny",
+    "open": "Otwarte",
+    "acked": "Potwierdzone",
+    "meta": "Checkout API · z grafana · 14 alertów",
+    "title": "Checkout API: 5xx above 5%",
+    "opened": "Otwarty 03:12 (Europe/Berlin) · 6 min temu",
+    "acknowledge": "Potwierdź",
+    "passOn": "Przekaż dalej",
+    "close": "Zamknij incydent",
+    "priority": "Priorytet",
+    "snoozeFor": "Odłóż na",
+    "snoozeHour": "1 godzinę",
+    "snooze": "Odłóż",
+    "ackHint": "Potwierdź, aby zatrzymać eskalację: nikt inny nie dostanie telefonu, gdy nad tym pracujesz.",
+    "lane": {
+      "title": "Co się dzieje i kiedy",
+      "open": "Krok 2 z 3 · następny krok za 9 min",
+      "acked": "Mia Novak: wzięte po 7 min · eskalacja zatrzymana",
+      "escalation": "Eskalacja",
+      "now": "teraz",
+      "steps": [
+        "Krok 1: dyżurny w Backend on call · 03:12",
+        "Krok 2: dyżurny w Backend on call · 03:17",
+        "Krok 3: zespół Backend · 03:27"
+      ]
+    },
+    "legal": "Terminy prawne",
+    "legalLead": "Jeśli ten incydent trzeba zgłosić na podstawie CRA, NIS2 lub RODO, uruchom terminy teraz.",
+    "legalStart": "Uruchom terminy prawne",
+    "timeline": "Oś czasu",
+    "events": [
+      ["03:12", "Otwarty przez alert z grafana"],
+      ["03:12", "Krok 1: Backend on call. Powiadomiono: Mia Novak, kanał: Telegram, e-mail"],
+      ["03:15", "Alert przyszedł ponownie (łącznie 14)"],
+      ["03:17", "Krok 2: Backend on call. Powiadomiono: Mia Novak, kanał: połączenie telefoniczne"],
+      ["03:19", "Mia Novak: potwierdzone przez telefon"]
+    ],
+    "notifications": "Powiadomienia",
+    "cols": ["Czas", "Kto", "Kanał", "Wynik"],
+    "sent": [
+      ["03:12", "Mia Novak", "Telegram", "wysłano"],
+      ["03:12", "Mia Novak", "E-mail", "wysłano"],
+      ["03:17", "Mia Novak", "Połączenie", "wysłano"]
+    ]
+  },
+  "onCall": {
+    "title": "Kto ma dyżur",
+    "newSchedule": "Nowy harmonogram",
+    "now": [
+      {
+        "schedule": "Backend on call",
+        "initials": "MN",
+        "name": "Mia Novak",
+        "until": "do pon., 14 gru, 09:00"
+      },
+      {
+        "schedule": "Platform nights",
+        "initials": "NJ",
+        "name": "Noah Jansen",
+        "until": "do śr., 9 gru, 09:00"
+      }
+    ],
+    "ready": "Telegram ✓ · telefon ✓",
+    "backend": {
+      "name": "Backend on call",
+      "rule": "Przekazanie co tydzień: poniedziałek 09:00, Europe/Berlin · Mia Novak → Lukas Weber → Sofia Rossi"
+    },
+    "platform": {
+      "name": "Platform nights",
+      "rule": "Zmiany po 2 dni od 09:00, Europe/Berlin · Noah Jansen → Emma Laurent"
+    },
+    "edit": "Edytuj w kalendarzu",
+    "noGaps": "W najbliższych 4 tyg. ktoś ma dyżur przez cały czas.",
+    "days": ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."],
+    "weeks": ["7–13 gru", "14–20 gru", "21–27 gru", "28 gru–3 sty"],
+    "overrideMark": " (zastępstwo)"
+  },
+  "plan": {
+    "help": "Przeciągnij osobę z wiersza poniżej na chwilę, w której ma zacząć: dostaje 12 godzin od tego momentu (dziura zostaje wypełniona w całości), potem przeciągnij krawędzie. Przeciągnij wzdłuż tygodni, aby zaznaczyć okres i wybrać, kto go pokryje. Przeciągnij linię między dwiema zmianami, aby przesunąć przekazanie. Naciśnij zmianę, aby oddać ją komuś w całości.",
+    "range": "Zaznacz okres",
+    "swap": "Zamień zmiany",
+    "queue": "Kolejka (kolejność rotacji)",
+    "queueHelp": "Przeciągnij osobę między dwie osoby tutaj, aby dodać ją do rotacji, albo przesuń kogoś w kolejce. Kalendarz od razu pokazuje nowe zmiany; nic nie zostanie zapisane, dopóki nie naciśniesz Zapisz.",
+    "pending": "Co się zmieni",
+    "change": "Lukas Weber ma dyżur od sob., 12 gru, 09:00 do niedz., 13 gru, 09:00 (nowe)",
+    "save": "Zapisz 1 zmianę",
+    "undo": "Cofnij",
+    "leave": "Wyjdź bez zapisywania"
+  },
+  "policies": {
+    "title": "Polityki eskalacji",
+    "lead": "Do kogo docieramy, w jakiej kolejności i jak długo czekamy, aż ktoś weźmie incydent.",
+    "newPolicy": "Nowa polityka",
+    "name": "Backend main",
+    "usedBy": "Używa: Checkout API, Billing",
+    "hide": "Ukryj",
+    "check": "Sprawdź, co się stanie",
+    "checkTitle": "Jeśli nikt nie potwierdzi: Backend main",
+    "checkLead": "Nikt nie dostanie telefonu. To tylko pokazuje, kto, kiedy i jak zostałby wywołany.",
+    "checkAt": "Incydent przychodzi o",
+    "checkValue": "12.12.2026, 03:00",
+    "preview": [
+      {
+        "after": "od razu",
+        "at": "03:00",
+        "step": "Runda 1 · krok 1 · Backend on call",
+        "people": [["Mia Novak: Telegram, E-mail", ""]]
+      },
+      {
+        "after": "po 5 min",
+        "at": "03:05",
+        "step": "Runda 1 · krok 2 · Backend on call",
+        "people": [["Mia Novak: Połączenie", ""]]
+      },
+      {
+        "after": "po 15 min",
+        "at": "03:15",
+        "step": "Runda 1 · krok 3 · Backend",
+        "people": [
+          ["Mia Novak: Telegram, Połączenie", ""],
+          ["Lukas Weber: Telegram, Połączenie", ""],
+          ["Sofia Rossi: Telegram", "(nie może dostać: Połączenie)"]
+        ]
+      }
+    ],
+    "steps": [
+      ["Krok 1.", " dyżurny w Backend on call, kanał: Telegram, e-mail", " · czekaj 5 min"],
+      ["Krok 2.", " dyżurny w Backend on call, kanał: połączenie telefoniczne", " · czekaj 10 min"],
+      ["Krok 3.", " zespół Backend, kanał: Telegram, połączenie telefoniczne", " · czekaj 15 min"]
+    ],
+    "repeat": "Jeśli nikt go nie weźmie, zacznij od kroku 1 (jeszcze 1 raz). Potem właściciele przestrzeni roboczej dostają ostatni telefon."
+  },
+  "heartbeats": {
+    "title": "Heartbeaty",
+    "lead": "Zaplanowane zadanie, np. kopia zapasowa albo cron, wywołuje swój URL przy każdym uruchomieniu. Jeśli wywołanie nie przyjdzie na czas, budzimy dyżurnego jego usługi.",
+    "add": "Nowy heartbeat",
+    "yours": "Twoje heartbeaty",
+    "edit": "Edytuj",
+    "urlStarts": "URL zaczyna się od",
+    "rows": [
+      {
+        "name": "Nightly backup",
+        "state": "Pominięty",
+        "tone": "open",
+        "every": "Co 1 dzień, potem jeszcze 30 min · alarmuje Database · P2",
+        "last": "Ostatnie wywołanie 1 dzień temu",
+        "url": "hb_7Kq"
+      },
+      {
+        "name": "Invoice export",
+        "state": "Działa",
+        "tone": "plain",
+        "every": "Co 1 h, potem jeszcze 10 min · alarmuje Billing · P3",
+        "last": "Ostatnie wywołanie 12 min temu · alarm za 58 min, jeśli nie będzie wywołania",
+        "url": "hb_2Pd"
+      },
+      {
+        "name": "Search reindex",
+        "state": "Wstrzymany",
+        "tone": "plain",
+        "every": "Co 6 h, potem jeszcze 1 h · alarmuje Checkout API · P4",
+        "last": "Ostatnie wywołanie 3 dni temu",
+        "url": "hb_9Xm"
+      }
+    ]
+  },
+  "stats": {
+    "title": "Czasy reakcji",
+    "lead": "Jak szybko zespół przejmuje i rozwiązuje incydenty.",
+    "periods": ["Ostatnie 7 dni", "Ostatnie 30 dni", "Ostatnie 90 dni", "Ostatnie 12 miesięcy"],
+    "service": "Usługa",
+    "allServices": "Wszystkie usługi",
+    "tiles": [
+      ["Incydenty", "43", ""],
+      ["Czas do potwierdzenia", "4 min", "Mediana 3 min"],
+      ["Czas do rozwiązania", "46 min", "Mediana 32 min"],
+      ["Potwierdzone", "95%", "41 z 43"],
+      ["Poza godzinami pracy", "40%", "17 z 43"]
+    ],
+    "perDay": "Incydenty dziennie",
+    "axis": ["9 lis", "13 lis", "17 lis", "21 lis", "25 lis", "29 lis", "3 gru", "7 gru"],
+    "asTable": "Pokaż jako tabelę",
+    "byPerson": "Kto potwierdził",
+    "cols": ["Osoba", "Potwierdzone", "Czas do potwierdzenia", "Mediana"],
+    "people": [
+      ["Mia Novak", "16", "4 min", "3 min"],
+      ["Lukas Weber", "13", "4 min", "3 min"],
+      ["Sofia Rossi", "11", "5 min", "4 min"]
+    ]
+  },
+  "opsgenie": {
+    "title": "Import z Opsgenie",
+    "lead": "Przenieś z Opsgenie osoby, zespoły, grafiki, polityki eskalacji i źródła alertów. Wklej klucz API i naciśnij „Importuj z Opsgenie”: wszystko powstanie od razu, a import można cofnąć.",
+    "last": "Ostatni import: 5 gru 2026, 11:25",
+    "counts": [
+      ["14", "ludzie"],
+      ["3", "zespoły"],
+      ["5", "harmonogramy"],
+      ["4", "polityki eskalacji"],
+      ["6", "usługi (źródła alertów)"]
+    ],
+    "lastLead": "Aby przenieść to, co od tego czasu zmieniło się w Opsgenie, odczytaj je ponownie. Powstanie tylko to, co nowe.",
+    "notes": "Co przeniesiono inaczej (3)",
+    "undo": "Cofnij import",
+    "undoHint": "Usuwa osoby, zespoły, grafiki, polityki i usługi utworzone przez ten import. To, co było wcześniej, zostaje.",
+    "keyTitle": "Klucz dostępu z Opsgenie",
+    "keySteps": [
+      "W Opsgenie otwórz Settings → API key management.",
+      "Dodaj nowy klucz API z dostępem Read i Configuration. Nie potrzebuje Create, Update ani Delete.",
+      "Wklej go tutaj i wybierz, gdzie jest Twoje konto Opsgenie."
+    ],
+    "keyLabel": "Klucz API Opsgenie",
+    "keyHint": "Używamy go raz, aby odczytać konto, a potem zapominamy: nie przechowujemy go. Potem możesz usunąć klucz w Opsgenie.",
+    "region": "Region",
+    "eu": "UE (app.eu.opsgenie.com)",
+    "us": "USA (app.opsgenie.com)",
+    "start": "Importuj z Opsgenie"
+  },
+  "report": {
+    "back": "← Zgłoszenia według prawa",
+    "title": "Checkout API: card data in debug logs",
+    "meta": "Wiedza od Wczoraj 21:25 (Europe/Berlin) · pon., 7 gru, 20:25 UTC · Acme Pay",
+    "openIncident": "Otwórz incydent",
+    "humanSubmits": "Within24 nigdy niczego nie wysyła do organu. Każde zgłoszenie składasz na platformie organu i oznaczasz tutaj jako wysłane.",
+    "clocks": "Terminy",
+    "laws": [
+      {
+        "name": "Cyber Resilience Act",
+        "what": "CRA: poważny incydent wpływający na bezpieczeństwo naszego produktu",
+        "stages": [
+          {
+            "name": "Wczesne ostrzeżenie",
+            "state": "Trwa",
+            "due": "21:25",
+            "utc": "wt., 8 gru, 20:25 UTC",
+            "left": "zostało 18 h 7 min"
+          },
+          {
+            "name": "Zgłoszenie",
+            "state": "Trwa",
+            "due": "czw., 10 gru, 21:25",
+            "utc": "czw., 10 gru, 20:25 UTC",
+            "left": "zostało 2 d 18 h"
+          },
+          {
+            "name": "Raport końcowy",
+            "state": "Nie rozpoczęty",
+            "due": "",
+            "utc": "",
+            "left": "Rozpocznie się, gdy będzie dostępna poprawka lub środek łagodzący. Wpisz datę poniżej."
+          }
+        ]
+      },
+      {
+        "name": "RODO",
+        "what": "RODO: naruszenie ochrony danych osobowych",
+        "stages": [
+          {
+            "name": "Zgłoszenie",
+            "state": "Trwa",
+            "due": "czw., 10 gru, 21:25",
+            "utc": "czw., 10 gru, 20:25 UTC",
+            "left": "zostało 2 d 18 h"
+          }
+        ]
+      }
+    ],
+    "write": "Napisz zgłoszenie",
+    "markSent": "Oznacz jako wysłane"
+  }
+}

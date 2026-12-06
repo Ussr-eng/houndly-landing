@@ -1,782 +1,2132 @@
 ---
-// One screen of the web app, drawn in HTML for the home page (example data, not a calculation).
-// Plain HTML so search engines and people without JavaScript see it; decorative to assistive
-// tech, since the caption next to it says what it shows.
-import { t } from '../../i18n';
+// One page of the web app, drawn in HTML from the app's own layout, colours and words
+// (src/i18n/app, copied from the app by scripts/app-words.mjs) with an example workspace. It is
+// sized in "app pixels" (--u) and scales with its box like a screenshot; below 520px it switches
+// to the app's phone layout. Plain HTML, so search engines and people without JavaScript see it;
+// decorative to assistive tech, since the caption or section next to it says what it shows.
+//
+// frame="full" shows the menu (home and the /on-call/ hero); frame="main" only the page, as a
+// cropped screenshot, for narrower columns.
+import { appWords } from '../../i18n/app';
 import type { Locale } from '../../i18n/config';
 
-export type ScreenId = 'incidents' | 'oncall' | 'escalation' | 'clocks' | 'import';
+export type ScreenId =
+  | 'incidents'
+  | 'incident'
+  | 'oncall'
+  | 'calendar'
+  | 'escalation'
+  | 'heartbeats'
+  | 'times'
+  | 'clocks'
+  | 'import';
 
 interface Props {
   id: ScreenId;
   locale: Locale;
+  frame?: 'full' | 'main';
 }
 
-const { id, locale } = Astro.props;
-const home = t(locale).home;
-const s = home.screens;
-const e = home.example;
-const menuIds = [
-  'incidents',
-  'oncall',
-  'escalation',
-  'services',
-  'heartbeats',
-  'integrations',
-  'import',
+const { id, locale, frame = 'full' } = Astro.props;
+const w = appWords(locale);
+const n = w.nav;
+
+type NavId =
+  | 'incidents'
+  | 'onCall'
+  | 'policies'
+  | 'services'
+  | 'heartbeats'
+  | 'stats'
+  | 'reports'
+  | 'products'
+  | 'people'
+  | 'opsgenie'
+  | 'integrations'
+  | 'settings';
+const active: Record<ScreenId, NavId> = {
+  incidents: 'incidents',
+  incident: 'incidents',
+  oncall: 'onCall',
+  calendar: 'onCall',
+  escalation: 'policies',
+  heartbeats: 'heartbeats',
+  times: 'stats',
+  clocks: 'reports',
+  import: 'opsgenie',
+};
+const groups: { label: string; items: NavId[]; teams?: string[] }[] = [
+  {
+    label: n.response,
+    items: ['incidents', 'onCall', 'policies', 'services', 'heartbeats', 'stats'],
+  },
+  { label: n.compliance, items: ['reports', 'products'] },
+  {
+    label: n.team,
+    items: ['people', 'opsgenie', 'integrations', 'settings'],
+    teams: ['Backend', 'Platform'],
+  },
+];
+// The app's menu icons (houndly-app src/components/NavIcon.tsx).
+const icons: Record<NavId, string> = {
+  incidents:
+    '<path d="M6 18v-5a6 6 0 0 1 12 0v5"/><path d="M4 18h16v3H4z"/><path d="M12 2.5v2M4.5 5.5l1.4 1.4M19.5 5.5l-1.4 1.4"/><path d="M12 10.5v3.5"/>',
+  onCall:
+    '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="14.5" r="1.6"/><path d="M9 19a3 3 0 0 1 6 0"/>',
+  policies: '<path d="M4 6h11M4 12h8M4 18h5"/><path d="M18 9v11m0 0-3-3m3 3 3-3"/>',
+  services:
+    '<path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/>',
+  heartbeats: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  stats: '<path d="M4 20h16"/><path d="M7 16v-3M12 16V7M17 16v-6"/>',
+  reports:
+    '<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3l6 6M13 3v6h6v1"/><circle cx="17" cy="17" r="4"/><path d="M17 15v2l1.3 1.3"/>',
+  products: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  people:
+    '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+  opsgenie:
+    '<path d="M12 3v11m0 0-4-4m4 4 4-4"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+  integrations:
+    '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  settings:
+    '<path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/>',
+};
+const pen = '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>';
+const plus = '<path d="M12 5v14M5 12h14"/>';
+const route =
+  '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5"/>';
+const more =
+  '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>';
+
+// Schedules: hours from Monday 7 December 00:00, Berlin. "Now" is Tuesday 03:18.
+const WEEK = 168;
+const NOW_H = 24 + 3.3;
+const pct = (h: number) => `${(h / WEEK) * 100}%`;
+type Piece = { from: number; to: number; who: string; tone: number; override?: boolean };
+// Backend on call: weekly from Monday 09:00, Mia → Lukas → Sofia (Sofia had last week).
+const backend = [
+  ['Sofia Rossi', 2],
+  ['Mia Novak', 0],
+  ['Lukas Weber', 1],
+  ['Sofia Rossi', 2],
+  ['Mia Novak', 0],
 ] as const;
-const activeMenu = id === 'clocks' ? 'incidents' : id;
-const priorities = ['p1', 'p3', 'p5'] as const;
+const weekly = (week: number): Piece[] => {
+  const before = backend[week];
+  const after = backend[week + 1];
+  if (!before || !after) return [];
+  return [
+    { from: 0, to: 9, who: before[0], tone: before[1] },
+    { from: 9, to: WEEK, who: after[0], tone: after[1] },
+  ];
+};
+// Platform nights: 2-day shifts from 09:00, Noah and Emma; Emma covers Saturday 12 December.
+const nights = (week: number): Piece[] => {
+  const start = week * WEEK;
+  const pieces: Piece[] = [];
+  for (let k = 0; k < 20; k++) {
+    const from = -495 + 48 * k;
+    const to = from + 48;
+    if (to <= start || from >= start + WEEK) continue;
+    const noah = k % 2 === 0;
+    pieces.push({
+      from: Math.max(from, start) - start,
+      to: Math.min(to, start + WEEK) - start,
+      who: noah ? 'Noah Jansen' : 'Emma Laurent',
+      tone: noah ? 0 : 1,
+    });
+  }
+  if (week !== 0) return pieces;
+  const cover = { from: 129, to: 153 };
+  return pieces
+    .flatMap((p): Piece[] => {
+      if (p.to <= cover.from || p.from >= cover.to) return [p];
+      const out: Piece[] = [];
+      if (p.from < cover.from) out.push({ ...p, to: cover.from });
+      if (p.to > cover.to) out.push({ ...p, from: cover.to });
+      return out;
+    })
+    .concat({
+      ...cover,
+      who: `Emma Laurent${w.onCall.overrideMark}`,
+      tone: 1,
+      override: true,
+    })
+    .sort((a, b) => a.from - b.from);
+};
+const weeks = [0, 1, 2, 3];
+const lanePct = (min: number) => `${(min / 32.4) * 100}%`;
+const bars = [
+  2, 1, 0, 3, 1, 0, 0, 4, 2, 1, 1, 0, 2, 5, 1, 0, 2, 1, 3, 0, 1, 2, 0, 1, 3, 2, 1, 0, 2, 1,
+];
 ---
 
-<div class="screen" aria-hidden="true">
-  <div class="screen__side">
-    <p class="screen__brand">
-      <svg width="18" height="18" viewBox="0 0 20 20">
-        <circle cx="10" cy="10" r="2.2"></circle>
-        <circle cx="10" cy="2.5" r="1.1"></circle>
-        <circle cx="10" cy="17.5" r="1.1"></circle>
-        <circle cx="2.5" cy="10" r="1.1"></circle>
-        <circle cx="17.5" cy="10" r="1.1"></circle>
-        <circle cx="4.7" cy="4.7" r="1.1"></circle>
-        <circle cx="15.3" cy="15.3" r="1.1"></circle>
-        <circle cx="4.7" cy="15.3" r="1.1"></circle>
-        <circle cx="15.3" cy="4.7" r="1.1"></circle>
-      </svg>
-      Within24
-    </p>
-    <ul class="screen__menu">
-      {menuIds.map((m) => (
-        <li class:list={{ on: m === activeMenu }}>
-          <span>{s.menu[m]}</span>
-          {m === 'incidents' && <b>3</b>}
-        </li>
-      ))}
-    </ul>
-    <p class="screen__now">
-      <small>{s.onCallNow}</small>
-      {s.onCallNowValue}
-    </p>
-  </div>
+<div class="frame" aria-hidden="true">
+  <div class:list={['app', `app--${frame}`]}>
+    {frame === 'full' && (
+      <div class="side">
+        <p class="brand">
+          <svg class="logo" viewBox="0 0 28 28">
+            <circle
+              cx="14"
+              cy="14"
+              r="12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-dasharray="3 4"
+            />
+            <circle cx="14" cy="14" r="4" fill="currentColor" />
+          </svg>
+          <span>Within24</span>
+          <svg class="fold" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9 4v16M16 10l-2 2 2 2" />
+          </svg>
+        </p>
+        <p class="ws">Acme</p>
+        {groups.map((g) => (
+          <div class="group">
+            <p class="group__label">{g.label}</p>
+            {g.items.map((item) => (
+              <>
+                <p class:list={['link', { 'link--on': active[id] === item }]}>
+                  <svg class="icon" viewBox="0 0 24 24" set:html={icons[item]} />
+                  <span>{n[item]}</span>
+                  {item === 'incidents' && <b class="count">3</b>}
+                </p>
+                {item === 'people' && g.teams?.map((team) => <p class="link link--sub">{team}</p>)}
+              </>
+            ))}
+          </div>
+        ))}
+        <p class="side-card">
+          <small>{n.trial}</small>
+          <strong>{n.calls}</strong>
+        </p>
+        <p class="side-card">
+          <small>{n.onCallNow}</small>
+          <strong>{n.onCallValue}</strong>
+        </p>
+      </div>
+    )}
 
-  <div class="screen__main">
-    {id === 'incidents' && (
-      <>
-        <div class="screen__head">
-          <p class="screen__title">{s.menu.incidents}</p>
-          <p class="chips">
-            {s.incidents.views.map((v, i) => (
-              <span class:list={['chip', { 'chip--on': i === 0 }]}>{v}</span>
+    <div class="main">
+      {id === 'incidents' && (
+        <div class="stack">
+          <div class="head">
+            <p class="h1">{w.inbox.title}</p>
+            <p class="search">
+              <svg viewBox="0 0 16 16">
+                <circle cx="7" cy="7" r="5" />
+                <path d="M11 11l3.5 3.5" />
+              </svg>
+              {w.inbox.search}
+            </p>
+          </div>
+          <div class="inbox">
+            <div class="views">
+              <p class="views__title">{w.inbox.views}</p>
+              {w.inbox.view.map(([label, count], i) => (
+                <p class:list={['view', { 'view--on': i === 1 }]}>
+                  <span>{label}</span>
+                  <span class:list={['view__count', { 'view__count--urgent': i === 1 }]}>
+                    {count}
+                  </span>
+                </p>
+              ))}
+            </div>
+            <div class="card card--flush inbox__list">
+              <p class="filters">
+                {['P1', 'P2', 'P3', 'P4', 'P5', 'Checkout API', 'Billing', 'Database'].map((c) => (
+                  <span class="chip chip--small">{c}</span>
+                ))}
+              </p>
+              {w.inbox.rows.map((row, i) => (
+                <div class:list={['irow', { 'irow--on': i === 0 }]}>
+                  <span class="check" />
+                  <span class={`prio prio-${row.prio}`}>{row.prio}</span>
+                  <span class="irow__main">
+                    <strong>{row.title}</strong>
+                    <small>{row.meta}</small>
+                  </span>
+                  <span class="irow__side">
+                    <b class="open-state">{row.state}</b>
+                    <small>{row.ago}</small>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div class="card pane stack-sm">
+              <p class="link-text">{w.inbox.openPage}</p>
+              <p class="tags">
+                <span class="prio prio-P1">{w.incident.prio}</span>
+                <span class="badge badge--open">{w.incident.open}</span>
+              </p>
+              <small>{w.incident.meta}</small>
+              <p class="h2 pane__title">{w.incident.title}</p>
+              <small>{w.incident.opened}</small>
+              <p class="buttons">
+                <span class="button button--primary">{w.incident.acknowledge}</span>
+                <span class="button">{w.incident.passOn}</span>
+                <span class="button">{w.incident.close}</span>
+              </p>
+              <p class="note note--warn">{w.incident.ackHint}</p>
+              <div class="card stack-sm">
+                <p class="h2">{w.incident.lane.title}</p>
+                <p class="lane-summary">{w.incident.lane.open}</p>
+                <p class="lane-name">{w.incident.lane.escalation}</p>
+                <div class="lane">
+                  <span class="lane__step lane__step--done" style={`left: 0; width: ${lanePct(5)}`}>
+                    <span class="lane__label">{w.incident.lane.steps[0]}</span>
+                  </span>
+                  <span
+                    class="lane__step lane__step--done"
+                    style={`left: ${lanePct(5)}; width: ${lanePct(10)}; --fill: 10%`}
+                  >
+                    <span class="lane__label">{w.incident.lane.steps[1]}</span>
+                  </span>
+                  <span class="lane__step" style={`left: ${lanePct(15)}; width: ${lanePct(15)}`}>
+                    <span class="lane__label">{w.incident.lane.steps[2]}</span>
+                  </span>
+                  <span class="lane__now" style={`left: ${lanePct(6)}`}>
+                    <span>{w.incident.lane.now}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {id === 'incident' && (
+        <div class="stack">
+          <p class="back">{w.incident.back}</p>
+          <div class="head head--start">
+            <div class="stack-sm">
+              <p class="tags">
+                <span class="prio prio-P1">{w.incident.prio}</span>
+                <span class="badge badge--ack">{w.incident.acked}</span>
+                <small>{w.incident.meta}</small>
+              </p>
+              <p class="h1">{w.incident.title}</p>
+              <small>{w.incident.opened}</small>
+            </div>
+            <p class="buttons">
+              <span class="button">{w.incident.close}</span>
+            </p>
+          </div>
+          <div class="card stack-sm">
+            <div class="head">
+              <p class="h2">{w.incident.lane.title}</p>
+              <p class="lane-summary">{w.incident.lane.acked}</p>
+            </div>
+            <div class="lane-row">
+              <p class="lane-name">{w.incident.lane.escalation}</p>
+              <div class="lane">
+                <span class="lane__step lane__step--done" style={`left: 0; width: ${lanePct(5)}`}>
+                  <span class="lane__label">{w.incident.lane.steps[0]}</span>
+                </span>
+                <span
+                  class="lane__step lane__step--done"
+                  style={`left: ${lanePct(5)}; width: ${lanePct(10)}; --fill: 20%`}
+                >
+                  <span class="lane__label">{w.incident.lane.steps[1]}</span>
+                </span>
+                <span class="lane__step" style={`left: ${lanePct(15)}; width: ${lanePct(15)}`}>
+                  <span class="lane__label">{w.incident.lane.steps[2]}</span>
+                </span>
+                <span class="lane__stop" style={`left: ${lanePct(7)}`} />
+              </div>
+            </div>
+          </div>
+          <div class="two">
+            <div class="card stack-sm">
+              <p class="h2">{w.incident.timeline}</p>
+              <ul class="timeline">
+                {w.incident.events.map(([time, text]) => (
+                  <li>
+                    <small>{time}</small>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="card stack-sm">
+              <p class="h2">{w.incident.notifications}</p>
+              <table>
+                <tr>
+                  {w.incident.cols.map((c) => (
+                    <th>{c}</th>
+                  ))}
+                </tr>
+                {w.incident.sent.map((row) => (
+                  <tr>
+                    {row.map((cell, i) => (
+                      <td class:list={{ ok: i === 3 }}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {(id === 'oncall' || id === 'calendar') && (
+        <div class="stack">
+          <div class="head">
+            <p class="h1">{w.onCall.title}</p>
+            <p class="buttons">
+              <span class="button button--primary button--icon">
+                <svg class="bicon" viewBox="0 0 24 24" set:html={plus} />
+                {w.onCall.newSchedule}
+              </span>
+              <span class="more">
+                <svg class="bicon" viewBox="0 0 24 24" set:html={more} />
+              </span>
+            </p>
+          </div>
+          {id === 'oncall' && (
+            <div class="now-grid">
+              {w.onCall.now.map((c) => (
+                <div class="card now">
+                  <small>{c.schedule}</small>
+                  <p class="now__who">
+                    <span class="avatar">{c.initials}</span>
+                    <strong>{c.name}</strong>
+                  </p>
+                  <span class="now__until">{c.until}</span>
+                  <small>{w.onCall.ready}</small>
+                </div>
+              ))}
+            </div>
+          )}
+          {[
+            { s: w.onCall.backend, pieces: weekly, editing: id === 'calendar' },
+            { s: w.onCall.platform, pieces: nights, editing: false },
+          ].map(({ s, pieces, editing }) => (
+            <div class="card stack-sm">
+              <div class="head head--start">
+                <div>
+                  <p class="h2">{s.name}</p>
+                  <small>{s.rule}</small>
+                </div>
+                {!editing && (
+                  <p class="buttons">
+                    <span class="button button--soft button--icon">
+                      <svg class="bicon" viewBox="0 0 24 24" set:html={pen} />
+                      {w.onCall.edit}
+                    </span>
+                    <span class="more">
+                      <svg class="bicon" viewBox="0 0 24 24" set:html={more} />
+                    </span>
+                  </p>
+                )}
+              </div>
+              {editing ? (
+                <div class="panel stack-sm">
+                  <small class="help">{w.plan.help}</small>
+                  <p class="tools">
+                    <span class="view view--on">{w.plan.range}</span>
+                    <span class="view">{w.plan.swap}</span>
+                  </p>
+                  <p class="strong">{w.plan.queue}</p>
+                  <p class="chips-row">
+                    {['Mia Novak', 'Lukas Weber', 'Sofia Rossi'].map((p, i) => (
+                      <span class={`pill swatch-${i}`}>
+                        {`${i + 1}. ${p}`}
+                        <span class="pill__x">×</span>
+                      </span>
+                    ))}
+                  </p>
+                  <p class="chips-row">
+                    {[
+                      ['Anna Kraus', 3],
+                      ['Mia Novak', 0],
+                      ['Lukas Weber', 1],
+                      ['Sofia Rossi', 2],
+                      ['Noah Jansen', 1],
+                      ['Emma Laurent', 2],
+                    ].map(([p, tone]) => (
+                      <span class={`pill swatch-${tone}`}>{p}</span>
+                    ))}
+                  </p>
+                </div>
+              ) : (
+                <p class="ok-text">{w.onCall.noGaps}</p>
+              )}
+              <div class="cal">
+                <p class="cal__row cal__head">
+                  <span />
+                  <span class="cal__days">
+                    {w.onCall.days.map((d) => (
+                      <span>{d}</span>
+                    ))}
+                  </span>
+                </p>
+                {weeks.map((week) => (
+                  <p class="cal__row">
+                    <span class="cal__week">{w.onCall.weeks[week]}</span>
+                    <span class="cal__track">
+                      {pieces(week).map((p) => (
+                        <span
+                          class:list={[
+                            'piece',
+                            `swatch-${p.tone}`,
+                            { 'piece--override': p.override },
+                          ]}
+                          style={`left: ${pct(p.from)}; width: ${pct(p.to - p.from)}`}
+                        >
+                          {p.to - p.from > 12 ? p.who : ''}
+                        </span>
+                      ))}
+                      {editing && week === 0 && (
+                        <span
+                          class="piece swatch-1 piece--changed"
+                          style={`left: ${pct(129)}; width: ${pct(24)}`}
+                        >
+                          Lukas Weber
+                        </span>
+                      )}
+                      {week === 0 && <span class="cal__now" style={`left: ${pct(NOW_H)}`} />}
+                    </span>
+                  </p>
+                ))}
+              </div>
+              {editing && (
+                <>
+                  <p class="strong">{w.plan.pending}</p>
+                  <small>{w.plan.change}</small>
+                  <p class="buttons">
+                    <span class="button button--primary">{w.plan.save}</span>
+                    <span class="button">{w.plan.undo}</span>
+                    <span class="button">{w.plan.leave}</span>
+                  </p>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {id === 'escalation' && (
+        <div class="stack">
+          <div class="head head--start">
+            <div class="stack-xs">
+              <p class="h1">{w.policies.title}</p>
+              <small class="lead">{w.policies.lead}</small>
+            </div>
+            <p class="buttons">
+              <span class="button button--primary button--icon">
+                <svg class="bicon" viewBox="0 0 24 24" set:html={plus} />
+                {w.policies.newPolicy}
+              </span>
+            </p>
+          </div>
+          <div class="card stack-sm">
+            <div class="head head--start">
+              <div>
+                <p class="h2">{w.policies.name}</p>
+                <small>{w.policies.usedBy}</small>
+              </div>
+              <p class="buttons">
+                <span class="button button--soft button--icon">
+                  <svg class="bicon" viewBox="0 0 24 24" set:html={route} />
+                  {w.policies.hide}
+                </span>
+                <span class="more">
+                  <svg class="bicon" viewBox="0 0 24 24" set:html={more} />
+                </span>
+              </p>
+            </div>
+            <div class="panel stack-sm">
+              <p class="strong">{w.policies.checkTitle}</p>
+              <small>{w.policies.checkLead}</small>
+              <p class="strong">{w.policies.checkAt}</p>
+              <p class="input input--date">{w.policies.checkValue}</p>
+              <ul class="preview">
+                {w.policies.preview.map((row) => (
+                  <li>
+                    <span class="preview__when">
+                      <strong>{row.after}</strong>
+                      <small>{row.at}</small>
+                    </span>
+                    <span class="preview__what">
+                      <strong>{row.step}</strong>
+                      <span class="preview__people">
+                        {row.people.map(([who, missing]) => (
+                          <span>
+                            {who}
+                            {missing && <em> {missing}</em>}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ol class="psteps">
+              {w.policies.steps.map(([step, line, wait], i) => (
+                <li>
+                  <span class="step-number">{i + 1}</span>
+                  <span>
+                    <strong>{step}</strong>
+                    {line}
+                    <span class="muted">{wait}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <small class="foot">{w.policies.repeat}</small>
+          </div>
+        </div>
+      )}
+
+      {id === 'heartbeats' && (
+        <div class="stack">
+          <div class="stack-xs">
+            <p class="h1">{w.heartbeats.title}</p>
+            <small class="lead">{w.heartbeats.lead}</small>
+          </div>
+          <p class="buttons">
+            <span class="button button--primary button--icon">
+              <svg class="bicon" viewBox="0 0 24 24" set:html={plus} />
+              {w.heartbeats.add}
+            </span>
+          </p>
+          <div class="card stack-sm">
+            <p class="h2">{w.heartbeats.yours}</p>
+            <ul class="beats">
+              {w.heartbeats.rows.map((row) => (
+                <li>
+                  <span class="beats__main">
+                    <span class="beats__name">
+                      <strong>{row.name}</strong>
+                      <span class={`badge badge--${row.tone}`}>{row.state}</span>
+                    </span>
+                    <small>{row.every}</small>
+                    <small>{row.last}</small>
+                    <small>
+                      {w.heartbeats.urlStarts} <code>{row.url}…</code>
+                    </small>
+                  </span>
+                  <span class="buttons">
+                    <span class="button button--soft button--icon">
+                      <svg class="bicon" viewBox="0 0 24 24" set:html={pen} />
+                      {w.heartbeats.edit}
+                    </span>
+                    <span class="more">
+                      <svg class="bicon" viewBox="0 0 24 24" set:html={more} />
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {id === 'times' && (
+        <div class="stack">
+          <div class="stack-xs">
+            <p class="h1">{w.stats.title}</p>
+            <small class="lead">{w.stats.lead}</small>
+          </div>
+          <div class="head">
+            <p class="chips-row">
+              {w.stats.periods.map((p, i) => (
+                <span class:list={['chip', { 'chip--on': i === 1 }]}>{p}</span>
+              ))}
+            </p>
+            <p class="select-row">
+              <small>{w.stats.service}</small>
+              <span class="input input--select">{w.stats.allServices}</span>
+            </p>
+          </div>
+          <p class="tiles">
+            {w.stats.tiles.map(([label, value, note]) => (
+              <span class="tile">
+                <small>{label}</small>
+                <b>{value}</b>
+                {note && <small>{note}</small>}
+              </span>
             ))}
           </p>
+          <div class="card stack-sm">
+            <p class="h2">{w.stats.perDay}</p>
+            <div class="chart">
+              <small class="chart__top">5</small>
+              <span class="chart__plot">
+                {bars.map((b) => (
+                  <span class="chart__col">
+                    <span class="chart__bar" style={`height: ${b * 20}%`} />
+                  </span>
+                ))}
+              </span>
+              <span class="chart__axis">
+                {w.stats.axis.map((a) => (
+                  <small>{a}</small>
+                ))}
+              </span>
+            </div>
+            <p class="link-text link-text--plain">▸ {w.stats.asTable}</p>
+          </div>
+          <div class="card stack-sm">
+            <p class="h2">{w.stats.byPerson}</p>
+            <table>
+              <tr>
+                {w.stats.cols.map((c) => (
+                  <th>{c}</th>
+                ))}
+              </tr>
+              {w.stats.people.map((row) => (
+                <tr>
+                  {row.map((cell) => (
+                    <td>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </table>
+          </div>
         </div>
-        <div class="split">
-          <ul class="list">
-            {s.incidents.rows.map((row, i) => (
-              <li class:list={{ on: i === 0 }}>
-                <span class:list={['prio', priorities[i]]}>{priorities[i]?.toUpperCase()}</span>
+      )}
+
+      {id === 'import' && (
+        <div class="stack">
+          <div class="stack-xs">
+            <p class="h1">{w.opsgenie.title}</p>
+            <small class="lead">{w.opsgenie.lead}</small>
+          </div>
+          <div class="card stack-sm">
+            <p class="h2">{w.opsgenie.last}</p>
+            <p class="counts">
+              {w.opsgenie.counts.map(([count, what]) => (
                 <span>
-                  <strong>{row.title}</strong>
-                  <small>{row.meta}</small>
+                  <b>{count}</b>
+                  {what}
                 </span>
-              </li>
-            ))}
-          </ul>
-          <div class="card">
-            <small>{s.incidents.opened}</small>
-            <strong class="card__title">{s.incidents.rows[0]?.title}</strong>
-            <p class="actions">
-              <span class="btn btn--primary">{s.incidents.take}</span>
-              <span class="btn">{s.incidents.pass}</span>
+              ))}
             </p>
-            <small>{s.incidents.step}</small>
-            <p class="steps">
-              <span class="steps__a">Mia · 12:09</span>
-              <span class="steps__b">12:14</span>
-              <span class="steps__c" />
+            <p class="text-2">{w.opsgenie.lastLead}</p>
+            <p class="link-text link-text--plain link-text--strong">{w.opsgenie.notes}</p>
+            <p class="buttons">
+              <span class="button">{w.opsgenie.undo}</span>
             </p>
-            {s.incidents.log.map((line) => (
-              <small class="log">{line}</small>
+            <small>{w.opsgenie.undoHint}</small>
+          </div>
+          <div class="card stack-sm">
+            <p class="h2">{w.opsgenie.keyTitle}</p>
+            <p class="key-steps">
+              {w.opsgenie.keySteps.map((s) => (
+                <span>{s}</span>
+              ))}
+            </p>
+            <p class="strong">{w.opsgenie.keyLabel}</p>
+            <p class="input" />
+            <small>{w.opsgenie.keyHint}</small>
+            <p class="strong">{w.opsgenie.region}</p>
+            <p class="radio radio--on">{w.opsgenie.eu}</p>
+            <p class="radio">{w.opsgenie.us}</p>
+            <p class="buttons">
+              <span class="button button--primary">{w.opsgenie.start}</span>
+            </p>
+          </div>
+        </div>
+      )}
+
+      {id === 'clocks' && (
+        <div class="stack">
+          <p class="back">{w.report.back}</p>
+          <div class="stack-xs">
+            <p class="h1">{w.report.title}</p>
+            <small>
+              {w.report.meta} · <span class="link-text">{w.report.openIncident}</span>
+            </small>
+            <span class="text-2 small">{w.report.humanSubmits}</span>
+          </div>
+          <div class="card stack-sm">
+            <p class="h2">{w.report.clocks}</p>
+            {w.report.laws.map((law) => (
+              <div class="law">
+                <span class="law__head">
+                  <strong>{law.name}</strong>
+                  <small>{law.what}</small>
+                </span>
+                <span class="stages">
+                  {law.stages.map((st) => (
+                    <span class:list={['stage', { 'stage--waiting': !st.due }]}>
+                      <span class="stage__main">
+                        <span>
+                          <strong>{st.name}</strong>
+                          <small class="stage__state">{st.state}</small>
+                        </span>
+                        <span class="stage__when">
+                          {st.due && <strong>{st.due}</strong>}
+                          {st.utc && <small>{st.utc}</small>}
+                          <small class="text-2">{st.left}</small>
+                        </span>
+                      </span>
+                      <span class="buttons">
+                        <span class="button">{w.report.write}</span>
+                        {st.due && <span class="button button--primary">{w.report.markSent}</span>}
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              </div>
             ))}
           </div>
         </div>
-      </>
-    )}
-
-    {id === 'oncall' && (
-      <>
-        <div class="screen__head">
-          <p class="screen__title">{s.menu.oncall}</p>
-          <span class="chip">{s.oncall.edit}</span>
-        </div>
-        <div class="person">
-          <span class="avatar">MN</span>
-          <span>
-            <strong>Mia Novak</strong>
-            <small>{s.oncall.meta}</small>
-          </span>
-        </div>
-        <div class="rota">
-          <p class="warn">{s.oncall.gap}</p>
-          <p class="rota__days">
-            <span />
-            {s.oncall.days.map((d) => (
-              <span>{d}</span>
-            ))}
-          </p>
-          <p class="rota__row">
-            <span class="rota__week">{s.oncall.weeks[0]}</span>
-            <span class="rota__bars">
-              <span class="bar bar--a" style="flex: 0 0 66%">
-                Mia Novak
-              </span>
-              <span class="bar bar--gap" style="flex: 0 0 8%">
-                {s.oncall.gapLabel}
-              </span>
-              <span class="bar bar--b" style="flex: 1">
-                Lukas Weber
-              </span>
-            </span>
-          </p>
-          {[
-            ['b', 'Lukas Weber'],
-            ['c', 'Sofia Rossi'],
-            ['a', 'Mia Novak'],
-          ].map(([tone, name], i) => (
-            <p class="rota__row">
-              <span class="rota__week">{s.oncall.weeks[i + 1]}</span>
-              <span class="rota__bars">
-                <span class={`bar bar--${tone}`} style="flex: 1">
-                  {name}
-                </span>
-              </span>
-            </p>
-          ))}
-        </div>
-      </>
-    )}
-
-    {id === 'escalation' && (
-      <>
-        <p class="screen__title">Backend main</p>
-        <p class="screen__lead">{s.escalation.lead}</p>
-        <ul class="ladder">
-          {s.escalation.rows.map((row, i) => (
-            <li>
-              <span class="ladder__when">
-                {row.when}
-                <small>{['03:00', '03:05', '03:15', '03:30'][i]}</small>
-              </span>
-              <span>
-                <strong>{row.who}</strong> · {row.how}
-                {i === 2 && <em class="bad"> · {s.escalation.warning}</em>}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <small class="foot">{s.escalation.foot}</small>
-      </>
-    )}
-
-    {id === 'clocks' && (
-      <>
-        <p class="chips">
-          <span class="prio p1">P1</span>
-          <span class="chip chip--soon">{e.status}</span>
-        </p>
-        <p class="screen__title">{e.name}</p>
-        <p class="screen__lead">{e.caption}</p>
-        <div class="lanes">
-          <p class="lanes__axis">
-            <span>{e.clocksLabel}</span>
-            <span class="lanes__ticks">
-              {e.axis.map((a) => (
-                <span>{a}</span>
-              ))}
-            </span>
-          </p>
-          <p class="lane">
-            <span>{e.lanes.earlyWarning}</span>
-            <span class="track">
-              <span class="fill fill--soon" style="width: 33.3%" />
-              <span class="val val--soon" style="left: 36%">
-                {e.lanes.earlyWarningValue}
-              </span>
-              <span class="now" />
-            </span>
-          </p>
-          <p class="lane">
-            <span>{e.lanes.notification}</span>
-            <span class="track">
-              <span class="fill fill--accent" style="width: 100%" />
-              <span class="val" style="right: 10px">
-                {e.lanes.notificationValue}
-              </span>
-              <span class="now" />
-            </span>
-          </p>
-          <p class="lane">
-            <span>{e.lanes.finalReport}</span>
-            <span class="track track--wait">
-              <span class="val val--muted" style="left: calc(12.5% + 10px)">
-                {e.lanes.finalReportValue}
-              </span>
-              <span class="now" />
-            </span>
-          </p>
-          <p class="lanes__now">
-            <span />
-            <span>{e.now}</span>
-          </p>
-        </div>
-        <small class="foot">{e.draft}</small>
-      </>
-    )}
-
-    {id === 'import' && (
-      <>
-        <p class="screen__title">{s.menu.import}</p>
-        <p class="screen__lead">{s.import.lead}</p>
-        <p class="counts">
-          {[14, 3, 5, 4].map((n, i) => (
-            <span>
-              <strong>{n}</strong>
-              <small>{s.import.counts[i]}</small>
-            </span>
-          ))}
-        </p>
-        <ul class="rows">
-          {s.import.rows.map((row, i) => (
-            <li>
-              <span>{row.name}</span>
-              <span class:list={[i === 2 ? 'soon' : i === 1 ? 'accent' : 'ok']}>{row.state}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="actions">
-          <span class="btn">{s.import.button}</span>
-        </p>
-      </>
-    )}
+      )}
+    </div>
   </div>
 </div>
 
 <style>
-  .screen {
-    --s-bg: #0d0f14;
-    --s-side: #0a0c10;
-    --s-line: rgb(255 255 255 / 0.07);
-    --s-line-2: rgb(255 255 255 / 0.11);
-    --s-text: #eceef3;
-    --s-muted: #a3a8b4;
-    --s-blue: #3563f0;
+  /* The web app's tokens (houndly-app src/styles/tokens.css). */
+  .frame {
+    --bg: #0b0d12;
+    --surface: #12151b;
+    --surface-2: #1b1f27;
+    --text: #eceef3;
+    --text-2: #c8cbd3;
+    --muted: #a3a8b4;
+    --line: #252a34;
+    --line-soft: #1b1f27;
+    --control: #4b5262;
+    --accent: #8aa8ff;
+    --accent-hover: #a9bfff;
+    --accent-soft: #1c2540;
+    --brand: #3563f0;
+    --open-bg: #3b1d0c;
+    --open-text: #fdba74;
+    --open-strong: #ea580c;
+    --ack-bg: #1c2848;
+    --ack-text: #bfdbfe;
+    --ok-text: #86efac;
+    --nav-bg: #08090d;
+    --nav-2: #12151b;
+    --nav-text: #c9d3e6;
+    --nav-muted: #8796b3;
 
-    display: flex;
-    height: 27.5rem;
+    container-type: inline-size;
     overflow: hidden;
-    color: var(--s-text);
-    font-size: 0.75rem;
-    line-height: 1.4;
-    text-align: start;
-    background: var(--s-bg);
     border: 1px solid rgb(255 255 255 / 0.08);
     border-radius: 12px;
+    background: var(--bg);
   }
 
-  .screen p,
-  .screen ul {
+  /* One "app pixel". The full frame is the app at 1200px wide, the page alone at 960px. */
+  .app {
+    --u: 0.82px;
+    --u: calc(100cqi / 1200);
+
+    display: flex;
+    aspect-ratio: 1200 / 830;
+    overflow: hidden;
+    color: var(--text);
+    font-size: calc(15 * var(--u));
+    line-height: 1.5;
+    text-align: start;
+    background: var(--bg);
+  }
+
+  .app--main {
+    --u: calc(100cqi / 960);
+
+    aspect-ratio: 960 / 700;
+  }
+
+  .app p,
+  .app ul,
+  .app ol {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .screen small {
+  .app small {
     display: block;
-    color: var(--s-muted);
-    font-size: 0.75rem;
+    color: var(--muted);
+    font-size: calc(13 * var(--u));
   }
 
-  .screen__side {
+  .app strong,
+  .app b {
+    font-weight: 600;
+  }
+
+  .app svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The menu */
+  .side {
     display: flex;
-    flex: 0 0 11rem;
+    flex: 0 0 calc(236 * var(--u));
     flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem 0.625rem;
-    background: var(--s-side);
-    border-right: 1px solid var(--s-line);
+    gap: calc(14 * var(--u));
+    padding: calc(22 * var(--u)) calc(14 * var(--u));
+    color: var(--nav-text);
+    background: var(--nav-bg);
   }
 
-  .screen__brand {
+  .brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0 0.5rem 0.875rem;
-    font-weight: 600;
-    font-size: 0.8125rem;
-  }
-
-  .screen__brand svg {
-    fill: #8aa8ff;
-  }
-
-  .screen__menu li {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.4375rem 0.5rem;
-    color: #c5c9d3;
-    font-weight: 400;
-    border-radius: 6px;
-  }
-
-  .screen__menu li.on {
+    gap: calc(10 * var(--u));
+    margin-bottom: calc(-8 * var(--u)) !important;
+    padding: 0 calc(10 * var(--u)) !important;
     color: #fff;
-    background: var(--s-blue);
+    font-size: calc(18 * var(--u));
+    font-weight: 700;
   }
 
-  .screen__menu b {
-    padding: 0 0.375rem;
-    color: #15171c;
-    font-size: 0.6875rem;
-    background: #f2b64b;
-    border-radius: 9px;
+  .logo {
+    width: calc(26 * var(--u));
+    height: calc(26 * var(--u));
+    color: var(--accent);
+    stroke: none !important;
   }
 
-  .screen__now {
-    margin-top: auto !important;
-    padding: 0.5rem 0.625rem !important;
+  .logo circle:first-child {
+    stroke: currentColor;
+  }
+
+  .logo circle:last-child {
+    fill: currentColor;
+  }
+
+  .fold {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    margin-left: auto;
+    color: var(--nav-muted);
+    stroke-width: 1.75;
+  }
+
+  .ws {
+    padding-left: calc(46 * var(--u)) !important;
+    color: var(--nav-muted);
+    font-size: calc(14 * var(--u));
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: calc(1 * var(--u));
+  }
+
+  .group__label {
+    display: flex;
+    align-items: center;
+    min-height: calc(28 * var(--u));
+    padding: 0 calc(10 * var(--u)) !important;
+    color: var(--nav-muted);
+    font-size: calc(13 * var(--u));
     font-weight: 500;
-    background: rgb(255 255 255 / 0.04);
-    border-radius: 6px;
   }
 
-  .screen__main {
+  .link {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    min-height: calc(34 * var(--u));
+    padding: calc(2 * var(--u)) calc(10 * var(--u)) !important;
+    color: var(--nav-text);
+    font-size: calc(14 * var(--u));
+    font-weight: 500;
+    border-radius: calc(6 * var(--u));
+  }
+
+  .link span {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 1.25rem 1.375rem;
+    white-space: nowrap;
+  }
+
+  .link--on {
+    color: #fff;
+    font-weight: 600;
+    background: var(--nav-2);
+    box-shadow: inset calc(3 * var(--u)) 0 0 var(--accent);
+  }
+
+  .link--sub {
+    min-height: calc(30 * var(--u));
+    padding-left: calc(38 * var(--u)) !important;
+    font-size: calc(13 * var(--u));
+  }
+
+  .icon {
+    flex: none;
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+    color: var(--nav-muted);
+    stroke-width: 1.75;
+  }
+
+  .link--on .icon {
+    color: #fff;
+  }
+
+  .count {
+    padding: calc(1 * var(--u)) calc(7 * var(--u));
+    color: #fff;
+    font-size: calc(12 * var(--u));
+    background: var(--open-strong);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .side-card {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u)) !important;
+    font-size: calc(14 * var(--u));
+    background: var(--nav-2);
+    border-radius: calc(8 * var(--u));
+  }
+
+  .side-card small {
+    color: var(--nav-muted);
+  }
+
+  .side-card strong {
+    color: #fff;
+  }
+
+  /* The page */
+  .main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: calc(28 * var(--u)) calc(32 * var(--u));
     overflow: hidden;
   }
 
-  .screen__head {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: calc(24 * var(--u));
+  }
+
+  .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: calc(12 * var(--u));
+  }
+
+  .stack-xs {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--u));
+  }
+
+  .head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.875rem;
+    gap: calc(12 * var(--u));
   }
 
-  .screen__title {
-    font-size: 1rem;
+  .head--start {
+    align-items: flex-start;
+  }
+
+  .h1 {
+    font-size: calc(26 * var(--u));
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .h2 {
+    font-size: calc(17 * var(--u));
+    font-weight: 700;
+  }
+
+  .lead {
+    font-size: calc(15 * var(--u)) !important;
+  }
+
+  .strong {
     font-weight: 600;
   }
 
-  .screen__lead {
-    margin: 0.125rem 0 0.875rem !important;
-    color: var(--s-muted);
-    font-size: 0.75rem;
+  .muted {
+    color: var(--muted);
   }
 
-  .chips {
+  .text-2 {
+    color: var(--text-2);
+  }
+
+  .small {
+    font-size: calc(13 * var(--u));
+  }
+
+  .ok-text {
+    color: var(--ok-text);
+    font-size: calc(14 * var(--u));
+  }
+
+  .back,
+  .link-text {
+    color: var(--accent);
+    font-size: calc(14 * var(--u));
+    text-decoration: underline;
+  }
+
+  .link-text--plain {
+    text-decoration: none;
+  }
+
+  .link-text--strong {
+    font-weight: 600;
+  }
+
+  .card {
+    padding: calc(18 * var(--u)) calc(20 * var(--u));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: calc(8 * var(--u));
+  }
+
+  .card--flush {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .panel {
+    padding: calc(16 * var(--u));
+    background: var(--surface-2);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
-    margin-bottom: 0.375rem !important;
+    align-items: center;
+    gap: calc(10 * var(--u));
   }
 
-  .chip {
-    padding: 0.1875rem 0.5rem;
-    color: var(--s-muted);
-    font-size: 0.75rem;
-    border: 1px solid var(--s-line-2);
-    border-radius: 6px;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(44 * var(--u));
+    padding: 0 calc(16 * var(--u));
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: calc(6 * var(--u));
   }
 
-  .chip--on {
-    color: var(--s-text);
+  .button--primary {
+    color: #fff;
+    background: var(--brand);
+    border-color: var(--brand);
   }
 
-  .chip--soon {
-    color: #f2b64b;
-    background: #3a2f16;
+  .button--soft {
+    background: var(--surface-2);
     border-color: transparent;
+  }
+
+  .button--icon {
+    gap: calc(8 * var(--u));
+    padding: 0 calc(14 * var(--u)) 0 calc(12 * var(--u));
+  }
+
+  .bicon {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+    stroke-width: 1.8;
+  }
+
+  .more {
+    display: inline-grid;
+    place-items: center;
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+    color: var(--text-2);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: calc(3 * var(--u)) calc(9 * var(--u));
+    font-size: calc(12 * var(--u));
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: calc(6 * var(--u));
+  }
+
+  .badge--open {
+    color: var(--open-text);
+    background: var(--open-bg);
+  }
+
+  .badge--ack {
+    color: var(--ack-text);
+    background: var(--ack-bg);
+  }
+
+  .badge--plain {
+    color: var(--muted);
+    background: var(--surface-2);
   }
 
   .prio {
     flex: none;
     align-self: flex-start;
-    padding: 0.0625rem 0.3125rem;
-    color: #15171c;
-    font-size: 0.6875rem;
+    padding: calc(2 * var(--u)) calc(7 * var(--u));
+    color: var(--muted);
+    font-size: calc(12 * var(--u));
     font-weight: 700;
-    border-radius: 4px;
+    white-space: nowrap;
+    background: var(--surface-2);
+    border-radius: calc(6 * var(--u));
   }
 
-  .p1 {
-    background: #ff8b80;
+  .prio-P1 {
+    color: var(--surface);
+    background: var(--open-text);
   }
 
-  .p3 {
-    background: #f2b64b;
+  .prio-P2 {
+    color: var(--open-text);
+    background: var(--open-bg);
   }
 
-  .p5 {
-    color: var(--s-text);
-    background: var(--s-line-2);
-  }
-
-  .split {
+  .tags {
     display: flex;
-    gap: 0.875rem;
-  }
-
-  .list,
-  .card {
-    flex: 1 1 50%;
-    min-width: 0;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
-  }
-
-  .list li {
-    display: flex;
-    gap: 0.625rem;
-    padding: 0.6875rem 0.75rem;
-    border-top: 1px solid var(--s-line);
-  }
-
-  .list li:first-child {
-    border-top: 0;
-  }
-
-  .list li.on {
-    background: #1a2030;
-    box-shadow: inset 3px 0 0 var(--s-blue);
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.875rem;
-  }
-
-  .card__title {
-    font-size: 0.9375rem;
-  }
-
-  .actions {
-    display: flex;
-    gap: 0.5rem;
-    margin: 0.25rem 0 !important;
-  }
-
-  .btn {
-    padding: 0.4375rem 0.75rem;
-    border: 1px solid var(--s-line-2);
-    border-radius: 6px;
-  }
-
-  .btn--primary {
-    color: #fff;
-    font-weight: 600;
-    background: var(--s-blue);
-    border-color: transparent;
-  }
-
-  .steps {
-    display: flex;
-    height: 1.375rem;
-    overflow: hidden;
-    font-size: 0.6875rem;
-    border-radius: 4px;
-  }
-
-  .steps span {
-    padding: 0.1875rem 0.375rem;
-  }
-
-  .steps__a {
-    flex: 0 0 34%;
-    background: var(--s-blue);
-  }
-
-  .steps__b {
-    flex: 0 0 30%;
-    background: #2a3f86;
-    box-shadow: inset 2px 0 0 var(--s-text);
-  }
-
-  .steps__c {
-    flex: 1;
-    background: var(--s-line);
-  }
-
-  .person {
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.625rem;
-    margin-bottom: 0.75rem;
-    padding: 0.75rem 0.875rem;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
+    gap: calc(10 * var(--u));
   }
 
-  .avatar {
+  .chip {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 1.875rem;
-    height: 1.875rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: var(--s-blue);
-    border-radius: 50%;
+    min-height: calc(40 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    color: var(--text-2);
+    font-size: calc(14 * var(--u));
+    white-space: nowrap;
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: calc(6 * var(--u));
   }
 
-  .rota {
+  .chip--small {
+    min-height: calc(36 * var(--u));
+    padding: 0 calc(12 * var(--u));
+  }
+
+  .chip--on {
+    color: var(--bg);
+    background: var(--text);
+    border-color: var(--text);
+  }
+
+  .chips-row {
     display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    padding: 0.75rem 0.875rem;
-    font-size: 0.6875rem;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--u));
   }
 
-  .warn {
-    margin-bottom: 0.25rem !important;
-    color: #f2b64b;
-    font-size: 0.75rem;
+  .note {
+    padding: calc(10 * var(--u)) calc(12 * var(--u)) !important;
+    font-size: calc(14 * var(--u));
+    border-radius: calc(6 * var(--u));
   }
 
-  .rota__days {
-    display: grid;
-    grid-template-columns: 5.5rem repeat(7, minmax(0, 1fr));
-    color: var(--s-muted);
+  .note--warn {
+    color: var(--open-text);
+    background: var(--open-bg);
   }
 
-  .rota__row {
+  .input {
     display: flex;
     align-items: center;
+    min-height: calc(44 * var(--u));
+    padding: 0 calc(12 * var(--u)) !important;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--control);
+    border-radius: calc(6 * var(--u));
   }
 
-  .rota__week {
-    flex: 0 0 5.5rem;
-    color: var(--s-muted);
+  .input--date {
+    align-self: flex-start;
+    min-width: calc(280 * var(--u));
   }
 
-  .rota__bars {
+  .input--select {
+    min-width: calc(200 * var(--u));
+  }
+
+  /* Incidents */
+  .search {
+    display: flex;
+    flex: 0 1 calc(320 * var(--u));
+    align-items: center;
+    gap: calc(8 * var(--u));
+    min-height: calc(44 * var(--u));
+    padding: 0 calc(12 * var(--u)) !important;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .search svg {
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+    stroke-width: 1.6;
+  }
+
+  .inbox {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(18 * var(--u));
+  }
+
+  .views {
+    display: flex;
+    flex: 0 0 calc(170 * var(--u));
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+  }
+
+  .views__title {
+    padding: 0 calc(10 * var(--u)) calc(6 * var(--u)) !important;
+    color: var(--muted);
+    font-size: calc(13 * var(--u));
+  }
+
+  .view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(8 * var(--u));
+    min-height: calc(40 * var(--u));
+    padding: 0 calc(10 * var(--u)) !important;
+    white-space: nowrap;
+    border-radius: calc(6 * var(--u));
+  }
+
+  .view--on {
+    color: var(--accent-hover);
+    font-weight: 600;
+    background: var(--accent-soft);
+  }
+
+  .view__count {
+    color: var(--muted);
+  }
+
+  .view__count--urgent {
+    padding: 0 calc(8 * var(--u));
+    color: var(--open-text);
+    font-weight: 700;
+    background: var(--open-bg);
+    border-radius: 999px;
+  }
+
+  .inbox__list {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--u));
+    padding: calc(12 * var(--u)) calc(14 * var(--u)) !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .irow {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(12 * var(--u));
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .irow--on {
+    background: var(--accent-soft);
+    box-shadow: inset calc(3 * var(--u)) 0 0 var(--accent);
+  }
+
+  .check {
+    flex: none;
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    margin-top: calc(2 * var(--u));
+    background: #3b3f47;
+    border: 1px solid #6b7280;
+    border-radius: calc(3 * var(--u));
+  }
+
+  .irow__main {
     display: flex;
     flex: 1;
-    gap: 2px;
+    flex-direction: column;
+    gap: calc(3 * var(--u));
+    min-width: 0;
   }
 
-  .bar {
-    padding: 0.25rem 0.375rem;
-    overflow: hidden;
-    white-space: nowrap;
-    border-radius: 3px;
-  }
-
-  .bar--a {
-    background: var(--s-blue);
-  }
-
-  .bar--b {
-    background: #5b4bc4;
-  }
-
-  .bar--c {
-    background: #1f7a5a;
-  }
-
-  .bar--gap {
-    color: #f2b64b;
-    border: 1px dashed #f2b64b;
-  }
-
-  .ladder {
-    overflow: hidden;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
-  }
-
-  .ladder li {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    padding: 0.625rem 0.875rem;
-    border-top: 1px solid var(--s-line);
-  }
-
-  .ladder li:first-child {
-    border-top: 0;
-  }
-
-  .ladder__when {
-    color: var(--s-muted);
-  }
-
-  .bad {
-    color: #ff8b80;
-    font-style: normal;
-  }
-
-  .foot {
-    margin-top: 0.75rem;
-  }
-
-  .lanes {
-    padding: 0.875rem;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
-  }
-
-  .lanes__axis,
-  .lane,
-  .lanes__now {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    align-items: center;
-  }
-
-  .lanes__axis {
-    margin-bottom: 0.5rem !important;
-    color: var(--s-muted);
-    font-size: 0.6875rem;
-  }
-
-  .lanes__ticks {
+  .irow__side {
     display: flex;
-    justify-content: space-between;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(3 * var(--u));
+    text-align: right;
   }
 
-  .lane + .lane {
-    margin-top: 0.625rem;
+  .open-state {
+    color: var(--open-text);
+    font-size: calc(13 * var(--u));
+    font-weight: 700 !important;
   }
 
-  .track {
-    position: relative;
-    height: 1.875rem;
-    background: rgb(255 255 255 / 0.04);
-    border-radius: 4px;
+  .pane {
+    flex: 2 1 0;
+    min-width: 0;
   }
 
-  .track--wait {
-    background: none;
-    border: 1px dashed #717786;
+  .pane__title {
+    font-size: calc(20 * var(--u));
+    line-height: 1.3;
   }
 
-  .fill {
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    border-radius: 4px;
-  }
-
-  .fill--soon {
-    background: #4a3a12;
-    box-shadow: inset -2px 0 0 #f2b64b;
-  }
-
-  .fill--accent {
-    background: #1f2a4a;
-    box-shadow: inset -2px 0 0 #8aa8ff;
-  }
-
-  .val {
-    position: absolute;
-    top: 0.4375rem;
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  .val--soon {
-    color: #f2b64b;
+  .lane-summary {
+    color: var(--text-2);
     font-weight: 600;
   }
 
-  .val--muted {
-    color: var(--s-muted);
+  .lane-name {
+    font-weight: 600;
+  }
+
+  .lane-row {
+    display: grid;
+    grid-template-columns: calc(120 * var(--u)) minmax(0, 1fr);
+    gap: calc(14 * var(--u));
+    align-items: center;
+    margin-bottom: calc(14 * var(--u));
+  }
+
+  .lane {
+    position: relative;
+    height: calc(44 * var(--u));
+    margin-bottom: calc(14 * var(--u));
+    background: var(--surface-2);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .lane-row .lane {
+    margin-bottom: 0;
+  }
+
+  .lane__step {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 calc(10 * var(--u));
+    overflow: hidden;
+    color: var(--accent);
+    font-size: calc(13 * var(--u));
+    font-weight: 600;
+    background: var(--accent-soft);
+    border-right: calc(2 * var(--u)) solid var(--surface);
+  }
+
+  .lane__step:first-child {
+    border-radius: calc(6 * var(--u)) 0 0 calc(6 * var(--u));
+  }
+
+  .lane__step--done {
+    color: var(--text);
+    background: linear-gradient(
+      to right,
+      var(--accent) var(--fill, 100%),
+      var(--accent-soft) var(--fill, 100%)
+    );
+  }
+
+  .lane__label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .lane__step--done .lane__label {
+    padding: calc(1 * var(--u)) calc(6 * var(--u));
+    background: var(--surface);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .lane__now {
+    position: absolute;
+    inset-block: calc(-6 * var(--u));
+    width: calc(2 * var(--u));
+    margin-left: calc(-1 * var(--u));
+    background: var(--text);
+  }
+
+  .lane__now span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    padding-top: calc(2 * var(--u));
+    font-size: calc(12 * var(--u));
+    font-weight: 700;
+    transform: translateX(-50%);
+  }
+
+  .lane__stop {
+    position: absolute;
+    inset-block: calc(-4 * var(--u));
+    width: calc(4 * var(--u));
+    margin-left: calc(-2 * var(--u));
+    background: #22a35f;
+    border-radius: calc(2 * var(--u));
+  }
+
+  /* Incident page */
+  .two {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(20 * var(--u));
+  }
+
+  .two > :first-child {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+
+  .two > :last-child {
+    flex: 2 1 0;
+    min-width: 0;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: calc(64 * var(--u)) minmax(0, 1fr);
+    gap: calc(12 * var(--u));
+    padding: calc(10 * var(--u)) 0;
+    font-size: calc(14 * var(--u));
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .timeline li:last-child {
+    border-bottom: 0;
+  }
+
+  .app table {
+    width: 100%;
+    font-size: calc(14 * var(--u));
+    border-collapse: collapse;
+  }
+
+  .app th {
+    padding: calc(8 * var(--u)) calc(8 * var(--u));
+    color: var(--muted);
+    font-size: calc(13 * var(--u));
+    font-weight: 500;
+    text-align: start;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .app td {
+    padding: calc(8 * var(--u));
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .app tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .app td.ok {
+    color: var(--ok-text);
+  }
+
+  /* On call */
+  .now-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(16 * var(--u));
   }
 
   .now {
-    position: absolute;
-    inset-block: -0.25rem;
-    left: 12.5%;
-    width: 2px;
-    background: #8aa8ff;
-  }
-
-  .lanes__now {
-    margin-top: 0.375rem !important;
-    color: #8aa8ff;
-    font-size: 0.6875rem;
-  }
-
-  .lanes__now span:last-child {
-    padding-left: 11%;
-  }
-
-  .counts {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.625rem;
-    margin-bottom: 0.75rem !important;
-  }
-
-  .counts span {
-    padding: 0.625rem 0.75rem;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
-  }
-
-  .counts strong {
-    display: block;
-    font-size: 1.375rem;
-  }
-
-  .rows {
-    overflow: hidden;
-    font-size: 0.75rem;
-    border: 1px solid var(--s-line);
-    border-radius: 8px;
-  }
-
-  .rows li {
     display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.5625rem 0.75rem;
-    border-top: 1px solid var(--s-line);
+    flex-direction: column;
+    gap: calc(4 * var(--u));
   }
 
-  .rows li:first-child {
+  .now__who {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+
+  .now__who strong {
+    font-weight: 700;
+  }
+
+  .now__until {
+    font-size: calc(13 * var(--u));
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    color: var(--bg);
+    font-size: calc(15 * var(--u));
+    font-weight: 700;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .cal {
+    display: flex;
+    flex-direction: column;
+    gap: calc(6 * var(--u));
+  }
+
+  .cal__row {
+    display: grid;
+    grid-template-columns: calc(110 * var(--u)) minmax(0, 1fr);
+    gap: calc(8 * var(--u));
+    align-items: center;
+  }
+
+  .cal__head {
+    color: var(--muted);
+    font-size: calc(12 * var(--u));
+  }
+
+  .cal__days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .cal__week {
+    color: var(--muted);
+    font-size: calc(13 * var(--u));
+    white-space: nowrap;
+  }
+
+  .cal__track {
+    position: relative;
+    display: block;
+    height: calc(36 * var(--u));
+    overflow: hidden;
+    background: var(--surface-2);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .piece {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 calc(8 * var(--u));
+    overflow: hidden;
+    font-size: calc(13 * var(--u));
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid var(--surface);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .piece--override {
+    z-index: 1;
+    border: calc(2 * var(--u)) dashed color-mix(in srgb, currentColor 75%, transparent);
+  }
+
+  .piece--changed {
+    z-index: 1;
+    outline: calc(2 * var(--u)) dashed var(--accent);
+    outline-offset: calc(-3 * var(--u));
+  }
+
+  .cal__now {
+    position: absolute;
+    inset-block: calc(-3 * var(--u));
+    z-index: 2;
+    width: calc(2 * var(--u));
+    margin-left: calc(-1 * var(--u));
+    background: var(--open-strong);
+  }
+
+  .swatch-0 {
+    color: #dbeafe;
+    background: #1e3a8a;
+  }
+
+  .swatch-1 {
+    color: #e0e7ff;
+    background: #312e81;
+  }
+
+  .swatch-2 {
+    color: #f3e8ff;
+    background: #581c87;
+  }
+
+  .swatch-3 {
+    color: #dcfce7;
+    background: #14532d;
+  }
+
+  .swatch-4 {
+    color: #fef9c3;
+    background: #713f12;
+  }
+
+  .swatch-5 {
+    color: #fce7f3;
+    background: #831843;
+  }
+
+  .help {
+    font-size: calc(13 * var(--u)) !important;
+  }
+
+  .tools {
+    display: flex;
+    gap: calc(6 * var(--u));
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(36 * var(--u));
+    padding: 0 calc(12 * var(--u));
+    font-size: calc(13 * var(--u));
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 999px;
+  }
+
+  .pill__x {
+    display: inline-grid;
+    place-items: center;
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    margin-left: calc(6 * var(--u));
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 999px;
+  }
+
+  /* Escalation */
+  .preview {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+    border-left: calc(2 * var(--u)) solid var(--line);
+  }
+
+  .preview li {
+    display: grid;
+    grid-template-columns: calc(180 * var(--u)) minmax(0, 1fr);
+    gap: calc(16 * var(--u));
+    padding: calc(8 * var(--u)) calc(12 * var(--u));
+  }
+
+  .preview__when,
+  .preview__what {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+  }
+
+  .preview__people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(4 * var(--u)) calc(16 * var(--u));
+  }
+
+  .preview__people em {
+    color: var(--open-text);
+    font-size: calc(13 * var(--u));
+    font-style: normal;
+  }
+
+  .psteps {
+    display: flex;
+    flex-direction: column;
+    gap: calc(8 * var(--u));
+  }
+
+  .psteps li {
+    display: grid;
+    grid-template-columns: calc(28 * var(--u)) minmax(0, 1fr);
+    gap: calc(12 * var(--u));
+    align-items: start;
+  }
+
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: calc(28 * var(--u));
+    height: calc(28 * var(--u));
+    color: var(--accent);
+    font-size: calc(13 * var(--u));
+    font-weight: 700;
+    background: var(--accent-soft);
+    border-radius: 50%;
+  }
+
+  .foot {
+    margin-top: calc(4 * var(--u));
+  }
+
+  /* Heartbeats */
+  .beats li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(16 * var(--u));
+    padding: calc(14 * var(--u)) 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .beats li:first-child {
     border-top: 0;
   }
 
-  .ok {
-    color: #5ee0a0;
+  .beats__main {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+    min-width: 0;
   }
 
-  .accent {
-    color: #8aa8ff;
+  .beats__name {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
   }
 
-  .soon {
-    color: #f2b64b;
+  .app code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.95em;
   }
 
-  .log {
-    font-size: 0.75rem;
+  /* Response times */
+  .select-row {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
   }
 
-  @media (max-width: 40rem) {
-    .screen {
-      height: auto;
-      min-height: 20rem;
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, calc(156 * var(--u))));
+    gap: calc(8 * var(--u));
+  }
+
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+    padding: calc(12 * var(--u)) calc(16 * var(--u));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: calc(8 * var(--u));
+  }
+
+  .tile b {
+    font-size: calc(26 * var(--u));
+    line-height: 1.25;
+  }
+
+  .chart {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: calc(8 * var(--u));
+  }
+
+  .chart__top {
+    grid-row: 1;
+  }
+
+  .chart__plot {
+    display: flex;
+    grid-column: 2;
+    align-items: flex-end;
+    gap: calc(2 * var(--u));
+    height: calc(150 * var(--u));
+    background: linear-gradient(var(--line-soft), var(--line-soft)) top / 100% 1px no-repeat;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chart__col {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .chart__bar {
+    width: 100%;
+    max-width: calc(28 * var(--u));
+    background: var(--accent);
+    border-radius: calc(4 * var(--u)) calc(4 * var(--u)) 0 0;
+  }
+
+  .chart__axis {
+    display: flex;
+    grid-column: 2;
+    justify-content: space-between;
+    padding-top: calc(6 * var(--u));
+  }
+
+  /* Import from Opsgenie */
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(150 * var(--u)), 1fr));
+    gap: calc(8 * var(--u));
+  }
+
+  .counts span {
+    padding: calc(10 * var(--u)) calc(12 * var(--u));
+    color: var(--text-2);
+    hyphens: auto;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .counts b {
+    display: block;
+    color: var(--text);
+    font-size: calc(22 * var(--u));
+  }
+
+  .key-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(12 * var(--u));
+  }
+
+  .key-steps span {
+    padding: calc(12 * var(--u));
+    font-size: calc(14 * var(--u));
+    background: var(--surface-2);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .radio {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+  }
+
+  .radio::before {
+    flex: none;
+    width: calc(13 * var(--u));
+    height: calc(13 * var(--u));
+    background: #3b3f47;
+    border: 1px solid #6b7280;
+    border-radius: 50%;
+    content: '';
+  }
+
+  .radio--on::before {
+    background: #fff;
+    border: calc(4 * var(--u)) solid #3563f0;
+  }
+
+  /* Report case */
+  .law {
+    display: grid;
+    grid-template-columns: calc(180 * var(--u)) minmax(0, 1fr);
+    gap: calc(16 * var(--u));
+    padding-top: calc(14 * var(--u));
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .law:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .law__head {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+  }
+
+  .law__head strong {
+    font-weight: 700;
+  }
+
+  .stages {
+    display: grid;
+    gap: calc(12 * var(--u));
+  }
+
+  .stage {
+    display: grid;
+    gap: calc(8 * var(--u));
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: calc(4 * var(--u)) solid var(--accent);
+    border-radius: calc(6 * var(--u));
+  }
+
+  .stage--waiting {
+    border-style: dashed solid dashed solid;
+    border-left-color: var(--control);
+    border-left-style: solid;
+  }
+
+  .stage__main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: calc(16 * var(--u));
+  }
+
+  .stage__state {
+    color: var(--text-2) !important;
+    font-weight: 600;
+  }
+
+  .stage--waiting .stage__state {
+    color: var(--muted) !important;
+    font-weight: 500;
+  }
+
+  .stage__when {
+    max-width: calc(340 * var(--u));
+    text-align: right;
+  }
+
+  /* The app's phone layout: no menu, narrower columns. */
+  @container (max-width: 520px) {
+    .app,
+    .app--main {
+      --u: calc(100cqi / 420);
+
+      aspect-ratio: auto;
+      max-height: calc(760 * var(--u));
     }
-    .screen__side {
+
+    .side,
+    .pane,
+    .search,
+    .key-steps,
+    .chart__axis,
+    .now-grid > :last-child {
       display: none;
+    }
+
+    .main {
+      padding: calc(20 * var(--u)) calc(16 * var(--u));
+    }
+
+    .inbox {
+      flex-direction: column;
+    }
+
+    .views {
+      flex: none;
+      flex-direction: row;
+      gap: calc(6 * var(--u));
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .views__title {
+      display: none;
+    }
+
+    .view {
+      flex: none;
+      border: 1px solid var(--control);
+    }
+
+    .inbox__list {
+      width: 100%;
+    }
+
+    .irow {
+      flex-wrap: wrap;
+    }
+
+    .irow__side {
+      flex-direction: row;
+      flex-basis: 100%;
+      align-items: baseline;
+      gap: calc(10 * var(--u));
+      padding-left: calc(32 * var(--u));
+      text-align: left;
+    }
+
+    .two {
+      flex-direction: column;
+    }
+
+    .two > * {
+      width: 100%;
+    }
+
+    .lane-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(6 * var(--u));
+    }
+
+    .now-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cal__row {
+      grid-template-columns: calc(76 * var(--u)) minmax(0, 1fr);
+    }
+
+    .cal__week {
+      font-size: calc(11 * var(--u));
+      white-space: normal;
+    }
+
+    .piece {
+      padding: 0 calc(4 * var(--u));
+      font-size: calc(11 * var(--u));
+    }
+
+    .preview li,
+    .law {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(4 * var(--u));
+    }
+
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .input--date {
+      min-width: 0;
     }
   }
 </style>

@@ -6,7 +6,7 @@ locale: de
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-17
-dateModified: 2026-11-17
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Verordnung (EU) 2024/2847 (Cyber Resilience Act)
@@ -38,4 +38,4 @@ Schreiben Sie auf, dass es in Ordnung ist, einen Entwickler versehentlich zu wec
 
 „Ich sehe die Daten eines anderen Kunden“ kann das erste Anzeichen einer ausgenutzten Schwachstelle sein. Nach dem Cyber Resilience Act beginnt die 24-Stunden-Frist, wenn der Hersteller Kenntnis erlangt (Art. 14 Abs. 2 Buchst. a). Ein Support-Ticket kann dieser Moment sein, deshalb muss es schnell bei einem Engineer ankommen. Siehe [was als meldepflichtig zählt](/guides/cra-what-to-report/).
 
-Wir bauen einen Knopf „Entwickler anrufen“ für den Support in Within24 ein. [Frühen Zugang sichern](/early-access/).
+Ein Knopf „Entwickler anrufen“ für den Support kommt bald in den Team-Tarif von Within24. [Tarife ansehen](/pricing/).

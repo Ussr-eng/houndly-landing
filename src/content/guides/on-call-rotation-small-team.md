@@ -12,6 +12,11 @@ sources:
     url: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
     publisher: EUR-Lex
 related: [escalation-policy, support-to-developer-escalation, cra-24-hour-clock]
+summary:
+  - One primary on call each week, one backup, and a handover at a fixed time in working hours.
+  - Three people can carry it for a while; with five or more it lasts.
+  - Page only for what needs a person now, and review every page at the handover.
+  - After a bad night, the person on call starts late the next day.
 ---
 
 A small team needs one simple rule: one primary on call each week, one backup, a handover at a fixed time, and time off after a bad night. Everything else is optional until you have more than about ten people.

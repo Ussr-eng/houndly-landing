@@ -1,29 +1,43 @@
 ---
+// A guide: a night hero with the reading time and verification date, "On this page" on the
+// left (sticky on wide screens) with a small sign-up card, the article with an optional
+// "In short" box, one product block with a screen at the end (Better Stack's practice, in our
+// own look), sources, and the next guides as cards. Only one product block: a guide stays an
+// article, not a landing page.
 import BaseLayout from './BaseLayout.astro';
+import ProductScreen from '../components/home/ProductScreen.astro';
 import { article, breadcrumbList } from '../lib/seo/jsonld';
 import { absoluteUrl } from '../lib/seo/build';
-import { site, siteUrl } from '../config/site';
+import { appSignInUrl, site, siteUrl } from '../config/site';
 import { ogImagePath } from '../lib/og/card';
 import { htmlLang, localizedPath, type Locale } from '../i18n/config';
-import type { GuideData } from '../content/guide-schema';
-import { t } from '../i18n';
+import type { GuideData, GuideTopic } from '../content/guide-schema';
+import { fill, t } from '../i18n';
 
 interface Props {
   guide: GuideData;
   /** `locale` is the language the related guide exists in (English when not translated yet). */
-  related: { title: string; slug: string; locale?: Locale }[];
+  related: { title: string; slug: string; locale?: Locale; topic?: GuideTopic }[];
   /** Every locale this guide exists in, this one included. */
   translations?: readonly Locale[];
+  /** The guide's sections (its h2 headings), for "On this page". */
+  toc?: { slug: string; text: string }[];
+  minutes?: number;
 }
 
-const { guide, related, translations = [guide.locale] } = Astro.props;
+const { guide, related, translations = [guide.locale], toc = [], minutes } = Astro.props;
 const s = t(guide.locale);
+const g = s.guide;
 const origin = siteUrl();
 const around = guide.locale;
 const home = localizedPath(around, '/');
 const path = localizedPath(guide.locale, `/guides/${guide.slug}/`);
 const others = translations.filter((l) => l !== guide.locale);
 const author = guide.author ?? site.author;
+const product = g.product[guide.topic];
+const onCall = guide.topic === 'on-call';
+const secondaryHref = localizedPath(around, onCall ? '/on-call/' : '/deadlines/');
+const signUp = appSignInUrl(guide.locale);
 
 const dateFmt = new Intl.DateTimeFormat(htmlLang[guide.locale], {
   dateStyle: 'long',
@@ -65,98 +79,450 @@ const jsonLd = [
   ogCard={{ kicker: `${s.breadcrumbs.guides} · ${s.guides.topics[guide.topic]}` }}
   ogType="article"
   jsonLd={jsonLd}
+  bleed
+  night
 >
-  <nav aria-label={s.breadcrumbs.label}>
-    <ol class="breadcrumbs">
-      {crumbs.map((c, i) =>
-        i === crumbs.length - 1 ? (
-          <li aria-current="page">{c.name}</li>
-        ) : (
-          <li>
-            <a href={c.path}>{c.name}</a>
-          </li>
-        ),
-      )}
-    </ol>
-  </nav>
-
-  <article class="prose">
-    <h1>{guide.title}</h1>
-    <p class="guide-meta">
-      {guide.lastVerified ? (
-        <>
-          {s.guide.lastVerified}:{' '}
-          <time datetime={isoDate(guide.lastVerified)}>{dateFmt.format(guide.lastVerified)}</time>
-        </>
-      ) : (
-        s.guide.notVerified
-      )}
-      <br />
-      {s.guide.updated}:{' '}
-      <time datetime={isoDate(guide.dateModified)}>{dateFmt.format(guide.dateModified)}</time>
-    </p>
-    {others.map((l) => (
-      <p class="guide-meta">
-        <a
-          href={localizedPath(l, `/guides/${guide.slug}/`)}
-          hreflang={htmlLang[l]}
-          lang={htmlLang[l]}
-        >
-          {t(l).guide.readInThisLanguage}
-        </a>
+  <header class="g-hero">
+    <div class="container g-hero__inner">
+      <nav aria-label={s.breadcrumbs.label}>
+        <ol class="breadcrumbs">
+          {crumbs.map((c, i) =>
+            i === crumbs.length - 1 ? (
+              <li aria-current="page">{c.name}</li>
+            ) : (
+              <li>
+                <a href={c.path}>{c.name}</a>
+              </li>
+            ),
+          )}
+        </ol>
+      </nav>
+      <p class="g-kicker">{s.guides.topics[guide.topic]}</p>
+      <h1>{guide.title}</h1>
+      <p class="g-lead">{guide.description}</p>
+      <p class="g-meta">
+        {minutes ? <span>{fill(g.readTime, { n: minutes })}</span> : null}
+        <span>
+          {guide.lastVerified ? (
+            <>
+              {g.lastVerified}:{' '}
+              <time datetime={isoDate(guide.lastVerified)}>
+                {dateFmt.format(guide.lastVerified)}
+              </time>
+            </>
+          ) : (
+            g.notVerified
+          )}
+        </span>
+        <span>
+          {g.updated}:{' '}
+          <time datetime={isoDate(guide.dateModified)}>{dateFmt.format(guide.dateModified)}</time>
+        </span>
       </p>
-    ))}
+      {others.length > 0 ? (
+        <p class="g-meta g-langs">
+          {others.map((l) => (
+            <a
+              href={localizedPath(l, `/guides/${guide.slug}/`)}
+              hreflang={htmlLang[l]}
+              lang={htmlLang[l]}
+            >
+              {t(l).guide.readInThisLanguage}
+            </a>
+          ))}
+        </p>
+      ) : null}
+    </div>
+  </header>
 
-    <slot />
+  <div class="container g-body">
+    <aside class="g-side">
+      {toc.length > 1 ? (
+        <nav class="g-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading" class="g-side__title">
+            {g.onPage}
+          </p>
+          <ol>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      ) : null}
+      <div class="g-try">
+        <p>{product.side}</p>
+        <a class="button g-try__button" href={signUp} data-signup={`guide-side-${guide.slug}`}>
+          {g.startFree}
+        </a>
+        <a class="g-try__link" href={localizedPath(around, '/deadlines/')}>
+          {g.calculatorCta}
+        </a>
+      </div>
+    </aside>
 
-    <p>
-      <a href={localizedPath(around, '/deadlines/')}>{s.guide.calculatorCta}</a>
-    </p>
+    <article class="prose g-article">
+      {guide.summary ? (
+        <section class="g-short" aria-labelledby="short-heading">
+          <h2 id="short-heading">{g.inShort}</h2>
+          <ul>
+            {guide.summary.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
-    <section aria-labelledby="sources-heading">
-      <h2 id="sources-heading">{s.guide.sources}</h2>
-      <ul>
-        {guide.sources.map((src) => (
-          <li>
-            <a href={src.url} rel="noopener">
-              {src.title}
-            </a>{' '}
-            ({src.publisher})
-          </li>
-        ))}
-      </ul>
-    </section>
+      <slot />
 
-    <section aria-labelledby="related-heading">
-      <h2 id="related-heading">{s.guide.related}</h2>
-      <ul>
+      <section class="g-product" aria-labelledby="product-heading">
+        <h2 id="product-heading">{product.heading}</h2>
+        <p>{product.text}</p>
+        <p class="g-actions">
+          <a class="button" href={signUp} data-signup={`guide-${guide.slug}`}>
+            {g.startFree}
+          </a>
+          <a class="button button--secondary" href={secondaryHref}>
+            {product.secondary}
+          </a>
+        </p>
+        <div class="g-product__screen">
+          <ProductScreen id={onCall ? 'oncall' : 'clocks'} locale={guide.locale} frame="main" />
+        </div>
+      </section>
+
+      <section aria-labelledby="sources-heading" class="g-sources">
+        <h2 id="sources-heading">{g.sources}</h2>
+        <ul>
+          {guide.sources.map((src) => (
+            <li>
+              <a href={src.url} rel="noopener">
+                {src.title}
+              </a>{' '}
+              ({src.publisher})
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </div>
+
+  <section class="g-next" aria-labelledby="related-heading">
+    <div class="container">
+      <h2 id="related-heading">{g.keepReading}</h2>
+      <ul class="g-cards">
         {related.map((r) => (
           <li>
-            <a href={localizedPath(r.locale ?? around, `/guides/${r.slug}/`)}>{r.title}</a>
+            <a class="g-card" href={localizedPath(r.locale ?? around, `/guides/${r.slug}/`)}>
+              {r.topic ? <span class="g-card__topic">{s.guides.topics[r.topic]}</span> : null}
+              <span class="g-card__title">{r.title}</span>
+            </a>
           </li>
         ))}
       </ul>
-    </section>
-  </article>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  .g-hero {
+    position: relative;
+    padding-block: var(--space-6) var(--space-12);
+    background:
+      radial-gradient(60rem 22rem at 30% -6rem, rgb(53 99 240 / 0.2), transparent 70%), var(--bg);
+    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  }
+
   .breadcrumbs {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin: var(--space-4) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-size: var(--fs-sm);
+    color: var(--muted);
   }
+
+  .breadcrumbs a {
+    color: var(--muted);
+  }
+
   .breadcrumbs li + li::before {
     content: '/';
     margin-inline-end: var(--space-2);
-    color: var(--muted);
   }
-  .guide-meta {
+
+  .breadcrumbs li[aria-current] {
+    display: none;
+  }
+
+  .g-kicker {
+    margin: var(--space-12) 0 0;
+    color: var(--accent);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .g-hero h1 {
+    max-width: 22ch;
+    margin: var(--space-3) 0 var(--space-4);
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+    line-height: var(--lh-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .g-lead {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-md);
+  }
+
+  .g-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-6) 0 0;
     color: var(--muted);
     font-size: var(--fs-sm);
+  }
+
+  .g-langs {
+    margin-top: var(--space-3);
+  }
+
+  .g-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  @media (min-width: 64rem) {
+    .g-body {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+    .g-side {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-6));
+      align-self: start;
+      max-height: calc(100vh - var(--header-h) - var(--space-12));
+      overflow-y: auto;
+    }
+  }
+
+  .g-side {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  .g-side__title {
+    margin: 0 0 var(--space-3);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+
+  .g-toc ol {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .g-toc a {
+    display: block;
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    margin-left: -1px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    text-decoration: none;
+    border-left: 1px solid transparent;
+  }
+
+  .g-toc a:hover {
+    color: var(--text);
+    border-left-color: var(--accent);
+  }
+
+  /* On a phone the product block after the article is enough. */
+  .g-try {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .g-try {
+      display: grid;
+    }
+  }
+
+  .g-try {
+    gap: var(--space-3);
+    padding: var(--space-4);
+    font-size: var(--fs-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .g-try p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .g-try__button {
+    min-height: 2.5rem;
+    padding-inline: var(--space-4);
+    font-size: var(--fs-sm);
+  }
+
+  .g-try__link {
+    font-size: var(--fs-sm);
+  }
+
+  .g-article {
+    max-width: 44rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .g-article :global(h2) {
+    margin: var(--space-12) 0 var(--space-4);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    letter-spacing: -0.02em;
+    scroll-margin-top: calc(var(--header-h) + var(--space-6));
+  }
+
+  .g-article :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .g-short {
+    margin-bottom: var(--space-8);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: var(--radius-card);
+  }
+
+  .g-short h2 {
+    margin: 0 0 var(--space-3) !important;
+    font-size: var(--fs-md) !important;
+  }
+
+  .g-short ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .g-product {
+    margin-top: var(--space-16);
+    padding: var(--space-8);
+    background:
+      radial-gradient(40rem 16rem at 50% 120%, rgb(53 99 240 / 0.22), transparent 70%),
+      var(--surface);
+    border: 1px solid rgb(53 99 240 / 0.35);
+    border-radius: 12px;
+  }
+
+  .g-product h2 {
+    margin-top: 0 !important;
+  }
+
+  .g-product > p {
+    margin: 0 0 var(--space-4);
+    color: var(--muted);
+  }
+
+  .g-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .g-product__screen {
+    margin-top: var(--space-8);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+  }
+
+  /* Too narrow for a whole app screen: the text and buttons carry the block. */
+  @media (max-width: 36rem) {
+    .g-product {
+      padding: var(--space-6);
+    }
+    .g-product__screen {
+      display: none;
+    }
+  }
+
+  .g-sources {
+    margin-top: var(--space-12);
+    font-size: var(--fs-sm);
+  }
+
+  .g-sources h2 {
+    font-size: var(--fs-md) !important;
+  }
+
+  .g-next {
+    padding-block: var(--space-12) var(--space-16);
+    background: var(--bg-2);
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .g-next h2 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--fs-lg);
+  }
+
+  .g-cards {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .g-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .g-card {
+    display: grid;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-6);
+    color: var(--text);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition: border-color 120ms ease-out;
+  }
+
+  .g-card:hover {
+    border-color: var(--accent);
+  }
+
+  .g-card__topic {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  .g-card__title {
+    font-weight: 600;
+    line-height: 1.35;
   }
 </style>

@@ -1,0 +1,205 @@
+---
+// What people get outside the app when they are called, for the "Answer from wherever you are"
+// section of /on-call/: the phone call, the Telegram message and the Slack message, drawn in
+// HTML (example data). Decorative to assistive tech: the section text next to it says what it
+// shows. Pages of the app itself are in ProductScreen.astro.
+import { t } from '../../i18n';
+import type { Locale } from '../../i18n/config';
+
+export type VisualId = 'answer';
+
+interface Props {
+  id: VisualId;
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const v = t(locale).oncall.visuals;
+---
+
+<div class="vis" aria-hidden="true">
+  <div class="stack">
+    <div class="panel panel--msg">
+      <p class="from">
+        <span class="dot dot--call" />
+        {v.answer.call}
+        <span class="mono muted">03:17</span>
+      </p>
+      <p class="quote">{v.answer.callText}</p>
+      <p class="keys">
+        <span class="key">1</span>
+        <span class="key">2</span>
+      </p>
+    </div>
+    <div class="panel panel--msg">
+      <p class="from">
+        <span class="dot dot--tg" />
+        {v.answer.telegram}
+        <span class="mono muted">03:12</span>
+      </p>
+      <p>{v.answer.incident}</p>
+      <p class="buttons">
+        <span class="btn btn--wide">{v.answer.acknowledge}</span>
+      </p>
+    </div>
+    <div class="panel panel--msg">
+      <p class="from">
+        <span class="dot dot--slack" />
+        {v.answer.slack}
+        <span class="mono muted">03:12</span>
+      </p>
+      <p>
+        <strong>{v.answer.incident}</strong>
+      </p>
+      <small>{v.answer.onCall}</small>
+      <p class="buttons">
+        <span class="btn btn--primary">{v.answer.acknowledge}</span>
+        <span class="btn">{v.answer.close}</span>
+        <span class="btn">{v.answer.open}</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vis {
+    --s-bg: #0d0f14;
+    --s-line: rgb(255 255 255 / 0.07);
+    --s-line-2: rgb(255 255 255 / 0.11);
+    --s-text: #eceef3;
+    --s-muted: #a3a8b4;
+    --s-blue: #3563f0;
+
+    color: var(--s-text);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: start;
+  }
+
+  .vis p,
+  .vis ul,
+  .vis ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vis small {
+    display: block;
+    color: var(--s-muted);
+    font-size: 0.75rem;
+  }
+
+  .mono {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .muted {
+    color: var(--s-muted);
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.375rem;
+    background: var(--s-bg);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35);
+  }
+
+  .stack {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .panel--msg {
+    gap: 0.375rem;
+    padding: 1rem 1.125rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4375rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.3125rem 0.6875rem;
+    color: var(--s-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--s-line-2);
+    border-radius: 6px;
+  }
+
+  .btn--primary {
+    background: var(--s-blue);
+    border-color: var(--s-blue);
+  }
+
+  .btn--wide {
+    flex: 1;
+    text-align: center;
+  }
+
+  .from {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .from .mono {
+    margin-left: auto;
+  }
+
+  .dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+  }
+
+  .dot--call {
+    background: #30a46c;
+  }
+
+  .dot--tg {
+    background: #2aabee;
+  }
+
+  .dot--slack {
+    background: #e01e5a;
+  }
+
+  .quote {
+    color: #c5c9d3;
+    font-style: italic;
+  }
+
+  .keys {
+    display: flex;
+    gap: 0.4375rem;
+  }
+
+  .key {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid var(--s-line-2);
+    border-radius: 50%;
+  }
+
+  .key:first-child {
+    color: #fff;
+    background: #30a46c;
+    border-color: #30a46c;
+  }
+</style>
