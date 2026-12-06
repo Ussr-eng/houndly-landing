@@ -1027,76 +1027,228 @@ export const fr: UiStrings = {
       'Opsgenie ferme le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 : plannings, escalade, un prix par équipe, hébergé dans l’UE.',
     breadcrumb: 'Alternative à Opsgenie',
     heading: 'Une alternative à Opsgenie pour les petites équipes',
+    highlight: 'alternative à Opsgenie',
     intro:
-      'Opsgenie ferme le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 personnes : un planning hebdomadaire, une escalade jusqu’à ce que quelqu’un appuie sur « Je m’en occupe », et un seul prix pour toute l’équipe.',
+      'Opsgenie s’arrête le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 personnes : reprenez vos rotations et politiques d’escalade en une étape, vérifiez qui serait réveillé, et payez un seul prix pour toute l’équipe.',
     primary: 'Commencer gratuitement',
+    secondary: 'Voir les tarifs',
     status: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
-    keep: {
-      heading: 'Ce que vous gardez d’Opsgenie',
-      columns: { from: 'Dans Opsgenie', to: 'Dans Within24' },
+    onPage: 'Sur cette page',
+    importMap: {
+      title: 'Ce que l’import reprend',
+      columns: ['Dans Opsgenie', 'Dans Within24'],
       rows: [
-        {
-          from: 'Plannings et rotations',
-          to: 'Un planning hebdomadaire, une personne en renfort, des échanges en cas d’absence',
-        },
-        {
-          from: 'Politiques d’escalade',
-          to: 'Des étapes avec une personne, un planning ou une équipe, et un délai entre elles',
-        },
-        {
-          from: 'Intégrations',
-          to: 'Un webhook d’alerte pour Grafana, Sentry, New Relic et tout ce qui sait envoyer du HTTP',
-        },
-        {
-          from: 'Notifications',
-          to: 'Appels, Telegram et e-mail sur toutes les offres payantes',
-        },
-        { from: 'Acknowledge', to: 'Un bouton « Je m’en occupe » qui arrête l’escalade' },
+        ['Utilisateurs', 'Personnes'],
+        ['Équipes', 'Équipes avec leurs membres'],
+        ['Plannings', 'Plannings, un par rotation'],
+        ['Remplacements', 'Remplacements'],
+        ['Politiques d’escalade', 'Politiques d’escalade'],
+        ['Intégrations', 'Sources d’alertes avec de nouvelles URL'],
+        ['Heartbeats', 'À recréer sous Heartbeats'],
       ],
     },
     sections: [
       {
-        id: 'left-out',
-        heading: 'Ce que nous laissons de côté',
-        text: 'Pas encore d’application mobile, de SMS ni de catalogue de services. Une petite équipe s’en sert rarement. Si vous en dépendez, Jira Service Management ou un outil plus grand vous conviendra mieux.',
-        links: [],
+        id: 'import',
+        nav: 'Import',
+        heading: 'Reprenez votre configuration en une étape',
+        paragraphs: [
+          'Collez une clé API Opsgenie en lecture seule, et Within24 crée vos personnes, équipes, plannings, politiques d’escalade et sources d’alertes en une étape. Cela prend en général moins d’une minute.',
+        ],
+        points: [
+          {
+            lead: 'La clé sert une fois.',
+            text: 'Elle lit votre compte, puis elle est oubliée. Nous ne la conservons pas, et vous pouvez ensuite la supprimer dans Opsgenie.',
+          },
+          {
+            lead: 'Vous voyez ce qui a changé en route.',
+            text: 'Opsgenie et Within24 ne correspondent pas un pour un : l’import se termine donc par une courte liste de tout ce qui a été repris autrement.',
+          },
+          {
+            lead: 'Annuler l’import.',
+            text: 'Un bouton supprime tout ce que l’import a créé. Ce qui existait avant dans votre espace reste.',
+          },
+        ],
+        after: [],
+        links: [{ label: 'Comment fonctionne l’import Opsgenie', href: '/opsgenie-import/' }],
       },
       {
-        id: 'price',
-        heading: 'Un seul prix pour l’équipe',
-        text: 'Starter couvre jusqu’à 5 personnes d’astreinte pour 49 € par mois au total. Team couvre jusqu’à 20 personnes pour 149 €. Vous ne payez pas par personne. Les équipes en accès anticipé gardent ce prix pendant 12 mois après le lancement.',
-        links: [{ label: 'Comparer les offres', href: '/pricing/' }],
-      },
-      {
-        id: 'move',
-        heading: 'Migrer en une semaine',
-        text: 'Importez vos plannings et règles d’escalade, envoyez vos alertes aux deux outils pendant une semaine, testez le scénario de 3 h du matin avec la vraie personne d’astreinte, puis éteignez Opsgenie.',
+        id: 'rotas',
+        nav: 'Rotations',
+        heading: 'Vos rotations, sur un calendrier',
+        paragraphs: [
+          'Chaque rotation Opsgenie devient son propre planning, avec les mêmes personnes. Le calendrier montre les quatre prochaines semaines et chaque période où personne n’est d’astreinte, avant qu’elle n’arrive.',
+        ],
+        points: [
+          {
+            lead: 'Modifier sur le calendrier.',
+            text: 'Faites glisser une passation, choisissez qui couvre une période, ou faites glisser un tour sur un autre pour les échanger. Rien n’est enregistré avant d’appuyer sur Enregistrer.',
+          },
+          {
+            lead: 'Chacun gère son temps.',
+            text: 'Chaque personne peut céder un tour ou en reprendre un, et voit ses tours dans Google Agenda, Apple Calendrier ou Outlook.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Fin du support d’Opsgenie : dates et plan de migration en une semaine',
-            href: '/guides/opsgenie-migration/',
+            label: 'Lire le guide : rotation d’astreinte pour petites équipes',
+            href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'eu',
-        heading: 'Hébergé dans l’UE',
-        text: 'Within24 tourne sur des serveurs dans l’UE. Les alertes, les plannings et l’historique des incidents y restent.',
+        id: 'escalation',
+        nav: 'Escalade',
+        heading: 'Une escalade que vous pouvez tester',
+        paragraphs: [
+          'Vos politiques arrivent avec leurs étapes et leurs attentes, jusqu’à 10 étapes et 5 répétitions. Chaque étape joint la personne d’astreinte d’une rotation, une personne nommée ou toute une équipe, par Telegram, e-mail ou appel.',
+        ],
+        points: [
+          {
+            lead: 'Vérifier ce qui se passe.',
+            text: 'Choisissez une heure, par exemple samedi 03:00, et voyez qui serait appelé, quand et comment. La vérification ne réveille personne.',
+          },
+          {
+            lead: 'Voir les points faibles.',
+            text: 'Une étape sans personne d’astreinte, ou une personne sans numéro de téléphone, apparaît avant la nuit où cela compte.',
+          },
+          {
+            lead: 'Deux règles changent.',
+            text: 'Les étapes « si non fermé » s’arrêtent dès que quelqu’un prend en charge, et les « admins d’équipe » d’une politique deviennent tous les membres de l’équipe.',
+          },
+        ],
+        after: [],
+        links: [
+          {
+            label: 'Lire le guide : politique d’escalade pour petites équipes',
+            href: '/guides/escalation-policy/',
+          },
+        ],
+      },
+      {
+        id: 'alerts',
+        nav: 'Alertes',
+        heading: 'Les alertes des mêmes outils, dans une seule liste',
+        paragraphs: [
+          'Chaque intégration Opsgenie devient une source d’alertes avec sa propre URL d’alerte et sa politique d’escalade. Collez la nouvelle URL dans Grafana, Prometheus Alertmanager, Sentry ou tout outil qui sait envoyer du JSON.',
+        ],
+        points: [
+          {
+            lead: 'Priorité P1 à P5.',
+            text: 'Reprise de l’alerte, ou de sa gravité quand l’alerte n’en a pas.',
+          },
+          {
+            lead: 'Les répétitions sont comptées, pas renvoyées.',
+            text: 'Quand la même alerte se déclenche à nouveau pendant que l’incident est ouvert, elle est comptée sur cet incident.',
+          },
+          {
+            lead: 'Reporter, notes, transmettre.',
+            text: 'Reportez un incident pour un moment, laissez une note à qui prend la suite, ou transmettez-le à l’étape suivante. Prenez en charge ou fermez-en plusieurs d’un coup.',
+          },
+        ],
+        after: [],
+        links: [
+          {
+            label: 'La configuration pour chaque outil de supervision',
+            href: '/on-call/#monitoring',
+          },
+        ],
+      },
+      {
+        id: 'answer',
+        nav: 'Répondre',
+        heading: 'Réveillé par appel, Telegram, Slack ou Teams',
+        paragraphs: [
+          'Les appels sont inclus dans chaque offre payante, dans la langue de chaque personne. Touche 1 pour prendre l’incident, 2 pour le transmettre.',
+        ],
+        points: [
+          {
+            lead: 'Telegram et e-mail.',
+            text: 'Un message Telegram avec un bouton Acknowledge, et un e-mail avec un lien.',
+          },
+          {
+            lead: 'Slack et Microsoft Teams.',
+            text: 'Chaque incident apparaît dans votre canal avec les boutons Acknowledge et Close.',
+          },
+          {
+            lead: 'Pas encore d’appli mobile ni de SMS.',
+            text: 'Si votre équipe en dépend, dites-le dans l’application : cela décide de ce que nous construisons ensuite.',
+          },
+        ],
+        after: [],
         links: [],
       },
       {
         id: 'legal',
-        heading: 'Si vous vendez des logiciels dans l’UE',
-        text: 'Marquez un incident comme à notifier et les délais CRA, NIS2 et RGPD démarrent à côté des appels. D’ici là, une alerte n’est qu’une alerte.',
+        nav: 'UE',
+        heading: 'Hébergé dans l’UE, avec les délais légaux si vous en avez besoin',
+        paragraphs: [
+          'Within24 tourne sur des serveurs dans l’UE, et les alertes, les rotations et l’historique des incidents y restent.',
+          'Si vous vendez du logiciel dans l’UE, marquez un incident comme à déclarer et les délais du CRA, de NIS2 et du RGPD démarrent à côté de l’alerte. D’ici là, une alerte n’est qu’une alerte.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'Ce que le CRA vous demande', href: '/cra/' },
           { label: 'Calculer vos délais de notification', href: '/deadlines/' },
         ],
       },
     ],
-    form: {
-      heading: 'Apportez votre configuration Opsgenie',
-      text: 'Inscrivez-vous, puis importez depuis Opsgenie, dans l’application, vos personnes, équipes, plannings et politiques d’escalade. Le résultat liste ce qui a été repris différemment, et Annuler l’import supprime tout ce qu’il a créé. Le premier mois est gratuit.',
+    notYet: {
+      heading: 'Ce qui n’est pas repris',
+      lead: 'Pour planifier la migration :',
+      items: [
+        'Les heartbeats : recréez-les sous Heartbeats. Chacun reçoit une nouvelle URL.',
+        'Les intégrations vers un autre compte Opsgenie (sous-comptes MSP).',
+        'Pas encore de SMS, d’appli mobile ni d’intégration Jira.',
+        'Within24 ne surveille pas vos serveurs. Il reçoit les alertes des outils qui le font.',
+      ],
+    },
+    setup: {
+      heading: 'Migrer en une semaine',
+      steps: [
+        'Inscrivez-vous avec votre e-mail professionnel et lancez l’import avec une clé Opsgenie en lecture seule.',
+        'Lisez la liste de ce qui a été repris autrement et ajustez les rotations et les politiques.',
+        'Ajoutez les nouvelles URL d’alerte dans votre supervision à côté d’Opsgenie, pour que les deux outils reçoivent chaque alerte.',
+        'Pendant une semaine, vérifiez que les deux réveillent la même personne, et testez le chemin de 3 h du matin avec la vraie personne d’astreinte.',
+        'Coupez Opsgenie et supprimez-y la clé API.',
+      ],
+      foot: 'Opsgenie sera coupé le 5 avril 2027, et les données non migrées seront supprimées.',
+    },
+    pricing: { heading: 'Tarifs', intro: 'Les appels sont inclus dans les deux offres.' },
+    faq: {
+      heading: 'Questions',
+      items: [
+        {
+          q: 'Puis-je essayer Within24 pendant qu’Opsgenie tourne encore ?',
+          a: 'Oui. Importez, envoyez vos alertes aux deux outils pendant une semaine, et coupez Opsgenie quand plus rien ne diffère.',
+        },
+        {
+          q: 'Within24 conserve-t-il ma clé API Opsgenie ?',
+          a: 'Non. Elle sert à lire votre compte pendant l’import, puis elle est oubliée. Vous pouvez ensuite la supprimer dans Opsgenie.',
+        },
+        {
+          q: 'Dois-je passer à Jira Service Management ?',
+          a: 'Non. C’est la voie proposée par Atlassian, pas une obligation. Vous pouvez passer à n’importe quel outil d’astreinte.',
+        },
+        {
+          q: 'Que deviennent mes données si je ne fais rien ?',
+          a: 'Atlassian supprime les données Opsgenie non migrées lorsqu’il coupe le produit le 5 avril 2027.',
+        },
+        {
+          q: 'Les appels sont-ils inclus ?',
+          a: 'Oui. Starter inclut 100 appels par mois et Team 500, en usage raisonnable. Une fois ce nombre atteint, les propriétaires reçoivent un e-mail et les appels continuent. Le premier mois gratuit inclut 10 appels.',
+        },
+        {
+          q: 'Within24 convient-il à une équipe de plus de 20 personnes ?',
+          a: 'Les offres couvrent jusqu’à 20 personnes d’astreinte. Écrivez-nous si vous êtes plus nombreux.',
+        },
+      ],
+    },
+    next: {
+      heading: 'Reprenez votre configuration Opsgenie',
+      text: 'Inscrivez-vous avec votre e-mail professionnel et lancez l’import. Le premier mois est gratuit, avec 10 appels et sans carte.',
     },
   },
   cra: {

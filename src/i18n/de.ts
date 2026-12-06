@@ -1023,79 +1023,223 @@ export const de: UiStrings = {
       'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist On-Call für Teams von 3 bis 20: Dienstpläne, Eskalation, ein Preis pro Team, in der EU gehostet.',
     breadcrumb: 'Opsgenie-Alternative',
     heading: 'Eine Opsgenie-Alternative für kleine Teams',
+    highlight: 'Opsgenie-Alternative',
     intro:
-      'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist On-Call für Teams von 3 bis 20 Personen: ein wöchentlicher Dienstplan, Eskalation, bis jemand „Ich übernehme“ tippt, und ein Preis für das ganze Team.',
+      'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist Bereitschaft für Teams mit 3 bis 20 Personen: Dienstpläne und Eskalationsrichtlinien in einem Schritt übernehmen, prüfen, wer geweckt würde, und ein Preis für das ganze Team.',
     primary: 'Kostenlos starten',
+    secondary: 'Preise ansehen',
     status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
-    keep: {
-      heading: 'Was Sie von Opsgenie behalten',
-      columns: { from: 'In Opsgenie', to: 'In Within24' },
+    onPage: 'Auf dieser Seite',
+    importMap: {
+      title: 'Was der Import übernimmt',
+      columns: ['In Opsgenie', 'In Within24'],
       rows: [
-        {
-          from: 'Dienstpläne und Rotationen',
-          to: 'Ein wöchentlicher Dienstplan, eine Vertretung, Tausch, wenn jemand weg ist',
-        },
-        {
-          from: 'Eskalationsrichtlinien',
-          to: 'Stufen mit einer Person, einem Dienstplan oder einem Team und einer Wartezeit dazwischen',
-        },
-        {
-          from: 'Integrationen',
-          to: 'Ein Alarm-Webhook für Grafana, Sentry, New Relic und alles, was HTTP senden kann',
-        },
-        {
-          from: 'Benachrichtigungen',
-          to: 'Anrufe, Telegram und E-Mail in jedem bezahlten Plan',
-        },
-        {
-          from: 'Bestätigen (Acknowledge)',
-          to: 'Ein Knopf „Ich übernehme“, der die Eskalation stoppt',
-        },
+        ['Nutzer', 'Personen'],
+        ['Teams', 'Teams mit ihren Mitgliedern'],
+        ['Dienstpläne', 'Dienstpläne, einer pro Rotation'],
+        ['Vertretungen', 'Vertretungen'],
+        ['Eskalationsrichtlinien', 'Eskalationsrichtlinien'],
+        ['Integrationen', 'Alarmquellen mit neuen Alarm-URLs'],
+        ['Heartbeats', 'Unter Heartbeats neu anlegen'],
       ],
     },
     sections: [
       {
-        id: 'left-out',
-        heading: 'Was wir weglassen',
-        text: 'Noch keine mobile App, keine SMS und kein Servicekatalog. Ein kleines Team nutzt das selten. Wenn Sie darauf angewiesen sind, passt Jira Service Management oder ein größeres Werkzeug besser.',
-        links: [],
+        id: 'import',
+        nav: 'Import',
+        heading: 'Ihr Setup in einem Schritt übernehmen',
+        paragraphs: [
+          'Fügen Sie einen Opsgenie-API-Schlüssel mit Lesezugriff ein, und Within24 legt Ihre Personen, Teams, Dienstpläne, Eskalationsrichtlinien und Alarmquellen in einem Schritt an. Das dauert meist weniger als eine Minute.',
+        ],
+        points: [
+          {
+            lead: 'Der Schlüssel wird einmal benutzt.',
+            text: 'Er liest Ihr Konto und wird dann vergessen. Wir speichern ihn nicht, und Sie können ihn danach in Opsgenie löschen.',
+          },
+          {
+            lead: 'Sie sehen, was sich unterwegs geändert hat.',
+            text: 'Opsgenie und Within24 passen nicht eins zu eins zusammen. Deshalb endet der Import mit einer kurzen Liste von allem, was anders übernommen wurde.',
+          },
+          {
+            lead: 'Import rückgängig machen.',
+            text: 'Ein Knopf entfernt alles, was der Import angelegt hat. Was vorher in Ihrem Workspace war, bleibt.',
+          },
+        ],
+        after: [],
+        links: [{ label: 'So funktioniert der Opsgenie-Import', href: '/opsgenie-import/' }],
       },
       {
-        id: 'price',
-        heading: 'Ein Preis für das Team',
-        text: 'Starter deckt bis zu 5 Personen in Bereitschaft für insgesamt 49 € im Monat ab. Team deckt bis zu 20 für 149 € ab. Sie zahlen nicht pro Person. Teams aus dem frühen Zugang behalten diesen Preis 12 Monate nach dem Start.',
-        links: [{ label: 'Pläne vergleichen', href: '/pricing/' }],
-      },
-      {
-        id: 'move',
-        heading: 'Umzug in einer Woche',
-        text: 'Importieren Sie Ihre Dienstpläne und Eskalationsregeln, schicken Sie Ihre Alarme eine Woche lang an beide Werkzeuge, testen Sie den Weg um 3 Uhr nachts mit der echten Person in Bereitschaft und schalten Sie Opsgenie dann ab.',
+        id: 'rotas',
+        nav: 'Dienstpläne',
+        heading: 'Ihre Dienstpläne im Kalender',
+        paragraphs: [
+          'Jede Opsgenie-Rotation wird ein eigener Dienstplan mit denselben Personen. Der Kalender zeigt die nächsten vier Wochen und jede Strecke, in der niemand Bereitschaft hat, bevor sie eintritt.',
+        ],
+        points: [
+          {
+            lead: 'Im Kalender bearbeiten.',
+            text: 'Ziehen Sie eine Übergabe, wählen Sie, wer eine Strecke übernimmt, oder ziehen Sie eine Schicht auf eine andere, um zu tauschen. Gespeichert wird erst, wenn Sie auf Speichern drücken.',
+          },
+          {
+            lead: 'Jeder verwaltet seine eigene Zeit.',
+            text: 'Jede Person kann eine Schicht abgeben oder übernehmen und sieht ihre Schichten in Google Kalender, Apple Kalender oder Outlook.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Opsgenie Support-Ende: Termine und Migrationsplan',
-            href: '/guides/opsgenie-migration/',
+            label: 'Zum Leitfaden: Bereitschaftsplan für kleine Teams',
+            href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'eu',
-        heading: 'In der EU gehostet',
-        text: 'Within24 läuft auf Servern in der EU. Alarme, Dienstpläne und Vorfallverlauf bleiben dort.',
+        id: 'escalation',
+        nav: 'Eskalation',
+        heading: 'Eskalation, die Sie testen können',
+        paragraphs: [
+          'Ihre Richtlinien kommen mit ihren Schritten und Wartezeiten herüber, bis zu 10 Schritte und 5 Wiederholungen. Jeder Schritt erreicht, wer in einer Rotation Bereitschaft hat, eine bestimmte Person oder ein ganzes Team, per Telegram, E-Mail oder Anruf.',
+        ],
+        points: [
+          {
+            lead: 'Prüfen, was passiert.',
+            text: 'Wählen Sie eine Zeit, etwa Samstag 03:00, und sehen Sie, wer wann und wie angerufen würde. Die Prüfung weckt niemanden.',
+          },
+          {
+            lead: 'Schwachstellen sehen.',
+            text: 'Ein Schritt ohne Bereitschaft oder eine Person ohne Telefonnummer fällt auf, bevor es nachts darauf ankommt.',
+          },
+          {
+            lead: 'Zwei Regeln ändern sich.',
+            text: 'Schritte „wenn nicht geschlossen“ enden, sobald jemand bestätigt, und „Team-Admins“ in einer Richtlinie werden zu allen Mitgliedern des Teams.',
+          },
+        ],
+        after: [],
+        links: [
+          {
+            label: 'Zum Leitfaden: Eskalationsrichtlinie für kleine Teams',
+            href: '/guides/escalation-policy/',
+          },
+        ],
+      },
+      {
+        id: 'alerts',
+        nav: 'Alarme',
+        heading: 'Alarme aus denselben Tools, in einer Liste',
+        paragraphs: [
+          'Jede Opsgenie-Integration wird eine Alarmquelle mit eigener Alarm-URL und Eskalationsrichtlinie. Fügen Sie die neue URL in Grafana, Prometheus Alertmanager, Sentry oder jedes Tool ein, das JSON senden kann.',
+        ],
+        points: [
+          {
+            lead: 'Priorität P1 bis P5.',
+            text: 'Aus dem Alarm übernommen oder, wenn er keine hat, aus seinem Schweregrad.',
+          },
+          {
+            lead: 'Wiederholungen werden gezählt, nicht neu gesendet.',
+            text: 'Feuert derselbe Alarm erneut, solange der Vorfall offen ist, wird er an diesem Vorfall gezählt.',
+          },
+          {
+            lead: 'Zurückstellen, Notizen, weitergeben.',
+            text: 'Stellen Sie einen Vorfall eine Weile zurück, hinterlassen Sie eine Notiz für die Übernahme oder geben Sie ihn an den nächsten Schritt weiter. Bestätigen oder schließen Sie viele auf einmal.',
+          },
+        ],
+        after: [],
+        links: [{ label: 'Einrichtung für jedes Monitoring-Tool', href: '/on-call/#monitoring' }],
+      },
+      {
+        id: 'answer',
+        nav: 'Antworten',
+        heading: 'Geweckt per Anruf, Telegram, Slack oder Teams',
+        paragraphs: [
+          'Anrufe sind in jedem bezahlten Plan enthalten, in der Sprache jeder Person. Taste 1 übernimmt den Vorfall, Taste 2 gibt ihn weiter.',
+        ],
+        points: [
+          {
+            lead: 'Telegram und E-Mail.',
+            text: 'Eine Telegram-Nachricht mit Acknowledge-Knopf und eine E-Mail mit Link.',
+          },
+          {
+            lead: 'Slack und Microsoft Teams.',
+            text: 'Jeder Vorfall erscheint in Ihrem Kanal mit den Knöpfen Acknowledge und Close.',
+          },
+          {
+            lead: 'Noch keine App und keine SMS.',
+            text: 'Wenn Ihr Team darauf angewiesen ist, sagen Sie es uns in der App: Das entscheidet, was wir als Nächstes bauen.',
+          },
+        ],
+        after: [],
         links: [],
       },
       {
         id: 'legal',
-        heading: 'Wenn Sie Software in der EU verkaufen',
-        text: 'Markieren Sie einen Vorfall als meldepflichtig, und die Fristen nach CRA, NIS2 und DSGVO starten neben der Alarmierung. Bis dahin ist ein Alarm einfach ein Alarm.',
+        nav: 'EU',
+        heading: 'Gehostet in der EU, mit Meldefristen, wenn Sie sie brauchen',
+        paragraphs: [
+          'Within24 läuft auf Servern in der EU, und Alarme, Dienstpläne und die Vorfallhistorie bleiben dort.',
+          'Wenn Sie Software in der EU verkaufen, markieren Sie einen Vorfall als meldepflichtig, und die Fristen nach CRA, NIS2 und DSGVO laufen neben der Alarmierung. Bis dahin ist ein Alarm nur ein Alarm.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'Was der CRA von Ihnen verlangt', href: '/cra/' },
-          { label: 'Ihre Meldefristen berechnen', href: '/deadlines/' },
+          { label: 'Meldefristen berechnen', href: '/deadlines/' },
         ],
       },
     ],
-    form: {
-      heading: 'Bringen Sie Ihr Opsgenie-Setup mit',
-      text: 'Registrieren Sie sich und importieren Sie dann in der App Personen, Teams, Dienstpläne und Eskalationsrichtlinien aus Opsgenie. Das Ergebnis zeigt, was anders übernommen wurde, und „Import rückgängig machen“ entfernt alles, was er angelegt hat. Der erste Monat ist gratis.',
+    notYet: {
+      heading: 'Was nicht mitkommt',
+      lead: 'Damit Sie den Umzug planen können:',
+      items: [
+        'Heartbeats: unter Heartbeats neu anlegen. Jeder bekommt eine neue URL.',
+        'Integrationen zu einem anderen Opsgenie-Konto (MSP-Unterkonten).',
+        'Noch keine SMS, keine App und keine Jira-Integration.',
+        'Within24 überwacht Ihre Server nicht. Es nimmt Alarme von den Tools an, die das tun.',
+      ],
+    },
+    setup: {
+      heading: 'Umzug in einer Woche',
+      steps: [
+        'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und starten Sie den Import mit einem Opsgenie-Schlüssel mit Lesezugriff.',
+        'Lesen Sie die Liste, was anders übernommen wurde, und passen Sie Dienstpläne und Richtlinien an.',
+        'Tragen Sie die neuen Alarm-URLs in Ihr Monitoring neben Opsgenie ein, damit beide Tools jeden Alarm bekommen.',
+        'Prüfen Sie eine Woche lang, dass beide dieselbe Person wecken, und testen Sie den Weg um 3 Uhr nachts mit der echten Person in Bereitschaft.',
+        'Schalten Sie Opsgenie ab und löschen Sie dort den API-Schlüssel.',
+      ],
+      foot: 'Opsgenie wird am 5. April 2027 abgeschaltet, und nicht umgezogene Daten werden gelöscht.',
+    },
+    pricing: { heading: 'Preise', intro: 'Anrufe sind in beiden Plänen enthalten.' },
+    faq: {
+      heading: 'Fragen',
+      items: [
+        {
+          q: 'Kann ich Within24 testen, während Opsgenie noch läuft?',
+          a: 'Ja. Importieren, Alarme eine Woche an beide Tools schicken und Opsgenie abschalten, wenn sich nichts unterscheidet.',
+        },
+        {
+          q: 'Speichert Within24 meinen Opsgenie-API-Schlüssel?',
+          a: 'Nein. Er wird beim Import benutzt, um Ihr Konto zu lesen, und dann verworfen. Danach können Sie ihn in Opsgenie löschen.',
+        },
+        {
+          q: 'Muss ich zu Jira Service Management wechseln?',
+          a: 'Nein. Es ist der Weg, den Atlassian anbietet, keine Pflicht. Sie können zu jedem Bereitschaftstool wechseln.',
+        },
+        {
+          q: 'Was passiert mit meinen Daten, wenn ich nichts tue?',
+          a: 'Atlassian löscht nicht umgezogene Opsgenie-Daten, wenn das Produkt am 5. April 2027 abgeschaltet wird.',
+        },
+        {
+          q: 'Sind Anrufe inklusive?',
+          a: 'Ja. Starter enthält 100 Anrufe im Monat und Team 500, nach Fair Use. Ist die Zahl erreicht, bekommen die Inhaber eine E-Mail, und die Anrufe gehen weiter. Der erste kostenlose Monat enthält 10 Anrufe.',
+        },
+        {
+          q: 'Passt Within24 für Teams mit mehr als 20 Personen?',
+          a: 'Die Pläne decken bis zu 20 Personen in Bereitschaft ab. Schreiben Sie uns, wenn Sie größer sind.',
+        },
+      ],
+    },
+    next: {
+      heading: 'Übernehmen Sie Ihr Opsgenie-Setup',
+      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und starten Sie den Import. Der erste Monat ist kostenlos, mit 10 Anrufen und ohne Kreditkarte.',
     },
   },
   cra: {

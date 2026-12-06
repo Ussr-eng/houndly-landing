@@ -1018,76 +1018,225 @@ export const pl: UiStrings = {
       'Opsgenie kończy działanie 5 kwietnia 2027 r. Within24 to dyżury dla zespołów od 3 do 20 osób: grafiki, eskalacja, jedna cena za zespół, hosting w UE.',
     breadcrumb: 'Alternatywa dla Opsgenie',
     heading: 'Alternatywa dla Opsgenie dla małych zespołów',
+    highlight: 'Alternatywa dla Opsgenie',
     intro:
-      'Opsgenie kończy działanie 5 kwietnia 2027 r. Within24 to dyżury dla zespołów od 3 do 20 osób: tygodniowy grafik, eskalacja, aż ktoś stuknie „Zajmuję się tym”, i jedna cena za cały zespół.',
+      'Opsgenie zostanie wyłączone 5 kwietnia 2027. Within24 to dyżury dla zespołów od 3 do 20 osób: przenieś grafiki i polityki eskalacji w jednym kroku, sprawdź, kto zostałby obudzony, i płać jedną cenę za cały zespół.',
     primary: 'Zacznij za darmo',
+    secondary: 'Zobacz cennik',
     status: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
-    keep: {
-      heading: 'Co zachowujesz z Opsgenie',
-      columns: { from: 'W Opsgenie', to: 'W Within24' },
+    onPage: 'Na tej stronie',
+    importMap: {
+      title: 'Co przenosi import',
+      columns: ['W Opsgenie', 'W Within24'],
       rows: [
-        {
-          from: 'Harmonogramy i rotacje',
-          to: 'Tygodniowy grafik, osoba zapasowa, zamiany, gdy ktoś jest nieobecny',
-        },
-        {
-          from: 'Polityki eskalacji',
-          to: 'Kroki z osobą, grafikiem lub zespołem i odstępem czasu między nimi',
-        },
-        {
-          from: 'Integracje',
-          to: 'Jeden webhook alertów dla Grafany, Sentry, New Relic i wszystkiego, co umie wysłać HTTP',
-        },
-        {
-          from: 'Powiadomienia',
-          to: 'Połączenia telefoniczne, Telegram i e-mail w każdym płatnym planie',
-        },
-        { from: 'Acknowledge', to: 'Przycisk „Zajmuję się tym”, który zatrzymuje eskalację' },
+        ['Users', 'Osoby'],
+        ['Teams', 'Zespoły razem z członkami'],
+        ['Schedules', 'Grafiki, jeden na rotację'],
+        ['Overrides', 'Zastępstwa'],
+        ['Escalation policies', 'Polityki eskalacji'],
+        ['Integrations', 'Źródła alertów z nowymi adresami URL'],
+        ['Heartbeats', 'Do ustawienia ponownie w Heartbeats'],
       ],
     },
     sections: [
       {
-        id: 'left-out',
-        heading: 'Czego nie robimy',
-        text: 'Na razie bez aplikacji mobilnej, bez SMS i bez katalogu usług. Mały zespół rzadko ich używa. Jeśli na nich polegasz, lepiej sprawdzi się Jira Service Management lub większe narzędzie.',
-        links: [],
+        id: 'import',
+        nav: 'Import',
+        heading: 'Przenieś konfigurację w jednym kroku',
+        paragraphs: [
+          'Wklej klucz API Opsgenie z dostępem tylko do odczytu, a Within24 utworzy Twoje osoby, zespoły, grafiki, polityki eskalacji i źródła alertów w jednym kroku. Zwykle trwa to krócej niż minutę.',
+        ],
+        points: [
+          {
+            lead: 'Klucz jest użyty raz.',
+            text: 'Odczytuje konto, a potem jest zapominany. Nie przechowujemy go, a później możesz go usunąć w Opsgenie.',
+          },
+          {
+            lead: 'Widzisz, co zmieniło się po drodze.',
+            text: 'Opsgenie i Within24 nie pasują do siebie jeden do jednego, więc import kończy się krótką listą wszystkiego, co przeniesiono inaczej.',
+          },
+          {
+            lead: 'Cofnij import.',
+            text: 'Jeden przycisk usuwa wszystko, co utworzył import. To, co było wcześniej w Twoim workspace, zostaje.',
+          },
+        ],
+        after: [],
+        links: [{ label: 'Jak działa import z Opsgenie', href: '/opsgenie-import/' }],
       },
       {
-        id: 'price',
-        heading: 'Jedna cena za zespół',
-        text: 'Starter obejmuje do 5 osób dyżurnych za łącznie 49 € miesięcznie. Team obejmuje do 20 osób za 149 €. Nie płacisz za osobę. Zespoły z wczesnego dostępu zachowują tę cenę przez 12 miesięcy po starcie.',
-        links: [{ label: 'Porównaj plany', href: '/pricing/' }],
-      },
-      {
-        id: 'move',
-        heading: 'Przeprowadzka w tydzień',
-        text: 'Zaimportuj grafiki i reguły eskalacji, kieruj alerty do obu narzędzi przez tydzień, przetestuj ścieżkę z 3 w nocy z prawdziwą osobą dyżurną, a potem wyłącz Opsgenie.',
+        id: 'rotas',
+        nav: 'Grafiki',
+        heading: 'Twoje grafiki w kalendarzu',
+        paragraphs: [
+          'Każda rotacja Opsgenie staje się osobnym grafikiem z tymi samymi osobami. Kalendarz pokazuje cztery następne tygodnie i każdy odcinek, w którym nikt nie ma dyżuru, zanim nastąpi.',
+        ],
+        points: [
+          {
+            lead: 'Edycja w kalendarzu.',
+            text: 'Przeciągnij przekazanie, wybierz, kto pokryje odcinek, albo przeciągnij jedną zmianę na drugą, żeby je zamienić. Nic się nie zapisze, dopóki nie naciśniesz Zapisz.',
+          },
+          {
+            lead: 'Każdy zarządza swoim czasem.',
+            text: 'Każda osoba może oddać zmianę albo przejąć cudzą i widzi swoje zmiany w Kalendarzu Google, Kalendarzu Apple lub Outlooku.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Koniec wsparcia Opsgenie: daty i tygodniowy plan migracji',
-            href: '/guides/opsgenie-migration/',
+            label: 'Przeczytaj poradnik: grafik dyżurów dla małych zespołów',
+            href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'eu',
-        heading: 'Hosting w UE',
-        text: 'Within24 działa na serwerach w UE. Alerty, grafiki i historia incydentów tam pozostają.',
+        id: 'escalation',
+        nav: 'Eskalacja',
+        heading: 'Eskalacja, którą możesz przetestować',
+        paragraphs: [
+          'Polityki przechodzą razem z krokami i czasami oczekiwania, do 10 kroków i 5 powtórzeń. Każdy krok dociera do osoby na dyżurze w rotacji, do wskazanej osoby albo do całego zespołu, przez Telegram, e-mail lub połączenie.',
+        ],
+        points: [
+          {
+            lead: 'Sprawdź, co się stanie.',
+            text: 'Wybierz godzinę, na przykład sobotę 03:00, i zobacz, kto zostałby wezwany, kiedy i jak. Sprawdzenie nikogo nie budzi.',
+          },
+          {
+            lead: 'Zobacz słabe punkty.',
+            text: 'Krok bez osoby na dyżurze albo osoba bez numeru telefonu widać, zanim nadejdzie noc, w której to ważne.',
+          },
+          {
+            lead: 'Zmieniają się dwie zasady.',
+            text: 'Kroki „jeśli nie zamknięto” kończą się, gdy ktoś potwierdzi, a „administratorzy zespołu” w polityce stają się wszystkimi członkami zespołu.',
+          },
+        ],
+        after: [],
+        links: [
+          {
+            label: 'Przeczytaj poradnik: polityka eskalacji dla małych zespołów',
+            href: '/guides/escalation-policy/',
+          },
+        ],
+      },
+      {
+        id: 'alerts',
+        nav: 'Alerty',
+        heading: 'Alerty z tych samych narzędzi, na jednej liście',
+        paragraphs: [
+          'Każda integracja Opsgenie staje się źródłem alertów z własnym adresem URL i polityką eskalacji. Wklej nowy adres w Grafanie, Prometheus Alertmanager, Sentry albo w dowolnym narzędziu, które wysyła JSON.',
+        ],
+        points: [
+          {
+            lead: 'Priorytet od P1 do P5.',
+            text: 'Brany z alertu albo z jego ważności, gdy alert go nie ma.',
+          },
+          {
+            lead: 'Powtórzenia są liczone, a nie wysyłane od nowa.',
+            text: 'Gdy ten sam alert odpala się ponownie, a incydent jest otwarty, liczy się go przy tym incydencie.',
+          },
+          {
+            lead: 'Odłóż, notatki, przekaż dalej.',
+            text: 'Odłóż incydent na jakiś czas, zostaw notatkę temu, kto przejmie, albo przekaż go do następnego kroku. Potwierdzaj lub zamykaj wiele naraz.',
+          },
+        ],
+        after: [],
+        links: [
+          { label: 'Konfiguracja dla każdego narzędzia monitoringu', href: '/on-call/#monitoring' },
+        ],
+      },
+      {
+        id: 'answer',
+        nav: 'Odpowiadanie',
+        heading: 'Budzi połączenie, Telegram, Slack albo Teams',
+        paragraphs: [
+          'Połączenia są w cenie każdego płatnego planu, w języku każdej osoby. Klawisz 1 przejmuje incydent, 2 przekazuje go dalej.',
+        ],
+        points: [
+          {
+            lead: 'Telegram i e-mail.',
+            text: 'Wiadomość w Telegramie z przyciskiem Acknowledge i e-mail z linkiem.',
+          },
+          {
+            lead: 'Slack i Microsoft Teams.',
+            text: 'Każdy incydent pojawia się na Twoim kanale z przyciskami Acknowledge i Close.',
+          },
+          {
+            lead: 'Jeszcze bez aplikacji mobilnej i SMS.',
+            text: 'Jeśli Twój zespół ich potrzebuje, napisz o tym w aplikacji: to decyduje, co zbudujemy dalej.',
+          },
+        ],
+        after: [],
         links: [],
       },
       {
         id: 'legal',
-        heading: 'Jeśli sprzedajesz oprogramowanie w UE',
-        text: 'Oznacz incydent jako podlegający zgłoszeniu, a zegary CRA, NIS2 i RODO wystartują obok powiadomień. Do tego czasu alert jest tylko alertem.',
+        nav: 'UE',
+        heading: 'Hosting w UE i terminy prawne, gdy ich potrzebujesz',
+        paragraphs: [
+          'Within24 działa na serwerach w UE, a alerty, grafiki i historia incydentów tam zostają.',
+          'Jeśli sprzedajesz oprogramowanie w UE, oznacz incydent jako podlegający zgłoszeniu, a terminy z CRA, NIS2 i RODO ruszą obok powiadamiania. Do tego czasu alert to tylko alert.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'Czego wymaga od Ciebie CRA', href: '/cra/' },
-          { label: 'Oblicz terminy zgłoszeń', href: '/deadlines/' },
+          { label: 'Oblicz swoje terminy zgłoszeń', href: '/deadlines/' },
         ],
       },
     ],
-    form: {
+    notYet: {
+      heading: 'Czego nie da się przenieść',
+      lead: 'Żeby zaplanować przeprowadzkę:',
+      items: [
+        'Heartbeaty: ustaw je ponownie w sekcji Heartbeats. Każdy dostaje nowy adres URL.',
+        'Integracje z innym kontem Opsgenie (subkonta MSP).',
+        'Jeszcze bez SMS, aplikacji mobilnej i integracji z Jirą.',
+        'Within24 nie monitoruje Twoich serwerów. Przyjmuje alerty od narzędzi, które to robią.',
+      ],
+    },
+    setup: {
+      heading: 'Przeprowadzka w tydzień',
+      steps: [
+        'Zarejestruj się służbowym e-mailem i uruchom import z kluczem Opsgenie tylko do odczytu.',
+        'Przeczytaj listę tego, co przeniesiono inaczej, i popraw grafiki oraz polityki.',
+        'Dodaj nowe adresy URL alertów w monitoringu obok Opsgenie, żeby oba narzędzia dostawały każdy alert.',
+        'Przez tydzień sprawdzaj, czy oba budzą tę samą osobę, i przetestuj ścieżkę o 3 w nocy z prawdziwą osobą na dyżurze.',
+        'Wyłącz Opsgenie i usuń tam klucz API.',
+      ],
+      foot: 'Opsgenie zostanie wyłączone 5 kwietnia 2027, a nieprzeniesione dane zostaną usunięte.',
+    },
+    pricing: { heading: 'Cennik', intro: 'Połączenia są w cenie obu planów.' },
+    faq: {
+      heading: 'Pytania',
+      items: [
+        {
+          q: 'Czy mogę wypróbować Within24, gdy Opsgenie jeszcze działa?',
+          a: 'Tak. Zaimportuj, przez tydzień kieruj alerty do obu narzędzi i wyłącz Opsgenie, gdy nic się nie różni.',
+        },
+        {
+          q: 'Czy Within24 przechowuje mój klucz API Opsgenie?',
+          a: 'Nie. Służy do odczytania konta podczas importu, a potem jest odrzucany. Później możesz usunąć klucz w Opsgenie.',
+        },
+        {
+          q: 'Czy muszę przejść na Jira Service Management?',
+          a: 'Nie. To ścieżka, którą proponuje Atlassian, a nie obowiązek. Możesz przejść do dowolnego narzędzia do dyżurów.',
+        },
+        {
+          q: 'Co stanie się z moimi danymi, jeśli nic nie zrobię?',
+          a: 'Atlassian usunie nieprzeniesione dane Opsgenie, gdy wyłączy produkt 5 kwietnia 2027.',
+        },
+        {
+          q: 'Czy połączenia są w cenie?',
+          a: 'Tak. Starter obejmuje 100 połączeń miesięcznie, a Team 500, w ramach uczciwego użytkowania. Po dojściu do tej liczby właściciele dostają jeden e-mail, a połączenia dalej działają. Pierwszy darmowy miesiąc obejmuje 10 połączeń.',
+        },
+        {
+          q: 'Czy Within24 działa dla zespołu większego niż 20 osób?',
+          a: 'Plany obejmują do 20 osób na dyżurze. Napisz do nas, jeśli jest Was więcej.',
+        },
+      ],
+    },
+    next: {
       heading: 'Przenieś konfigurację z Opsgenie',
-      text: 'Zarejestruj się, a potem w aplikacji zaimportuj z Opsgenie osoby, zespoły, grafiki i polityki eskalacji. Wynik pokazuje, co zostało przeniesione inaczej, a Cofnij import usuwa wszystko, co utworzył. Pierwszy miesiąc jest bezpłatny.',
+      text: 'Zarejestruj się służbowym e-mailem i uruchom import. Pierwszy miesiąc jest darmowy, z 10 połączeniami i bez karty.',
     },
   },
   cra: {
