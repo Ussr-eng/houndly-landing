@@ -314,8 +314,12 @@ export const fr: UiStrings = {
       team: {
         name: 'Team',
         description: 'Pour les équipes avec un support et plusieurs produits.',
-        features: ['Produits illimités', 'Export d’audit'],
-        soon: ['Tri IA de chaque alerte', 'Bouton « Appeler un développeur » pour le support'],
+        features: [
+          'Produits illimités',
+          'Export d’audit',
+          'Bouton « Appeler un développeur » pour le support',
+        ],
+        soon: ['Tri IA de chaque alerte'],
       },
     },
     formHeading: 'Obtenir l’accès anticipé',

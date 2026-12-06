@@ -312,8 +312,12 @@ export const de: UiStrings = {
       team: {
         name: 'Team',
         description: 'Für Teams mit Support und mehreren Produkten.',
-        features: ['Unbegrenzt viele Produkte', 'Audit-Export'],
-        soon: ['KI-Triage jedes Alarms', 'Knopf „Entwickler anrufen“ für den Support'],
+        features: [
+          'Unbegrenzt viele Produkte',
+          'Audit-Export',
+          'Knopf „Entwickler anrufen“ für den Support',
+        ],
+        soon: ['KI-Triage jedes Alarms'],
       },
     },
     formHeading: 'Frühen Zugang sichern',
