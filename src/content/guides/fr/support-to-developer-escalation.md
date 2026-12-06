@@ -6,7 +6,7 @@ locale: fr
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-22
-dateModified: 2026-11-22
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Règlement (UE) 2024/2847 (Cyber Resilience Act)
@@ -38,4 +38,4 @@ Le support voit souvent un problème avant la supervision : un client écrit qu
 
 « Je vois les données d’un autre client » peut être le premier signe d’une vulnérabilité exploitée. Au titre du Cyber Resilience Act, le délai de 24 heures commence lorsque le fabricant en prend connaissance (art. 14, paragraphe 2, point a). Un ticket de support peut être ce moment : il doit donc parvenir vite à un ingénieur. Voir [ce qui doit être notifié](/guides/cra-what-to-report/).
 
-Nous intégrons à Within24 un bouton « Appeler un développeur » pour le support. [Rejoindre l’accès anticipé](/early-access/).
+Un bouton « Appeler un développeur » pour le support arrive bientôt dans l’offre Team de Within24. [Voir les offres](/pricing/).

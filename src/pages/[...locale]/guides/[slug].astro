@@ -7,6 +7,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import GuideLayout from '../../../layouts/GuideLayout.astro';
 import { guideTranslations, publishedGuides } from '../../../lib/guides';
 import { builtLocales, defaultLocale, type Locale } from '../../../i18n/config';
+import type { GuideTopic } from '../../../content/guide-schema';
 
 export const getStaticPaths = (async () => {
   const all = await getCollection('guides');
@@ -31,7 +32,12 @@ export const getStaticPaths = (async () => {
           const target = bySlug.get(slug) ?? english.get(slug);
           if (!target)
             throw new Error(`Guide "${locale}/${guide.data.slug}" links to missing guide: ${slug}`);
-          return { slug, title: target.data.title, locale: target.data.locale };
+          return {
+            slug,
+            title: target.data.title,
+            locale: target.data.locale,
+            topic: target.data.topic,
+          };
         }),
       },
     }));
@@ -41,13 +47,22 @@ export const getStaticPaths = (async () => {
 interface Props {
   guide: CollectionEntry<'guides'>;
   translations: Locale[];
-  related: { slug: string; title: string; locale: Locale }[];
+  related: { slug: string; title: string; locale: Locale; topic: GuideTopic }[];
 }
 
 const { guide, translations, related } = Astro.props;
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
+// About 220 words a minute; at least one.
+const words = (guide.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 220));
 ---
 
-<GuideLayout guide={guide.data} related={related} translations={translations}>
+<GuideLayout
+  guide={guide.data}
+  related={related}
+  translations={translations}
+  toc={headings.filter((h) => h.depth === 2)}
+  minutes={minutes}
+>
   <Content />
 </GuideLayout>

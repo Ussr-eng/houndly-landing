@@ -6,7 +6,7 @@ locale: fr
 regimes: [CRA]
 topic: on-call
 datePublished: 2026-11-22
-dateModified: 2026-11-22
+dateModified: 2026-12-06
 lastVerified: 2026-10-27
 sources:
   - title: Règlement (UE) 2024/2847 (Cyber Resilience Act)
@@ -19,18 +19,18 @@ Une politique d’escalade répond à une seule question : si la personne d’a
 
 ## Une politique de départ
 
-| Minutes après l’alerte | Qui                             | Comment                       |
-| ---------------------- | ------------------------------- | ----------------------------- |
-| 0                      | Personne d’astreinte principale | Notification push et Telegram |
-| 5                      | Personne d’astreinte principale | Appel téléphonique            |
-| 15                     | Renfort                         | Appel téléphonique            |
-| 30                     | Responsable technique ou CTO    | Appel téléphonique            |
+| Minutes après l’alerte | Qui                             | Comment                   |
+| ---------------------- | ------------------------------- | ------------------------- |
+| 0                      | Personne d’astreinte principale | Message Telegram ou Slack |
+| 5                      | Personne d’astreinte principale | Appel téléphonique        |
+| 15                     | Renfort                         | Appel téléphonique        |
+| 30                     | Responsable technique ou CTO    | Appel téléphonique        |
 
 La chaîne s’arrête dès que quelqu’un appuie sur « Je m’en occupe ». Accuser réception veut dire que vous en êtes responsable, pas que c’est réglé.
 
 ## Pourquoi des appels
 
-On dort facilement malgré une notification push ou un message de chat. Pas malgré un téléphone qui sonne sans arrêt. Utilisez les appels pour les alertes qui doivent réveiller quelqu’un, et des canaux plus discrets pour le reste.
+On dort facilement malgré un message de chat ou un e-mail. Pas malgré un téléphone qui sonne sans arrêt. Utilisez les appels pour les alertes qui doivent réveiller quelqu’un, et des canaux plus discrets pour le reste.
 
 ## Alertes différentes, vitesses différentes
 

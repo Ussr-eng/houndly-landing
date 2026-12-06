@@ -6,6 +6,7 @@ export const regimes = ['CRA', 'NIS2', 'GDPR'] as const;
 
 /** Groups guides on /guides/: the law itself, or running on-call. */
 export const topics = ['law', 'on-call'] as const;
+export type GuideTopic = (typeof topics)[number];
 
 export const sourcePublishers = [
   'EUR-Lex',
@@ -42,6 +43,8 @@ export const guideSchema = z
       )
       .min(1),
     related: z.array(slug).min(2).max(3),
+    // "In short": two to four lines at the top of the guide, for a reader in a hurry.
+    summary: z.array(z.string().min(1)).min(2).max(4).optional(),
     draft: z.boolean().default(false),
   })
   .refine((g) => g.dateModified >= g.datePublished, {

@@ -96,6 +96,25 @@ export const de: UiStrings = {
     published: 'Veröffentlicht',
     updated: 'Aktualisiert',
     readInThisLanguage: 'Diesen Leitfaden auf Deutsch lesen',
+    readTime: '{n} Min. Lesezeit',
+    onPage: 'Auf dieser Seite',
+    inShort: 'Kurz gesagt',
+    keepReading: 'Weiterlesen',
+    startFree: 'Kostenlos starten',
+    product: {
+      'on-call': {
+        heading: 'So setzen Sie das mit Within24 um',
+        text: 'Dienstpläne in einem Kalender, der Lücken zeigt, Eskalation, die Sie vor der entscheidenden Nacht testen können, und Anrufe in der Sprache jeder Person. Ein Preis für das Team, der erste Monat ist kostenlos.',
+        secondary: 'So funktioniert die Bereitschaft',
+        side: 'Bereitschaft für das ganze Team zu einem Preis. Erster Monat kostenlos, ohne Karte.',
+      },
+      law: {
+        heading: 'Die Fristen laufen ab dem Moment, in dem Sie es wissen',
+        text: 'Markieren Sie einen Vorfall in Within24 als meldepflichtig, und die Fristen nach CRA, NIS2 und DSGVO starten ab dem Zeitpunkt der Kenntnis, mit einem Entwurf jeder Meldung zum Prüfen und Einreichen.',
+        secondary: 'Fristen berechnen',
+        side: 'Meldefristen direkt in der Bereitschaft. Erster Monat kostenlos, ohne Karte.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'Rechner für EU-Meldefristen bei Vorfällen',
@@ -261,6 +280,7 @@ export const de: UiStrings = {
       'Sie nutzen schon PagerDuty oder Opsgenie? Starter funktioniert damit: Senden Sie Ihre Alarme per Webhook.',
     oncallOnly:
       'Sie brauchen nur On-Call? Jeder Plan funktioniert ohne den CRA-Teil: Gesetzliche Fristen starten erst, wenn Sie einen Vorfall als meldepflichtig markieren.',
+    soonLabel: 'Bald',
     recommended: 'Empfohlen',
     perTeamMonth: '/ Monat fürs Team',
     planSize: 'Bis zu {people} Personen in Bereitschaft · {calls} Anrufe im Monat',
@@ -274,6 +294,7 @@ export const de: UiStrings = {
         name: 'Free',
         description: 'Werkzeuge, um herauszufinden, was für Sie gilt.',
         features: ['Fristenrechner', 'Leitfäden'],
+        soon: [],
       },
       starter: {
         name: 'Starter',
@@ -286,16 +307,13 @@ export const de: UiStrings = {
           'Fristen nach CRA, NIS2 und DSGVO',
           'KI-Entwürfe jeder Meldung',
         ],
+        soon: [],
       },
       team: {
         name: 'Team',
         description: 'Für Teams mit Support und mehreren Produkten.',
-        features: [
-          'Unbegrenzt viele Produkte',
-          'KI-Triage jedes Alarms',
-          'Knopf „Entwickler anrufen“ für den Support',
-          'Audit-Export',
-        ],
+        features: ['Unbegrenzt viele Produkte', 'Audit-Export'],
+        soon: ['KI-Triage jedes Alarms', 'Knopf „Entwickler anrufen“ für den Support'],
       },
     },
     formHeading: 'Frühen Zugang sichern',
@@ -330,7 +348,7 @@ export const de: UiStrings = {
       '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe, Eskalation und EU-Meldefristen inklusive.',
     primary: 'Kostenlos starten',
     secondary: 'Ihre Meldefristen berechnen',
-    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+    status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     // Der KI-Guide im Hero (src/components/fit-check).
     guide: {
       label: 'Beschreiben Sie Ihr Problem. In Sekunden sehen Sie, ob wir es lösen.',
@@ -427,58 +445,16 @@ export const de: UiStrings = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Vorfälle',
-        oncall: 'Bereitschaft',
-        escalation: 'Eskalation',
-        services: 'Dienste',
-        heartbeats: 'Heartbeats',
-        integrations: 'Integrationen',
-        import: 'Import aus Opsgenie',
-      },
-      onCallNow: 'Jetzt in Bereitschaft',
-      onCallNowValue: 'Mia Novak · bis 18:15',
-      incidents: {
-        views: ['Niemand übernommen · 3', 'Meine', 'Zurückgestellt'],
-        rows: [
-          { title: 'Checkout-API: 5xx über 5 %', meta: 'grafana · 14 Alarme gebündelt' },
-          { title: 'Festplatte 91 % auf db-2', meta: 'zabbix · vor 12 Min.' },
-          { title: 'Backup-Job nicht beendet', meta: 'Heartbeat · vor 40 Min.' },
-        ],
-        opened: 'Geöffnet 12:09 · vor 6 Min.',
-        take: 'Ich übernehme',
-        pass: 'Weitergeben',
-        step: 'Eskalation · Schritt 2 von 3',
-        log: ['12:09 Mia Novak: Telegram, E-Mail · gesendet', '12:14 Mia Novak: Anruf · klingelt'],
-      },
-      oncall: {
-        edit: 'Im Kalender bearbeiten',
-        meta: 'Backend main · bis Sa 18:15 · Telefon und Telegram bereit',
-        gap: 'Niemand in Bereitschaft von Fr 19:00 bis Sa 09:00. Vertretung eintragen?',
-        gapLabel: 'Lücke',
-        days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
-        weeks: ['23.–29. Nov.', '30. Nov.–6. Dez.', '7.–13. Dez.', '14.–20. Dez.'],
-      },
       escalation: {
-        lead: 'Was passiert, wenn heute Nacht um 03:00 ein Vorfall eingeht',
         rows: [
           { when: 'sofort', who: 'Mia Novak', how: 'Telegram, E-Mail' },
           { when: 'nach 5 Min.', who: 'Mia Novak', how: 'Anruf' },
           { when: 'nach 15 Min.', who: 'Team Backend', how: 'Anruf, Telegram, E-Mail' },
           { when: 'nach 30 Min.', who: 'Letzter Anruf', how: 'Inhaber des Arbeitsbereichs' },
         ],
-        warning: 'Sofia hat keine Telefonnummer',
-        foot: 'Die Eskalation endet, sobald jemand auf „Ich übernehme“ tippt.',
       },
       import: {
-        lead: 'In einem Schritt importiert. Prüfen Sie, was anders übernommen wurde.',
         counts: ['Personen', 'Teams', 'Dienstpläne', 'Eskalationsrichtlinien'],
-        rows: [
-          { name: 'Wöchentliche Rotation Backend', state: 'übernommen' },
-          { name: 'Grafana-Integration', state: 'neue Alarm-URL' },
-          { name: 'Zeitbeschränkung am Wochenende', state: 'jetzt rund um die Uhr' },
-        ],
-        button: 'Import rückgängig machen',
       },
     },
     worksWith: {
@@ -525,8 +501,8 @@ export const de: UiStrings = {
       },
       opsgenie: {
         title: 'Weg von Opsgenie',
-        text: 'Einen Schlüssel mit Leserechten einfügen und die Vorschau prüfen. Nichts ändert sich, bis Sie auf Importieren drücken.',
-        preview: 'Vorschau in Within24',
+        text: 'Personen, Dienstpläne und Eskalation in einem Schritt importieren. „Import rückgängig machen“ entfernt alles, falls Sie es sich anders überlegen.',
+        preview: 'Within24',
       },
       clocks: {
         title: 'EU-Meldefristen',
@@ -592,8 +568,8 @@ export const de: UiStrings = {
           a: 'Ja. Die gesetzlichen Fristen starten erst, wenn Sie einen Vorfall als meldepflichtig markieren.',
         },
         {
-          q: 'Wann kann ich es nutzen?',
-          a: 'Wir bauen gerade den Kern und nehmen Teams aus dem frühen Zugang in kleinen Gruppen auf.',
+          q: 'Kann ich heute starten?',
+          a: 'Ja. Melden Sie sich mit Ihrer Arbeits-E-Mail an: Der erste Monat ist gratis, mit 10 Anrufen und ohne Kreditkarte. Danach wählen Sie einen Tarif; alles Eingerichtete bleibt erhalten.',
         },
       ],
     },
@@ -724,76 +700,321 @@ export const de: UiStrings = {
     ],
   },
   oncall: {
-    title: 'On-Call für kleine Teams, mit EU-Fristen eingebaut',
+    title: 'On-Call-Dienstpläne und Eskalation für kleine Teams',
     description:
-      'Dienstpläne, Eskalation, Anrufe und ein Knopf „Entwickler anrufen“ für den Support. Arbeitet neben PagerDuty oder ersetzt Opsgenie. Früher Zugang.',
+      'Dienstpläne im Kalender, Eskalation zum Testen, Anrufe in der Sprache jeder Person, Slack- und Teams-Buttons. Für Teams von 3 bis 20. Erster Monat gratis.',
     breadcrumb: 'On-Call',
-    heading: 'On-Call, der die richtige Person weckt',
+    heading: 'Bereitschaft, die die richtige Person weckt',
+    highlight: 'die richtige Person',
     intro:
-      'Für Teams mit 3 bis 20 Engineers. Alarme kommen per Webhook, und Within24 ruft die Person in Bereitschaft an und eskaliert entlang des Dienstplans, bis jemand „Ich übernehme“ tippt.',
-    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+      'Für Teams mit 3 bis 20 Engineers. Ihr Monitoring sendet einen Alarm, Within24 findet heraus, wer Bereitschaft hat, und versucht es weiter (Telegram, E-Mail, dann ein Anruf, dann die nächste Person), bis jemand übernimmt.',
+    status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     primary: 'Kostenlos starten',
+    secondary: 'Preise ansehen',
+    onPage: 'Auf dieser Seite',
     sections: [
       {
-        id: 'alerts',
-        heading: 'Wie ein Alarm einen Menschen erreicht',
-        text: 'Ein Webhook kommt von Grafana, Sentry, New Relic, PagerDuty oder Opsgenie. Within24 schickt zuerst Telegram und E-Mail und ruft an, wenn niemand antwortet (Anrufe in jedem bezahlten Plan). Nach einer festgelegten Zeit geht es zur nächsten Person.',
-        links: [
-          { label: 'Eskalationsrichtlinie für kleine Teams', href: '/guides/escalation-policy/' },
+        id: 'alert',
+        nav: 'Wenn ein Alarm kommt',
+        heading: 'Was passiert, wenn ein Alarm kommt',
+        paragraphs: [
+          'Ein Beispiel: ein P1-Alarm in der Nacht und eine Eskalationsrichtlinie mit drei Schritten.',
         ],
+        points: [
+          {
+            lead: '03:12',
+            text: 'Grafana sendet einen Alarm an die Alarm-URL Ihres Dienstes Checkout. Within24 eröffnet einen P1-Vorfall: „Checkout API: 5xx above 5%“.',
+          },
+          {
+            lead: '03:12',
+            text: 'Mia hat diese Woche Bereitschaft. Sie bekommt eine Telegram-Nachricht mit dem Button „Acknowledge“ und eine E-Mail. Der Vorfall erscheint auch in Ihrem Slack- oder Teams-Kanal.',
+          },
+          {
+            lead: '03:17',
+            text: 'Niemand hat bestätigt, also ruft Within24 Mia an. Der Anruf nennt Priorität, Dienst und Fehler, in Mias Sprache. Mit 1 übernimmt sie, mit 2 gibt sie weiter.',
+          },
+          {
+            lead: '03:19',
+            text: 'Mia drückt 1. Die Eskalation stoppt, niemand sonst wird geweckt, und der Verlauf hält fest, wer wie benachrichtigt wurde und wer übernommen hat.',
+          },
+        ],
+        after: [
+          'Hätte Mia nicht geantwortet, hätte der nächste Schritt das ganze Backend-Team angerufen. Antwortet beim letzten Schritt niemand, kann die Richtlinie von vorn beginnen, und die Inhaber des Workspace bekommen einen letzten Anruf. Ein wiederholter gleicher Alarm wird dem offenen Vorfall zugerechnet: Er weckt niemanden ein zweites Mal.',
+        ],
+        links: [],
       },
       {
         id: 'rotas',
-        heading: 'Dienstpläne, die ein kleines Team durchhält',
-        text: 'Eine wöchentliche Rotation, eine Vertretung und Tausch, wenn jemand weg ist.',
+        nav: 'Dienstpläne',
+        heading: 'Dienstpläne, die ihre Lücken selbst finden',
+        paragraphs: [
+          'Richten Sie eine Rotation einmal ein. Schichten wechseln wöchentlich, täglich oder alle paar Stunden, und eine Schicht kann 12 Stunden oder zwei Wochen dauern. Sie wählen die Übergabezeit und ihre Zeitzone; bei der Zeitumstellung bleibt die Übergabe zur gleichen Uhrzeit.',
+          'Der Kalender zeigt die nächsten vier Wochen und listet jede Lücke ohne Bereitschaft auf, bevor sie eintritt.',
+        ],
+        points: [
+          {
+            lead: 'Im Kalender bearbeiten.',
+            text: 'Ziehen Sie eine Person auf den Moment, ab dem sie übernimmt, markieren Sie einen Zeitraum und wählen Sie die Vertretung, oder ziehen Sie eine Schicht auf eine andere, um zu tauschen. Rückgängig nimmt einen Schritt zurück, und gespeichert wird erst mit „Speichern“.',
+          },
+          {
+            lead: 'Jede Person regelt ihre eigene Zeit.',
+            text: 'Alle können eine eigene Schicht abgeben oder eine übernehmen. Inhaber ändern die Reihenfolge der Rotation.',
+          },
+          {
+            lead: 'Schichten im eigenen Kalender.',
+            text: 'Jede Person bekommt einen privaten Link zu ihren Schichten für Google Kalender, Apple Kalender oder Outlook. Tausche erscheinen dort von selbst.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'On-Call-Rotation für kleine Teams',
+            label: 'Zum Leitfaden: Bereitschaftsplan für kleine Teams',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'support',
-        heading: 'Der Support kann einen Entwickler wecken',
-        text: 'Der Support bekommt einen Knopf „Entwickler anrufen“: keine Alarmregeln schreiben, keine Telefonnummern suchen.',
+        id: 'escalation',
+        nav: 'Eskalation',
+        heading: 'Eskalation, die Sie testen können',
+        paragraphs: [
+          'Eine Richtlinie ist eine Liste von Schritten. Jeder Schritt erreicht die Person in Bereitschaft einer Rotation, eine bestimmte Person oder ein ganzes Team, per Telegram, E-Mail oder Anruf, und wartet dann einige Minuten, ob jemand übernimmt. Wenn nicht, kann die Richtlinie noch einige Male laufen, bevor die Inhaber einen letzten Anruf bekommen.',
+        ],
+        points: [
+          {
+            lead: 'Prüfen, was passiert.',
+            text: 'Wählen Sie eine Uhrzeit, etwa Samstag 03:00, und sehen Sie, wer wann und wie angerufen würde. Die Prüfung weckt niemanden.',
+          },
+          {
+            lead: 'Schwachstellen sehen.',
+            text: 'Die Prüfung zeigt einen Schritt, in dem niemand Bereitschaft hat, oder eine Person, die keinen Anruf bekommen kann, weil ihre Nummer fehlt.',
+          },
+          {
+            lead: 'Den echten Weg testen.',
+            text: 'Wenn alles stimmt, senden Sie einen Testalarm vom Dienst und sehen zu, wie er die Person in Bereitschaft erreicht.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'Wie der Support den Entwickler in Bereitschaft erreicht',
-            href: '/guides/support-to-developer-escalation/',
+            label: 'Zum Leitfaden: Eskalationsrichtlinie für kleine Teams',
+            href: '/guides/escalation-policy/',
           },
         ],
       },
       {
-        id: 'opsgenie',
-        heading: 'Weg von Opsgenie',
-        text: 'Importieren Sie Ihre Dienstpläne und Eskalationsregeln in jedem bezahlten Plan, betreiben Sie beide Werkzeuge eine Woche parallel und wechseln Sie dann.',
+        id: 'incidents',
+        nav: 'Vorfälle',
+        heading: 'Alle Vorfälle in einer Liste',
+        paragraphs: [
+          'Jeder Dienst, den Sie überwachen, etwa Checkout oder die Datenbank, hat eine eigene Alarm-URL und eine eigene Eskalationsrichtlinie. Alles, was sie senden, landet in einer Liste.',
+        ],
+        points: [
+          {
+            lead: 'Wiederholungen werden gezählt, nicht neu gesendet.',
+            text: 'Feuert derselbe Alarm erneut, während der Vorfall offen ist, wird er bei diesem Vorfall gezählt, statt jemanden zwölfmal zu wecken.',
+          },
+          {
+            lead: 'Priorität P1 bis P5.',
+            text: 'Aus dem Alarm übernommen, oder aus seinem Schweregrad, wenn der Alarm keine hat.',
+          },
+          {
+            lead: 'Ansichten und Filter.',
+            text: 'Meine, nicht bestätigt, zurückgestellt und geschlossen. Viele Vorfälle auf einmal bestätigen oder schließen.',
+          },
+          {
+            lead: 'Zurückstellen, Notizen, weitergeben.',
+            text: 'Stellen Sie einen Vorfall eine Weile zurück: Danach beginnt die Eskalation wieder beim ersten Schritt. Hinterlassen Sie eine Notiz für die Übernahme oder geben Sie an den nächsten Schritt weiter.',
+          },
+          {
+            lead: 'Ein vollständiger Verlauf.',
+            text: 'Jede gesendete Nachricht, ob sie angekommen ist, und wer wann was getan hat.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'answer',
+        nav: 'Antworten',
+        heading: 'Antworten, wo immer Sie gerade sind',
+        paragraphs: [],
+        points: [
+          {
+            lead: 'Anruf.',
+            text: 'In der Sprache jeder Person, mit Priorität, Dienst und dem Grund des Anrufs. Mit 1 übernehmen, mit 2 weitergeben.',
+          },
+          {
+            lead: 'Telegram und E-Mail.',
+            text: 'Eine Telegram-Nachricht mit dem Button „Acknowledge“ und eine E-Mail mit einem Link.',
+          },
+          {
+            lead: 'Slack und Microsoft Teams.',
+            text: 'Jeder Vorfall erscheint in Ihrem Kanal mit den Buttons „Acknowledge“, „Close“ und „Open in Within24“, und die Nachricht aktualisiert sich, wenn jemand übernimmt.',
+          },
+        ],
+        after: [
+          'Der Kanal ist ein zusätzlicher Ort, um Vorfälle zu verfolgen: Die Person in Bereitschaft wird weiterhin per Anruf, Telegram oder E-Mail geweckt. Wer keine Telefonnummer hat, bekommt statt eines Anrufs Telegram und E-Mail, und alle können sich im Profil einen Testalarm senden.',
+        ],
+        links: [],
+      },
+      {
+        id: 'heartbeats',
+        nav: 'Heartbeats',
+        heading: 'Heartbeats für Jobs, die still ausfallen',
+        paragraphs: [
+          'Ein Backup, das nicht mehr läuft, sendet nie einen Alarm. Geben Sie jedem geplanten Job eine geheime URL und rufen Sie sie am Ende jedes Laufs auf; eine Zeile mit curl genügt. Kommt der Aufruf nicht rechtzeitig, eröffnet Within24 einen Vorfall und eskaliert wie gewohnt, und der nächste erfolgreiche Lauf schließt ihn.',
+        ],
+        points: [
+          {
+            lead: 'Einen Fehler melden.',
+            text: 'Ein Aufruf der URL mit /fail alarmiert sofort.',
+          },
+          {
+            lead: 'Ruhezeiten.',
+            text: 'Keine Alarme nachts oder am Wochenende. Ein in der Ruhezeit verpasster Aufruf alarmiert, wenn sie endet.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'response-times',
+        nav: 'Reaktionszeiten',
+        heading: 'Sehen, wie schnell Ihr Team reagiert',
+        paragraphs: [
+          'Zeit bis zur Bestätigung (MTTA) und Zeit bis zur Lösung (MTTR), Durchschnitt und Median, für die letzten 7, 30 oder 90 Tage oder 12 Monate.',
+        ],
+        points: [
+          {
+            lead: 'Außerhalb der Arbeitszeit.',
+            text: 'Der Anteil der Vorfälle vor 08:00, ab 20:00 oder am Wochenende.',
+          },
+          {
+            lead: 'Wer die Last trägt.',
+            text: 'Tabellen nach Dienst, nach Priorität und danach, wer bestätigt hat. Hilfreich, wenn Sie entscheiden, ob der Dienstplan fair ist.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'monitoring',
+        nav: 'Monitoring-Tools',
+        heading: 'Funktioniert mit Ihrem Monitoring',
+        paragraphs: [
+          'Jeder Dienst bekommt eine Alarm-URL. Fügen Sie sie in das Tool ein, das ihn überwacht.',
+        ],
+        points: [
+          { lead: 'Grafana.', text: 'Einen Webhook-Kontaktpunkt mit der Alarm-URL anlegen.' },
+          { lead: 'Prometheus Alertmanager.', text: 'Ein Webhook-Receiver mit der Alarm-URL.' },
+          {
+            lead: 'Sentry.',
+            text: 'Die WebHooks-Integration und eine Aktion in einer Alert-Regel. Wiederholungen eines Sentry-Issues werden bei einem Vorfall gezählt.',
+          },
+          {
+            lead: 'Alles andere.',
+            text: 'Zabbix, New Relic, Uptime Kuma oder eigene Skripte: Senden Sie JSON mit einem Titel und einem Schweregrad. Derselbe Titel mit dem Status „resolve“ schließt den Vorfall.',
+          },
+          { lead: 'Sie nutzen PagerDuty?', text: 'Within24 kann parallel dazu laufen.' },
+        ],
+        after: [
+          'Sie verlassen Opsgenie? Es wird am 5. April 2027 abgeschaltet. Importieren Sie Personen, Teams, Rotationen und Eskalationsrichtlinien in einem Schritt mit einem Opsgenie-API-Schlüssel, der einmal verwendet und nie gespeichert wird. Das Ergebnis zeigt, was anders übernommen wurde, und „Import rückgängig machen“ entfernt alles, was er angelegt hat.',
+        ],
         links: [
           { label: 'Within24 als Opsgenie-Alternative', href: '/opsgenie-alternative/' },
           {
-            label: 'Opsgenie Support-Ende: Termine und Migrationsplan',
+            label: 'Zum Leitfaden: Opsgenie-Supportende und ein Umzug in einer Woche',
             href: '/guides/opsgenie-migration/',
           },
         ],
       },
       {
         id: 'legal',
+        nav: 'EU-Meldungen',
         heading: 'Wenn ein Vorfall auch ein rechtlicher ist',
-        text: 'Markieren Sie einen Vorfall als meldepflichtig, und die Fristen nach CRA, NIS2 und DSGVO starten ab dem Moment, in dem Sie Kenntnis erlangt haben. Bis dahin ist ein Alarm einfach ein Alarm.',
+        paragraphs: [
+          'Markieren Sie einen Vorfall als meldepflichtig, und die CRA-, NIS2- und DSGVO-Fristen laufen ab dem Moment, in dem Sie davon erfahren haben, mit einem Entwurf für jede Meldung. Bis dahin ist ein Alarm einfach ein Alarm.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'Was der CRA von Ihnen verlangt', href: '/cra/' },
-          { label: 'Ihre Meldefristen berechnen', href: '/deadlines/' },
+          { label: 'Meldefristen berechnen', href: '/deadlines/' },
         ],
       },
     ],
+    visuals: {
+      answer: {
+        call: 'Anruf',
+        callText:
+          '„Vorfall mit Priorität P1 bei Checkout: 5xx above 5%. Sie haben Bereitschaft für Backend main. Drücken Sie 1, um zu übernehmen. Drücken Sie 2, um weiterzugeben.“',
+        telegram: 'Telegram',
+        incident: 'P1 · Checkout API: 5xx above 5%',
+        acknowledge: 'Acknowledge',
+        slack: 'Slack · #incidents',
+        onCall: 'Mia Novak hat Bereitschaft',
+        close: 'Close',
+        open: 'Open in Within24',
+      },
+    },
+    notYet: {
+      heading: 'Was Within24 nicht macht',
+      lead: 'Damit Sie schnell entscheiden können:',
+      items: [
+        'Es überwacht Ihre Server nicht. Es nimmt Alarme von den Tools an, die das tun.',
+        'Noch keine SMS und keine Mobile-App: Alarme kommen per Anruf, Telegram, E-Mail, Slack und Teams.',
+        'Noch kein gemeinsamer Kalender mit den Schichten des ganzen Teams; jede Person bekommt ihren eigenen.',
+        'Noch keine Jira-Integration.',
+      ],
+    },
+    setup: {
+      heading: 'In etwa 15 Minuten eingerichtet',
+      steps: [
+        'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail. Es gibt kein Passwort: Sie bekommen einen Anmeldelink.',
+        'Tragen Sie Ihre Telefonnummer ein und machen Sie einen kostenlosen Testanruf. Die kurze Einrichtung legt Ihre Alarm-URLs, einen Wochenplan mit Ihnen und eine Standard-Eskalationsrichtlinie an.',
+        'Laden Sie Ihre Kollegen ein. Alle verknüpfen Telegram und tragen eine Telefonnummer in ihr Profil ein.',
+        'Fügen Sie die Alarm-URL in Grafana, Alertmanager, Sentry oder ein anderes Tool ein.',
+        'Senden Sie einen Testalarm und sehen Sie zu, wie er die Person in Bereitschaft erreicht.',
+      ],
+      foot: 'In der EU gehostet. Erster Monat gratis mit 10 Anrufen, ohne Kreditkarte.',
+    },
     pricing: {
       heading: 'Preise',
-      intro:
-        'Erster Monat gratis mit 10 Anrufen, ohne Karte. Danach wählen Sie einen Tarif; Ihre Einrichtung bleibt erhalten.',
+      intro: 'Anrufe sind in beiden Tarifen inklusive.',
+    },
+    faq: {
+      heading: 'Fragen',
+      items: [
+        {
+          q: 'Müssen wir PagerDuty aufgeben?',
+          a: 'Nein. Within24 kann parallel laufen: Senden Sie die gewünschten Alarme dorthin, oder nutzen Sie es nur für die EU-Meldefristen.',
+        },
+        {
+          q: 'Was passiert, wenn die Person in Bereitschaft schläft?',
+          a: 'Die Eskalation wartet nicht ewig. Nach den eingestellten Minuten erreicht der nächste Schritt die nächste Person oder das ganze Team, und die Inhaber des Workspace bekommen einen letzten Anruf, wenn niemand antwortet.',
+        },
+        {
+          q: 'Sind Anrufe inklusive?',
+          a: 'Ja. Starter enthält 100 Anrufe im Monat und Team 500, nach Fair Use. Ist die Zahl erreicht, bekommen die Inhaber eine E-Mail, und die Anrufe gehen weiter. Der erste kostenlose Monat enthält 10 Anrufe.',
+        },
+        {
+          q: 'Können Leute in Bereitschaft ihre Schichten selbst verwalten?',
+          a: 'Ja. Alle können eine Schicht abgeben, eine übernehmen und ihre Schichten im eigenen Kalender sehen. Inhaber richten die Rotationen und die Eskalation ein.',
+        },
+        {
+          q: 'Wie ziehen wir von Opsgenie um?',
+          a: 'Importieren Sie Personen, Teams, Rotationen und Eskalationsrichtlinien in einem Schritt, senden Sie Ihre Alarme eine Woche an beide Tools und schalten Sie dann Opsgenie ab. Der Leitfaden zum Umzug enthält den ganzen Plan.',
+        },
+        {
+          q: 'Wo werden unsere Daten gespeichert?',
+          a: 'Within24 läuft auf Servern in der EU. Die Datenschutzerklärung nennt jeden Dienst, der Daten für uns verarbeitet, etwa die Anbieter für Anrufe und E-Mail.',
+        },
+      ],
     },
     next: {
-      heading: 'On-Call, der die gesetzlichen Fristen kennt',
-      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und richten Sie dann Dienstplan und Eskalationsrichtlinie ein. Der erste Monat ist gratis.',
+      heading: 'Richten Sie heute die Bereitschaft für Ihr Team ein',
+      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail. Der erste Monat ist kostenlos, mit 10 Anrufen und ohne Kreditkarte.',
     },
   },
   opsgenieAlt: {
@@ -805,7 +1026,7 @@ export const de: UiStrings = {
     intro:
       'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist On-Call für Teams von 3 bis 20 Personen: ein wöchentlicher Dienstplan, Eskalation, bis jemand „Ich übernehme“ tippt, und ein Preis für das ganze Team.',
     primary: 'Kostenlos starten',
-    status: 'Früher Zugang: kostenlos, während wir Within24 bauen.',
+    status: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
     keep: {
       heading: 'Was Sie von Opsgenie behalten',
       columns: { from: 'In Opsgenie', to: 'In Within24' },
@@ -874,7 +1095,7 @@ export const de: UiStrings = {
     ],
     form: {
       heading: 'Bringen Sie Ihr Opsgenie-Setup mit',
-      text: 'Registrieren Sie sich und importieren Sie dann in der App Personen, Teams, Dienstpläne und Eskalationsrichtlinien aus Opsgenie. Nichts ändert sich, bevor Sie die Vorschau gesehen haben. Der erste Monat ist gratis.',
+      text: 'Registrieren Sie sich und importieren Sie dann in der App Personen, Teams, Dienstpläne und Eskalationsrichtlinien aus Opsgenie. Das Ergebnis zeigt, was anders übernommen wurde, und „Import rückgängig machen“ entfernt alles, was er angelegt hat. Der erste Monat ist gratis.',
     },
   },
   cra: {

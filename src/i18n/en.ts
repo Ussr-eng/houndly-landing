@@ -104,6 +104,25 @@ export const en = {
     updated: 'Updated',
     // Link to this language's version from a guide in another language; written in this language.
     readInThisLanguage: 'Read this guide in English',
+    readTime: '{n} min read',
+    onPage: 'On this page',
+    inShort: 'In short',
+    keepReading: 'Keep reading',
+    startFree: 'Start free',
+    product: {
+      'on-call': {
+        heading: 'Put this into practice with Within24',
+        text: 'Rotas on a calendar that shows the gaps, escalation you can test before the night it matters, and phone calls in each person’s language. One price for the team, first month free.',
+        secondary: 'How on-call works',
+        side: 'On-call for the whole team at one price. First month free, no card.',
+      },
+      law: {
+        heading: 'Start the clocks the moment you know',
+        text: 'Mark an incident as reportable in Within24 and the CRA, NIS2 and GDPR clocks start from the moment you became aware, with a draft of each report for you to check and submit.',
+        secondary: 'Calculate your deadlines',
+        side: 'Reporting clocks built into on-call. First month free, no card.',
+      },
+    },
   },
   deadlinesPage: {
     title: 'EU incident reporting deadline calculator',
@@ -265,6 +284,7 @@ export const en = {
       'Already on PagerDuty or Opsgenie? Starter works with it: send your alerts by webhook.',
     oncallOnly:
       'Need only on-call? Every plan works without the CRA part: legal clocks start only when you mark an incident as reportable.',
+    soonLabel: 'Soon',
     recommended: 'Recommended',
     perTeamMonth: '/ month for the team',
     planSize: 'Up to {people} people on call · {calls} calls a month',
@@ -278,6 +298,7 @@ export const en = {
         name: 'Free',
         description: 'Tools for working out what applies to you.',
         features: ['Deadline calculator', 'Guides'],
+        soon: [] as string[],
       },
       starter: {
         name: 'Starter',
@@ -290,16 +311,13 @@ export const en = {
           'CRA, NIS2 and GDPR clocks',
           'AI drafts of every report',
         ],
+        soon: [] as string[],
       },
       team: {
         name: 'Team',
         description: 'For teams with support staff and several products.',
-        features: [
-          'Unlimited products',
-          'AI triage of every alert',
-          '"Call a developer" button for support',
-          'Audit export',
-        ],
+        features: ['Unlimited products', 'Audit export'],
+        soon: ['AI triage of every alert', '"Call a developer" button for support'],
       },
     },
     formHeading: 'Get early access',
@@ -333,7 +351,7 @@ export const en = {
       '€49 a month for up to 5 people, not per person. Phone calls, escalation and EU reporting deadlines included.',
     primary: 'Start free',
     secondary: 'Calculate your reporting deadlines',
-    status: 'Early access: free to use while we build Within24.',
+    status: 'First month free, 10 phone calls included. No card needed.',
     // The AI guide in the hero (src/components/fit-check). The backend answers from its module
     // catalogue (houndly-backend app/fit_check/catalogue/within24.md); keep statuses in step.
     guide: {
@@ -431,58 +449,16 @@ export const en = {
       },
     },
     screens: {
-      menu: {
-        incidents: 'Incidents',
-        oncall: 'On call',
-        escalation: 'Escalation',
-        services: 'Services',
-        heartbeats: 'Heartbeats',
-        integrations: 'Integrations',
-        import: 'Import from Opsgenie',
-      },
-      onCallNow: 'On call now',
-      onCallNowValue: 'Mia Novak · until 18:15',
-      incidents: {
-        views: ['Nobody took it · 3', 'Mine', 'Snoozed'],
-        rows: [
-          { title: 'Checkout API: 5xx above 5%', meta: 'grafana · 14 alerts grouped' },
-          { title: 'Disk 91% on db-2', meta: 'zabbix · 12 min ago' },
-          { title: 'Backup job did not finish', meta: 'heartbeat · 40 min ago' },
-        ],
-        opened: 'Opened 12:09 · 6 min ago',
-        take: 'I’m on it',
-        pass: 'Pass on',
-        step: 'Escalation · step 2 of 3',
-        log: ['12:09 Mia Novak: Telegram, email · sent', '12:14 Mia Novak: phone call · ringing'],
-      },
-      oncall: {
-        edit: 'Edit on the calendar',
-        meta: 'Backend main · until Sat 18:15 · phone and Telegram ready',
-        gap: 'Nobody on call Fri 19:00 to Sat 09:00. Add a cover?',
-        gapLabel: 'gap',
-        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-        weeks: ['23–29 Nov', '30 Nov–6 Dec', '7–13 Dec', '14–20 Dec'],
-      },
       escalation: {
-        lead: 'What happens if an incident comes in at 03:00 tonight',
         rows: [
           { when: 'at once', who: 'Mia Novak', how: 'Telegram, email' },
           { when: 'after 5 min', who: 'Mia Novak', how: 'phone call' },
           { when: 'after 15 min', who: 'Team Backend', how: 'call, Telegram, email' },
           { when: 'after 30 min', who: 'Last call', how: 'workspace owners' },
         ],
-        warning: 'Sofia has no phone number',
-        foot: 'Escalation stops when someone taps “I’m on it”.',
       },
       import: {
-        lead: 'Imported in one step. Check what carried over differently.',
         counts: ['people', 'teams', 'schedules', 'escalation policies'],
-        rows: [
-          { name: 'Backend weekly rotation', state: 'carried over' },
-          { name: 'Grafana integration', state: 'new alert URL' },
-          { name: 'Weekend time restriction', state: 'around the clock now' },
-        ],
-        button: 'Undo import',
       },
     },
     worksWith: {
@@ -532,8 +508,8 @@ export const en = {
       },
       opsgenie: {
         title: 'Move off Opsgenie',
-        text: 'Paste a read-only key and check the preview. Nothing changes until you press Import.',
-        preview: 'Within24 preview',
+        text: 'Import people, rotas and escalation in one step. Undo import removes it all if you change your mind.',
+        preview: 'Within24',
       },
       clocks: {
         title: 'EU reporting clocks',
@@ -601,8 +577,8 @@ export const en = {
           a: 'Yes. The legal clocks start only when you mark an incident as reportable.',
         },
         {
-          q: 'When can I use it?',
-          a: "We're building the core now and will onboard early-access teams in small groups.",
+          q: 'Can I start today?',
+          a: 'Yes. Sign up with your work email: the first month is free with 10 phone calls and no card. Then choose a plan; everything you set up is kept.',
         },
       ],
     },
@@ -732,89 +708,332 @@ export const en = {
       },
     ],
   },
-  // The on-call page: the twin of /cra/ for teams that come for on-call first.
+  // The on-call product page (2026-12-06 rewrite, Better Stack-style product page in our look):
+  // a section per part of on-call, each with a screen; home's feature cards link to the anchors.
   oncall: {
-    title: 'On-call for small teams, with EU deadlines built in',
+    title: 'On-call scheduling and escalation for small teams',
     description:
-      'Rotas, escalation, phone calls and a "Call a developer" button for support. Works alongside PagerDuty or replaces Opsgenie. Early access.',
+      'Rotas on a calendar, escalation you can test, phone calls in each person’s language, Slack and Teams buttons. For teams of 3 to 20. First month free.',
     breadcrumb: 'On-call',
     heading: 'On-call that wakes the right person',
+    // The part of the heading drawn in colour on the link preview.
+    highlight: 'the right person',
     intro:
-      'For teams of 3 to 20 engineers. Alerts come in by webhook, and Within24 calls the person on call and escalates down the rota until someone taps "I\'m on it".',
-    status: 'Early access: free to use while we build Within24.',
+      'For teams of 3 to 20 engineers. Your monitoring sends an alert, Within24 finds who is on call and keeps trying (Telegram, email, then a phone call, then the next person) until someone takes it.',
+    status: 'First month free, 10 phone calls included. No card needed.',
     primary: 'Start free',
+    secondary: 'See pricing',
+    onPage: 'On this page',
     sections: [
       {
-        id: 'alerts',
-        heading: 'How an alert reaches a person',
-        text: 'A webhook arrives from Grafana, Sentry, New Relic, PagerDuty or Opsgenie. Within24 sends Telegram and email first, then calls if nobody answers (phone calls on every paid plan). After a set time it moves to the next person.',
-        links: [{ label: 'Escalation policy for small teams', href: '/guides/escalation-policy/' }],
+        id: 'alert',
+        nav: 'When an alert comes in',
+        heading: 'What happens when an alert comes in',
+        paragraphs: ['An example: a P1 alert at night and an escalation policy with three steps.'],
+        points: [
+          {
+            lead: '03:12',
+            text: 'Grafana sends an alert to the alert URL of your Checkout service. Within24 opens a P1 incident: “Checkout API: 5xx above 5%”.',
+          },
+          {
+            lead: '03:12',
+            text: 'Mia is on call this week. She gets a Telegram message with an Acknowledge button and an email. The incident also appears in your Slack or Teams channel.',
+          },
+          {
+            lead: '03:17',
+            text: 'Nobody has acknowledged, so Within24 calls Mia. The call says the priority, the service and what broke, in Mia’s language. She presses 1 to take it, or 2 to pass it on.',
+          },
+          {
+            lead: '03:19',
+            text: 'Mia presses 1. The escalation stops, nobody else is woken, and the timeline records who was notified, how, and who took it.',
+          },
+        ],
+        after: [
+          'If Mia had not answered, the next step would have called everyone in the Backend team. When nobody answers the last step, the policy can start again from the top, and the workspace owners get a last call. A repeat of the same alert is added to the open incident: it does not wake anyone a second time.',
+        ],
+        links: [],
       },
       {
         id: 'rotas',
-        heading: 'Rotas a small team can keep',
-        text: 'A weekly rotation, a backup person, and swaps when someone is away.',
+        nav: 'Rotas',
+        heading: 'Rotas that find their own gaps',
+        paragraphs: [
+          'Set up a rotation once. Shifts change weekly, daily or every few hours, and a shift can last 12 hours or two weeks. You pick the handoff time and its time zone; handoffs keep the local clock time when daylight saving changes.',
+          'The calendar shows the next four weeks and lists every stretch when nobody is on call, before it happens.',
+        ],
+        points: [
+          {
+            lead: 'Edit on the calendar.',
+            text: 'Drag a person to the moment they take over, select a stretch and pick who covers it, or drag one shift onto another to swap. Undo takes back a step, and nothing is saved until you press Save.',
+          },
+          {
+            lead: 'Everyone handles their own time.',
+            text: 'Each person can give a shift away or take one over. Owners change the order of the rotation.',
+          },
+          {
+            lead: 'Shifts in your own calendar.',
+            text: 'Each person gets a private link to their shifts for Google Calendar, Apple Calendar or Outlook. Swaps show up there by themselves.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'On-call rotation for small teams',
+            label: 'Read the guide: on-call rotation for small teams',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
       },
       {
-        id: 'support',
-        heading: 'Support can wake a developer',
-        text: 'Support staff get a "Call a developer" button: no alert rules to write and no phone numbers to look up.',
+        id: 'escalation',
+        nav: 'Escalation',
+        heading: 'Escalation you can test',
+        paragraphs: [
+          'A policy is a list of steps. Each step reaches whoever is on call in a rotation, a named person or a whole team, by Telegram, email or a phone call, then waits a few minutes for someone to take it. If nobody does, the policy can run again a few more times before the owners get a last call.',
+        ],
+        points: [
+          {
+            lead: 'Check what happens.',
+            text: 'Pick a time, say Saturday 03:00, and see who would be called, when and how. Nobody is woken by the check.',
+          },
+          {
+            lead: 'See the weak spots.',
+            text: 'The check shows a step with nobody on call, or a person who cannot get a phone call because their number is missing.',
+          },
+          {
+            lead: 'Test the real path.',
+            text: 'When it looks right, send a test alert from the service and watch it reach the person on call.',
+          },
+        ],
+        after: [],
         links: [
           {
-            label: 'How support staff can reach the on-call developer',
-            href: '/guides/support-to-developer-escalation/',
+            label: 'Read the guide: escalation policy for small teams',
+            href: '/guides/escalation-policy/',
           },
         ],
       },
       {
-        id: 'opsgenie',
-        heading: 'Moving off Opsgenie',
-        text: 'Import your schedules and escalation rules on any paid plan, run both tools side by side for a week, then switch.',
+        id: 'incidents',
+        nav: 'Incidents',
+        heading: 'All incidents in one list',
+        paragraphs: [
+          'Each service you monitor, such as Checkout or the database, has its own alert URL and its own escalation policy. Everything they send lands in one list.',
+        ],
+        points: [
+          {
+            lead: 'Repeats are counted, not re-sent.',
+            text: 'When the same alert fires again while the incident is open, it is counted on that incident instead of waking someone twelve times.',
+          },
+          {
+            lead: 'Priority P1 to P5.',
+            text: 'Taken from the alert, or from its severity when the alert has none.',
+          },
+          {
+            lead: 'Views and filters.',
+            text: 'Mine, not acknowledged, snoozed and closed. Acknowledge or close many incidents at once.',
+          },
+          {
+            lead: 'Snooze, notes, pass on.',
+            text: 'Snooze an incident for a while: when the time is up, the escalation starts again from the first step. Leave a note for whoever takes over, or pass it on to the next step.',
+          },
+          {
+            lead: 'A full timeline.',
+            text: 'Every message sent, whether it went through, and who did what and when.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'answer',
+        nav: 'Answering',
+        heading: 'Answer from wherever you are',
+        paragraphs: [],
+        points: [
+          {
+            lead: 'Phone call.',
+            text: 'In each person’s language, with the priority, the service and why they are called. Press 1 to take it, 2 to pass it on.',
+          },
+          {
+            lead: 'Telegram and email.',
+            text: 'A Telegram message with an Acknowledge button, and an email with a link.',
+          },
+          {
+            lead: 'Slack and Microsoft Teams.',
+            text: 'Each incident appears in your channel with Acknowledge, Close and Open in Within24 buttons, and the message updates when someone takes it.',
+          },
+        ],
+        after: [
+          'The channel is an extra place to follow incidents: the person on call is still woken by phone, Telegram or email. Someone without a phone number gets Telegram and email instead of a call, and everyone can send themselves a test alert from their profile.',
+        ],
+        links: [],
+      },
+      {
+        id: 'heartbeats',
+        nav: 'Heartbeats',
+        heading: 'Heartbeats for jobs that stop quietly',
+        paragraphs: [
+          'A backup that stops running never sends an alert. Give each scheduled job a secret URL and call it at the end of every run; a curl line is enough. If no call comes in on time, Within24 opens an incident and escalates as usual, and the next good run closes it.',
+        ],
+        points: [
+          { lead: 'Report a failure.', text: 'Calling the URL with /fail alerts at once.' },
+          {
+            lead: 'Quiet windows.',
+            text: 'Hold alerts at night or at weekends. A call missed in the window alerts when the window ends.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'response-times',
+        nav: 'Response times',
+        heading: 'See how fast your team answers',
+        paragraphs: [
+          'Time to acknowledge (MTTA) and time to resolve (MTTR), average and median, for the last 7, 30 or 90 days or 12 months.',
+        ],
+        points: [
+          {
+            lead: 'Out of hours.',
+            text: 'The share of incidents that came before 08:00, from 20:00 or at weekends.',
+          },
+          {
+            lead: 'Who carries the load.',
+            text: 'Tables by service, by priority and by who acknowledged. Useful when you decide whether the rota is fair.',
+          },
+        ],
+        after: [],
+        links: [],
+      },
+      {
+        id: 'monitoring',
+        nav: 'Monitoring tools',
+        heading: 'Works with your monitoring',
+        paragraphs: ['Each service gets an alert URL. Paste it into the tool that watches it.'],
+        points: [
+          { lead: 'Grafana.', text: 'Add a webhook contact point with the alert URL.' },
+          { lead: 'Prometheus Alertmanager.', text: 'A webhook receiver with the alert URL.' },
+          {
+            lead: 'Sentry.',
+            text: 'The WebHooks integration and an alert rule action. Repeats of one Sentry issue are counted on one incident.',
+          },
+          {
+            lead: 'Anything else.',
+            text: 'Zabbix, New Relic, Uptime Kuma or your own scripts: send JSON with a title and a severity. The same title with status “resolve” closes the incident.',
+          },
+          { lead: 'Using PagerDuty?', text: 'Within24 can run alongside it.' },
+        ],
+        after: [
+          'Moving off Opsgenie? It shuts down on 5 April 2027. Import people, teams, rotations and escalation policies in one step with an Opsgenie API key, used once and never stored. The result lists what carried over differently, and Undo import removes everything it created.',
+        ],
         links: [
           { label: 'Within24 as an Opsgenie alternative', href: '/opsgenie-alternative/' },
           {
-            label: 'Opsgenie end of support: dates and a one-week migration plan',
+            label: 'Read the guide: Opsgenie end of support and a one-week migration plan',
             href: '/guides/opsgenie-migration/',
           },
         ],
       },
       {
         id: 'legal',
+        nav: 'EU reporting',
         heading: 'When an incident is also a legal one',
-        text: 'Mark an incident as reportable and the CRA, NIS2 and GDPR clocks start from the moment you became aware. Until then, an alert is just an alert.',
+        paragraphs: [
+          'Mark an incident as reportable and the CRA, NIS2 and GDPR clocks start from the moment you became aware, with a draft of each report. Until then, an alert is just an alert.',
+        ],
+        points: [],
+        after: [],
         links: [
           { label: 'What the CRA asks of you', href: '/cra/' },
           { label: 'Calculate your reporting deadlines', href: '/deadlines/' },
         ],
       },
     ],
+    // What people get outside the app, next to the "Answering" section (example data).
+    visuals: {
+      answer: {
+        call: 'Phone call',
+        callText:
+          '“Priority P1 incident on Checkout: 5xx above 5%. You are on call for Backend main. Press 1 to take it. Press 2 to pass it on.”',
+        telegram: 'Telegram',
+        incident: 'P1 · Checkout API: 5xx above 5%',
+        acknowledge: 'Acknowledge',
+        slack: 'Slack · #incidents',
+        onCall: 'Mia Novak is on call',
+        close: 'Close',
+        open: 'Open in Within24',
+      },
+    },
+    notYet: {
+      heading: 'What Within24 does not do',
+      lead: 'So you can decide quickly:',
+      items: [
+        'It does not watch your servers. It takes alerts from the tools that do.',
+        'No SMS and no mobile app yet: alerts come by phone call, Telegram, email, Slack and Teams.',
+        'No shared calendar of the whole team’s shifts yet; each person gets their own.',
+        'No Jira integration yet.',
+      ],
+    },
+    setup: {
+      heading: 'Set up in about 15 minutes',
+      steps: [
+        'Sign up with your work email. There is no password: you get a sign-in link.',
+        'Add your phone number and take a free test call. The short set-up makes your alert URLs, a weekly rota with you on it and a default escalation policy.',
+        'Invite your colleagues. Each of them links Telegram and adds a phone number in their profile.',
+        'Paste the alert URL into Grafana, Alertmanager, Sentry or any other tool.',
+        'Send a test alert and watch it reach the person on call.',
+      ],
+      foot: 'Hosted in the EU. First month free with 10 phone calls, no card.',
+    },
     pricing: {
       heading: 'Pricing',
-      intro:
-        'First month free with 10 phone calls, no card. Then choose a plan; your setup is kept.',
+      intro: 'Phone calls are included in both plans.',
+    },
+    faq: {
+      heading: 'Questions',
+      items: [
+        {
+          q: 'Do we have to stop using PagerDuty?',
+          a: 'No. Within24 can run alongside it: send it the alerts you want, or use it only for the EU reporting clocks.',
+        },
+        {
+          q: 'What happens when the person on call is asleep?',
+          a: 'The escalation does not wait for them forever. After the minutes you set, the next step reaches the next person or the whole team, and the workspace owners get a last call if nobody answers.',
+        },
+        {
+          q: 'Are phone calls included?',
+          a: 'Yes. Starter includes 100 calls a month and Team 500, as fair use. If you reach the number, the owners get one email and the calls keep going. The first free month includes 10 calls.',
+        },
+        {
+          q: 'Can people on call manage their own shifts?',
+          a: 'Yes. Each person can give a shift away, take one over and see their shifts in their own calendar. Owners set up the rotations and the escalation.',
+        },
+        {
+          q: 'How do we move from Opsgenie?',
+          a: 'Import people, teams, rotations and escalation policies in one step, send your alerts to both tools for a week, then switch Opsgenie off. The migration guide has the full plan.',
+        },
+        {
+          q: 'Where is our data kept?',
+          a: 'Within24 runs on servers in the EU. The privacy policy lists every service that handles data for us, such as the phone and email providers.',
+        },
+      ],
     },
     next: {
-      heading: 'Get on-call that knows the legal clocks',
-      text: 'Sign up with your work email, then set up a rota and an escalation policy. The first month is free.',
+      heading: 'Set up on-call for your team today',
+      text: 'Sign up with your work email. The first month is free, with 10 phone calls and no card.',
     },
   },
   // Landing page for teams replacing Opsgenie before its end of support.
   opsgenieAlt: {
     title: 'Opsgenie alternative for small teams',
     description:
-      'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20: rotas, escalation, one price per team, hosted in the EU. Early access.',
+      'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20: rotas, escalation, one price per team, hosted in the EU. First month free.',
     breadcrumb: 'Opsgenie alternative',
     heading: 'An Opsgenie alternative for small teams',
     intro:
       'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20 people: a weekly rota, escalation until someone taps "I\'m on it", and one price for the whole team.',
     primary: 'Start free',
-    status: 'Early access: free to use while we build Within24.',
+    status: 'First month free, 10 phone calls included. No card needed.',
     keep: {
       heading: 'What you keep from Opsgenie',
       columns: { from: 'In Opsgenie', to: 'In Within24' },
@@ -880,7 +1099,7 @@ export const en = {
     ],
     form: {
       heading: 'Bring your Opsgenie setup over',
-      text: 'Sign up, then import people, teams, schedules and escalation policies from Opsgenie in the app. Nothing changes until you have seen the preview. The first month is free.',
+      text: 'Sign up, then import people, teams, schedules and escalation policies from Opsgenie in the app. The result shows what carried over differently, and Undo import removes everything it created. The first month is free.',
     },
   },
   cra: {

@@ -1,7 +1,8 @@
 ---
 // "What happens at 3 a.m.": a row of cards, each with a small scene drawn in HTML. The row
 // scrolls sideways (swipe on a phone, arrows on a desktop). Cards carry data-module so the AI
-// guide can light up the ones that cover the visitor's problem (src/lib/fit-check/api.ts).
+// guide can light up the ones that cover the visitor's problem (src/lib/fit-check/api.ts). Each
+// card's title links to its section of /on-call/ (or the Opsgenie and CRA pages).
 import { t } from '../../i18n';
 import { localizedPath, type Locale } from '../../i18n/config';
 
@@ -14,6 +15,7 @@ const home = t(locale).home;
 const f = home.features;
 const sc = home.screens;
 const e = home.example;
+const answer = t(locale).oncall.visuals.answer;
 const times = ['03:00', '03:05', '03:06'];
 // People, schedules and escalation policies, as on the import preview.
 const moved = [
@@ -57,7 +59,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.calls.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#alert`}>{f.calls.title}</a>
+        </h3>
         <p>{f.calls.text}</p>
       </div>
     </li>
@@ -92,7 +96,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.rota.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#rotas`}>{f.rota.title}</a>
+        </h3>
         <p>{f.rota.text}</p>
       </div>
     </li>
@@ -109,7 +115,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.escalation.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#escalation`}>{f.escalation.title}</a>
+        </h3>
         <p>{f.escalation.text}</p>
       </div>
     </li>
@@ -139,7 +147,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.opsgenie.title}</h3>
+        <h3>
+          <a href={localizedPath(locale, '/opsgenie-alternative/')}>{f.opsgenie.title}</a>
+        </h3>
         <p>{f.opsgenie.text}</p>
       </div>
     </li>
@@ -167,7 +177,9 @@ const moved = [
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.clocks.title}</h3>
+        <h3>
+          <a href={localizedPath(locale, '/cra/')}>{f.clocks.title}</a>
+        </h3>
         <p>{f.clocks.text}</p>
       </div>
     </li>
@@ -180,14 +192,16 @@ const moved = [
           </p>
           <p class="msg__text">{f.chat.message}</p>
           <p class="msg__actions">
-            <span class="btn btn--primary">{sc.incidents.take}</span>
-            <span class="btn">{sc.incidents.pass}</span>
+            <span class="btn btn--primary">{answer.acknowledge}</span>
+            <span class="btn">{answer.close}</span>
           </p>
         </div>
       </div>
       <div class="feat__copy">
         <span class="feat__fit">{f.fit}</span>
-        <h3>{f.chat.title}</h3>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#answer`}>{f.chat.title}</a>
+        </h3>
         <p>{f.chat.text}</p>
       </div>
     </li>
@@ -335,6 +349,17 @@ const moved = [
     font-weight: 500;
   }
 
+  /* Each card's title leads to its part of /on-call/ (or the Opsgenie and CRA pages). */
+  .feat h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feat h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .feat__copy p {
     color: #9aa0ad;
     font-size: 0.9375rem;
@@ -458,21 +483,25 @@ const moved = [
     border-radius: 5px;
   }
 
+  /* The app's schedule colours (Mia, Lukas, Sofia) and its hatched "nobody" stretch. */
   .seg--a {
-    background: rgb(74 116 245 / 0.55);
+    color: #dbeafe;
+    background: #1e3a8a;
   }
 
   .seg--b {
-    background: rgb(139 120 240 / 0.5);
+    color: #e0e7ff;
+    background: #312e81;
   }
 
   .seg--c {
-    background: rgb(46 160 120 / 0.45);
+    color: #f3e8ff;
+    background: #581c87;
   }
 
   .seg--gap {
-    background: rgb(242 182 75 / 0.1);
-    border: 1px dashed #f2b64b;
+    background: repeating-linear-gradient(135deg, #3b1d0c 0 6px, transparent 6px 12px);
+    border: 1px dashed #ea580c;
   }
 
   .ladder {
