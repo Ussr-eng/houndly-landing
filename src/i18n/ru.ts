@@ -25,7 +25,6 @@ export const ru: UiStrings = {
     guides: 'Гайды',
     kit: 'Incident Kit',
     pricing: 'Цены',
-    earlyAccess: 'Ранний доступ',
     logIn: 'Войти',
     startFree: 'Регистрация',
     product: 'Продукт',
@@ -245,12 +244,6 @@ export const ru: UiStrings = {
       body: 'Спасибо. Incident Kit уже летит к вам на почту.',
       back: 'Назад к калькулятору сроков',
     },
-  },
-  earlyAccess: {
-    title: 'Ранний доступ к Within24',
-    description:
-      'Запишитесь на ранний доступ к Within24: ИИ-черновики отчётов по CRA и юридические сроки для небольших команд. Оплата не списывается.',
-    plansLink: 'Сравнить тарифы',
   },
   pricing: {
     title: 'Цены',

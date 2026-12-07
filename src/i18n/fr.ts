@@ -26,7 +26,6 @@ export const fr: UiStrings = {
     guides: 'Guides',
     kit: 'Incident Kit',
     pricing: 'Tarifs',
-    earlyAccess: 'Accès anticipé',
     logIn: 'Se connecter',
     startFree: 'S’inscrire',
     product: 'Produit',
@@ -251,12 +250,6 @@ export const fr: UiStrings = {
       body: 'Merci. L’Incident Kit est en route vers votre boîte de réception.',
       back: 'Retour au calculateur de délais',
     },
-  },
-  earlyAccess: {
-    title: 'Obtenir l’accès anticipé à Within24',
-    description:
-      'Rejoignez la liste d’accès anticipé de Within24 : rapports CRA rédigés par IA et délais légaux pour les petites équipes logicielles. Aucun paiement.',
-    plansLink: 'Comparer les offres',
   },
   pricing: {
     title: 'Tarifs',

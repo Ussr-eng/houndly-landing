@@ -33,7 +33,6 @@ export const en = {
     guides: 'Guides',
     kit: 'Incident Kit',
     pricing: 'Pricing',
-    earlyAccess: 'Join early access',
     logIn: 'Log in',
     startFree: 'Start free',
     product: 'Product',
@@ -254,12 +253,6 @@ export const en = {
       body: 'Thank you. The Incident Kit is on its way to your inbox.',
       back: 'Back to the deadline calculator',
     },
-  },
-  earlyAccess: {
-    title: 'Get early access to Within24',
-    description:
-      'Join the Within24 early-access list: AI-written CRA reports and legal clocks for small software teams. No payment is taken.',
-    plansLink: 'Compare plans',
   },
   pricing: {
     title: 'Pricing',

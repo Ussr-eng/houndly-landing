@@ -11,8 +11,8 @@ and wakes the on-call person. The site has three jobs:
 
 1. Bring search traffic with a free deadline calculator and helpful articles.
 2. Turn readers into leads: the Incident Kit (report templates + checklists) in exchange for an email.
-3. Measure purchase intent: public prices with a "fake door" Choose button and an early-access form
-   with segmentation questions, on the home page and on `/pricing/`.
+3. Measure purchase intent: public prices on `/pricing/` whose plan buttons open sign-up in the web app
+   (`buy_clicked` with the plan).
 
 The header's "Log in" and "Start free" lead to the web app's sign-in page (`appSignInUrl()`,
 app.within24.app/login?lang=<locale>), which is also sign-up: the email link creates the workspace.
@@ -105,8 +105,11 @@ Every page must be fully readable by Google without running JavaScript.
 
 - Incident Kit form: email (required), company, product type, applicable laws. Double opt-in.
   Provider is an open decision — propose options in the plan; keep it behind one small adapter.
-- Early-access form (home page and pricing page): email, then one-click answers for what you ship, company
-  size, on-call tool today and whether you sell in the EU, the plan, and an optional free-text note.
+- Early-access form: no page shows it since 2026-12-07 (owner decision: sign-up is open, so
+  `/early-access/` was removed and `public/_redirects` sends it to `/pricing/`). The form
+  (`SubscribeForm list="waitlist"`) and its server handler stay: email, then one-click answers for
+  what you ship, company size, on-call tool today and whether you sell in the EU, the plan, and an
+  optional free-text note.
 - Custom analytics events: `calculator_opened`, `calculator_calculated`, `ics_downloaded`, `link_copied`,
   `kit_requested`, `buy_clicked` (with plan), `waitlist_submitted`, and for the CRA check chat
   `cra_check_opened`, `cra_check_started`, `cra_check_answered` (with verdict), `cra_check_pain`, and for the AI guide on the home page

@@ -31,3 +31,9 @@ export function guideTranslations(
   );
   return publicLocales.filter((l) => found.has(l));
 }
+
+/** Reading time of a guide's Markdown body: about 220 words a minute, at least one. */
+export function readingMinutes(body: string | undefined): number {
+  const words = (body ?? '').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}

@@ -12,13 +12,15 @@ interface Props {
   status?: string;
   /** The picture takes the full content width (plan cards) instead of a framed screen. */
   wide?: boolean;
+  /** Less room above and below and a smaller heading, for a tool that should be in view at once. */
+  compact?: boolean;
 }
 
-const { heading, intro, actions = [], status, wide = false } = Astro.props;
+const { heading, intro, actions = [], status, wide = false, compact = false } = Astro.props;
 const hasPicture = Astro.slots.has('default');
 ---
 
-<section class="top" aria-labelledby="top-heading">
+<section class:list={['top', { 'top--compact': compact }]} aria-labelledby="top-heading">
   <div class="top__dots" aria-hidden="true"></div>
   <div class="top__glow" aria-hidden="true"></div>
   <div class="container top__inner">
@@ -43,9 +45,11 @@ const hasPicture = Astro.slots.has('default');
     background: #0b0d12;
   }
 
+  /* clip, not hidden: a sticky part of the picture (the calculator result) keeps sticking. */
   .top {
     position: relative;
     overflow: hidden;
+    overflow: clip;
   }
 
   .top__dots {
@@ -116,9 +120,25 @@ const hasPicture = Astro.slots.has('default');
     filter: none;
   }
 
+  .top--compact .top__inner {
+    padding-block: 3.5rem 3rem;
+  }
+
+  .top--compact h1 {
+    max-width: 24ch;
+    font-size: clamp(2rem, 1.4rem + 1.9vw, 3rem);
+  }
+
+  .top--compact .top__intro {
+    margin-bottom: 2.5rem;
+  }
+
   @media (max-width: 64rem) {
     .top__inner {
       padding-block: 4rem 3rem;
+    }
+    .top--compact .top__inner {
+      padding-block: 2.5rem 2rem;
     }
   }
 </style>
