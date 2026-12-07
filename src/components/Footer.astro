@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { appSignInUrl, googleAds, site } from '../config/site';
 import type { Locale } from '../i18n/config';
 import { localizedPath } from '../i18n/config';
@@ -64,19 +65,30 @@ const columns = [
       { href: appSignInUrl(locale), label: s.nav.logIn },
     ],
   },
-  {
-    heading: s.footer.links,
-    links: [
-      { href: localizedPath(locale, '/privacy/'), label: s.footer.privacy },
-      { href: localizedPath(locale, '/legal/'), label: s.footer.legal },
-    ],
-  },
 ];
+// Privacy and the legal notice sit in the bottom row, next to the copyright.
+const legalLinks = [
+  { href: localizedPath(locale, '/privacy/'), label: s.footer.privacy },
+  { href: localizedPath(locale, '/legal/'), label: s.footer.legal },
+];
+const email = site.operator.email;
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <div class="site-footer__columns">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href={localizedPath(locale, '/')}>
+          <Logo size={24} />
+          {site.name}
+        </a>
+        <p>{s.pricing.heading}</p>
+        {email && (
+          <p>
+            <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        )}
+      </div>
       {columns.map((column) => (
         <nav aria-label={column.heading}>
           <h2 class="site-footer__heading">{column.heading}</h2>
@@ -90,79 +102,164 @@ const columns = [
         </nav>
       ))}
     </div>
-    <div class="site-footer__inner">
+    <div class="site-footer__bottom">
+      <p>
+        © {new Date().getFullYear()} {site.name}
+      </p>
+      <nav class="site-footer__legal" aria-label={s.footer.links}>
+        {legalLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+        {ads && (
+          <button type="button" class="site-footer__cookies" data-consent-open>
+            {s.footer.cookieSettings}
+          </button>
+        )}
+      </nav>
       <p
+        class="site-footer__rules"
         data-rules-version={currentRuleSet.rule_set_version}
         title={commit && `Rules commit ${commit}`}
       >
         {rulesLine}
-      </p>
-      {ads && (
-        <p>
-          <button type="button" class="site-footer__cookies" data-consent-open>
-            {s.footer.cookieSettings}
-          </button>
-        </p>
-      )}
-      <p>
-        © {new Date().getFullYear()} {site.name}
       </p>
     </div>
   </div>
 </footer>
 
 <style>
+  /* Quiet like the rest of the night pages: grey links without underlines that light up on
+     hover, the brand on the left, the legal links in a thin bottom row. */
   .site-footer {
     margin-top: var(--space-8);
-    border-top: 1px solid var(--border);
-    color: var(--muted);
+    color: #9aa0ad;
     font-size: var(--fs-sm);
+    border-top: 1px solid rgb(255 255 255 / 0.06);
   }
-  .site-footer__columns {
+
+  .site-footer__top {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: var(--space-8);
-    padding-block: var(--space-12) var(--space-8);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+    padding-block: var(--space-12) 2.5rem;
   }
-  .site-footer__heading {
-    margin: 0 0 var(--space-3);
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  @media (min-width: 40rem) {
+    .site-footer__top {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-8);
+      padding-block: var(--space-16) var(--space-12);
+    }
+
+    .site-footer__brand {
+      grid-column: auto;
+      padding-right: var(--space-8);
+    }
+  }
+
+  .site-footer .site-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    margin-bottom: var(--space-1);
     color: var(--text);
-    font-size: var(--fs-sm);
-    font-weight: var(--weight-bold);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
   }
-  .site-footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--border);
-  }
+
   .site-footer p {
     margin: 0;
   }
-  .site-footer__cookies {
-    padding: 0;
-    font: inherit;
-    color: var(--muted);
-    text-decoration: underline;
-    background: none;
-    border: 0;
-    cursor: pointer;
+
+  .site-footer__brand p {
+    max-width: 24ch;
+    line-height: 1.5;
   }
-  .site-footer__cookies:hover {
-    color: var(--accent);
+
+  .site-footer__heading {
+    margin: 0 0 var(--space-4);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
   }
+
   .site-footer__links {
     display: grid;
-    gap: var(--space-2);
+    gap: 0.625rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .site-footer__links a {
-    color: var(--muted);
+
+  .site-footer a,
+  .site-footer__cookies {
+    color: #9aa0ad;
+    text-decoration: none;
+    transition: color 0.15s ease;
   }
-  .site-footer__links a:hover {
-    color: var(--accent);
+
+  .site-footer a:hover,
+  .site-footer__cookies:hover {
+    color: var(--text);
+  }
+
+  .site-footer__links a {
+    display: inline-block;
+    line-height: 1.45;
+  }
+
+  /* Room under the bottom row for the "Ask our AI" button in the corner. */
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-8);
+    padding-block: var(--space-6) 6rem;
+    color: #6f7684;
+    font-size: var(--fs-xs);
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .site-footer__cookies {
+    padding: 0;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  @media (min-width: 64rem) {
+    .site-footer .site-footer__rules {
+      margin-left: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer a,
+    .site-footer__cookies {
+      transition: none;
+    }
   }
 </style>
