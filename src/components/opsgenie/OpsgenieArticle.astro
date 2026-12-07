@@ -104,6 +104,7 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
       <div class="start-box">
         <p class="start-box__title">{c.cta.heading}</p>
         <p class="start-box__text">{c.cta.text}</p>
+        <p class="start-box__price">{c.cta.price}</p>
         <form class="start" action={signIn.origin + signIn.pathname} method="get" data-start>
           <input type="hidden" name="lang" value={locale} />
           <label for="start-email" class="visually-hidden">
@@ -242,6 +243,7 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
         <aside class="cta" aria-labelledby="cta-h">
           <h2 id="cta-h">{c.cta.heading}</h2>
           <p>{c.cta.text}</p>
+          <p class="cta__price">{c.cta.price}</p>
           <a class="cta__button" href={appSignInUrl(locale)} data-signup={`opsgenie-${page}`}>
             {c.cta.button}
           </a>
@@ -352,10 +354,23 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
   }
 
   .start-box__text {
-    margin: 0 0 1.125rem;
+    margin: 0 0 0.5rem;
     color: #9aa0ad;
     font-size: 0.9375rem;
     line-height: 1.5;
+  }
+
+  /* The price the ads name, so a visitor from an ad sees the same figure at once. */
+  .start-box__price {
+    margin: 0 0 1.125rem;
+    color: #e6e8ee;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .cta__price {
+    font-weight: 600;
   }
 
   .start {

@@ -16,6 +16,7 @@ export const fr: OpsgenieStrings = {
     cta: {
       heading: 'Essayez l’import sur votre propre compte',
       text: 'Inscrivez-vous avec votre e-mail professionnel, puis ouvrez « Import depuis Opsgenie » dans l’application. Vous pouvez annuler l’import à tout moment.',
+      price: '49 € par mois jusqu’à 5 personnes, pas par personne. Appels inclus.',
       button: 'Commencer gratuitement',
     },
     sources: 'Sources',

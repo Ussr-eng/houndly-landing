@@ -16,6 +16,7 @@ export const de: OpsgenieStrings = {
     cta: {
       heading: 'Testen Sie den Import mit Ihrem eigenen Konto',
       text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und öffnen Sie in der App „Import aus Opsgenie“. Den Import können Sie jederzeit rückgängig machen.',
+      price: '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe inklusive.',
       button: 'Kostenlos starten',
     },
     sources: 'Quellen',
