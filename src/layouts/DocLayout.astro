@@ -1,0 +1,259 @@
+---
+// A plain document in the site's night look (privacy policy, legal notice): the guides' top
+// with the blue glow, a heading, a short line under it and small notes, then a reading column,
+// with a list of its sections beside it on wide screens when there is more than one. No
+// buttons: these pages only inform.
+import BaseLayout from './BaseLayout.astro';
+import { t } from '../i18n';
+import { pageLocale } from '../i18n/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The line under the heading. */
+  lead: string;
+  /** Small notes under the line (date of the last change, the translation note). */
+  notes?: readonly string[];
+  /** The sections, for the list beside the text. */
+  toc?: readonly { id: string; text: string }[];
+}
+
+const { title, description, lead, notes = [], toc = [] } = Astro.props;
+const s = t(pageLocale(Astro.currentLocale));
+const withToc = toc.length > 1;
+---
+
+<BaseLayout title={title} description={description} bleed night>
+  <header class="doc-top">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="doc-top__lead">{lead}</p>
+      {notes.length > 0 && (
+        <p class="doc-top__notes">
+          {notes.map((note) => (
+            <span>{note}</span>
+          ))}
+        </p>
+      )}
+    </div>
+  </header>
+
+  <div class:list={['container doc-body', { 'doc-body--toc': withToc }]}>
+    {withToc && (
+      <nav class="doc-toc" aria-labelledby="doc-toc-heading">
+        <p id="doc-toc-heading" class="doc-toc__title">
+          {s.guide.onPage}
+        </p>
+        <ol>
+          {toc.map((h) => (
+            <li>
+              <a href={`#${h.id}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <article class="doc-text">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-top {
+    position: relative;
+    padding-block: var(--space-12);
+    background:
+      radial-gradient(60rem 22rem at 30% -6rem, rgb(53 99 240 / 0.2), transparent 70%), var(--bg);
+    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .doc-top h1 {
+    max-width: 22ch;
+    margin: 0 0 var(--space-4);
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+    line-height: var(--lh-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .doc-top__lead {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-md);
+  }
+
+  .doc-top__notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-6) 0 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .doc-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  @media (min-width: 64rem) {
+    .doc-body--toc {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+
+    .doc-toc {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-6));
+      align-self: start;
+      max-height: calc(100vh - var(--header-h) - var(--space-12));
+      overflow-y: auto;
+    }
+  }
+
+  /* On a phone the list would push the text a screen down: the text starts at once. */
+  @media (max-width: 63.99rem) {
+    .doc-toc {
+      display: none;
+    }
+  }
+
+  .doc-toc__title {
+    margin: 0 0 var(--space-3);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+
+  .doc-toc ol {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .doc-toc a {
+    display: block;
+    margin-left: -1px;
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    text-decoration: none;
+    border-left: 1px solid transparent;
+  }
+
+  .doc-toc a:hover {
+    color: var(--text);
+    border-left-color: var(--accent);
+  }
+
+  .doc-text {
+    max-width: 44rem;
+    line-height: 1.7;
+  }
+
+  .doc-text > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .doc-text :global(h2) {
+    margin: var(--space-12) 0 var(--space-4);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    letter-spacing: -0.02em;
+    scroll-margin-top: calc(var(--header-h) + var(--space-6));
+  }
+
+  .doc-text :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .doc-text :global(table) {
+    width: 100%;
+    margin-block: var(--space-4);
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+  }
+
+  .doc-text :global(th),
+  .doc-text :global(td) {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* On a phone three columns are too narrow to read: each row becomes a small block, the row's
+     heading first, then each cell under the column name it carries in data-label. */
+  @media (max-width: 40rem) {
+    .doc-text :global(table),
+    .doc-text :global(tbody),
+    .doc-text :global(tr),
+    .doc-text :global(th),
+    .doc-text :global(td) {
+      display: block;
+      width: auto;
+    }
+
+    .doc-text :global(thead) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .doc-text :global(tr) {
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-text :global(th),
+    .doc-text :global(td) {
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .doc-text :global(tbody th) {
+      margin-bottom: var(--space-2);
+    }
+
+    .doc-text :global(td + td) {
+      margin-top: var(--space-3);
+    }
+
+    .doc-text :global(td[data-label])::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--muted);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+  }
+
+  .doc-text :global(thead th) {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .doc-text :global(tbody th) {
+    font-weight: 600;
+  }
+
+  @media (min-width: 40.01rem) {
+    .doc-text :global(tbody th) {
+      width: 22%;
+    }
+  }
+</style>
