@@ -323,6 +323,8 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
   .top__inner {
     position: relative;
     display: grid;
+    /* One column that may shrink: without it a wide child (the dates row) stretches the page on a phone. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 3rem 3rem;
   }
@@ -533,6 +535,8 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
 
   .body {
     display: grid;
+    /* The same for the text: a wide table scrolls inside its own box instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 2.5rem 5rem;
   }
