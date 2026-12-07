@@ -1,0 +1,124 @@
+---
+// The top of a page in the site's night look (product pages, pricing, the CRA): dot grid and
+// blue glow, a centred heading, a short intro, the buttons, a status line and, in the slot, the
+// big picture (an app screen, the plan cards). The page wraps it in BaseLayout with `bleed`
+// and `night`.
+import Actions, { type PageAction } from './Actions.astro';
+
+interface Props {
+  heading: string;
+  intro: string;
+  actions?: readonly PageAction[];
+  status?: string;
+  /** The picture takes the full content width (plan cards) instead of a framed screen. */
+  wide?: boolean;
+}
+
+const { heading, intro, actions = [], status, wide = false } = Astro.props;
+const hasPicture = Astro.slots.has('default');
+---
+
+<section class="top" aria-labelledby="top-heading">
+  <div class="top__dots" aria-hidden="true"></div>
+  <div class="top__glow" aria-hidden="true"></div>
+  <div class="container top__inner">
+    <h1 id="top-heading">{heading}</h1>
+    <p class="top__intro">{intro}</p>
+    {actions.length > 0 && <Actions actions={actions} />}
+    {status && <p class="top__status">{status}</p>}
+    {hasPicture && (
+      <div class:list={['top__screen', { 'top__screen--wide': wide }]}>
+        <slot />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  :global(body.night) {
+    --bg: #0b0d12;
+  }
+
+  :global(html:has(body.night)) {
+    background: #0b0d12;
+  }
+
+  .top {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top__dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 0%, transparent 75%);
+  }
+
+  .top__glow {
+    position: absolute;
+    top: 18rem;
+    left: 50%;
+    width: 70rem;
+    height: 40rem;
+    background: radial-gradient(
+      closest-side,
+      rgb(53 99 240 / 0.26),
+      rgb(53 99 240 / 0.07) 55%,
+      transparent
+    );
+    transform: translateX(-50%);
+  }
+
+  .top__inner {
+    position: relative;
+    padding-block: 6rem 4.5rem;
+    text-align: center;
+  }
+
+  .top h1 {
+    max-width: 18ch;
+    margin: 0 auto 1.375rem;
+    font-size: clamp(2.375rem, 1.5rem + 2.8vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .top__intro {
+    max-width: 44rem;
+    margin: 0 auto 2.25rem;
+    color: #9aa0ad;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    font-weight: 300;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .top__status {
+    margin: 1.125rem 0 0;
+    color: #858b99;
+    font-size: 0.875rem;
+  }
+
+  .top__screen {
+    max-width: 62rem;
+    margin: 3.5rem auto 0;
+    filter: drop-shadow(0 2.5rem 5rem rgb(0 0 0 / 0.5));
+  }
+
+  .top__screen--wide {
+    max-width: none;
+    margin-top: 0;
+    text-align: left;
+    filter: none;
+  }
+
+  @media (max-width: 64rem) {
+    .top__inner {
+      padding-block: 4rem 3rem;
+    }
+  }
+</style>

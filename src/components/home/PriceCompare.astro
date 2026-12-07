@@ -8,9 +8,11 @@ import { fill, t } from '../../i18n';
 
 interface Props {
   locale: Locale;
+  /** The "See pricing" link; off on /pricing/ itself. */
+  pricingLink?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, pricingLink = true } = Astro.props;
 const all = t(locale);
 const s = all.home.compare;
 const planName = (id: 'free' | 'starter' | 'team') => all.pricing.plans[id].name;
@@ -40,9 +42,11 @@ const note = fill(s.note, {
         {s.heading} <span class="muted-h">{s.headingMuted}</span>
       </h2>
       <p class="cmp__text">{s.text}</p>
-      <a class="ghost" href={localizedPath(locale, '/pricing/')}>
-        {s.link}
-      </a>
+      {pricingLink && (
+        <a class="ghost" href={localizedPath(locale, '/pricing/')}>
+          {s.link}
+        </a>
+      )}
     </div>
 
     <div class="cmp__frame">

@@ -38,4 +38,4 @@ Zapisz, że obudzenie programisty przez pomyłkę jest w porządku. Fałszywy al
 
 „Widzę dane innego klienta” może być pierwszym znakiem wykorzystanej podatności. Na podstawie Cyber Resilience Act 24-godzinny termin startuje, gdy producent powziął wiadomość (art. 14 ust. 2 lit. a)). Zgłoszenie do wsparcia może być tą chwilą, więc musi szybko trafić do inżyniera. Zobacz, [co podlega zgłoszeniu](/guides/cra-what-to-report/).
 
-Przycisk „Zadzwoń do programisty” dla działu wsparcia wkrótce pojawi się w planie Team w Within24. [Zobacz plany](/pricing/).
+W planie Team w Within24 dział wsparcia ma przycisk „Zadzwoń do programisty”: wybiera usługę, w jednym zdaniu pisze, co się dzieje, a eskalacja budzi programistę na dyżurze. [Zobacz plany](/pricing/).

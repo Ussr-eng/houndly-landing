@@ -1,0 +1,67 @@
+---
+// The last call at the bottom of a page: a heading, a short line and the buttons, under a glow.
+import Actions, { type PageAction } from './Actions.astro';
+
+interface Props {
+  heading: string;
+  text?: string;
+  actions: readonly PageAction[];
+}
+
+const { heading, text, actions } = Astro.props;
+---
+
+<section class="last" aria-labelledby="last-heading">
+  <div class="last__glow" aria-hidden="true"></div>
+  <div class="container last__inner">
+    <h2 id="last-heading">{heading}</h2>
+    {text && <p class="last__text">{text}</p>}
+    <Actions actions={actions} />
+  </div>
+</section>
+
+<style>
+  .last {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .last__glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 56rem;
+    height: 25rem;
+    background: radial-gradient(closest-side, rgb(53 99 240 / 0.22), transparent);
+    transform: translate(-50%, -55%);
+  }
+
+  .last__inner {
+    position: relative;
+    max-width: 50rem;
+    padding-block: 6rem;
+    text-align: center;
+  }
+
+  .last h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .last__text {
+    max-width: 46ch;
+    margin: 0 auto 2rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    font-weight: 300;
+  }
+
+  .last h2:has(+ :global(.actions)) {
+    margin-bottom: 2rem;
+  }
+</style>

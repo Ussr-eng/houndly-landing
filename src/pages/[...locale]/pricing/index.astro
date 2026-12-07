@@ -1,7 +1,18 @@
 ---
+// Pricing, in the night look of the home and product pages (2026-12-07): the plan cards under
+// the heading, what is good to know about them, the price per team against a per-person tool,
+// questions and a last "Start free". The questions are the ones already answered on the home,
+// on-call and Opsgenie pages, so every language has them.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PlanList from '../../../components/PlanList.astro';
+import PriceCompare from '../../../components/home/PriceCompare.astro';
+import PageTop from '../../../components/page/PageTop.astro';
+import FaqBand from '../../../components/page/FaqBand.astro';
+import LastBand from '../../../components/page/LastBand.astro';
+import { breadcrumbList } from '../../../lib/seo/jsonld';
+import { appSignInUrl, siteUrl } from '../../../config/site';
 import { fill, t } from '../../../i18n';
+import { localizedPath } from '../../../i18n/config';
 import { starterPlan } from '../../../config/pricing';
 import { firstSentence } from '../../../lib/og/card';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
@@ -9,52 +20,123 @@ import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
 export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
 
-const s = t(locale).pricing;
+const all = t(locale);
+const s = all.pricing;
 // The link preview leads with the offer from the home page: "€49 a month for up to 5 people…".
-const offer = firstSentence(t(locale).home.intro);
+const offer = firstSentence(all.home.intro);
 const price = /€\s?\d+|\d+\s?€/.exec(offer)?.[0];
 const perTeam = fill(s.perTeam, {
   people: starterPlan.peopleOnCall ?? 0,
   price: starterPlan.price,
 });
+
+// Good to know, next to the cards.
+const notes = [perTeam, s.callsFairUse, s.oncallOnly, s.priceLock, s.pagerDuty, s.consultant];
+
+// Questions people ask before they pay, taken from the pages that already answer them.
+const pick = <T,>(items: readonly T[], i: number): T => {
+  const item = items[i];
+  if (!item) throw new Error(`pricing: question ${i} is missing`);
+  return item;
+};
+const questions = [
+  pick(all.home.faq.items, 4), // Can I start today?
+  pick(all.oncall.faq.items, 2), // Are phone calls included?
+  pick(all.opsgenieAlt.faq.items, 5), // A team larger than 20?
+  pick(all.home.faq.items, 2), // We already use PagerDuty.
+  pick(all.home.faq.items, 3), // Without the CRA part?
+  pick(all.oncall.faq.items, 5), // Where is our data kept?
+];
 ---
 
 <BaseLayout
   title={s.metaTitle}
   description={s.description}
   ogCard={{ headline: offer, highlight: price, sub: s.noPayment }}
+  jsonLd={[
+    breadcrumbList([
+      { name: all.breadcrumbs.home, url: siteUrl() + localizedPath(locale, '/') },
+      { name: s.title, url: siteUrl() + localizedPath(locale, '/pricing/') },
+    ]),
+  ]}
+  bleed
+  night
 >
-  <div class="pricing">
-    <div class="prose">
-      <h1>{s.title}</h1>
-      <p class="lead">{s.intro}</p>
-      <p>
-        {perTeam} {s.callsFairUse}
-      </p>
-    </div>
-
+  <PageTop heading={s.heading} intro={s.intro} wide>
     <PlanList headingLevel={2} />
-    <p class="pricing-note">
-      {s.oncallOnly} {s.priceLock} {s.pagerDuty} {s.consultant}
-    </p>
-  </div>
+    <ul class="notes">
+      {notes.map((note) => (
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.25" />
+            <path d="M8 7.25v4M8 4.75v.01" />
+          </svg>
+          <span>{note}</span>
+        </li>
+      ))}
+    </ul>
+  </PageTop>
+
+  <PriceCompare locale={locale} pricingLink={false} />
+
+  <FaqBand heading={all.oncall.faq.heading} items={questions} />
+
+  <LastBand
+    heading={all.oncall.next.heading}
+    text={all.oncall.next.text}
+    actions={[
+      {
+        label: all.oncall.primary,
+        href: appSignInUrl(locale),
+        kind: 'cta',
+        signup: 'pricing-bottom',
+      },
+    ]}
+  />
 </BaseLayout>
 
 <script>
   import { enhancePlanButtons } from '../../../scripts/pricing';
+  import { enhanceCompare } from '../../../scripts/home';
   enhancePlanButtons();
+  enhanceCompare();
 </script>
 
 <style>
-  .pricing {
+  .notes {
     display: grid;
-    gap: var(--space-8);
-    margin-block: var(--space-4) var(--space-12);
+    gap: 1rem 2.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    color: #9aa0ad;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    list-style: none;
   }
 
-  .pricing-note {
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--fs-sm);
+  @media (min-width: 48rem) {
+    .notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .notes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .notes li {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .notes svg {
+    flex: none;
+    margin-top: 0.2rem;
+    fill: none;
+    stroke: #8aa8ff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
   }
 </style>

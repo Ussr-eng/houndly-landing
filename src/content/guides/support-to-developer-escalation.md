@@ -37,4 +37,4 @@ Write down that waking a developer by mistake is fine. The cost of a false alarm
 
 "I can see another customer's data" may be the first sign of an exploited vulnerability. Under the Cyber Resilience Act, the 24-hour clock starts when the manufacturer becomes aware (Art. 14(2)(a)). A support ticket can be that moment, so it must reach an engineer fast. See [what counts as reportable](/guides/cra-what-to-report/).
 
-A "Call a developer" button for support staff is coming soon to the Within24 Team plan. [See the plans](/pricing/).
+In the Within24 Team plan, support staff have a "Call a developer" button: they pick the service, say in one line what is wrong, and the escalation wakes the developer on call. [See the plans](/pricing/).
