@@ -1,6 +1,6 @@
 // "Start free with {plan}" links open sign-up in the web app. Count which plan was clicked
 // (buy_clicked {plan}) before the browser follows the link; signup_clicked is sent too, by
-// src/scripts/signup.ts. On /early-access/, ?plan= still preselects the plan in the form.
+// src/scripts/signup.ts. Where the early-access form is shown, ?plan= preselects its plan.
 
 import { track } from '../lib/analytics';
 import { isPaidPlanId } from '../config/pricing';

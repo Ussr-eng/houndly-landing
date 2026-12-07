@@ -26,7 +26,6 @@ export const pl: UiStrings = {
     guides: 'Poradniki',
     kit: 'Incident Kit',
     pricing: 'Cennik',
-    earlyAccess: 'Wczesny dostęp',
     logIn: 'Zaloguj się',
     startFree: 'Zacznij za darmo',
     product: 'Produkt',
@@ -247,12 +246,6 @@ export const pl: UiStrings = {
       body: 'Dziękujemy. Incident Kit jest w drodze do Twojej skrzynki.',
       back: 'Wróć do kalkulatora terminów',
     },
-  },
-  earlyAccess: {
-    title: 'Wczesny dostęp do Within24',
-    description:
-      'Dołącz do listy wczesnego dostępu Within24: zgłoszenia CRA pisane przez AI i zegary prawne dla małych zespołów. Bez płatności.',
-    plansLink: 'Porównaj plany',
   },
   pricing: {
     title: 'Cennik',

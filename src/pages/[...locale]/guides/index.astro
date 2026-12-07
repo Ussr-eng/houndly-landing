@@ -1,8 +1,14 @@
 ---
-// Guides index: the published guides in this page's language, grouped by topic.
+// Guides index: the published guides in this page's language, grouped by topic. Night look of
+// the home and product pages (2026-12-07): a short heading, one grid of guide tiles per topic,
+// the calculator and the questions at the end.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { publishedGuides } from '../../../lib/guides';
+import PageTop from '../../../components/page/PageTop.astro';
+import JumpNav from '../../../components/page/JumpNav.astro';
+import LastBand from '../../../components/page/LastBand.astro';
+import GuideCards from '../../../components/guides/GuideCards.astro';
+import { publishedGuides, readingMinutes } from '../../../lib/guides';
 import { topics } from '../../../content/guide-schema';
 import { breadcrumbList } from '../../../lib/seo/jsonld';
 import { siteUrl } from '../../../config/site';
@@ -20,7 +26,17 @@ const guides = publishedGuides(await getCollection('guides'))
   .filter((g) => g.data.locale === locale)
   .sort((a, b) => a.data.title.localeCompare(b.data.title, locale));
 const groups = topics
-  .map((topic) => ({ topic, items: guides.filter((g) => g.data.topic === topic) }))
+  .map((topic) => ({
+    topic,
+    items: guides
+      .filter((g) => g.data.topic === topic)
+      .map((g) => ({
+        slug: g.data.slug,
+        title: g.data.title,
+        description: g.data.description,
+        minutes: readingMinutes(g.body),
+      })),
+  }))
   .filter((g) => g.items.length > 0);
 ---
 
@@ -33,44 +49,54 @@ const groups = topics
       { name: all.breadcrumbs.guides, url: siteUrl() + localizedPath(locale, '/guides/') },
     ]),
   ]}
+  bleed
+  night
 >
-  <div class="prose">
-    <h1>{s.title}</h1>
-    <p class="lead">{s.intro}</p>
+  <PageTop heading={s.title} intro={s.intro} compact />
 
-    {groups.map(({ topic, items }) => (
-      <section aria-labelledby={`topic-${topic}`}>
-        <h2 id={`topic-${topic}`}>{s.topics[topic]}</h2>
-        <ul class="guide-list">
-          {items.map((g) => (
-            <li>
-              <a href={`/guides/${g.data.slug}/`}>{g.data.title}</a>
-              <p>{g.data.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+  <JumpNav
+    label={all.oncall.onPage}
+    items={groups.map(({ topic }) => ({ id: `topic-${topic}`, label: s.topics[topic] }))}
+  />
 
-    <p>
-      <a href="/faq/">{s.faqLink}</a> · <a href="/deadlines/">{all.guide.calculatorCta}</a>
-    </p>
-  </div>
+  {groups.map(({ topic, items }) => (
+    <section
+      id={`topic-${topic}`}
+      class="container topic"
+      aria-labelledby={`topic-${topic}-heading`}
+    >
+      <h2 id={`topic-${topic}-heading`}>{s.topics[topic]}</h2>
+      <GuideCards locale={locale} guides={items} />
+    </section>
+  ))}
+
+  <LastBand
+    heading={all.cra.next.heading}
+    actions={[
+      {
+        label: all.guide.calculatorCta,
+        href: localizedPath(locale, '/deadlines/'),
+        kind: 'cta',
+      },
+      { label: all.footer.faq, href: localizedPath(locale, '/faq/'), kind: 'ghost' },
+    ]}
+  />
 </BaseLayout>
 
 <style>
-  .guide-list {
-    padding: 0;
-    list-style: none;
+  .topic {
+    padding-block: 4rem;
+    scroll-margin-top: calc(var(--header-h, 4rem) + 1rem);
   }
-  .guide-list li + li {
-    margin-top: var(--space-4);
+
+  .topic + .topic {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
   }
-  .guide-list a {
-    font-weight: 700;
-  }
-  .guide-list p {
-    margin: var(--space-1) 0 0;
-    color: var(--muted);
+
+  .topic h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 </style>

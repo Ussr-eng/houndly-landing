@@ -1,6 +1,9 @@
 ---
+// The Incident Kit in the night look of the home and product pages (2026-12-07): heading and
+// intro, then what is inside next to the form, and what happens after sending it.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SubscribeForm from '../../../components/forms/SubscribeForm.astro';
+import PageTop from '../../../components/page/PageTop.astro';
 import { t } from '../../../i18n';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
 
@@ -8,73 +11,149 @@ export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
 
 const s = t(locale).kit;
+// One small drawing per item: the report pages, the checklist, the clock of the first hour.
+const icons = [
+  'M5 2.5h6l3 3v10H5zM11 2.5v3h3M7.5 9h4M7.5 12h4',
+  'M4 4.5l1.5 1.5L8 3.5M4 10.5l1.5 1.5L8 9.5M10.5 5h5M10.5 11h5',
+  'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 6v4l2.5 2.5',
+];
 ---
 
-<BaseLayout title={s.title} description={s.description}>
-  <div class="kit">
-    <div class="prose">
-      <h1>{s.title}</h1>
-      <p class="lead">{s.intro}</p>
+<BaseLayout title={s.title} description={s.description} bleed night>
+  <PageTop heading={s.title} intro={s.intro} wide compact>
+    <div class="kit">
+      <div class="kit__copy">
+        <section aria-labelledby="inside-heading">
+          <h2 id="inside-heading">{s.insideHeading}</h2>
+          <ul class="kit__items">
+            {s.items.map((item, i) => (
+              <li>
+                <span class="kit__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20">
+                    <path d={icons[i] ?? icons[0]} />
+                  </svg>
+                </span>
+                <span>
+                  <strong>{item.name}</strong>
+                  {item.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="next-heading">
+          <h2 id="next-heading">{s.nextHeading}</h2>
+          <ol class="kit__next">
+            {s.next.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </section>
+      </div>
 
-      <h2>{s.insideHeading}</h2>
-      <ul class="kit-items">
-        {s.items.map((item) => (
-          <li>
-            <strong>{item.name}.</strong> {item.text}
-          </li>
-        ))}
-      </ul>
+      <section class="kit__form" aria-labelledby="kit-form-heading">
+        <h2 id="kit-form-heading">{s.formHeading}</h2>
+        <SubscribeForm list="kit" locale={locale} source="/incident-kit/" />
+      </section>
     </div>
-
-    <section class="kit-form" aria-labelledby="kit-form-heading">
-      <h2 id="kit-form-heading">{s.formHeading}</h2>
-      <SubscribeForm list="kit" locale={locale} source="/incident-kit/" />
-    </section>
-
-    <section class="prose" aria-labelledby="kit-next-heading">
-      <h2 id="kit-next-heading">{s.nextHeading}</h2>
-      <ol>
-        {s.next.map((step) => (
-          <li>{step}</li>
-        ))}
-      </ol>
-    </section>
-  </div>
+  </PageTop>
 </BaseLayout>
 
 <style>
   .kit {
     display: grid;
-    gap: var(--space-8);
-    margin-block: var(--space-4) var(--space-12);
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 3rem;
   }
 
-  .kit h2 {
-    font-size: var(--fs-lg);
-  }
-
-  .kit-items {
-    padding-left: 1.25rem;
-  }
-
-  .kit-items li + li {
-    margin-top: var(--space-2);
-  }
-
-  .kit-form {
-    padding: var(--space-6) var(--space-4);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
-  }
-
-  @media (min-width: 48rem) {
-    .kit-form {
-      padding: var(--space-6);
+  @media (min-width: 64rem) {
+    .kit {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 4rem;
     }
   }
 
-  .kit-form h2 {
-    margin-top: 0;
+  .kit h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .kit__items {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0 0 3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit__items li {
+    display: flex;
+    gap: 1rem;
+    color: #9aa0ad;
+    line-height: 1.55;
+  }
+
+  .kit__items strong {
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .kit__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: rgb(53 99 240 / 0.12);
+    border: 1px solid rgb(138 168 255 / 0.25);
+    border-radius: 10px;
+  }
+
+  .kit__icon svg {
+    fill: none;
+    stroke: #8aa8ff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kit__next {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #c5c9d3;
+  }
+
+  .kit__next li::marker {
+    color: #8aa8ff;
+    font-weight: 600;
+  }
+
+  .kit__form {
+    padding: 1.75rem 1.25rem;
+    background: #12151c;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
+    box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.35);
+  }
+
+  @media (min-width: 48rem) {
+    .kit__form {
+      padding: 2rem;
+    }
+  }
+
+  /* Inside the card the fields take its whole width. */
+  .kit__form :global(.form),
+  .kit__form :global(.form input[type='email']),
+  .kit__form :global(.form input[type='text']),
+  .kit__form :global(.form select) {
+    max-width: none;
   }
 </style>

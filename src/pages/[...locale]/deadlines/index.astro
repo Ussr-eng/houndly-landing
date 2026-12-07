@@ -1,19 +1,44 @@
 ---
+// The deadline calculator in the night look of the home and product pages (2026-12-07): a short
+// heading so the calculator is in view at once, then the same clocks in the app and the main
+// guides on reporting.
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { webApplication } from '../../../lib/seo/jsonld';
 import { site, siteUrl } from '../../../config/site';
 import Calculator from '../../../components/calculator/Calculator';
 import { fill, t } from '../../../i18n';
 import Bridge from '../../../components/Bridge.astro';
+import PageTop from '../../../components/page/PageTop.astro';
+import GuideCards from '../../../components/guides/GuideCards.astro';
+import { publishedGuides, readingMinutes } from '../../../lib/guides';
 import { htmlLang, localizedPath } from '../../../i18n/config';
 import { localeStaticPaths, pageLocale } from '../../../i18n/routes';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = pageLocale(Astro.currentLocale);
 
-const d = t(locale).deadlinesPage;
+const all = t(locale);
+const d = all.deadlinesPage;
 const title = d.title;
 const description = d.description;
+
+// The guides that explain the deadlines the calculator shows, in this page's language.
+const mainGuides = [
+  'cra-reporting-deadlines',
+  'cra-24-hour-clock',
+  'cra-nis2-gdpr-reporting',
+  'enisa-single-reporting-platform',
+];
+const guides = publishedGuides(await getCollection('guides'))
+  .filter((g) => g.data.locale === locale && mainGuides.includes(g.data.slug))
+  .sort((a, b) => mainGuides.indexOf(a.data.slug) - mainGuides.indexOf(b.data.slug))
+  .map((g) => ({
+    slug: g.data.slug,
+    title: g.data.title,
+    description: g.data.description,
+    minutes: readingMinutes(g.body),
+  }));
 ---
 
 <BaseLayout
@@ -27,15 +52,37 @@ const description = d.description;
       inLanguage: htmlLang[locale],
     }),
   ]}
+  bleed
+  night
 >
-  <div class="prose">
-    <h1>{title}</h1>
-    <p class="lead">{d.lead}</p>
-  </div>
-  <!-- Server-rendered with the fixed example; hydrates without changing the rows. -->
-  <Calculator client:load locale={locale} />
-  <noscript>
-    <p class="noscript-note">{t(locale).calculator.result.noscript}</p>
-  </noscript>
+  <PageTop heading={title} intro={d.lead} wide compact>
+    <!-- Server-rendered with the fixed example; hydrates without changing the rows. -->
+    <Calculator client:load locale={locale} />
+    <noscript>
+      <p class="noscript-note">{all.calculator.result.noscript}</p>
+    </noscript>
+  </PageTop>
+
   <Bridge locale={locale} />
+
+  {guides.length > 0 && (
+    <section class="container guides" aria-labelledby="guides-heading">
+      <h2 id="guides-heading">{all.nav.guides}</h2>
+      <GuideCards locale={locale} guides={guides} />
+    </section>
+  )}
 </BaseLayout>
+
+<style>
+  .guides {
+    padding-block: 5rem 6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .guides h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+</style>

@@ -1,0 +1,12 @@
+# Cloudflare Pages redirects (served before the static files).
+# /early-access/ was removed on 2026-12-07: sign-up is open, so its old links open the prices.
+/early-access /pricing/ 301
+/early-access/ /pricing/ 301
+/de/early-access /de/pricing/ 301
+/de/early-access/ /de/pricing/ 301
+/fr/early-access /fr/pricing/ 301
+/fr/early-access/ /fr/pricing/ 301
+/pl/early-access /pl/pricing/ 301
+/pl/early-access/ /pl/pricing/ 301
+/ru/early-access /ru/pricing/ 301
+/ru/early-access/ /ru/pricing/ 301

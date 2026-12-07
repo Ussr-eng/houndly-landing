@@ -5,7 +5,7 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import GuideLayout from '../../../layouts/GuideLayout.astro';
-import { guideTranslations, publishedGuides } from '../../../lib/guides';
+import { guideTranslations, publishedGuides, readingMinutes } from '../../../lib/guides';
 import { builtLocales, defaultLocale, type Locale } from '../../../i18n/config';
 import type { GuideTopic } from '../../../content/guide-schema';
 
@@ -52,9 +52,7 @@ interface Props {
 
 const { guide, translations, related } = Astro.props;
 const { Content, headings } = await render(guide);
-// About 220 words a minute; at least one.
-const words = (guide.body ?? '').split(/\s+/).filter(Boolean).length;
-const minutes = Math.max(1, Math.round(words / 220));
+const minutes = readingMinutes(guide.body);
 ---
 
 <GuideLayout

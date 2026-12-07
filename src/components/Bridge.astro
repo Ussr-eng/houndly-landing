@@ -1,5 +1,10 @@
 ---
-// Bridge from the calculator result to the product. Static HTML, outside the island.
+// Bridge from the calculator result to the product: the same clocks running in the app (its
+// "Reports by law" page next to the text), with sign-up and the plans. Static HTML, outside the
+// island.
+import Actions from './page/Actions.astro';
+import ProductScreen from './home/ProductScreen.astro';
+import { appSignInUrl } from '../config/site';
 import { t } from '../i18n';
 import { localizedPath, type Locale } from '../i18n/config';
 
@@ -8,40 +13,101 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const s = t(locale).bridge;
+const all = t(locale);
+const s = all.bridge;
 ---
 
 <section class="bridge" aria-labelledby="bridge-heading">
-  <h2 id="bridge-heading">{s.heading}</h2>
-  <p>{s.intro}</p>
-  <ol>
-    {s.steps.map((step) => (
-      <li>{step}</li>
-    ))}
-  </ol>
-  <p>
-    <a href={localizedPath(locale, '/pricing/')}>{s.link}</a>
-  </p>
+  <div class="container bridge__inner">
+    <div class="bridge__copy">
+      <h2 id="bridge-heading">{s.heading}</h2>
+      <p>{s.intro}</p>
+      <ol class="bridge__steps">
+        {s.steps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+      <div class="bridge__actions">
+        <Actions
+          actions={[
+            {
+              label: all.guide.startFree,
+              href: appSignInUrl(locale),
+              kind: 'cta',
+              signup: 'deadlines-bridge',
+            },
+            { label: s.link, href: localizedPath(locale, '/pricing/'), kind: 'ghost' },
+          ]}
+        />
+      </div>
+    </div>
+    <div class="bridge__visual">
+      <ProductScreen id="clocks" locale={locale} frame="main" />
+    </div>
+  </div>
 </section>
 
 <style>
   .bridge {
-    max-width: var(--measure);
-    margin-block: var(--space-12) var(--space-8);
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  .bridge__inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .bridge__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
+    }
   }
 
   .bridge h2 {
-    margin: 0 0 var(--space-3);
-    font-size: var(--fs-lg);
+    margin: 0 0 1rem;
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  .bridge ol {
+  .bridge__copy > p {
+    max-width: var(--measure);
+    margin: 0 0 1.25rem;
+    color: #9aa0ad;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .bridge__steps {
+    display: grid;
+    gap: 0.75rem;
+    max-width: var(--measure);
+    margin: 0 0 2rem;
     padding-left: 1.25rem;
+    color: #c5c9d3;
   }
 
-  .bridge li + li {
-    margin-top: var(--space-2);
+  .bridge__steps li::marker {
+    color: #8aa8ff;
+    font-weight: 600;
+  }
+
+  .bridge__actions :global(.actions) {
+    justify-content: flex-start;
+  }
+
+  .bridge__visual {
+    min-width: 0;
+  }
+
+  @media (max-width: 64rem) {
+    .bridge__inner {
+      padding-block: 3.5rem;
+    }
   }
 </style>

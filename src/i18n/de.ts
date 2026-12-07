@@ -26,7 +26,6 @@ export const de: UiStrings = {
     guides: 'Leitfäden',
     kit: 'Incident Kit',
     pricing: 'Preise',
-    earlyAccess: 'Früher Zugang',
     logIn: 'Anmelden',
     startFree: 'Kostenlos starten',
     product: 'Produkt',
@@ -250,12 +249,6 @@ export const de: UiStrings = {
       body: 'Vielen Dank. Das Incident Kit ist auf dem Weg in Ihr Postfach.',
       back: 'Zurück zum Fristenrechner',
     },
-  },
-  earlyAccess: {
-    title: 'Frühen Zugang zu Within24 sichern',
-    description:
-      'Frühen Zugang zu Within24: KI-Entwürfe für CRA-Meldungen und gesetzliche Fristen für kleine Softwareteams. Es wird nichts berechnet.',
-    plansLink: 'Pläne vergleichen',
   },
   pricing: {
     title: 'Preise',

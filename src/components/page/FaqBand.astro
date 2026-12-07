@@ -3,11 +3,13 @@
 // answers are in the HTML, so they read without JavaScript.
 interface Props {
   heading: string;
-  items: readonly { q: string; a: string }[];
+  /** `link` points to the page that goes deeper, shown after the answer as `more`. */
+  items: readonly { q: string; a: string; link?: string }[];
   id?: string;
+  more?: string;
 }
 
-const { heading, items, id = 'faq' } = Astro.props;
+const { heading, items, id = 'faq', more } = Astro.props;
 ---
 
 <section id={id} class="faq-band" aria-labelledby={`${id}-heading`}>
@@ -17,7 +19,15 @@ const { heading, items, id = 'faq' } = Astro.props;
       {items.map((item) => (
         <details class="faq__item">
           <summary>{item.q}</summary>
-          <p>{item.a}</p>
+          <p>
+            {item.a}
+            {item.link && more && (
+              <>
+                {' '}
+                <a href={item.link}>{more}</a>
+              </>
+            )}
+          </p>
         </details>
       ))}
     </div>
@@ -29,6 +39,15 @@ const { heading, items, id = 'faq' } = Astro.props;
     padding-block: 5rem 6rem;
     border-top: 1px solid rgb(255 255 255 / 0.06);
     scroll-margin-top: calc(var(--header-h, 4rem) + 1rem);
+  }
+
+  /* Several groups in a row (the FAQ page): less room between them. */
+  .faq-band:has(+ .faq-band) {
+    padding-bottom: 3.5rem;
+  }
+
+  .faq-band + .faq-band {
+    padding-top: 3.5rem;
   }
 
   .faq-band h2 {
@@ -66,5 +85,10 @@ const { heading, items, id = 'faq' } = Astro.props;
     max-width: var(--measure);
     margin: 0 0 1.5rem;
     color: #9aa0ad;
+  }
+
+  .faq__item a {
+    white-space: nowrap;
+    text-underline-offset: 3px;
   }
 </style>
