@@ -1,7 +1,7 @@
 ---
 // Privacy policy. The text lives in src/i18n/en.ts (privacy); inline [text](url) links are
-// turned into anchors here.
-import BaseLayout from '../../layouts/BaseLayout.astro';
+// turned into anchors here. DocLayout lists the sections beside the text on wide screens.
+import DocLayout from '../../layouts/DocLayout.astro';
 import { t } from '../../i18n';
 import { localeStaticPaths, pageLocale } from '../../i18n/routes';
 import { defaultLocale } from '../../i18n/config';
@@ -32,76 +32,61 @@ function parts(text: string): Part[] {
   if (last < text.length) out.push({ text: text.slice(last) });
   return out;
 }
+const sectionId = (section: { id?: string; heading: string }) =>
+  section.id ?? slug(section.heading);
+const notes = [
+  `${s.lastUpdated}: ${s.updatedOn}`,
+  ...(locale !== defaultLocale ? [s.translationNote] : []),
+];
 ---
 
-<BaseLayout title={s.title} description={s.description}>
-  <article class="prose legal-page">
-    <h1>{s.title}</h1>
-    {locale !== defaultLocale && <p class="legal-updated">{s.translationNote}</p>}
-    <p class="legal-updated">
-      {s.lastUpdated}: {s.updatedOn}
-    </p>
-    <p>{s.intro}</p>
-    {s.sections.map((section) => (
-      <section aria-labelledby={section.id ?? slug(section.heading)}>
-        <h2 id={section.id ?? slug(section.heading)}>{section.heading}</h2>
-        {section.blocks.map((block) =>
-          'p' in block ? (
-            <p>{parts(block.p).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</p>
-          ) : 'ul' in block ? (
-            <ul>
-              {block.ul.map((item) => (
-                <li>{parts(item).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</li>
-              ))}
-            </ul>
-          ) : (
-            <table>
-              <thead>
-                <tr>
-                  {block.table.head.map((h) => (
-                    <th scope="col">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {block.table.rows.map((row) => (
-                  <tr>
-                    {row.map((cell, i) =>
-                      i === 0 ? (
-                        <th scope="row">{cell}</th>
-                      ) : (
-                        <td>
-                          {parts(cell).map((x) =>
-                            x.href ? <a href={x.href}>{x.text}</a> : x.text,
-                          )}
-                        </td>
-                      ),
-                    )}
-                  </tr>
+<DocLayout
+  title={s.title}
+  description={s.description}
+  lead={s.description}
+  notes={notes}
+  toc={s.sections.map((section) => ({ id: sectionId(section), text: section.heading }))}
+>
+  <p>{s.intro}</p>
+  {s.sections.map((section) => (
+    <section aria-labelledby={sectionId(section)}>
+      <h2 id={sectionId(section)}>{section.heading}</h2>
+      {section.blocks.map((block) =>
+        'p' in block ? (
+          <p>{parts(block.p).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</p>
+        ) : 'ul' in block ? (
+          <ul>
+            {block.ul.map((item) => (
+              <li>{parts(item).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</li>
+            ))}
+          </ul>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                {block.table.head.map((h) => (
+                  <th scope="col">{h}</th>
                 ))}
-              </tbody>
-            </table>
-          ),
-        )}
-      </section>
-    ))}
-  </article>
-</BaseLayout>
-
-<style>
-  .legal-page {
-    margin-block: var(--space-4) var(--space-12);
-  }
-
-  .legal-page h2 {
-    font-size: var(--fs-lg);
-  }
-
-  .legal-page th[scope='row'] {
-    font-weight: var(--weight-bold);
-  }
-
-  .legal-updated {
-    color: var(--muted);
-  }
-</style>
+              </tr>
+            </thead>
+            <tbody>
+              {block.table.rows.map((row) => (
+                <tr>
+                  {row.map((cell, i) =>
+                    i === 0 ? (
+                      <th scope="row">{cell}</th>
+                    ) : (
+                      <td data-label={block.table.head[i]}>
+                        {parts(cell).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ),
+      )}
+    </section>
+  ))}
+</DocLayout>

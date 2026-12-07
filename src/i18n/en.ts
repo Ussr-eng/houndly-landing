@@ -133,7 +133,6 @@ export const en = {
   notFound: {
     title: 'Page not found',
     body: 'This page does not exist or has moved.',
-    back: 'Go to the deadline calculator',
   },
   bridge: {
     heading: 'Deadlines calculated. Who wakes up at 3 a.m.?',

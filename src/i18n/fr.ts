@@ -125,7 +125,6 @@ export const fr: UiStrings = {
   notFound: {
     title: 'Page introuvable',
     body: 'Cette page n’existe pas ou a été déplacée.',
-    back: 'Aller au calculateur de délais',
   },
   bridge: {
     heading: 'Délais calculés. Qui se réveille à 3 h du matin ?',

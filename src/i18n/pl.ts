@@ -125,7 +125,6 @@ export const pl: UiStrings = {
   notFound: {
     title: 'Nie znaleziono strony',
     body: 'Ta strona nie istnieje albo została przeniesiona.',
-    back: 'Przejdź do kalkulatora terminów',
   },
   bridge: {
     heading: 'Terminy obliczone. Kto wstanie o 3 w nocy?',

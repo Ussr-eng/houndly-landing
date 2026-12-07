@@ -1,7 +1,7 @@
 ---
 // Legal notice. TODO(verify) before taking real payments: whether a postal address or
-// other details are required.
-import BaseLayout from '../../layouts/BaseLayout.astro';
+// other details are required. The details sit in one quiet card; DocLayout gives the top.
+import DocLayout from '../../layouts/DocLayout.astro';
 import { site } from '../../config/site';
 import { t } from '../../i18n';
 import { localeStaticPaths, pageLocale } from '../../i18n/routes';
@@ -14,37 +14,60 @@ const s = t(locale).legal;
 const email = site.operator.email;
 ---
 
-<BaseLayout title={s.title} description={s.description}>
-  <article class="prose legal-page">
-    <h1>{s.title}</h1>
-    {locale !== defaultLocale && <p class="legal-updated">{s.translationNote}</p>}
-    <dl class="legal-list">
+<DocLayout
+  title={s.title}
+  description={s.description}
+  lead={s.description}
+  notes={locale !== defaultLocale ? [s.translationNote] : []}
+>
+  <dl class="legal-card">
+    <div>
       <dt>{s.operator}</dt>
       <dd>{site.operator.name ?? s.companyGeneral}</dd>
+    </div>
+    <div>
       <dt>{s.country}</dt>
       <dd>{site.operator.country ?? s.countryGeneral}</dd>
+    </div>
+    <div>
       <dt>{s.email}</dt>
       <dd>{email ? <a href={`mailto:${email}`}>{email}</a> : s.emailPending}</dd>
-    </dl>
-  </article>
-</BaseLayout>
+    </div>
+  </dl>
+</DocLayout>
 
 <style>
-  .legal-page {
-    margin-block: var(--space-4) var(--space-12);
+  .legal-card {
+    margin: 0;
+    background: #12151c;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 12px;
   }
 
-  .legal-list {
+  .legal-card div {
     display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: var(--space-2) var(--space-6);
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-6);
   }
 
-  .legal-list dt {
-    font-weight: var(--weight-bold);
+  .legal-card div + div {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
   }
 
-  .legal-list dd {
+  @media (min-width: 40rem) {
+    .legal-card div {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  .legal-card dt {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+  }
+
+  .legal-card dd {
     margin: 0;
   }
 </style>

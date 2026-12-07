@@ -125,7 +125,6 @@ export const de: UiStrings = {
   notFound: {
     title: 'Seite nicht gefunden',
     body: 'Diese Seite gibt es nicht, oder sie ist umgezogen.',
-    back: 'Zum Fristenrechner',
   },
   bridge: {
     heading: 'Fristen berechnet. Wer wacht um 3 Uhr nachts auf?',
