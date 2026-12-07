@@ -32,8 +32,9 @@ export const site = {
     provider: 'umami',
     scriptSrc: 'https://cloud.umami.is/script.js',
     // Hosts the script sends data to, for the CSP connect-src.
-    // TODO(verify): Umami Cloud's collect endpoint host (check the dashboard snippet).
-    connectSrc: ['https://cloud.umami.is'],
+    // Seen on the live site 2026-12-08 (EU region): script.js posts events to
+    // gateway.umami.is/api/send, and the CSP blocked it while only cloud.umami.is was listed.
+    connectSrc: ['https://cloud.umami.is', 'https://gateway.umami.is'],
   },
   // Google Ads conversion tag (gtag.js). It loads only after the visitor allows ad cookies in
   // the consent banner (Consent Mode v2, basic mode), and only when PUBLIC_GOOGLE_ADS_ID is set.
