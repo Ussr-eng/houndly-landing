@@ -16,6 +16,7 @@ export const en: OpsgenieStrings = {
     cta: {
       heading: 'Try the import on your own account',
       text: 'Sign up with your work email, then open “Import from Opsgenie” in the app. You can undo the import at any time.',
+      price: '€49 a month for up to 5 people, not per person. Phone calls included.',
       button: 'Start for free',
     },
     sources: 'Sources',

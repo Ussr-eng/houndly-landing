@@ -16,6 +16,7 @@ export const pl: OpsgenieStrings = {
     cta: {
       heading: 'Wypróbuj import na swoim koncie',
       text: 'Zarejestruj się służbowym e-mailem i otwórz w aplikacji „Import z Opsgenie”. Import możesz cofnąć w każdej chwili.',
+      price: '49 € miesięcznie do 5 osób, nie za osobę. Telefony w cenie.',
       button: 'Zacznij za darmo',
     },
     sources: 'Źródła',

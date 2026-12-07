@@ -78,6 +78,8 @@ export interface OpsgenieStrings {
     cta: {
       heading: string;
       text: string;
+      /** The price the ads name, in one line next to the sign-up button. */
+      price: string;
       button: string;
     };
     sources: string;
