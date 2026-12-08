@@ -104,6 +104,17 @@ describe('loading the tag', () => {
   });
 });
 
+describe('withdrawing consent', () => {
+  it('removes the Google tag’s cookies and leaves the others', () => {
+    document.cookie = '_gcl_au=1.1.123; path=/';
+    document.cookie = '_gcl_aw=GCL.1.abc; path=/';
+    document.cookie = 'other=keep; path=/';
+    denyAds();
+    expect(document.cookie).toBe('other=keep');
+    document.cookie = 'other=; Max-Age=0; path=/';
+  });
+});
+
 describe('CSP with Google Ads', () => {
   it('lists the Google hosts in each directive', () => {
     const ads = googleAdsCspHosts();

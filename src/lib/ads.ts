@@ -90,4 +90,29 @@ export function denyAds(): void {
   } catch {
     // Ads must never break the page.
   }
+  clearAdCookies();
+}
+
+/**
+ * Remove the cookies the Google tag left on our domain (_gcl_au and the other _gcl_ ones), so
+ * that withdrawing consent leaves nothing behind (seen live 2026-12-08: _gcl_au stayed after
+ * "Decline"). The tag sets them on the widest domain it can, so every parent domain is tried.
+ */
+export function clearAdCookies(): void {
+  try {
+    const names = document.cookie
+      .split(';')
+      .map((pair) => pair.trim().split('=')[0] ?? '')
+      .filter((name) => name.startsWith('_gcl_'));
+    if (names.length === 0) return;
+    const labels = location.hostname.split('.');
+    const domains = ['', ...labels.slice(0, -1).map((_, i) => `.${labels.slice(i).join('.')}`)];
+    for (const name of names) {
+      for (const domain of domains) {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      }
+    }
+  } catch {
+    // Ads must never break the page.
+  }
 }
