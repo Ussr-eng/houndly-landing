@@ -1,8 +1,9 @@
 ---
 // Cookie banner for Google Ads (Consent Mode v2, basic mode): rendered only when Google Ads is
 // on (PUBLIC_GOOGLE_ADS_ID), hidden in the HTML and shown by consent.ts until the visitor
-// answers. A small glass card in the corner: it floats, so nothing on the page moves. Both
-// answers are one click and look the same.
+// answers. A small glass card in the corner: it floats, so nothing on the page moves. On a
+// phone it is a narrow bar along the bottom edge (the name, one sentence, the two buttons), so
+// the first screen of the page stays readable. Both answers are one click and look the same.
 import { googleAds, site } from '../config/site';
 import { localizedPath, type Locale } from '../i18n/config';
 import { t } from '../i18n';
@@ -45,7 +46,8 @@ const s = t(locale).consent;
       </h2>
     </div>
     <p class="consent__text">
-      {s.text} <a href={localizedPath(locale, '/privacy/') + '#cookies'}>{s.privacy}</a>
+      {s.text} <span class="consent__note">{s.note}</span>{' '}
+      <a href={localizedPath(locale, '/privacy/') + '#cookies'}>{s.privacy}</a>
     </p>
     <div class="consent__actions">
       <button type="button" class="consent__button" data-consent-deny>
@@ -150,12 +152,45 @@ const s = t(locale).consent;
       transform: translateY(12px);
     }
   }
+  /* Phone: a narrow bar on the bottom edge. The name and one sentence run as one paragraph. */
   @media (max-width: 30rem) {
     .consent {
-      right: var(--space-3);
-      bottom: var(--space-3);
-      left: var(--space-3);
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: auto;
+      padding: 0.625rem var(--space-3) calc(0.625rem + env(safe-area-inset-bottom, 0px));
+      /* The paragraph is inline here, so its line height comes from the bar itself. */
+      font-size: var(--fs-xs);
+      line-height: 1.45;
+      border-width: 1px 0 0;
+      border-radius: 14px 14px 0 0;
+    }
+    .consent__head,
+    .consent__title,
+    .consent__text {
+      display: inline;
+      margin: 0;
+    }
+    .consent__icon,
+    .consent__note {
+      display: none;
+    }
+    .consent__title {
+      font-size: inherit;
+      line-height: inherit;
+    }
+    .consent__title::after {
+      content: '. ';
+    }
+    .consent__text {
+      line-height: inherit;
+    }
+    .consent__actions {
+      margin-top: var(--space-2);
+    }
+    .consent__button {
+      min-height: 2.25rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
