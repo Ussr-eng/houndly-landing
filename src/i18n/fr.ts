@@ -46,7 +46,8 @@ export const fr: UiStrings = {
   },
   consent: {
     title: 'Cookies publicitaires',
-    text: 'Uniquement pour savoir quelles annonces amènent des visiteurs sur Within24. Rien de Google ne se charge sans votre accord.',
+    text: 'Uniquement pour savoir quelles annonces amènent des visiteurs sur Within24.',
+    note: 'Rien de Google ne se charge sans votre accord.',
     allow: 'Autoriser',
     deny: 'Refuser',
     privacy: 'En savoir plus',

@@ -46,7 +46,8 @@ export const de: UiStrings = {
   },
   consent: {
     title: 'Werbe-Cookies',
-    text: 'Nur um zu sehen, welche Anzeigen Menschen zu Within24 bringen. Ohne Ihre Erlaubnis lädt nichts von Google.',
+    text: 'Nur um zu sehen, welche Anzeigen Menschen zu Within24 bringen.',
+    note: 'Ohne Ihre Erlaubnis lädt nichts von Google.',
     allow: 'Erlauben',
     deny: 'Ablehnen',
     privacy: 'Details',

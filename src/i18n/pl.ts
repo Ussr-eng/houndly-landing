@@ -46,7 +46,8 @@ export const pl: UiStrings = {
   },
   consent: {
     title: 'Reklamowe pliki cookie',
-    text: 'Tylko po to, by wiedzieć, które reklamy przyprowadzają ludzi do Within24. Bez twojej zgody nic od Google się nie ładuje.',
+    text: 'Tylko po to, by wiedzieć, które reklamy przyprowadzają ludzi do Within24.',
+    note: 'Bez twojej zgody nic od Google się nie ładuje.',
     allow: 'Zezwól',
     deny: 'Odrzuć',
     privacy: 'Szczegóły',

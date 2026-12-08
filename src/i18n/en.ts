@@ -53,7 +53,9 @@ export const en = {
   },
   consent: {
     title: 'Ad cookies',
-    text: 'Only to see which ads bring people to Within24. Nothing from Google loads until you allow it.',
+    text: 'Only to see which ads bring people to Within24.',
+    // Left out on a phone, where the banner is a narrow bar.
+    note: 'Nothing from Google loads until you allow it.',
     allow: 'Allow',
     deny: 'Decline',
     privacy: 'Details',
