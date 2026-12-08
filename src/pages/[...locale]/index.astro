@@ -9,7 +9,8 @@ import Showcase from '../../components/home/Showcase.astro';
 import PriceCompare from '../../components/home/PriceCompare.astro';
 import FeatureRail from '../../components/home/FeatureRail.astro';
 import FitCheck from '../../components/fit-check/FitCheck';
-import { apiOrigin, appSignInUrl } from '../../config/site';
+import { apiOrigin, appSignInUrl, site, siteUrl } from '../../config/site';
+import { organization, webSite } from '../../lib/seo/jsonld';
 import { localizedPath } from '../../i18n/config';
 import { t } from '../../i18n';
 import { localeStaticPaths, pageLocale } from '../../i18n/routes';
@@ -22,6 +23,24 @@ const s = all.home;
 const api = apiOrigin();
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 const signIn = new URL(appSignInUrl(locale));
+// The site's name and owner for search engines; the URL is the site's root in every language.
+const root = `${siteUrl()}/`;
+const jsonLd = [
+  webSite({
+    name: site.name,
+    alternateNames: site.alternateNames,
+    url: root,
+    description: s.description,
+    inLanguage: locale,
+  }),
+  organization({
+    name: site.name,
+    url: root,
+    logo: siteUrl() + site.logoPath,
+    description: s.description,
+    email: site.operator.email,
+  }),
+];
 ---
 
 <BaseLayout
@@ -33,6 +52,7 @@ const signIn = new URL(appSignInUrl(locale));
     highlight: s.headingMuted,
     sub: s.intro,
   }}
+  jsonLd={jsonLd}
   bleed
   night
   noCraChat

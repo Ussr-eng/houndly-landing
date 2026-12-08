@@ -11,6 +11,10 @@ export const PLACEHOLDER_SITE_URL = 'https://site-url-not-set.invalid';
 
 export const site = {
   name: 'Within24',
+  // Other ways people type the name; told to search engines on the home page (WebSite JSON-LD).
+  alternateNames: ['Within 24'],
+  // Square mark for Organization JSON-LD (the same file phones use as the home-screen icon).
+  logoPath: '/apple-touch-icon.png',
   tagline: 'EU incident reporting deadlines, calculated',
   defaultDescription:
     'Calculate CRA, NIS2 and GDPR incident reporting deadlines in your time zone. Free, no sign-up.',

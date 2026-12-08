@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { article, breadcrumbList, serializeJsonLd, webApplication } from '../src/lib/seo/jsonld';
+import {
+  article,
+  breadcrumbList,
+  organization,
+  serializeJsonLd,
+  webApplication,
+  webSite,
+} from '../src/lib/seo/jsonld';
 
 const articleInput = {
   headline: 'Guide',
@@ -64,5 +71,54 @@ describe('JSON-LD builders', () => {
     const out = serializeJsonLd({ name: '</script><script>alert(1)</script>' });
     expect(out).not.toContain('<');
     expect(JSON.parse(out)).toEqual({ name: '</script><script>alert(1)</script>' });
+  });
+});
+
+describe('the site and its owner on the home page', () => {
+  it('names the site and its other spellings', () => {
+    const ld = webSite({
+      name: 'Within24',
+      alternateNames: ['Within 24'],
+      url: 'https://example.com/',
+      description: 'On-call for the whole team.',
+      inLanguage: 'en',
+    });
+    expect(ld).toMatchObject({
+      '@type': 'WebSite',
+      name: 'Within24',
+      alternateName: ['Within 24'],
+      url: 'https://example.com/',
+    });
+    expect(
+      webSite({
+        name: 'X',
+        alternateNames: [],
+        url: 'https://x/',
+        description: 'd',
+        inLanguage: 'en',
+      }),
+    ).not.toHaveProperty('alternateName');
+  });
+
+  it('describes the organization and leaves out what is not known', () => {
+    const ld = organization({
+      name: 'Within24',
+      url: 'https://example.com/',
+      logo: 'https://example.com/apple-touch-icon.png',
+      description: 'On-call for the whole team.',
+      email: null,
+    });
+    expect(ld).toMatchObject({ '@type': 'Organization', name: 'Within24' });
+    expect(ld).not.toHaveProperty('email');
+    expect(ld).not.toHaveProperty('sameAs');
+    expect(
+      organization({
+        name: 'Within24',
+        url: 'https://example.com/',
+        logo: 'https://example.com/logo.png',
+        description: 'd',
+        sameAs: ['https://www.linkedin.com/company/within24'],
+      }),
+    ).toHaveProperty('sameAs', ['https://www.linkedin.com/company/within24']);
   });
 });

@@ -337,7 +337,7 @@ export const de: UiStrings = {
     },
   },
   home: {
-    title: 'On-Call und EU-Meldepflichten für kleine Softwareteams',
+    title: 'Within24: On-Call und EU-Meldepflichten für kleine Teams',
     description:
       'Bereitschaft für das ganze Team zu einem Preis: 49 € im Monat für bis zu 5 Personen. Anrufe, Eskalation, Opsgenie-Import und CRA-, NIS2- und DSGVO-Fristen.',
     heading: 'Bereitschaft für das ganze Team.',

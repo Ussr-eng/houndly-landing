@@ -336,7 +336,7 @@ export const en = {
     },
   },
   home: {
-    title: 'On-call and EU incident reporting for small software teams',
+    title: 'Within24: on-call and EU incident reporting for small teams',
     description:
       'On-call for the whole team at one price: €49 a month for up to 5 people. Phone calls, escalation, Opsgenie import and CRA, NIS2 and GDPR clocks.',
     heading: 'On-call for the whole team.',

@@ -63,6 +63,49 @@ export function article(input: {
   };
 }
 
+/**
+ * The site itself, on the home page: search engines take the name they show next to a result
+ * from here ("Within24" instead of the bare domain) and learn its other spellings.
+ */
+export function webSite(input: {
+  name: string;
+  alternateNames: readonly string[];
+  url: string;
+  description: string;
+  inLanguage: string;
+}): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: input.name,
+    ...(input.alternateNames.length > 0 ? { alternateName: [...input.alternateNames] } : {}),
+    url: input.url,
+    description: input.description,
+    inLanguage: input.inLanguage,
+  };
+}
+
+/** Who runs the site, on the home page. `sameAs` lists our profiles elsewhere, once they exist. */
+export function organization(input: {
+  name: string;
+  url: string;
+  logo: string;
+  description: string;
+  email?: string | null | undefined;
+  sameAs?: readonly string[] | undefined;
+}): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: input.name,
+    url: input.url,
+    logo: input.logo,
+    description: input.description,
+    ...(input.email ? { email: input.email } : {}),
+    ...(input.sameAs && input.sameAs.length > 0 ? { sameAs: [...input.sameAs] } : {}),
+  };
+}
+
 export function breadcrumbList(items: { name: string; url: string }[]): JsonLd {
   return {
     '@context': 'https://schema.org',

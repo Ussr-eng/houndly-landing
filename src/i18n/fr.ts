@@ -338,7 +338,7 @@ export const fr: UiStrings = {
     },
   },
   home: {
-    title: 'Astreinte et notification d’incidents UE, petites équipes',
+    title: 'Within24 : astreinte et incidents UE pour petites équipes',
     description:
       'L’astreinte pour toute l’équipe à un seul prix : 49 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
     heading: 'L’astreinte pour toute l’équipe.',
