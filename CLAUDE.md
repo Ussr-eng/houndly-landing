@@ -51,7 +51,10 @@ Every page must be fully readable by Google without running JavaScript.
    English slugs. Locale prefix for future languages (`/de/...`); English has no prefix.
 4. `sitemap.xml` (via @astrojs/sitemap) and `robots.txt`. `hreflang` tags once a second language exists.
 5. JSON-LD: `WebApplication` on the calculator page, `Article` (with `datePublished`, `dateModified`, author)
-   on guides, `BreadcrumbList` on guides. Do not rely on FAQ rich results.
+   on guides, `BreadcrumbList` on guides, `WebSite` (name "Within24", other spellings) and
+   `Organization` on the home page; the home page's `<title>` starts with the brand. Do not rely
+   on FAQ rich results. `/llms.txt` (`src/pages/llms.txt.ts`) lists the main pages for AI
+   assistants from the pages' own titles and descriptions; add a new key page there.
 6. Internal links: every guide links to the calculator and to 2–3 related guides; the calculator page links
    to the main guides.
 7. Performance budget: Lighthouse ≥ 95 for Performance, SEO and Accessibility on mobile. Self-host fonts,

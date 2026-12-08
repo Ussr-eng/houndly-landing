@@ -333,7 +333,7 @@ export const pl: UiStrings = {
     },
   },
   home: {
-    title: 'Dyżury i zgłaszanie incydentów w UE dla małych zespołów',
+    title: 'Within24: dyżury i incydenty w UE dla małych zespołów',
     description:
       'Dyżury dla całego zespołu w jednej cenie: 49 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
     heading: 'Dyżury dla całego zespołu.',
