@@ -18,7 +18,7 @@ export const de: OpsgenieStrings = {
       text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und öffnen Sie in der App „Import aus Opsgenie“. Den Import können Sie jederzeit rückgängig machen.',
       price: '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe inklusive.',
       short:
-        'Within24 ist Bereitschaft für kleine Teams. Opsgenie-Einrichtung importieren, erster Monat kostenlos.',
+        'Within24 ist Bereitschaft für Teams von 3 bis 20 Personen. Opsgenie-Einrichtung importieren, erster Monat kostenlos.',
       button: 'Kostenlos starten',
     },
     sources: 'Quellen',
@@ -86,7 +86,7 @@ export const de: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Wer bis März 2027 wartet, hat kaum Zeit für einen Parallelbetrieb und einen Test in der Nacht. Die meisten kleinen Teams schaffen den Umzug in einer Woche, es gibt also keinen Grund, es knapp werden zu lassen.',
+            text: 'Wer bis März 2027 wartet, hat kaum Zeit für einen Parallelbetrieb und einen Test in der Nacht. Der Umzug selbst passt in eine Woche, es gibt also keinen Grund, es knapp werden zu lassen.',
           },
         ],
       },
@@ -131,7 +131,7 @@ export const de: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Jira Service Management ist ein Servicedesk mit eingebauter Bereitschaft. Es passt zu Teams, die schon in Jira arbeiten und Incidents neben ihren Tickets wollen. Wenn Sie Opsgenie nur genutzt haben, um die richtige Person zu wecken, vergleichen Sie es zuerst mit einem kleineren Bereitschaftstool.',
+            text: 'Jira Service Management ist ein Servicedesk mit eingebauter Bereitschaft. Es passt zu Teams, die schon in Jira arbeiten und Incidents neben ihren Tickets wollen. Wenn Sie Opsgenie nur genutzt haben, um die richtige Person zu wecken, vergleichen Sie es zuerst mit einem einfacheren Bereitschaftstool.',
           },
         ],
       },
@@ -181,7 +181,7 @@ export const de: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'Ein Zeitplan, der für ein kleines Team funktioniert',
+        heading: 'Ein Zeitplan für den Wechsel',
         blocks: [
           {
             kind: 'table',
@@ -414,7 +414,7 @@ export const de: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 vs. Opsgenie: Bereitschaft für kleine Teams',
+    title: 'Within24 vs. Opsgenie: Bereitschaft zum Preis pro Team',
     description:
       'Ein ehrlicher Vergleich für 3 bis 20 Personen: Dienstpläne, Eskalation, Anrufe, Integrationen, Preis pro Team, EU-Hosting und was uns noch fehlt.',
     breadcrumb: 'Within24 vs. Opsgenie',
@@ -489,7 +489,7 @@ export const de: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Beide Tools decken ab, was ein kleines Team braucht: eine wöchentliche Rotation, Vertretungen, wenn jemand weg ist, und Eskalation an eine zweite Person, wenn niemand antwortet.',
+            text: 'Beide Tools decken die Grundlagen ab: eine wöchentliche Rotation, Vertretungen, wenn jemand weg ist, und Eskalation an eine zweite Person, wenn niemand antwortet.',
           },
           {
             kind: 'p',

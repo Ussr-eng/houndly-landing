@@ -17,7 +17,8 @@ export const en: OpsgenieStrings = {
       heading: 'Try the import on your own account',
       text: 'Sign up with your work email, then open “Import from Opsgenie” in the app. You can undo the import at any time.',
       price: '€49 a month for up to 5 people, not per person. Phone calls included.',
-      short: 'Within24 is on-call for small teams. Import your Opsgenie setup, first month free.',
+      short:
+        'Within24 is on-call for teams of 3 to 20. Import your Opsgenie setup, first month free.',
       button: 'Start for free',
     },
     sources: 'Sources',
@@ -85,7 +86,7 @@ export const en: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Waiting until March 2027 leaves little room for a parallel run and a night-time test. Most small teams can move in a week, so there is no reason to cut it close.',
+            text: 'Waiting until March 2027 leaves little room for a parallel run and a night-time test. The move itself fits into a week, so there is no reason to cut it close.',
           },
         ],
       },
@@ -130,7 +131,7 @@ export const en: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Jira Service Management is a service desk with on-call built in. It suits teams that already work in Jira and want incidents next to their tickets. If you only used Opsgenie to wake the right person, compare it with a smaller on-call tool first.',
+            text: 'Jira Service Management is a service desk with on-call built in. It suits teams that already work in Jira and want incidents next to their tickets. If you only used Opsgenie to wake the right person, compare it with a simpler on-call tool first.',
           },
         ],
       },
@@ -180,7 +181,7 @@ export const en: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'A timeline that works for a small team',
+        heading: 'A timeline for the move',
         blocks: [
           {
             kind: 'table',
@@ -403,7 +404,7 @@ export const en: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 vs Opsgenie: on-call for small teams',
+    title: 'Within24 vs Opsgenie: on-call priced per team',
     description:
       'An honest comparison for a team of 3 to 20: schedules, escalation, phone calls, integrations, price per team, EU hosting, and what we do not have yet.',
     breadcrumb: 'Within24 vs Opsgenie',
@@ -482,7 +483,7 @@ export const en: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Both tools cover what a small team needs: a weekly rotation, overrides when someone is away, and escalation to a second person if nobody answers.',
+            text: 'Both tools cover the basics: a weekly rotation, overrides when someone is away, and escalation to a second person if nobody answers.',
           },
           {
             kind: 'p',

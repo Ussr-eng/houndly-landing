@@ -1,5 +1,5 @@
 ---
-title: 'Astreinte en petite équipe : un roulement simple et durable'
+title: 'Astreinte pour 3 à 10 personnes : un roulement durable'
 description: 'L’astreinte pour 3 à 10 ingénieurs : tours hebdomadaires, un renfort, passations en journée, peu d’alertes et du repos après une mauvaise nuit.'
 slug: on-call-rotation-small-team
 locale: fr
@@ -15,7 +15,7 @@ sources:
 related: [escalation-policy, support-to-developer-escalation, cra-24-hour-clock]
 ---
 
-Une petite équipe a besoin d’une règle simple : une personne principale d’astreinte chaque semaine, un renfort, une passation à heure fixe, et du repos après une mauvaise nuit. Tout le reste est facultatif tant que vous n’êtes pas plus d’une dizaine.
+Une équipe de dix personnes au plus a besoin d’une règle simple : une personne principale d’astreinte chaque semaine, un renfort, une passation à heure fixe, et du repos après une mauvaise nuit. Tout le reste est facultatif tant que vous n’êtes pas plus d’une dizaine.
 
 ## Le planning de base
 
@@ -36,7 +36,7 @@ N’alertez que pour ce qui demande un humain tout de suite. Le reste va dans un
 
 L’une des personnes qui construisent Within24 a été réveillée une nuit pour corriger « une erreur ». En réalité, toute l’API client était tombée : une mise à jour récente faisait remplir la RAM au service jusqu’à ce que le nœud tombe. Cette nuit-là, la correction était simple : relancer le nœud et permettre aux clients de retravailler. La vraie correction, la fuite de mémoire, a attendu le jour ouvré suivant.
 
-Deux leçons pour une petite équipe. La nuit, rétablissez d’abord le service et cherchez la cause profonde en journée. Et l’alerte disait « erreur », pas « API en panne » : une meilleure alerte aurait dit ce qui l’attendait avant même qu’il ouvre son ordinateur.
+Deux leçons. La nuit, rétablissez d’abord le service et cherchez la cause profonde en journée. Et l’alerte disait « erreur », pas « API en panne » : une meilleure alerte aurait dit ce qui l’attendait avant même qu’il ouvre son ordinateur.
 
 ## Après une mauvaise nuit
 

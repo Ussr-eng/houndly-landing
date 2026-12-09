@@ -1,5 +1,5 @@
 ---
-title: 'Rotacja dyżurów w małym zespole: prosto i na długo'
+title: 'Rotacja dyżurów w zespole 3–10 osób: prosto i na długo'
 description: 'Dyżury w zespole od 3 do 10 inżynierów: tygodniowe zmiany, osoba zapasowa, przekazania w godzinach pracy, mało alertów i odpoczynek po złej nocy.'
 slug: on-call-rotation-small-team
 locale: pl
@@ -15,7 +15,7 @@ sources:
 related: [escalation-policy, support-to-developer-escalation, cra-24-hour-clock]
 ---
 
-Mały zespół potrzebuje jednej prostej zasady: jedna główna osoba dyżurna na tydzień, jedna zapasowa, przekazanie o stałej porze i odpoczynek po złej nocy. Wszystko inne jest opcjonalne, dopóki nie macie więcej niż około dziesięciu osób.
+Zespół do dziesięciu osób potrzebuje jednej prostej zasady: jedna główna osoba dyżurna na tydzień, jedna zapasowa, przekazanie o stałej porze i odpoczynek po złej nocy. Wszystko inne jest opcjonalne, dopóki nie macie więcej niż około dziesięciu osób.
 
 ## Podstawowy grafik
 
@@ -36,7 +36,7 @@ Wywołuj tylko w sprawach, które wymagają człowieka teraz. Reszta trafia na k
 
 Jedną z osób budujących Within24 obudzono kiedyś w nocy, by naprawiła „błąd”. Okazało się, że leżało całe API klientów: niedawna aktualizacja sprawiała, że usługa zapełniała RAM, aż węzeł padał. Naprawa tej nocy była prosta: podnieść węzeł i przywrócić klientom możliwość pracy. Prawdziwa naprawa, wyciek pamięci, poczekała do następnego dnia roboczego.
 
-Dwie lekcje dla małego zespołu. W nocy najpierw przywróć usługę, a przyczynę źródłową szukaj za dnia. I alert mówił „błąd”, a nie „API nie działa”: lepszy alert powiedziałby, w co wchodzi, zanim otworzył laptopa.
+Dwie lekcje. W nocy najpierw przywróć usługę, a przyczynę źródłową szukaj za dnia. I alert mówił „błąd”, a nie „API nie działa”: lepszy alert powiedziałby, w co wchodzi, zanim otworzył laptopa.
 
 ## Po złej nocy
 

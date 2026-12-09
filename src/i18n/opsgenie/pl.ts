@@ -18,7 +18,7 @@ export const pl: OpsgenieStrings = {
       text: 'Zarejestruj się służbowym e-mailem i otwórz w aplikacji „Import z Opsgenie”. Import możesz cofnąć w każdej chwili.',
       price: '49 € miesięcznie do 5 osób, nie za osobę. Telefony w cenie.',
       short:
-        'Within24 to dyżury dla małych zespołów. Zaimportuj konfigurację z Opsgenie, pierwszy miesiąc za darmo.',
+        'Within24 to dyżury dla zespołów od 3 do 20 osób. Zaimportuj konfigurację z Opsgenie, pierwszy miesiąc za darmo.',
       button: 'Zacznij za darmo',
     },
     sources: 'Źródła',
@@ -86,7 +86,7 @@ export const pl: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Czekanie do marca 2027 zostawia mało miejsca na równoległe działanie i nocny test. Większość małych zespołów przenosi się w tydzień, więc nie ma powodu zostawiać tego na ostatnią chwilę.',
+            text: 'Czekanie do marca 2027 zostawia mało miejsca na równoległe działanie i nocny test. Samo przejście mieści się w tygodniu, więc nie ma powodu zostawiać tego na ostatnią chwilę.',
           },
         ],
       },
@@ -131,7 +131,7 @@ export const pl: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Jira Service Management to service desk z wbudowanymi dyżurami. Pasuje zespołom, które już pracują w Jirze i chcą mieć incydenty obok zgłoszeń. Jeśli Opsgenie służyło Ci tylko do budzenia właściwej osoby, najpierw porównaj je z mniejszym narzędziem do dyżurów.',
+            text: 'Jira Service Management to service desk z wbudowanymi dyżurami. Pasuje zespołom, które już pracują w Jirze i chcą mieć incydenty obok zgłoszeń. Jeśli Opsgenie służyło Ci tylko do budzenia właściwej osoby, najpierw porównaj je z prostszym narzędziem do dyżurów.',
           },
         ],
       },
@@ -181,7 +181,7 @@ export const pl: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'Harmonogram, który działa w małym zespole',
+        heading: 'Harmonogram migracji',
         blocks: [
           {
             kind: 'table',
@@ -407,7 +407,7 @@ export const pl: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 a Opsgenie: dyżury dla małych zespołów',
+    title: 'Within24 a Opsgenie: dyżury w jednej cenie za zespół',
     description:
       'Uczciwe porównanie dla zespołu od 3 do 20 osób: grafiki, eskalacja, połączenia, integracje, cena za zespół, hosting w UE i czego jeszcze nie mamy.',
     breadcrumb: 'Within24 a Opsgenie',
@@ -486,7 +486,7 @@ export const pl: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Oba narzędzia obejmują to, czego potrzebuje mały zespół: tygodniową rotację, zastępstwa, gdy ktoś jest nieobecny, i eskalację do drugiej osoby, jeśli nikt nie odpowiada.',
+            text: 'Oba narzędzia obejmują podstawy: tygodniową rotację, zastępstwa, gdy ktoś jest nieobecny, i eskalację do drugiej osoby, jeśli nikt nie odpowiada.',
           },
           {
             kind: 'p',

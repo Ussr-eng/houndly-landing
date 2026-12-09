@@ -1,6 +1,6 @@
 ---
-title: 'Escalation policy for small teams: who gets woken and when'
-description: 'A starting escalation policy for a small team: who is called after how many minutes, why phone calls, and why legal reporting clocks do not wait.'
+title: 'A starting escalation policy: who gets woken and when'
+description: 'A starting escalation policy for a team of 3 to 20: who is called after how many minutes, why phone calls, and why legal reporting clocks do not wait.'
 slug: escalation-policy
 regimes: [CRA]
 topic: on-call
