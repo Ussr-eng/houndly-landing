@@ -1,6 +1,6 @@
 ---
 title: 'Opsgenie Support-Ende: Termine und Migrationsplan'
-description: 'Der Support für Opsgenie endet am 5. April 2027. Die wichtigsten Termine und ein Migrationsplan für kleine Teams: Inventur, Parallelbetrieb, Nachttest.'
+description: 'Der Support für Opsgenie endet am 5. April 2027. Die wichtigsten Termine und ein Migrationsplan für Teams bis 20: Inventur, Parallelbetrieb, Nachttest.'
 slug: opsgenie-migration
 locale: de
 regimes: [CRA]
@@ -18,7 +18,7 @@ sources:
 related: [on-call-rotation-small-team, escalation-policy, support-to-developer-escalation]
 ---
 
-Atlassian stellt Opsgenie ein und überführt die Kunden zu Jira Service Management. Der Support endet am 5. April 2027. Ein kleines Team schafft den Umzug in einer Woche, wenn es mit einer Inventur beginnt und nicht mit einer Anbieter-Demo.
+Atlassian stellt Opsgenie ein und überführt die Kunden zu Jira Service Management. Der Support endet am 5. April 2027. Der Umzug gelingt in einer Woche, wenn Sie mit einer Inventur beginnen und nicht mit einer Anbieter-Demo.
 
 ## Opsgenie Support-Ende: die Termine
 
@@ -39,7 +39,7 @@ Exportieren Sie die Dienstpläne, bevor Sie den Zugang verlieren.
 
 ## Schritt 2. Entscheiden, was Sie wirklich brauchen
 
-Die meisten kleinen Teams nutzen nur einen Bruchteil von Opsgenie. Schreiben Sie das Unverzichtbare auf: ein Anruf, der jemanden weckt, die Eskalation an eine zweite Person, eine wöchentliche Rotation und ein Knopf „Ich kümmere mich“. Mehr dazu im englischen Leitfaden [On-call rotation for small teams](/guides/on-call-rotation-small-team/).
+Die meisten Teams nutzen nur einen Bruchteil von Opsgenie. Schreiben Sie das Unverzichtbare auf: ein Anruf, der jemanden weckt, die Eskalation an eine zweite Person, eine wöchentliche Rotation und ein Knopf „Ich kümmere mich“. Mehr dazu im englischen Leitfaden [On-call rotation for a team of 3 to 10](/guides/on-call-rotation-small-team/).
 
 ## Schritt 3. Eine Woche lang beide Werkzeuge parallel betreiben
 

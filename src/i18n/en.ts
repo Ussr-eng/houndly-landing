@@ -774,7 +774,7 @@ export const en = {
         after: [],
         links: [
           {
-            label: 'Read the guide: on-call rotation for small teams',
+            label: 'Read the guide: on-call rotation for a team of 3 to 10',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -803,7 +803,7 @@ export const en = {
         after: [],
         links: [
           {
-            label: 'Read the guide: escalation policy for small teams',
+            label: 'Read the guide: a starting escalation policy',
             href: '/guides/escalation-policy/',
           },
         ],
@@ -1091,7 +1091,7 @@ export const en = {
         after: [],
         links: [
           {
-            label: 'Read the guide: on-call rotation for small teams',
+            label: 'Read the guide: on-call rotation for a team of 3 to 10',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -1120,7 +1120,7 @@ export const en = {
         after: [],
         links: [
           {
-            label: 'Read the guide: escalation policy for small teams',
+            label: 'Read the guide: a starting escalation policy',
             href: '/guides/escalation-policy/',
           },
         ],

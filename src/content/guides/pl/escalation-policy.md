@@ -1,6 +1,6 @@
 ---
-title: 'Polityka eskalacji dla małych zespołów: kogo i kiedy budzić'
-description: 'Startowa polityka eskalacji dla małego zespołu: kto dostaje telefon po ilu minutach, dlaczego połączenia i dlaczego terminy prawne nie czekają.'
+title: 'Polityka eskalacji: kogo i kiedy budzić'
+description: 'Startowa polityka eskalacji dla zespołu od 3 do 20 osób: kto dostaje telefon po ilu minutach, dlaczego połączenia i dlaczego terminy prawne nie czekają.'
 slug: escalation-policy
 locale: pl
 regimes: [CRA]

@@ -771,7 +771,7 @@ export const fr: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Lire le guide : rotation d’astreinte pour petites équipes',
+            label: 'Lire le guide : rotation d’astreinte pour 3 à 10 personnes',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -800,7 +800,7 @@ export const fr: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Lire le guide : politique d’escalade pour petites équipes',
+            label: 'Lire le guide : une première politique d’escalade',
             href: '/guides/escalation-policy/',
           },
         ],
@@ -1091,7 +1091,7 @@ export const fr: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Lire le guide : rotation d’astreinte pour petites équipes',
+            label: 'Lire le guide : rotation d’astreinte pour 3 à 10 personnes',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -1120,7 +1120,7 @@ export const fr: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Lire le guide : politique d’escalade pour petites équipes',
+            label: 'Lire le guide : une première politique d’escalade',
             href: '/guides/escalation-policy/',
           },
         ],

@@ -86,7 +86,7 @@ export const en: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Waiting until March 2027 leaves little room for a parallel run and a night-time test. Most small teams can move in a week, so there is no reason to cut it close.',
+            text: 'Waiting until March 2027 leaves little room for a parallel run and a night-time test. The move itself fits into a week, so there is no reason to cut it close.',
           },
         ],
       },
@@ -131,7 +131,7 @@ export const en: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Jira Service Management is a service desk with on-call built in. It suits teams that already work in Jira and want incidents next to their tickets. If you only used Opsgenie to wake the right person, compare it with a smaller on-call tool first.',
+            text: 'Jira Service Management is a service desk with on-call built in. It suits teams that already work in Jira and want incidents next to their tickets. If you only used Opsgenie to wake the right person, compare it with a simpler on-call tool first.',
           },
         ],
       },
@@ -483,7 +483,7 @@ export const en: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Both tools cover what a small team needs: a weekly rotation, overrides when someone is away, and escalation to a second person if nobody answers.',
+            text: 'Both tools cover the basics: a weekly rotation, overrides when someone is away, and escalation to a second person if nobody answers.',
           },
           {
             kind: 'p',

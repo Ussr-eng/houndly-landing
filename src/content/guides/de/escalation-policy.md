@@ -1,6 +1,6 @@
 ---
-title: 'Eskalation für kleine Teams: wer wann geweckt wird'
-description: 'Eine erste Eskalationsrichtlinie für kleine Teams: wer nach wie vielen Minuten angerufen wird, warum Anrufe, und warum Meldefristen nicht warten.'
+title: 'Eskalationsrichtlinie: wer wann geweckt wird'
+description: 'Eine erste Eskalationsrichtlinie für Teams von 3 bis 20: wer nach wie vielen Minuten angerufen wird, warum Anrufe, und warum Meldefristen nicht warten.'
 slug: escalation-policy
 locale: de
 regimes: [CRA]

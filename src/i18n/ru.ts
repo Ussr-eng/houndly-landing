@@ -757,7 +757,7 @@ export const ru: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Читать гайд: график дежурств для небольшой команды',
+            label: 'Читать гайд: график дежурств для команды из 3–10 человек',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -786,7 +786,7 @@ export const ru: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Читать гайд: политика эскалации для небольшой команды',
+            label: 'Читать гайд: стартовая политика эскалации',
             href: '/guides/escalation-policy/',
           },
         ],
@@ -1077,7 +1077,7 @@ export const ru: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Читать гайд: график дежурств для небольшой команды',
+            label: 'Читать гайд: график дежурств для команды из 3–10 человек',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -1106,7 +1106,7 @@ export const ru: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Читать гайд: политика эскалации для небольшой команды',
+            label: 'Читать гайд: стартовая политика эскалации',
             href: '/guides/escalation-policy/',
           },
         ],

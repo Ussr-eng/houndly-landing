@@ -86,7 +86,7 @@ export const de: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Wer bis März 2027 wartet, hat kaum Zeit für einen Parallelbetrieb und einen Test in der Nacht. Die meisten kleinen Teams schaffen den Umzug in einer Woche, es gibt also keinen Grund, es knapp werden zu lassen.',
+            text: 'Wer bis März 2027 wartet, hat kaum Zeit für einen Parallelbetrieb und einen Test in der Nacht. Der Umzug selbst passt in eine Woche, es gibt also keinen Grund, es knapp werden zu lassen.',
           },
         ],
       },
@@ -131,7 +131,7 @@ export const de: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Jira Service Management ist ein Servicedesk mit eingebauter Bereitschaft. Es passt zu Teams, die schon in Jira arbeiten und Incidents neben ihren Tickets wollen. Wenn Sie Opsgenie nur genutzt haben, um die richtige Person zu wecken, vergleichen Sie es zuerst mit einem kleineren Bereitschaftstool.',
+            text: 'Jira Service Management ist ein Servicedesk mit eingebauter Bereitschaft. Es passt zu Teams, die schon in Jira arbeiten und Incidents neben ihren Tickets wollen. Wenn Sie Opsgenie nur genutzt haben, um die richtige Person zu wecken, vergleichen Sie es zuerst mit einem einfacheren Bereitschaftstool.',
           },
         ],
       },
@@ -489,7 +489,7 @@ export const de: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Beide Tools decken ab, was ein kleines Team braucht: eine wöchentliche Rotation, Vertretungen, wenn jemand weg ist, und Eskalation an eine zweite Person, wenn niemand antwortet.',
+            text: 'Beide Tools decken die Grundlagen ab: eine wöchentliche Rotation, Vertretungen, wenn jemand weg ist, und Eskalation an eine zweite Person, wenn niemand antwortet.',
           },
           {
             kind: 'p',

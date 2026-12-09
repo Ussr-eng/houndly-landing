@@ -1,5 +1,5 @@
 ---
-title: 'On-Call-Rotation für kleine Teams: einfach und haltbar'
+title: 'On-Call-Rotation für 3 bis 10 Personen: einfach und haltbar'
 description: 'Wie ein Team mit 3 bis 10 Engineers On-Call organisiert: Wochenschichten, Vertretung, Übergabe in der Arbeitszeit, ruhige Alarme, Ausgleich.'
 slug: on-call-rotation-small-team
 locale: de
@@ -15,7 +15,7 @@ sources:
 related: [escalation-policy, support-to-developer-escalation, cra-24-hour-clock]
 ---
 
-Ein kleines Team braucht eine einfache Regel: jede Woche eine Hauptperson in Bereitschaft, eine Vertretung, eine Übergabe zu fester Zeit und Ausgleich nach einer harten Nacht. Alles andere ist optional, bis Sie mehr als etwa zehn Leute sind.
+Ein Team mit bis zu zehn Personen braucht eine einfache Regel: jede Woche eine Hauptperson in Bereitschaft, eine Vertretung, eine Übergabe zu fester Zeit und Ausgleich nach einer harten Nacht. Alles andere ist optional, bis Sie mehr als etwa zehn Leute sind.
 
 ## Der Grund-Dienstplan
 
@@ -36,7 +36,7 @@ Alarmieren Sie nur für Dinge, die jetzt einen Menschen brauchen. Alles andere g
 
 Einer der Leute, die Within24 bauen, wurde einmal nachts geweckt, um „einen Fehler“ zu beheben. Es stellte sich heraus, dass die gesamte Kunden-API ausgefallen war: Ein kürzliches Update ließ den Dienst den Arbeitsspeicher füllen, bis der Knoten umfiel. Die Lösung in dieser Nacht war einfach: den Knoten wieder hochfahren und die Kunden wieder arbeiten lassen. Die eigentliche Korrektur, das Speicherleck, wartete bis zum nächsten Arbeitstag.
 
-Zwei Lehren für ein kleines Team. Nachts zuerst den Dienst wiederherstellen und die Ursache bei Tageslicht suchen. Und der Alarm sagte „Fehler“, nicht „API ausgefallen“: Ein besserer Alarm hätte ihm gesagt, was ihn erwartet, bevor er den Laptop aufklappte.
+Zwei Lehren. Nachts zuerst den Dienst wiederherstellen und die Ursache bei Tageslicht suchen. Und der Alarm sagte „Fehler“, nicht „API ausgefallen“: Ein besserer Alarm hätte ihm gesagt, was ihn erwartet, bevor er den Laptop aufklappte.
 
 ## Nach einer harten Nacht
 

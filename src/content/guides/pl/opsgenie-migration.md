@@ -18,7 +18,7 @@ sources:
 related: [on-call-rotation-small-team, escalation-policy, support-to-developer-escalation]
 ---
 
-Atlassian zamyka Opsgenie i przenosi klientów do Jira Service Management. Wsparcie kończy się 5 kwietnia 2027 r. Mały zespół może przejść w tydzień, jeśli zacznie od inwentaryzacji, a nie od prezentacji dostawcy.
+Atlassian zamyka Opsgenie i przenosi klientów do Jira Service Management. Wsparcie kończy się 5 kwietnia 2027 r. Przejście zajmuje tydzień, jeśli zaczniesz od inwentaryzacji, a nie od prezentacji dostawcy.
 
 ## Daty końca wsparcia Opsgenie
 
@@ -39,7 +39,7 @@ Wyeksportuj harmonogramy, zanim stracisz dostęp.
 
 ## Krok 2. Zdecyduj, czego naprawdę potrzebujesz
 
-Większość małych zespołów używa ułamka Opsgenie. Zapisz rzeczy niezbędne: połączenie, które kogoś obudzi, eskalację do drugiej osoby, tygodniową rotację i przycisk „Zajmuję się tym”. Zobacz [rotację dyżurów w małym zespole](/guides/on-call-rotation-small-team/).
+Większość zespołów używa ułamka Opsgenie. Zapisz rzeczy niezbędne: połączenie, które kogoś obudzi, eskalację do drugiej osoby, tygodniową rotację i przycisk „Zajmuję się tym”. Zobacz [rotację dyżurów w zespole 3–10 osób](/guides/on-call-rotation-small-team/).
 
 ## Krok 3. Uruchom oba narzędzia równolegle przez tydzień
 

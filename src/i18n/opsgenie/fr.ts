@@ -86,7 +86,7 @@ export const fr: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Attendre mars 2027 laisse peu de temps pour une période en parallèle et un test de nuit. La plupart des petites équipes migrent en une semaine : inutile d’attendre la dernière minute.',
+            text: 'Attendre mars 2027 laisse peu de temps pour une période en parallèle et un test de nuit. La migration elle-même tient en une semaine : inutile d’attendre la dernière minute.',
           },
         ],
       },
@@ -496,7 +496,7 @@ export const fr: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Les deux outils couvrent ce dont une petite équipe a besoin : une rotation hebdomadaire, des remplacements quand quelqu’un est absent, et l’escalade vers une deuxième personne si personne ne répond.',
+            text: 'Les deux outils couvrent l’essentiel : une rotation hebdomadaire, des remplacements quand quelqu’un est absent, et l’escalade vers une deuxième personne si personne ne répond.',
           },
           {
             kind: 'p',

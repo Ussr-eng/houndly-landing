@@ -1,6 +1,6 @@
 ---
 title: 'Politique d’escalade : qui réveiller, et quand'
-description: 'Une politique d’escalade pour petite équipe : qui est appelé après combien de minutes, pourquoi des appels, et pourquoi les délais légaux n’attendent pas.'
+description: 'Une première politique d’escalade : qui est appelé après combien de minutes, pourquoi des appels, et pourquoi les délais légaux n’attendent pas.'
 slug: escalation-policy
 locale: fr
 regimes: [CRA]

@@ -1,6 +1,6 @@
 ---
 title: 'Fin d’Opsgenie : dates et migration en une semaine'
-description: 'Le support d’Opsgenie s’arrête le 5 avril 2027. Dates clés et migration en une semaine pour une petite équipe : inventaire, double run, test de nuit.'
+description: 'Le support d’Opsgenie s’arrête le 5 avril 2027. Dates clés et migration en une semaine pour une équipe jusqu’à 20 : inventaire, double run, test de nuit.'
 slug: opsgenie-migration
 locale: fr
 regimes: [CRA]
@@ -18,7 +18,7 @@ sources:
 related: [on-call-rotation-small-team, escalation-policy, support-to-developer-escalation]
 ---
 
-Atlassian ferme Opsgenie et transfère ses clients vers Jira Service Management. Le support s’arrête le 5 avril 2027. Une petite équipe peut migrer en une semaine si elle commence par un inventaire, pas par une démo commerciale.
+Atlassian ferme Opsgenie et transfère ses clients vers Jira Service Management. Le support s’arrête le 5 avril 2027. La migration tient en une semaine si vous commencez par un inventaire, pas par une démo commerciale.
 
 ## Les dates de fin de support d’Opsgenie
 
@@ -39,7 +39,7 @@ Exportez les plannings avant de perdre l’accès.
 
 ## Étape 2. Décidez de ce dont vous avez vraiment besoin
 
-La plupart des petites équipes n’utilisent qu’une fraction d’Opsgenie. Notez l’indispensable : un appel qui réveille quelqu’un, une escalade vers une deuxième personne, un roulement hebdomadaire et un bouton « Je m’en occupe ». Voir [roulement d’astreinte pour petites équipes](/guides/on-call-rotation-small-team/).
+La plupart des équipes n’utilisent qu’une fraction d’Opsgenie. Notez l’indispensable : un appel qui réveille quelqu’un, une escalade vers une deuxième personne, un roulement hebdomadaire et un bouton « Je m’en occupe ». Voir [roulement d’astreinte pour 3 à 10 personnes](/guides/on-call-rotation-small-team/).
 
 ## Étape 3. Faites tourner les deux en parallèle pendant une semaine
 

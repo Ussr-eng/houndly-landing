@@ -1,6 +1,6 @@
 ---
 title: 'Opsgenie end of support: dates and a one-week migration plan'
-description: 'Opsgenie support ends on 5 April 2027. The key dates and a one-week migration plan for a small team: inventory, a parallel run and a 3 a.m. test.'
+description: 'Opsgenie support ends on 5 April 2027. The key dates and a one-week migration plan for a team of up to 20: inventory, a parallel run and a 3 a.m. test.'
 slug: opsgenie-migration
 regimes: [CRA]
 topic: on-call
@@ -17,7 +17,7 @@ sources:
 related: [on-call-rotation-small-team, escalation-policy, support-to-developer-escalation]
 ---
 
-Atlassian is shutting Opsgenie down and moving customers to Jira Service Management. Support ends on 5 April 2027. A small team can move in a week if it starts with an inventory, not with a vendor demo.
+Atlassian is shutting Opsgenie down and moving customers to Jira Service Management. Support ends on 5 April 2027. You can move in a week if you start with an inventory, not with a vendor demo.
 
 ## Opsgenie end-of-support dates
 
@@ -38,7 +38,7 @@ Export schedules before you lose access.
 
 ## Step 2. Decide what you actually need
 
-Most small teams use a fraction of Opsgenie. Write down the must-haves: a phone call that wakes someone, escalation to a second person, a weekly rotation and an "I'm on it" button. See [on-call rotation for small teams](/guides/on-call-rotation-small-team/).
+Most teams use a fraction of Opsgenie. Write down the must-haves: a phone call that wakes someone, escalation to a second person, a weekly rotation and an "I'm on it" button. See [on-call rotation for a team of 3 to 10](/guides/on-call-rotation-small-team/).
 
 ## Step 3. Run both in parallel for a week
 

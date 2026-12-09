@@ -767,7 +767,7 @@ export const de: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Zum Leitfaden: Bereitschaftsplan für kleine Teams',
+            label: 'Zum Leitfaden: Bereitschaftsplan für 3 bis 10 Personen',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -796,7 +796,7 @@ export const de: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Zum Leitfaden: Eskalationsrichtlinie für kleine Teams',
+            label: 'Zum Leitfaden: eine erste Eskalationsrichtlinie',
             href: '/guides/escalation-policy/',
           },
         ],
@@ -1087,7 +1087,7 @@ export const de: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Zum Leitfaden: Bereitschaftsplan für kleine Teams',
+            label: 'Zum Leitfaden: Bereitschaftsplan für 3 bis 10 Personen',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -1116,7 +1116,7 @@ export const de: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Zum Leitfaden: Eskalationsrichtlinie für kleine Teams',
+            label: 'Zum Leitfaden: eine erste Eskalationsrichtlinie',
             href: '/guides/escalation-policy/',
           },
         ],

@@ -86,7 +86,7 @@ export const pl: OpsgenieStrings = {
           },
           {
             kind: 'note',
-            text: 'Czekanie do marca 2027 zostawia mało miejsca na równoległe działanie i nocny test. Większość małych zespołów przenosi się w tydzień, więc nie ma powodu zostawiać tego na ostatnią chwilę.',
+            text: 'Czekanie do marca 2027 zostawia mało miejsca na równoległe działanie i nocny test. Samo przejście mieści się w tygodniu, więc nie ma powodu zostawiać tego na ostatnią chwilę.',
           },
         ],
       },
@@ -131,7 +131,7 @@ export const pl: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Jira Service Management to service desk z wbudowanymi dyżurami. Pasuje zespołom, które już pracują w Jirze i chcą mieć incydenty obok zgłoszeń. Jeśli Opsgenie służyło Ci tylko do budzenia właściwej osoby, najpierw porównaj je z mniejszym narzędziem do dyżurów.',
+            text: 'Jira Service Management to service desk z wbudowanymi dyżurami. Pasuje zespołom, które już pracują w Jirze i chcą mieć incydenty obok zgłoszeń. Jeśli Opsgenie służyło Ci tylko do budzenia właściwej osoby, najpierw porównaj je z prostszym narzędziem do dyżurów.',
           },
         ],
       },
@@ -486,7 +486,7 @@ export const pl: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Oba narzędzia obejmują to, czego potrzebuje mały zespół: tygodniową rotację, zastępstwa, gdy ktoś jest nieobecny, i eskalację do drugiej osoby, jeśli nikt nie odpowiada.',
+            text: 'Oba narzędzia obejmują podstawy: tygodniową rotację, zastępstwa, gdy ktoś jest nieobecny, i eskalację do drugiej osoby, jeśli nikt nie odpowiada.',
           },
           {
             kind: 'p',

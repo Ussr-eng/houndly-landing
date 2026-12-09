@@ -759,7 +759,7 @@ export const pl: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Przeczytaj poradnik: grafik dyżurów dla małych zespołów',
+            label: 'Przeczytaj poradnik: grafik dyżurów w zespole 3–10 osób',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -788,7 +788,7 @@ export const pl: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Przeczytaj poradnik: polityka eskalacji dla małych zespołów',
+            label: 'Przeczytaj poradnik: startowa polityka eskalacji',
             href: '/guides/escalation-policy/',
           },
         ],
@@ -1079,7 +1079,7 @@ export const pl: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Przeczytaj poradnik: grafik dyżurów dla małych zespołów',
+            label: 'Przeczytaj poradnik: grafik dyżurów w zespole 3–10 osób',
             href: '/guides/on-call-rotation-small-team/',
           },
         ],
@@ -1108,7 +1108,7 @@ export const pl: UiStrings = {
         after: [],
         links: [
           {
-            label: 'Przeczytaj poradnik: polityka eskalacji dla małych zespołów',
+            label: 'Przeczytaj poradnik: startowa polityka eskalacji',
             href: '/guides/escalation-policy/',
           },
         ],

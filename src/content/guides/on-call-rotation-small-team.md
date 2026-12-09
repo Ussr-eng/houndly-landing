@@ -1,5 +1,5 @@
 ---
-title: 'On-call rotation for small teams: a simple setup that lasts'
+title: 'On-call rotation for a team of 3 to 10: a setup that lasts'
 description: 'How a team of 3 to 10 engineers can run on-call: weekly shifts, a backup, handovers in working hours, a quiet pager and time off after a bad night.'
 slug: on-call-rotation-small-team
 regimes: [CRA]
@@ -19,7 +19,7 @@ summary:
   - After a bad night, the person on call starts late the next day.
 ---
 
-A small team needs one simple rule: one primary on call each week, one backup, a handover at a fixed time, and time off after a bad night. Everything else is optional until you have more than about ten people.
+A team of up to ten needs one simple rule: one primary on call each week, one backup, a handover at a fixed time, and time off after a bad night. Everything else is optional until you have more than about ten people.
 
 ## The basic rota
 
@@ -40,7 +40,7 @@ Only page for things that need a human now. Everything else goes to a channel or
 
 One of the people building Within24 was once woken at night to fix "an error". It turned out the whole client API was down: a recent update made the service fill up the RAM until the node fell over. The fix that night was simple: bring the node back up and get customers working again. The real fix, the memory leak, waited until the next working day.
 
-Two lessons for a small team. At night, restore the service first and find the root cause in daylight. And the alert said "error", not "API down": a better alert would have said what he was walking into before he opened the laptop.
+Two lessons. At night, restore the service first and find the root cause in daylight. And the alert said "error", not "API down": a better alert would have said what he was walking into before he opened the laptop.
 
 ## After a bad night
 
