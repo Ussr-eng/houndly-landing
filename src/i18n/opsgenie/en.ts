@@ -17,6 +17,7 @@ export const en: OpsgenieStrings = {
       heading: 'Try the import on your own account',
       text: 'Sign up with your work email, then open “Import from Opsgenie” in the app. You can undo the import at any time.',
       price: '€49 a month for up to 5 people, not per person. Phone calls included.',
+      short: 'Within24 is on-call for small teams. Import your Opsgenie setup, first month free.',
       button: 'Start for free',
     },
     sources: 'Sources',
@@ -32,6 +33,10 @@ export const en: OpsgenieStrings = {
     lead: 'Atlassian is shutting Opsgenie down. Sales stopped on 4 June 2025, and on 5 April 2027 the product is switched off and any data you have not moved is deleted. Here is what that means for an on-call team, and how to move in time.',
     checked:
       'Last checked on 4 December 2026 against Atlassian’s announcement, migration page and licensing page.',
+    cta: {
+      heading: 'Move your on-call to Within24',
+      text: 'On-call for teams of 3 to 20, hosted in the EU. Your people, schedules and escalation policies come over from Opsgenie in one step, and you can undo it.',
+    },
     stats: {
       sale: { value: '4 June 2025', label: 'End of sale' },
       support: { value: '5 April 2027', label: 'End of support' },

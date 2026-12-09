@@ -21,11 +21,13 @@ interface Props {
   page: OpsgeniePageId;
   article: Article;
   sources?: { title: string; url: string }[];
+  /** Words for the sign-up box, when the page needs its own (the others use the shared ones). */
+  offer?: { heading: string; text: string };
   datePublished: Date;
   dateModified: Date;
 }
 
-const { locale, page, article, sources = [], datePublished, dateModified } = Astro.props;
+const { locale, page, article, sources = [], offer, datePublished, dateModified } = Astro.props;
 
 const all = t(locale);
 const c = og(locale).common;
@@ -98,12 +100,18 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
         </nav>
         <h1>{article.heading}</h1>
         <p class="lead">{article.lead}</p>
+        <p class="offer">
+          <span>{c.cta.short}</span>
+          <a class="offer__button" href={appSignInUrl(locale)} data-signup={`opsgenie-${page}-top`}>
+            {c.cta.button}
+          </a>
+        </p>
         <p class="checked">{article.checked}</p>
         <slot name="top" />
       </div>
       <div class="start-box">
-        <p class="start-box__title">{c.cta.heading}</p>
-        <p class="start-box__text">{c.cta.text}</p>
+        <p class="start-box__title">{offer?.heading ?? c.cta.heading}</p>
+        <p class="start-box__text">{offer?.text ?? c.cta.text}</p>
         <p class="start-box__price">{c.cta.price}</p>
         <form class="start" action={signIn.origin + signIn.pathname} method="get" data-start>
           <input type="hidden" name="lang" value={locale} />
@@ -540,6 +548,70 @@ const href = (h: string) => (h.startsWith('https://') ? h : localizedPath(locale
     color: #b4b9c4;
     font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
     line-height: 1.55;
+  }
+
+  /* What Within24 is and a button, right under the lead: on a phone the sign-up box starts on the
+     second screen, and a visitor who came for the date would never see it. Wide screens show the
+     box beside the heading instead. */
+  .offer {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 62ch;
+    margin: 1.25rem 0 0;
+    padding: 0.875rem 1rem;
+    color: #e6e8ee;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    background: rgb(53 99 240 / 0.08);
+    border: 1px solid rgb(138 168 255 / 0.3);
+    border-radius: 12px;
+  }
+
+  .offer__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(#3f6df5, #2f5be6);
+    border-radius: 8px;
+  }
+
+  .offer__button:hover {
+    background: linear-gradient(#4a77f7, #3563f0);
+  }
+
+  @media (min-width: 30rem) {
+    .offer {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  /* On a phone the first visit also shows the cookie bar along the bottom edge: less air above
+     the heading keeps the button clear of it on a 360×640 screen. */
+  @media (max-width: 30rem) {
+    .top__inner {
+      padding-top: 1.5rem;
+    }
+    .crumbs ol {
+      margin-bottom: 0.75rem;
+    }
+    .offer {
+      gap: 0.625rem;
+      margin-top: 1rem;
+      padding: 0.75rem 0.875rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .offer {
+      display: none;
+    }
   }
 
   .checked {

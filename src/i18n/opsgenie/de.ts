@@ -17,6 +17,8 @@ export const de: OpsgenieStrings = {
       heading: 'Testen Sie den Import mit Ihrem eigenen Konto',
       text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und öffnen Sie in der App „Import aus Opsgenie“. Den Import können Sie jederzeit rückgängig machen.',
       price: '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe inklusive.',
+      short:
+        'Within24 ist Bereitschaft für kleine Teams. Opsgenie-Einrichtung importieren, erster Monat kostenlos.',
       button: 'Kostenlos starten',
     },
     sources: 'Quellen',
@@ -32,6 +34,10 @@ export const de: OpsgenieStrings = {
     lead: 'Atlassian stellt Opsgenie ein. Der Verkauf endete am 4. Juni 2025, und am 5. April 2027 wird das Produkt abgeschaltet und alle nicht umgezogenen Daten werden gelöscht. Was das für ein Bereitschaftsteam bedeutet und wie Sie rechtzeitig umziehen.',
     checked:
       'Zuletzt geprüft am 4. Dezember 2026 anhand der Ankündigung, der Migrationsseite und der Lizenzseite von Atlassian.',
+    cta: {
+      heading: 'Ziehen Sie mit Ihrer Bereitschaft zu Within24 um',
+      text: 'Bereitschaft für Teams von 3 bis 20 Personen, gehostet in der EU. Personen, Dienstpläne und Eskalationsrichtlinien kommen in einem Schritt aus Opsgenie herüber, und Sie können es rückgängig machen.',
+    },
     stats: {
       sale: { value: '4. Juni 2025', label: 'End of Sale' },
       support: { value: '5. April 2027', label: 'End of Support' },

@@ -17,6 +17,8 @@ export const pl: OpsgenieStrings = {
       heading: 'Wypróbuj import na swoim koncie',
       text: 'Zarejestruj się służbowym e-mailem i otwórz w aplikacji „Import z Opsgenie”. Import możesz cofnąć w każdej chwili.',
       price: '49 € miesięcznie do 5 osób, nie za osobę. Telefony w cenie.',
+      short:
+        'Within24 to dyżury dla małych zespołów. Zaimportuj konfigurację z Opsgenie, pierwszy miesiąc za darmo.',
       button: 'Zacznij za darmo',
     },
     sources: 'Źródła',
@@ -32,6 +34,10 @@ export const pl: OpsgenieStrings = {
     lead: 'Atlassian wyłącza Opsgenie. Sprzedaż zakończyła się 4 czerwca 2025, a 5 kwietnia 2027 produkt zostanie wyłączony, a dane, których nie przeniesiesz, usunięte. Oto co to oznacza dla zespołu dyżurnego i jak zdążyć z przeprowadzką.',
     checked:
       'Sprawdzone 4 grudnia 2026 na podstawie ogłoszenia Atlassian, strony o migracji i strony o licencjach.',
+    cta: {
+      heading: 'Przenieś dyżury do Within24',
+      text: 'Dyżury dla zespołów od 3 do 20 osób, hostowane w UE. Osoby, grafiki i polityki eskalacji przechodzą z Opsgenie w jednym kroku i możesz to cofnąć.',
+    },
     stats: {
       sale: { value: '4 czerwca 2025', label: 'Koniec sprzedaży' },
       support: { value: '5 kwietnia 2027', label: 'Koniec wsparcia' },
