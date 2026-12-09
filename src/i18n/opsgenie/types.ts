@@ -80,11 +80,21 @@ export interface OpsgenieStrings {
       text: string;
       /** The price the ads name, in one line next to the sign-up button. */
       price: string;
+      /**
+       * What Within24 is, in one or two sentences: shown under the lead on screens where the
+       * sign-up box sits below the first screen (phones and tablets).
+       */
+      short: string;
       button: string;
     };
     sources: string;
   };
   end: Article & {
+    /**
+     * The sign-up box on this page: visitors come from a search for the shutdown date and have
+     * not heard of Within24, so it says what the product is rather than "try the import".
+     */
+    cta: { heading: string; text: string };
     stats: {
       sale: { value: string; label: string };
       support: { value: string; label: string };

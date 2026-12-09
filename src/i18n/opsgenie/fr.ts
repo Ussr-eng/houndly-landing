@@ -17,6 +17,8 @@ export const fr: OpsgenieStrings = {
       heading: 'Essayez l’import sur votre propre compte',
       text: 'Inscrivez-vous avec votre e-mail professionnel, puis ouvrez « Import depuis Opsgenie » dans l’application. Vous pouvez annuler l’import à tout moment.',
       price: '49 € par mois jusqu’à 5 personnes, pas par personne. Appels inclus.',
+      short:
+        'Within24, c’est l’astreinte pour les petites équipes. Importez votre configuration Opsgenie, premier mois gratuit.',
       button: 'Commencer gratuitement',
     },
     sources: 'Sources',
@@ -32,6 +34,10 @@ export const fr: OpsgenieStrings = {
     lead: 'Atlassian arrête Opsgenie. La vente a pris fin le 4 juin 2025, et le 5 avril 2027 le produit est coupé et toutes les données non migrées sont supprimées. Voici ce que cela veut dire pour une équipe d’astreinte, et comment migrer à temps.',
     checked:
       'Vérifié le 4 décembre 2026 dans l’annonce, la page de migration et la page de licences d’Atlassian.',
+    cta: {
+      heading: 'Passez votre astreinte sur Within24',
+      text: 'L’astreinte pour les équipes de 3 à 20 personnes, hébergée dans l’UE. Vos personnes, plannings et politiques d’escalade arrivent d’Opsgenie en une étape, et vous pouvez l’annuler.',
+    },
     stats: {
       sale: { value: '4 juin 2025', label: 'Fin de commercialisation' },
       support: { value: '5 avril 2027', label: 'Fin du support' },

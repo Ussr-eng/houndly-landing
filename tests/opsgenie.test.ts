@@ -37,3 +37,21 @@ describe('Opsgenie page strings', () => {
     }
   }
 });
+
+describe('Opsgenie pages: the offer near the top', () => {
+  for (const locale of locales) {
+    it(`${locale}: the line under the lead names the product and stays short`, () => {
+      const short = og(locale).common.cta.short;
+      expect(short).toContain('Within24');
+      expect(short).toContain('Opsgenie');
+      // Three lines at most on a 360px phone, so the button stays above the cookie bar.
+      expect(short.length).toBeLessThanOrEqual(120);
+    });
+
+    it(`${locale}: the end-of-support page says what Within24 is in its sign-up box`, () => {
+      const { heading, text } = og(locale).end.cta;
+      expect(heading).toContain('Within24');
+      expect(text).toContain('Opsgenie');
+    });
+  }
+});
