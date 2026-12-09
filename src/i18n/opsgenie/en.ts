@@ -17,7 +17,8 @@ export const en: OpsgenieStrings = {
       heading: 'Try the import on your own account',
       text: 'Sign up with your work email, then open “Import from Opsgenie” in the app. You can undo the import at any time.',
       price: '€49 a month for up to 5 people, not per person. Phone calls included.',
-      short: 'Within24 is on-call for small teams. Import your Opsgenie setup, first month free.',
+      short:
+        'Within24 is on-call for teams of 3 to 20. Import your Opsgenie setup, first month free.',
       button: 'Start for free',
     },
     sources: 'Sources',
@@ -180,7 +181,7 @@ export const en: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'A timeline that works for a small team',
+        heading: 'A timeline for the move',
         blocks: [
           {
             kind: 'table',
@@ -403,7 +404,7 @@ export const en: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 vs Opsgenie: on-call for small teams',
+    title: 'Within24 vs Opsgenie: on-call priced per team',
     description:
       'An honest comparison for a team of 3 to 20: schedules, escalation, phone calls, integrations, price per team, EU hosting, and what we do not have yet.',
     breadcrumb: 'Within24 vs Opsgenie',

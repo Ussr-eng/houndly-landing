@@ -89,9 +89,9 @@ export const en = {
   guides: {
     title: 'Guides to EU incident reporting and on-call',
     description:
-      'Plain-English guides to CRA, NIS2 and GDPR reporting deadlines, and to running on-call in a small team. Each one cites the official texts.',
+      'Plain-English guides to CRA, NIS2 and GDPR reporting deadlines, and to running on-call in your team. Each one cites the official texts.',
     intro:
-      'What the law asks when something goes wrong, and how a small team stays ready to answer at 3 a.m. Every legal statement links to the article it comes from.',
+      'What the law asks when something goes wrong, and how your team stays ready to answer at 3 a.m. Every legal statement links to the article it comes from.',
     topics: { law: 'Reporting under EU law', 'on-call': 'Running on-call' },
     faqLink: 'Short answers: frequently asked questions',
   },
@@ -298,7 +298,7 @@ export const en = {
       },
       starter: {
         name: 'Starter',
-        description: 'For one small product team.',
+        description: 'For one product team of up to 5 people.',
         features: [
           '1 product',
           'Alert webhooks',
@@ -338,7 +338,7 @@ export const en = {
     },
   },
   home: {
-    title: 'Within24: on-call and EU incident reporting for small teams',
+    title: 'Within24: on-call and EU incident reporting, priced per team',
     description:
       'On-call for the whole team at one price: €49 a month for up to 5 people. Phone calls, escalation, Opsgenie import and CRA, NIS2 and GDPR clocks.',
     heading: 'On-call for the whole team.',
@@ -707,7 +707,7 @@ export const en = {
   // The on-call product page (2026-12-06 rewrite, Better Stack-style product page in our look):
   // a section per part of on-call, each with a screen; home's feature cards link to the anchors.
   oncall: {
-    title: 'On-call scheduling and escalation for small teams',
+    title: 'On-call scheduling and escalation for teams of 3 to 20',
     description:
       'Rotas on a calendar, escalation you can test, phone calls in each person’s language, Slack and Teams buttons. For teams of 3 to 20. First month free.',
     breadcrumb: 'On-call',
@@ -1021,11 +1021,11 @@ export const en = {
   },
   // Landing page for teams replacing Opsgenie before its end of support.
   opsgenieAlt: {
-    title: 'Opsgenie alternative for small teams',
+    title: 'Opsgenie alternative for teams of 3 to 20',
     description:
       'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20: rotas, escalation, one price per team, hosted in the EU. First month free.',
     breadcrumb: 'Opsgenie alternative',
-    heading: 'An Opsgenie alternative for small teams',
+    heading: 'An Opsgenie alternative for teams of 3 to 20',
     highlight: 'Opsgenie alternative',
     intro:
       'Opsgenie shuts down on 5 April 2027. Within24 is on-call for teams of 3 to 20 people: bring your rotas and escalation policies over in one step, check who would be woken, and pay one price for the whole team.',

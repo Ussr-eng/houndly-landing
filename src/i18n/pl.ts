@@ -81,9 +81,9 @@ export const pl: UiStrings = {
   guides: {
     title: 'Poradniki o zgłaszaniu incydentów w UE i dyżurach',
     description:
-      'Proste poradniki o terminach zgłoszeń z CRA, NIS2 i RODO oraz o dyżurach w małym zespole. Każdy cytuje teksty urzędowe.',
+      'Proste poradniki o terminach zgłoszeń z CRA, NIS2 i RODO oraz o dyżurach w Twoim zespole. Każdy cytuje teksty urzędowe.',
     intro:
-      'Czego wymaga prawo, gdy coś pójdzie nie tak, i jak mały zespół pozostaje gotowy odpowiedzieć o 3 w nocy. Każde stwierdzenie prawne odsyła do artykułu, z którego pochodzi.',
+      'Czego wymaga prawo, gdy coś pójdzie nie tak, i jak Twój zespół pozostaje gotowy odpowiedzieć o 3 w nocy. Każde stwierdzenie prawne odsyła do artykułu, z którego pochodzi.',
     topics: { law: 'Zgłoszenia według prawa UE', 'on-call': 'Prowadzenie dyżurów' },
     faqLink: 'Krótkie odpowiedzi: najczęstsze pytania',
   },
@@ -290,7 +290,7 @@ export const pl: UiStrings = {
       },
       starter: {
         name: 'Starter',
-        description: 'Dla jednego małego zespołu produktowego.',
+        description: 'Dla jednego zespołu produktowego do 5 osób.',
         features: [
           '1 produkt',
           'Webhooki alertów',
@@ -334,7 +334,7 @@ export const pl: UiStrings = {
     },
   },
   home: {
-    title: 'Within24: dyżury i incydenty w UE dla małych zespołów',
+    title: 'Within24: dyżury i incydenty w UE, jedna cena za zespół',
     description:
       'Dyżury dla całego zespołu w jednej cenie: 49 € miesięcznie do 5 osób. Telefony, eskalacja, import z Opsgenie i terminy CRA, NIS2 i RODO.',
     heading: 'Dyżury dla całego zespołu.',
@@ -693,7 +693,7 @@ export const pl: UiStrings = {
     ],
   },
   oncall: {
-    title: 'Grafiki dyżurów i eskalacja dla małych zespołów',
+    title: 'Grafiki dyżurów i eskalacja dla zespołów od 3 do 20 osób',
     description:
       'Grafiki w kalendarzu, testowalna eskalacja, telefony w języku każdej osoby, przyciski w Slacku i Teams. Dla zespołów od 3 do 20. Pierwszy miesiąc gratis.',
     breadcrumb: 'Dyżury',
@@ -1009,11 +1009,11 @@ export const pl: UiStrings = {
     },
   },
   opsgenieAlt: {
-    title: 'Alternatywa dla Opsgenie dla małych zespołów',
+    title: 'Alternatywa dla Opsgenie dla zespołów od 3 do 20 osób',
     description:
       'Opsgenie kończy działanie 5 kwietnia 2027 r. Within24 to dyżury dla zespołów od 3 do 20 osób: grafiki, eskalacja, jedna cena za zespół, hosting w UE.',
     breadcrumb: 'Alternatywa dla Opsgenie',
-    heading: 'Alternatywa dla Opsgenie dla małych zespołów',
+    heading: 'Alternatywa dla Opsgenie dla zespołów od 3 do 20 osób',
     highlight: 'Alternatywa dla Opsgenie',
     intro:
       'Opsgenie zostanie wyłączone 5 kwietnia 2027. Within24 to dyżury dla zespołów od 3 do 20 osób: przenieś grafiki i polityki eskalacji w jednym kroku, sprawdź, kto zostałby obudzony, i płać jedną cenę za cały zespół.',

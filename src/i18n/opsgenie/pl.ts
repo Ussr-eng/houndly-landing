@@ -18,7 +18,7 @@ export const pl: OpsgenieStrings = {
       text: 'Zarejestruj się służbowym e-mailem i otwórz w aplikacji „Import z Opsgenie”. Import możesz cofnąć w każdej chwili.',
       price: '49 € miesięcznie do 5 osób, nie za osobę. Telefony w cenie.',
       short:
-        'Within24 to dyżury dla małych zespołów. Zaimportuj konfigurację z Opsgenie, pierwszy miesiąc za darmo.',
+        'Within24 to dyżury dla zespołów od 3 do 20 osób. Zaimportuj konfigurację z Opsgenie, pierwszy miesiąc za darmo.',
       button: 'Zacznij za darmo',
     },
     sources: 'Źródła',
@@ -181,7 +181,7 @@ export const pl: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'Harmonogram, który działa w małym zespole',
+        heading: 'Harmonogram migracji',
         blocks: [
           {
             kind: 'table',
@@ -407,7 +407,7 @@ export const pl: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 a Opsgenie: dyżury dla małych zespołów',
+    title: 'Within24 a Opsgenie: dyżury w jednej cenie za zespół',
     description:
       'Uczciwe porównanie dla zespołu od 3 do 20 osób: grafiki, eskalacja, połączenia, integracje, cena za zespół, hosting w UE i czego jeszcze nie mamy.',
     breadcrumb: 'Within24 a Opsgenie',

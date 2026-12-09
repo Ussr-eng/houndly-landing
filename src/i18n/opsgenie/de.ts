@@ -18,7 +18,7 @@ export const de: OpsgenieStrings = {
       text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und öffnen Sie in der App „Import aus Opsgenie“. Den Import können Sie jederzeit rückgängig machen.',
       price: '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe inklusive.',
       short:
-        'Within24 ist Bereitschaft für kleine Teams. Opsgenie-Einrichtung importieren, erster Monat kostenlos.',
+        'Within24 ist Bereitschaft für Teams von 3 bis 20 Personen. Opsgenie-Einrichtung importieren, erster Monat kostenlos.',
       button: 'Kostenlos starten',
     },
     sources: 'Quellen',
@@ -181,7 +181,7 @@ export const de: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'Ein Zeitplan, der für ein kleines Team funktioniert',
+        heading: 'Ein Zeitplan für den Wechsel',
         blocks: [
           {
             kind: 'table',
@@ -414,7 +414,7 @@ export const de: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 vs. Opsgenie: Bereitschaft für kleine Teams',
+    title: 'Within24 vs. Opsgenie: Bereitschaft zum Preis pro Team',
     description:
       'Ein ehrlicher Vergleich für 3 bis 20 Personen: Dienstpläne, Eskalation, Anrufe, Integrationen, Preis pro Team, EU-Hosting und was uns noch fehlt.',
     breadcrumb: 'Within24 vs. Opsgenie',

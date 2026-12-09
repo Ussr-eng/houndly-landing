@@ -81,9 +81,9 @@ export const de: UiStrings = {
   guides: {
     title: 'Leitfäden zu EU-Meldepflichten und On-Call',
     description:
-      'Verständliche Leitfäden zu den Meldefristen nach CRA, NIS2 und DSGVO und zum Bereitschaftsdienst in kleinen Teams. Jeder zitiert die offiziellen Texte.',
+      'Verständliche Leitfäden zu den Meldefristen nach CRA, NIS2 und DSGVO und zum Bereitschaftsdienst in Ihrem Team. Jeder zitiert die offiziellen Texte.',
     intro:
-      'Was das Gesetz verlangt, wenn etwas schiefgeht, und wie ein kleines Team um 3 Uhr nachts antwortbereit bleibt. Jede rechtliche Aussage verlinkt den Artikel, aus dem sie stammt.',
+      'Was das Gesetz verlangt, wenn etwas schiefgeht, und wie Ihr Team um 3 Uhr nachts antwortbereit bleibt. Jede rechtliche Aussage verlinkt den Artikel, aus dem sie stammt.',
     topics: { law: 'Meldepflichten nach EU-Recht', 'on-call': 'On-Call organisieren' },
     faqLink: 'Kurze Antworten: häufige Fragen',
   },
@@ -293,7 +293,7 @@ export const de: UiStrings = {
       },
       starter: {
         name: 'Starter',
-        description: 'Für ein kleines Produktteam.',
+        description: 'Für ein Produktteam mit bis zu 5 Personen.',
         features: [
           '1 Produkt',
           'Alarm-Webhooks',
@@ -338,7 +338,7 @@ export const de: UiStrings = {
     },
   },
   home: {
-    title: 'Within24: On-Call und EU-Meldepflichten für kleine Teams',
+    title: 'Within24: On-Call und EU-Meldepflichten, ein Preis pro Team',
     description:
       'Bereitschaft für das ganze Team zu einem Preis: 49 € im Monat für bis zu 5 Personen. Anrufe, Eskalation, Opsgenie-Import und CRA-, NIS2- und DSGVO-Fristen.',
     heading: 'Bereitschaft für das ganze Team.',
@@ -699,7 +699,7 @@ export const de: UiStrings = {
     ],
   },
   oncall: {
-    title: 'On-Call-Dienstpläne und Eskalation für kleine Teams',
+    title: 'On-Call-Dienstpläne und Eskalation für Teams von 3 bis 20',
     description:
       'Dienstpläne im Kalender, Eskalation zum Testen, Anrufe in der Sprache jeder Person, Slack- und Teams-Buttons. Für Teams von 3 bis 20. Erster Monat gratis.',
     breadcrumb: 'On-Call',
@@ -1017,11 +1017,11 @@ export const de: UiStrings = {
     },
   },
   opsgenieAlt: {
-    title: 'Opsgenie-Alternative für kleine Teams',
+    title: 'Opsgenie-Alternative für Teams von 3 bis 20 Personen',
     description:
       'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist On-Call für Teams von 3 bis 20: Dienstpläne, Eskalation, ein Preis pro Team, in der EU gehostet.',
     breadcrumb: 'Opsgenie-Alternative',
-    heading: 'Eine Opsgenie-Alternative für kleine Teams',
+    heading: 'Eine Opsgenie-Alternative für Teams von 3 bis 20 Personen',
     highlight: 'Opsgenie-Alternative',
     intro:
       'Opsgenie wird am 5. April 2027 abgeschaltet. Within24 ist Bereitschaft für Teams mit 3 bis 20 Personen: Dienstpläne und Eskalationsrichtlinien in einem Schritt übernehmen, prüfen, wer geweckt würde, und ein Preis für das ganze Team.',

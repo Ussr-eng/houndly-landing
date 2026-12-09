@@ -18,7 +18,7 @@ export const fr: OpsgenieStrings = {
       text: 'Inscrivez-vous avec votre e-mail professionnel, puis ouvrez « Import depuis Opsgenie » dans l’application. Vous pouvez annuler l’import à tout moment.',
       price: '49 € par mois jusqu’à 5 personnes, pas par personne. Appels inclus.',
       short:
-        'Within24, c’est l’astreinte pour les petites équipes. Importez votre configuration Opsgenie, premier mois gratuit.',
+        'Within24 : l’astreinte pour les équipes de 3 à 20. Importez votre configuration Opsgenie, premier mois gratuit.',
       button: 'Commencer gratuitement',
     },
     sources: 'Sources',
@@ -181,7 +181,7 @@ export const fr: OpsgenieStrings = {
       },
       {
         id: 'timeline',
-        heading: 'Un calendrier qui convient à une petite équipe',
+        heading: 'Un calendrier pour la migration',
         blocks: [
           {
             kind: 'table',
@@ -417,7 +417,7 @@ export const fr: OpsgenieStrings = {
     ],
   },
   vs: {
-    title: 'Within24 vs Opsgenie : l’astreinte pour petites équipes',
+    title: 'Within24 vs Opsgenie : l’astreinte, un prix par équipe',
     description:
       'Une comparaison honnête pour 3 à 20 personnes : plannings, escalade, appels, intégrations, prix par équipe, hébergement UE, et ce qui nous manque.',
     breadcrumb: 'Within24 vs Opsgenie',

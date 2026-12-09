@@ -81,9 +81,9 @@ export const fr: UiStrings = {
   guides: {
     title: 'Guides : notification d’incidents dans l’UE et astreinte',
     description:
-      'Des guides clairs sur les délais de notification du CRA, de NIS2 et du RGPD, et sur l’astreinte dans une petite équipe. Chacun cite les textes officiels.',
+      'Des guides clairs sur les délais de notification du CRA, de NIS2 et du RGPD, et sur l’astreinte dans votre équipe. Chacun cite les textes officiels.',
     intro:
-      'Ce que la loi exige quand un incident survient, et comment une petite équipe reste prête à répondre à 3 h du matin. Chaque affirmation juridique renvoie à l’article dont elle provient.',
+      'Ce que la loi exige quand un incident survient, et comment votre équipe reste prête à répondre à 3 h du matin. Chaque affirmation juridique renvoie à l’article dont elle provient.',
     topics: { law: 'Notifier selon le droit de l’UE', 'on-call': 'Organiser l’astreinte' },
     faqLink: 'Réponses courtes : questions fréquentes',
   },
@@ -295,7 +295,7 @@ export const fr: UiStrings = {
       },
       starter: {
         name: 'Starter',
-        description: 'Pour une petite équipe produit.',
+        description: 'Pour une équipe produit de 5 personnes au plus.',
         features: [
           '1 produit',
           'Webhooks d’alerte',
@@ -339,7 +339,7 @@ export const fr: UiStrings = {
     },
   },
   home: {
-    title: 'Within24 : astreinte et incidents UE pour petites équipes',
+    title: 'Within24 : astreinte et incidents UE, un prix par équipe',
     description:
       'L’astreinte pour toute l’équipe à un seul prix : 49 € par mois jusqu’à 5 personnes. Appels, escalade, import Opsgenie et délais CRA, NIS2 et RGPD.',
     heading: 'L’astreinte pour toute l’équipe.',
@@ -703,7 +703,7 @@ export const fr: UiStrings = {
     ],
   },
   oncall: {
-    title: 'Plannings d’astreinte et escalade pour petites équipes',
+    title: 'Plannings d’astreinte et escalade pour équipes de 3 à 20',
     description:
       'Plannings sur un calendrier, escalade testable, appels dans la langue de chacun, boutons Slack et Teams. Pour les équipes de 3 à 20. Premier mois gratuit.',
     breadcrumb: 'Astreinte',
@@ -1021,11 +1021,11 @@ export const fr: UiStrings = {
     },
   },
   opsgenieAlt: {
-    title: 'Alternative à Opsgenie pour petites équipes',
+    title: 'Alternative à Opsgenie pour les équipes de 3 à 20',
     description:
       'Opsgenie ferme le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 : plannings, escalade, un prix par équipe, hébergé dans l’UE.',
     breadcrumb: 'Alternative à Opsgenie',
-    heading: 'Une alternative à Opsgenie pour les petites équipes',
+    heading: 'Une alternative à Opsgenie pour les équipes de 3 à 20 personnes',
     highlight: 'alternative à Opsgenie',
     intro:
       'Opsgenie s’arrête le 5 avril 2027. Within24, c’est l’astreinte pour les équipes de 3 à 20 personnes : reprenez vos rotations et politiques d’escalade en une étape, vérifiez qui serait réveillé, et payez un seul prix pour toute l’équipe.',
