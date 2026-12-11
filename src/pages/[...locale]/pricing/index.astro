@@ -40,6 +40,7 @@ const pick = <T,>(items: readonly T[], i: number): T => {
   return item;
 };
 const questions = [
+  ...s.faq, // After the free month, the free calls, Free forever.
   pick(all.home.faq.items, 4), // Can I start today?
   pick(all.oncall.faq.items, 2), // Are phone calls included?
   pick(all.opsgenieAlt.faq.items, 5), // A team larger than 20?

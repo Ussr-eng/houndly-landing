@@ -257,11 +257,12 @@ export const de: UiStrings = {
     // The page heading on /pricing/.
     heading: 'Bereitschaft für das ganze Team zu einem Preis',
     description:
-      '49 € im Monat für bis zu 5 Personen, 149 € für bis zu 20. Anrufe, Eskalation und EU-Meldefristen inklusive. Erster Monat gratis mit 10 Anrufen.',
+      'Kostenlos für bis zu 3 Personen. 49 € im Monat für bis zu 5, 149 € für bis zu 20. Anrufe, Eskalation und EU-Meldefristen inklusive.',
     intro:
-      'Der erste Monat ist gratis und enthält 10 Anrufe. Danach wählen Sie einen Tarif, um weiterzumachen: alles Eingerichtete bleibt erhalten.',
+      'Jeder neue Arbeitsbereich hat im ersten Monat alles aus Team. Danach bleibt er im Free-Tarif, bis Sie einen Tarif wählen. Nichts wird gelöscht.',
     perMonth: '/ Monat',
-    noPayment: 'Erster Monat gratis, 10 Anrufe inklusive. Keine Kreditkarte nötig.',
+    noPayment:
+      'Free-Tarif ohne Enddatum: bis zu 3 Personen und 10 Anrufe im Monat. Keine Kreditkarte nötig.',
     choose: 'Kostenlos starten mit {plan}',
     useCalculator: 'Rechner nutzen',
     perTeam:
@@ -281,14 +282,38 @@ export const de: UiStrings = {
     planSize: 'Bis zu {people} Personen in Bereitschaft · {calls} Anrufe im Monat',
     included: 'Enthalten',
     everythingIn: 'Alles aus {plan}, dazu',
-    perks: ['Erster Monat gratis', '10 Anrufe inklusive', 'Keine Kreditkarte'],
+    perks: ['Free-Tarif ohne Enddatum', 'Erster Monat mit allem aus Team', 'Keine Kreditkarte'],
+    // The Free plan's card: the words after €0, its size line and its button.
+    freePeriod: 'ohne Kreditkarte, ohne Enddatum',
+    freeSize: 'Bis zu {people} Personen · {calls} Anrufe im Monat',
+    chooseFree: 'Kostenlos starten',
+    // Questions about the Free plan, first on /pricing/.
+    faq: [
+      {
+        q: 'Was passiert nach dem Gratismonat?',
+        a: 'Mit bis zu 3 Personen, 5 URL-Prüfungen und 5 Heartbeat-Prüfungen wechselt der Arbeitsbereich in den Free-Tarif und läuft weiter. Mit mehr wird er pausiert, bis Sie einen Tarif wählen oder entfernen, was über dem Limit liegt. Ihre Einrichtung bleibt in beiden Fällen erhalten.',
+      },
+      {
+        q: 'Was passiert, wenn die 10 kostenlosen Anrufe aufgebraucht sind?',
+        a: 'Alarme kommen weiter per Telegram, E-Mail und Browser-Push. Anrufe gibt es wieder ab dem Ersten des nächsten Monats oder sofort mit einem bezahlten Tarif.',
+      },
+      {
+        q: 'Können wir für immer im Free-Tarif bleiben?',
+        a: 'Ja. Free hat kein Enddatum. Bezahlen müssen Sie erst, wenn das Team über 3 Personen wächst oder mehr Anrufe braucht.',
+      },
+    ],
     freeTools: 'Kostenlose Werkzeuge',
     freeToolsText: 'Fristenrechner und Leitfäden. Ohne Anmeldung.',
     plans: {
       free: {
         name: 'Free',
-        description: 'Werkzeuge, um herauszufinden, was für Sie gilt.',
-        features: ['Fristenrechner', 'Leitfäden'],
+        description: 'Für ein Team mit bis zu 3 Personen, so lange Sie möchten.',
+        features: [
+          'Bereitschaftspläne und Eskalation per Anruf, Telegram und E-Mail',
+          'Alarm-Webhooks und Opsgenie-Import',
+          '{checks} URL-Prüfungen und {heartbeats} Heartbeat-Prüfungen für Cronjobs',
+          'Fristen für CRA, NIS2 und DSGVO',
+        ],
         soon: [],
       },
       starter: {
@@ -568,7 +593,7 @@ export const de: UiStrings = {
         },
         {
           q: 'Kann ich heute starten?',
-          a: 'Ja. Melden Sie sich mit Ihrer Arbeits-E-Mail an: Der erste Monat ist gratis, mit 10 Anrufen und ohne Kreditkarte. Danach wählen Sie einen Tarif; alles Eingerichtete bleibt erhalten.',
+          a: 'Ja. Melden Sie sich mit Ihrer Arbeits-E-Mail an: Der erste Monat ist gratis, mit 10 Anrufen und ohne Kreditkarte. Danach bleibt der Arbeitsbereich im Free-Tarif für bis zu 3 Personen, oder Sie wählen einen Tarif; alles Eingerichtete bleibt erhalten.',
         },
       ],
     },
