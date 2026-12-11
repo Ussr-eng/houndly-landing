@@ -22,11 +22,11 @@ export const GET: APIRoute = async () => {
   });
 
   const planFacts = plans
-    .filter((plan) => plan.price > 0 && plan.peopleOnCall !== null && plan.callsPerMonth !== null)
+    .filter((plan) => plan.price > 0)
     .map((plan) => {
       const size = fill(s.pricing.planSize, {
-        people: plan.peopleOnCall ?? 0,
-        calls: plan.callsPerMonth ?? 0,
+        people: plan.peopleOnCall,
+        calls: plan.callsPerMonth,
       });
       return `${s.pricing.plans[plan.id].name}: €${plan.price} a month for the whole team. ${size}.`;
     });

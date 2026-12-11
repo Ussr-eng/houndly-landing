@@ -43,6 +43,12 @@ describe('guide schema', () => {
   });
 });
 
+describe('guide schema: on-call guides', () => {
+  it('lets a guide about running on-call name no law', () => {
+    expect(guideSchema.safeParse({ ...fixture, topic: 'on-call', regimes: [] }).success).toBe(true);
+  });
+});
+
 describe('publishedGuides', () => {
   const g = (slug: string, related: string[], draft = false) => ({
     id: slug,
