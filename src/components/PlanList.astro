@@ -17,16 +17,18 @@ const locale = pageLocale(Astro.currentLocale);
 
 interface Props {
   headingLevel: 2 | 3;
+  /** Centre the row of perks, for a page whose heading is centred. */
+  centered?: boolean;
 }
 
-const { headingLevel } = Astro.props;
+const { headingLevel, centered = false } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const s = t(locale).pricing;
 const paid = plans.filter((plan) => plan.price > 0);
 ---
 
 <div class="plans">
-  <ul class="plans-perks">
+  <ul class:list={['plans-perks', centered && 'plans-perks--centered']}>
     {s.perks.map((perk) => (
       <li>
         <svg class="plans-check" viewBox="0 0 16 16" aria-hidden="true">
@@ -126,6 +128,10 @@ const paid = plans.filter((plan) => plan.price > 0);
     list-style: none;
     color: var(--muted);
     font-size: var(--fs-sm);
+  }
+
+  .plans-perks--centered {
+    justify-content: center;
   }
 
   .plans-perks li {
