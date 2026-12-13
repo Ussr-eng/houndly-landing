@@ -26,7 +26,8 @@ export const guideSchema = z
     description: z.string().min(1).max(DESCRIPTION_MAX),
     slug,
     locale: z.enum(locales).default('en'),
-    regimes: z.array(z.enum(regimes)).min(1),
+    // The laws a guide is about. A guide about running on-call may name none.
+    regimes: z.array(z.enum(regimes)),
     topic: z.enum(topics).default('law'),
     datePublished: z.coerce.date(),
     dateModified: z.coerce.date(),
@@ -50,6 +51,10 @@ export const guideSchema = z
   .refine((g) => g.dateModified >= g.datePublished, {
     message: 'dateModified must not be before datePublished',
     path: ['dateModified'],
+  })
+  .refine((g) => g.topic === 'on-call' || g.regimes.length > 0, {
+    message: 'a guide about the law names at least one regime',
+    path: ['regimes'],
   })
   .refine((g) => !g.related.includes(g.slug), {
     message: 'a guide cannot list itself as related',

@@ -254,11 +254,11 @@ export const pl: UiStrings = {
     // The page heading on /pricing/.
     heading: 'Dyżury dla całego zespołu w jednej cenie',
     description:
-      '49 € miesięcznie do 5 osób, 149 € do 20. Telefony, eskalacja i terminy zgłoszeń w UE w cenie. Pierwszy miesiąc za darmo z 10 połączeniami, bez karty.',
+      'Za darmo do 3 osób. 49 € miesięcznie do 5 osób, 149 € do 20. Telefony, eskalacja i terminy zgłoszeń w UE w cenie. Bez karty.',
     intro:
-      'Pierwszy miesiąc jest bezpłatny i obejmuje 10 połączeń. Potem wybierz plan, aby kontynuować: wszystko, co skonfigurowano, zostaje.',
+      'Każda nowa przestrzeń robocza ma przez pierwszy miesiąc wszystko z planu Team. Potem zostaje w planie Free, dopóki nie wybierzesz planu. Nic nie jest usuwane.',
     perMonth: '/ mies.',
-    noPayment: 'Pierwszy miesiąc za darmo, 10 połączeń w cenie. Bez karty.',
+    noPayment: 'Plan Free bez daty końca: do 3 osób i 10 połączeń miesięcznie. Bez karty.',
     choose: 'Zacznij za darmo z planem {plan}',
     useCalculator: 'Użyj kalkulatora',
     perTeam:
@@ -278,14 +278,36 @@ export const pl: UiStrings = {
     planSize: 'Do {people} osób dyżurnych · {calls} połączeń miesięcznie',
     included: 'W cenie',
     everythingIn: 'Wszystko z planu {plan}, a do tego',
-    perks: ['Pierwszy miesiąc za darmo', '10 połączeń w cenie', 'Bez karty'],
+    perks: ['Plan Free bez daty końca', 'Pierwszy miesiąc ze wszystkim z planu Team', 'Bez karty'],
+    freePeriod: 'bez karty, bez daty końca',
+    freeSize: 'Do {people} osób · {calls} połączeń miesięcznie',
+    chooseFree: 'Zacznij za darmo',
+    faq: [
+      {
+        q: 'Co się dzieje po darmowym miesiącu?',
+        a: 'Jeśli masz do 3 osób, 5 kontroli URL i 5 kontroli heartbeat, przestrzeń robocza przechodzi na plan Free i działa dalej. Jeśli masz więcej, zostaje wstrzymana, dopóki nie wybierzesz planu albo nie usuniesz tego, co przekracza limit. Konfiguracja zostaje w obu przypadkach.',
+      },
+      {
+        q: 'Co się dzieje, gdy 10 darmowych połączeń się skończy?',
+        a: 'Alerty nadal przychodzą przez Telegram, e-mail i powiadomienia przeglądarki. Połączenia wracają pierwszego dnia następnego miesiąca albo od razu w płatnym planie.',
+      },
+      {
+        q: 'Czy możemy zostać w planie Free na zawsze?',
+        a: 'Tak. Free nie ma daty końca. Prosimy o płatność, gdy zespół przekroczy 3 osoby albo potrzebuje więcej połączeń.',
+      },
+    ],
     freeTools: 'Darmowe narzędzia',
     freeToolsText: 'Kalkulator terminów i poradniki. Bez rejestracji.',
     plans: {
       free: {
         name: 'Free',
-        description: 'Narzędzia, by ustalić, co Cię dotyczy.',
-        features: ['Kalkulator terminów', 'Poradniki'],
+        description: 'Dla zespołu do 3 osób, tak długo, jak chcesz.',
+        features: [
+          'Grafiki dyżurów i eskalacja telefonem, przez Telegram i e-mail',
+          'Webhooki alertów i import z Opsgenie',
+          '{checks} kontroli URL i {heartbeats} kontroli heartbeat dla zadań cron',
+          'Terminy CRA, NIS2 i RODO',
+        ],
         soon: [],
       },
       starter: {
@@ -562,7 +584,7 @@ export const pl: UiStrings = {
         },
         {
           q: 'Czy mogę zacząć już dziś?',
-          a: 'Tak. Zarejestruj się służbowym adresem e-mail: pierwszy miesiąc jest za darmo, z 10 połączeniami i bez karty. Potem wybierz plan; wszystko, co skonfigurujesz, zostaje.',
+          a: 'Tak. Zarejestruj się służbowym adresem e-mail: pierwszy miesiąc jest za darmo, z 10 połączeniami i bez karty. Potem przestrzeń robocza zostaje w planie Free do 3 osób albo wybierasz plan; wszystko, co skonfigurujesz, zostaje.',
         },
       ],
     },

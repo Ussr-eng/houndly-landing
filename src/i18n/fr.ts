@@ -258,11 +258,12 @@ export const fr: UiStrings = {
     // The page heading on /pricing/.
     heading: 'L’astreinte pour toute l’équipe, un seul prix',
     description:
-      '49 € par mois jusqu’à 5 personnes, 149 € jusqu’à 20. Appels, escalade et délais de notification UE inclus. Premier mois gratuit avec 10 appels.',
+      'Gratuit jusqu’à 3 personnes. 49 € par mois jusqu’à 5, 149 € jusqu’à 20. Appels, escalade et délais de notification UE inclus. Sans carte.',
     intro:
-      'Le premier mois est gratuit et inclut 10 appels. Ensuite, choisissez une offre pour continuer : tout ce que vous avez configuré est conservé.',
+      'Chaque nouvel espace de travail dispose de tout ce que contient Team pendant le premier mois. Ensuite, il reste sur l’offre Free jusqu’à ce que vous choisissiez une offre. Rien n’est supprimé.',
     perMonth: '/ mois',
-    noPayment: 'Premier mois gratuit, 10 appels inclus. Sans carte bancaire.',
+    noPayment:
+      'Offre Free sans date de fin : jusqu’à 3 personnes et 10 appels par mois. Sans carte bancaire.',
     choose: 'Commencer gratuitement avec {plan}',
     useCalculator: 'Utiliser le calculateur',
     perTeam:
@@ -283,14 +284,41 @@ export const fr: UiStrings = {
     planSize: 'Jusqu’à {people} personnes d’astreinte · {calls} appels par mois',
     included: 'Inclus',
     everythingIn: 'Tout ce qu’offre {plan}, plus',
-    perks: ['Premier mois gratuit', '10 appels inclus', 'Sans carte bancaire'],
+    perks: [
+      'Offre Free sans date de fin',
+      'Premier mois avec tout ce que contient Team',
+      'Sans carte bancaire',
+    ],
+    freePeriod: 'sans carte, sans date de fin',
+    freeSize: 'Jusqu’à {people} personnes · {calls} appels par mois',
+    chooseFree: 'Commencer gratuitement',
+    faq: [
+      {
+        q: 'Que se passe-t-il après le mois gratuit ?',
+        a: 'Avec 3 personnes, 5 vérifications d’URL et 5 vérifications heartbeat au plus, l’espace de travail passe sur l’offre Free et continue de fonctionner. Au-delà, il est mis en pause jusqu’à ce que vous choisissiez une offre ou retiriez ce qui dépasse. Votre configuration est conservée dans les deux cas.',
+      },
+      {
+        q: 'Que se passe-t-il quand les 10 appels gratuits sont épuisés ?',
+        a: 'Les alertes continuent d’arriver par Telegram, e-mail et notification du navigateur. Les appels reprennent le premier jour du mois suivant, ou tout de suite avec une offre payante.',
+      },
+      {
+        q: 'Peut-on rester sur l’offre Free pour toujours ?',
+        a: 'Oui. Free n’a pas de date de fin. Nous vous demandons de payer quand l’équipe dépasse 3 personnes ou a besoin de plus d’appels.',
+      },
+    ],
     freeTools: 'Outils gratuits',
     freeToolsText: 'Calculateur de délais et guides. Sans inscription.',
     plans: {
       free: {
         name: 'Free',
-        description: 'Des outils pour savoir ce qui s’applique à vous.',
-        features: ['Calculateur de délais', 'Guides'],
+        description:
+          'Pour une équipe de 3 personnes au plus, aussi longtemps que vous le souhaitez.',
+        features: [
+          'Plannings d’astreinte et escalade par appel, Telegram et e-mail',
+          'Webhooks d’alerte et import Opsgenie',
+          '{checks} vérifications d’URL et {heartbeats} vérifications heartbeat pour les tâches cron',
+          'Délais CRA, NIS2 et RGPD',
+        ],
         soon: [],
       },
       starter: {
@@ -572,7 +600,7 @@ export const fr: UiStrings = {
         },
         {
           q: 'Puis-je commencer aujourd’hui ?',
-          a: 'Oui. Inscrivez-vous avec votre e-mail professionnel : le premier mois est gratuit, avec 10 appels et sans carte. Ensuite, choisissez une offre ; tout ce que vous avez configuré est conservé.',
+          a: 'Oui. Inscrivez-vous avec votre e-mail professionnel : le premier mois est gratuit, avec 10 appels et sans carte. Ensuite, l’espace de travail reste sur l’offre Free jusqu’à 3 personnes, ou vous choisissez une offre ; tout ce que vous avez configuré est conservé.',
         },
       ],
     },

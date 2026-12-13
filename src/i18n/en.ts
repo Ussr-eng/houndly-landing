@@ -262,11 +262,12 @@ export const en = {
     // The page heading on /pricing/.
     heading: 'On-call for the whole team at one price',
     description:
-      '€49 a month for up to 5 people, €149 for up to 20. Phone calls, escalation and EU reporting clocks included. First month free with 10 calls, no card.',
+      'Free for up to 3 people. €49 a month for up to 5, €149 for up to 20. Phone calls, escalation and EU reporting clocks included. No card.',
     intro:
-      'The first month is free and includes 10 phone calls. After it, choose a plan to keep going: everything you set up is kept.',
+      'Every new workspace gets everything in Team for the first month. After that it stays on Free until you choose a plan. Nothing is deleted.',
     perMonth: '/ month',
-    noPayment: 'First month free, 10 phone calls included. No card needed.',
+    noPayment:
+      'Free plan with no end date: up to 3 people and 10 phone calls a month. No card needed.',
     choose: 'Start free with {plan}',
     useCalculator: 'Use the calculator',
     perTeam:
@@ -286,14 +287,38 @@ export const en = {
     planSize: 'Up to {people} people on call · {calls} calls a month',
     included: 'Included',
     everythingIn: 'Everything in {plan}, plus',
-    perks: ['First month free', '10 phone calls included', 'No card'],
+    perks: ['Free plan with no end date', 'First month with everything in Team', 'No card'],
+    // The Free plan's card: the words after €0, its size line and its button.
+    freePeriod: 'no card, no end date',
+    freeSize: 'Up to {people} people · {calls} phone calls a month',
+    chooseFree: 'Start for free',
+    // Questions about the Free plan, first on /pricing/.
+    faq: [
+      {
+        q: 'What happens after the free month?',
+        a: 'If you have up to 3 people, 5 URL checks and 5 heartbeat checks, the workspace moves to Free and keeps working. If you have more, it is paused until you choose a plan or remove what is over the limit. Your set-up stays either way.',
+      },
+      {
+        q: 'What happens when the 10 free calls are used up?',
+        a: 'Alerts keep coming by Telegram, email and browser push. Phone calls start again on the first day of the next month, or right away on a paid plan.',
+      },
+      {
+        q: 'Can we stay on Free forever?',
+        a: 'Yes. Free has no end date. We ask you to pay when the team grows past 3 people or needs more calls.',
+      },
+    ],
     freeTools: 'Free tools',
     freeToolsText: 'Deadline calculator and guides. No sign-up.',
     plans: {
       free: {
         name: 'Free',
-        description: 'Tools for working out what applies to you.',
-        features: ['Deadline calculator', 'Guides'],
+        description: 'For a team of up to 3 people, for as long as you like.',
+        features: [
+          'On-call schedules and escalation by phone call, Telegram and email',
+          'Alert webhooks and Opsgenie import',
+          '{checks} URL checks and {heartbeats} heartbeat checks for cron jobs',
+          'CRA, NIS2 and GDPR clocks',
+        ],
         soon: [] as string[],
       },
       starter: {
@@ -574,7 +599,7 @@ export const en = {
         },
         {
           q: 'Can I start today?',
-          a: 'Yes. Sign up with your work email: the first month is free with 10 phone calls and no card. Then choose a plan; everything you set up is kept.',
+          a: 'Yes. Sign up with your work email: the first month is free with 10 phone calls and no card. After that the workspace stays on the Free plan for up to 3 people, or you choose a plan; everything you set up is kept.',
         },
       ],
     },

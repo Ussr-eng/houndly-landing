@@ -1,6 +1,8 @@
 // Plans (/pricing/, the home page, /on-call/, /opsgenie-alternative/). Prices are a hypothesis the owner may
 // change; plan names, descriptions and features are copy and live in src/i18n/en.ts under pricing.plans.
 // Early access is free: paid plans open sign-up in the web app (owner decision, 2026-11-29).
+// Free (owner decision, 2026-12-11) is a real plan with no end date: what a workspace of up to
+// 3 people stays on after its first month. Its limits match houndly-backend app/notify/usage.py.
 // No Product/Offer structured data: these prices cannot be bought yet.
 
 export type PlanId = 'free' | 'starter' | 'team';
@@ -11,12 +13,15 @@ export interface Plan {
   price: number;
   period: 'month' | null;
   highlighted: boolean;
-  /** 'signup' opens sign-up in the web app; 'calculator' links to the calculator. */
-  action: 'signup' | 'calculator';
-  /** How many people can be on call (the plan's size line in en.ts pricing.planSize). */
-  peopleOnCall: number | null;
-  /** Phone calls a month included (the same size line). */
-  callsPerMonth: number | null;
+  /** 'signup' opens sign-up in the web app. */
+  action: 'signup';
+  /** How many people the plan holds (the plan's size line in en.ts pricing.planSize; on Free,
+   * pricing.freeSize: everyone in the workspace counts). */
+  peopleOnCall: number;
+  /** Phone calls a month included (the same size line). On Free it is a limit. */
+  callsPerMonth: number;
+  /** Free only: URL checks and heartbeat checks it holds (in its features). */
+  checks?: { url: number; heartbeats: number };
 }
 
 export const plans: readonly Plan[] = [
@@ -25,9 +30,10 @@ export const plans: readonly Plan[] = [
     price: 0,
     period: null,
     highlighted: false,
-    action: 'calculator',
-    peopleOnCall: null,
-    callsPerMonth: null,
+    action: 'signup',
+    peopleOnCall: 3,
+    callsPerMonth: 10,
+    checks: { url: 5, heartbeats: 5 },
   },
   {
     id: 'starter',
@@ -49,7 +55,7 @@ export const plans: readonly Plan[] = [
   },
 ];
 
-export const paidPlanIds = plans.filter((p) => p.action === 'signup').map((p) => p.id);
+export const paidPlanIds = plans.filter((p) => p.price > 0).map((p) => p.id);
 
 export function isPaidPlanId(value: string): value is PlanId {
   return (paidPlanIds as string[]).includes(value);

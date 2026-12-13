@@ -16,9 +16,8 @@ export interface TeamCost {
 
 export function teamCost(people: number): TeamCost {
   if (!Number.isInteger(people) || people < 1) throw new RangeError('people must be 1 or more');
-  const plan = plans.find(
-    (p) => p.action === 'signup' && p.peopleOnCall !== null && people <= p.peopleOnCall,
-  );
+  // Paid plans only: the comparison is about what a team pays.
+  const plan = plans.find((p) => p.price > 0 && people <= p.peopleOnCall);
   if (!plan) throw new RangeError(`no plan covers ${people} people`);
   const theirs = people * perPersonReference.pricePerPerson;
   return {

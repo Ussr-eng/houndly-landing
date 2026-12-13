@@ -1,8 +1,9 @@
 ---
-// Plans (2026-12-06 redesign, variant A): the paid plans as two cards with the price, the
-// plan's size (people on call, calls a month) and the button together at the top, what is
-// included below a hairline; Team lists only what it adds to Starter. The free tools are a strip
-// under the cards: they are not a plan you sign up for.
+// Plans (2026-12-06 redesign, variant A): the plans as cards with the price, the plan's size
+// (people, calls a month) and the button together at the top, what is included below a
+// hairline; Team lists only what it adds to Starter. Free (2026-12-11) is the first card: a
+// plan with no end date for up to 3 people. The free tools are a strip under the cards: they
+// are not a plan you sign up for.
 // Used on /pricing/, /on-call/ and /opsgenie-alternative/. "Start free with {plan}" opens sign-up
 // in the web app; src/scripts/pricing.ts counts the click as buy_clicked {plan}, so interest per
 // plan stays measurable while no payment exists.
@@ -21,8 +22,7 @@ interface Props {
 const { headingLevel } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const s = t(locale).pricing;
-const paid = plans.filter((plan) => plan.action === 'signup');
-const free = plans.find((plan) => plan.action === 'calculator');
+const paid = plans.filter((plan) => plan.price > 0);
 ---
 
 <div class="plans">
@@ -38,9 +38,12 @@ const free = plans.find((plan) => plan.action === 'calculator');
   </ul>
 
   <ul class="plans-cards">
-    {paid.map((plan, i) => {
+    {plans.map((plan) => {
       const copy = s.plans[plan.id];
+      const isFree = plan.price === 0;
+      const i = paid.indexOf(plan);
       const previous = i > 0 ? paid[i - 1] : undefined;
+      const numbers = { checks: plan.checks?.url ?? 0, heartbeats: plan.checks?.heartbeats ?? 0 };
       return (
         <li class:list={['plan', { 'plan--highlighted': plan.highlighted }]}>
           <div class="plan-head">
@@ -51,12 +54,12 @@ const free = plans.find((plan) => plan.action === 'calculator');
             <p class="plan-desc">{copy.description}</p>
             <p class="plan-price">
               <span class="plan-amount">€{plan.price}</span>
-              <span class="plan-period">{s.perTeamMonth}</span>
+              <span class="plan-period">{isFree ? s.freePeriod : s.perTeamMonth}</span>
             </p>
             <p class="plan-size">
-              {fill(s.planSize, {
-                people: plan.peopleOnCall ?? 0,
-                calls: plan.callsPerMonth ?? 0,
+              {fill(isFree ? s.freeSize : s.planSize, {
+                people: plan.peopleOnCall,
+                calls: plan.callsPerMonth,
               })}
             </p>
             <a
@@ -65,7 +68,7 @@ const free = plans.find((plan) => plan.action === 'calculator');
               data-choose-plan={plan.id}
               data-signup={`plan-${plan.id}`}
             >
-              {fill(s.choose, { plan: copy.name })}
+              {isFree ? s.chooseFree : fill(s.choose, { plan: copy.name })}
             </a>
           </div>
           <div class="plan-body">
@@ -78,7 +81,7 @@ const free = plans.find((plan) => plan.action === 'calculator');
                   <svg class="plans-check" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg>
-                  <span>{feature}</span>
+                  <span>{fill(feature, numbers)}</span>
                 </li>
               ))}
               {copy.soon.map((feature) => (
@@ -98,16 +101,14 @@ const free = plans.find((plan) => plan.action === 'calculator');
     })}
   </ul>
 
-  {free && (
-    <div class="plans-free">
-      <p>
-        <strong>{s.freeTools}</strong> <span>{s.freeToolsText}</span>
-      </p>
-      <a class="button button--secondary" href={localizedPath(locale, '/deadlines/')}>
-        {s.useCalculator}
-      </a>
-    </div>
-  )}
+  <div class="plans-free">
+    <p>
+      <strong>{s.freeTools}</strong> <span>{s.freeToolsText}</span>
+    </p>
+    <a class="button button--secondary" href={localizedPath(locale, '/deadlines/')}>
+      {s.useCalculator}
+    </a>
+  </div>
 </div>
 
 <style>
@@ -153,10 +154,15 @@ const free = plans.find((plan) => plan.action === 'calculator');
     list-style: none;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 62rem) {
     .plans-cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
+    }
+
+    /* Three cards in a row: two lines for every description, so the prices line up. */
+    .plan-desc {
+      min-height: 2lh;
     }
   }
 
