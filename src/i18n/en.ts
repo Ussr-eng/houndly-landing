@@ -318,6 +318,7 @@ export const en = {
           'Alert webhooks and Opsgenie import',
           '{checks} URL checks and {heartbeats} heartbeat checks for cron jobs',
           'CRA, NIS2 and GDPR clocks',
+          'Incident board with live updates',
         ],
         soon: [] as string[],
       },
@@ -331,6 +332,7 @@ export const en = {
           'Opsgenie import',
           'CRA, NIS2 and GDPR clocks',
           'AI drafts of every report',
+          'AI on the incident board: questions, log analysis, follow-up tasks',
         ],
         soon: [] as string[],
       },
@@ -467,6 +469,7 @@ export const en = {
         escalation: 'See what happens before it happens',
         clocks: 'CRA, NIS2 and GDPR clocks start with the incident',
         import: 'Imported in one step, with an undo',
+        board: 'The whole incident on one board, with AI reading the log',
       },
     },
     screens: {
@@ -541,6 +544,10 @@ export const en = {
         title: 'Answer from Slack or Teams',
         text: 'Take or pass on an incident without opening the app. Heartbeats wake you when a cron job goes quiet.',
         message: 'P1 · Checkout API: 5xx above 5% · Mia is on call',
+      },
+      board: {
+        title: 'An incident board that fills itself',
+        text: 'The alert, who was notified, the issue and the review on one canvas. Paste a log and AI proposes the follow-up tasks.',
       },
     },
     ask: {
@@ -863,6 +870,36 @@ export const en = {
           },
         ],
         after: [],
+        links: [],
+      },
+      {
+        id: 'board',
+        nav: 'Incident board',
+        heading: 'After the alert: the incident on one board',
+        paragraphs: [
+          'Every incident gets a board: the alert, who was notified, the Jira or Linear issue, the status page notice and the review, joined by arrows in the order things happened. It updates live while the team works, and everyone can move cards and add notes.',
+        ],
+        points: [
+          {
+            lead: 'Paste a log.',
+            text: 'Put the log lines from the time of the incident on the board. AI finds the line where it began and names the likely cause. Emails, IP addresses, keys and names are taken out before AI reads it.',
+          },
+          {
+            lead: 'Questions the timeline does not answer.',
+            text: 'AI asks only what a review needs and nobody wrote down. Your answers go into the review draft.',
+          },
+          {
+            lead: 'Follow-up tasks.',
+            text: 'AI proposes what to do so it does not happen again. Accept a task and create it in Jira or Linear in one click.',
+          },
+          {
+            lead: 'Ask about the incident.',
+            text: 'Who was notified first? How long until someone took it? The answer comes from the timeline.',
+          },
+        ],
+        after: [
+          'The board is part of every plan and needs a computer screen. AI on the board is part of the paid plans and of the first month.',
+        ],
         links: [],
       },
       {

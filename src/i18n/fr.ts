@@ -318,6 +318,7 @@ export const fr: UiStrings = {
           'Webhooks d’alerte et import Opsgenie',
           '{checks} vérifications d’URL et {heartbeats} vérifications heartbeat pour les tâches cron',
           'Délais CRA, NIS2 et RGPD',
+          'Tableau d’incident mis à jour en direct',
         ],
         soon: [],
       },
@@ -331,6 +332,7 @@ export const fr: UiStrings = {
           'Import depuis Opsgenie',
           'Délais CRA, NIS2 et RGPD',
           'Brouillons IA de chaque rapport',
+          'IA sur le tableau d’incident : questions, analyse de journal, tâches de suivi',
         ],
         soon: [],
       },
@@ -470,6 +472,7 @@ export const fr: UiStrings = {
         escalation: 'Voir ce qui se passera avant que cela arrive',
         clocks: 'Les délais CRA, NIS2 et RGPD démarrent avec l’incident',
         import: 'Importé en une étape, avec annulation',
+        board: 'Tout l’incident sur un tableau, l’IA lit le journal',
       },
     },
     screens: {
@@ -541,6 +544,10 @@ export const fr: UiStrings = {
         title: 'Répondre depuis Slack ou Teams',
         text: 'Prenez ou transmettez un incident sans ouvrir l’application. Les heartbeats vous réveillent quand une tâche cron se tait.',
         message: 'P1 · API Checkout : 5xx au-dessus de 5 % · Mia est d’astreinte',
+      },
+      board: {
+        title: 'Un tableau d’incident qui se remplit tout seul',
+        text: 'L’alerte, les personnes prévenues, le ticket et le bilan sur un même canevas. Collez un journal et l’IA propose les tâches de suivi.',
       },
     },
     ask: {
@@ -863,6 +870,36 @@ export const fr: UiStrings = {
           },
         ],
         after: [],
+        links: [],
+      },
+      {
+        id: 'board',
+        nav: 'Tableau d’incident',
+        heading: 'Après l’alerte : l’incident sur un tableau',
+        paragraphs: [
+          'Chaque incident a son tableau : l’alerte, les personnes prévenues, le ticket Jira ou Linear, le message de la page de statut et le bilan, reliés par des flèches dans l’ordre des événements. Il se met à jour en direct pendant que l’équipe travaille, et chacun peut déplacer les cartes et ajouter des notes.',
+        ],
+        points: [
+          {
+            lead: 'Collez un journal.',
+            text: 'Placez sur le tableau les lignes de journal du moment de l’incident. L’IA trouve la ligne où tout a commencé et nomme la cause probable. Les e-mails, adresses IP, clés et noms sont retirés avant que l’IA le lise.',
+          },
+          {
+            lead: 'Les questions auxquelles la chronologie ne répond pas.',
+            text: 'L’IA ne demande que ce dont un bilan a besoin et que personne n’a noté. Vos réponses entrent dans le brouillon du bilan.',
+          },
+          {
+            lead: 'Tâches de suivi.',
+            text: 'L’IA propose quoi faire pour que cela ne se reproduise pas. Acceptez une tâche et créez-la dans Jira ou Linear en un clic.',
+          },
+          {
+            lead: 'Posez une question sur l’incident.',
+            text: 'Qui a été prévenu en premier ? Combien de temps avant que quelqu’un le prenne ? La réponse vient de la chronologie.',
+          },
+        ],
+        after: [
+          'Le tableau fait partie de toutes les offres et demande un écran d’ordinateur. L’IA du tableau fait partie des offres payantes et du premier mois.',
+        ],
         links: [],
       },
       {
