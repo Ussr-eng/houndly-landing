@@ -1600,7 +1600,7 @@ export const de: UiStrings = {
     description:
       'Welche personenbezogenen Daten Within24 erhebt, warum, welche Anbieter sie verarbeiten, wie lange wir sie speichern und wie Sie Ihre Rechte nutzen.',
     lastUpdated: 'Zuletzt aktualisiert',
-    updatedOn: '5. Dezember 2026',
+    updatedOn: '17. Dezember 2026',
     translationNote:
       'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
     intro:
@@ -1660,6 +1660,11 @@ export const de: UiStrings = {
                   'Hilfe-Chat in der Web-App (app.within24.app)',
                   'Die E-Mail Ihres Kontos und Ihr Workspace, Ihre Nachrichten, angehängte Bilder (neu gespeichert ohne Standort, Kameradaten und andere Dateiangaben), die Antworten der KI, die Seite, von der Sie schreiben, die Sprache der App und die Uhrzeit.',
                   'Um Ihre Frage zu beantworten, damit das Team behebt, was Sie melden, und per E-Mail antwortet, und um zu entscheiden, was wir als Nächstes bauen.',
+                ],
+                [
+                  'KI bei Vorfällen (Web-App)',
+                  'Wenn Sie KI bei Vorfällen nutzen (Alarm-Zusammenfassungen, Entwürfe der Nachbetrachtung, Fragen und Antworten auf dem Vorfall-Board): Der Alarmtext, der Verlauf des Vorfalls und die Notizen Ihres Teams werden an ein KI-Modell (Anthropic) gesendet, das den Text schreibt. Für Entwürfe der Nachbetrachtung und das Board werden Namen von Personen vorher durch Platzhalter ersetzt. E-Mail-Adressen und Telefonnummern werden nie gesendet.',
+                  'Um die Zusammenfassung, den Entwurf der Nachbetrachtung oder die gewünschte Antwort zu schreiben.',
                 ],
                 [
                   'Aktivitätsprotokoll in der Web-App (app.within24.app)',
@@ -1750,7 +1755,7 @@ export const de: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Schreibt die Antworten der CRA-Prüfung, des KI-Guides, des Chats „Fragen Sie unsere KI“ und des Hilfe-Chats in der Web-App aus Ihren Eingaben und angehängten Bildern sowie kurze Notizen für unser Team, wie ein Arbeitsbereich Within24 nutzt (KI-Modell)',
+                  'Schreibt die Antworten der CRA-Prüfung, des KI-Guides, des Chats „Fragen Sie unsere KI“ und des Hilfe-Chats in der Web-App aus Ihren Eingaben und angehängten Bildern sowie kurze Notizen für unser Team, wie ein Arbeitsbereich Within24 nutzt sowie die Alarm-Zusammenfassungen, Entwürfe der Nachbetrachtung und Board-Antworten der KI bei Vorfällen (KI-Modell)',
                   'Unternehmen in den USA',
                   '[Datenschutzerklärung von Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],

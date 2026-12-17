@@ -1583,7 +1583,7 @@ export const pl: UiStrings = {
     description:
       'Jakie dane osobowe zbiera Within24, po co, którzy dostawcy je przetwarzają, jak długo je przechowujemy i jak skorzystać ze swoich praw.',
     lastUpdated: 'Ostatnia aktualizacja',
-    updatedOn: '5 grudnia 2026',
+    updatedOn: '17 grudnia 2026',
     translationNote:
       'To jest tłumaczenie. Jeśli różni się od wersji angielskiej, obowiązuje wersja angielska.',
     intro:
@@ -1643,6 +1643,11 @@ export const pl: UiStrings = {
                   'Czat pomocy w aplikacji internetowej (app.within24.app)',
                   'E-mail Twojego konta i Twój workspace, wiadomości, które piszesz, dołączone obrazy (zapisane ponownie bez lokalizacji, danych aparatu i innych szczegółów pliku), odpowiedzi AI, strona, z której piszesz, język aplikacji i czas.',
                   'Aby odpowiedzieć na Twoje pytanie, aby zespół mógł naprawić to, co zgłaszasz, i odpowiedzieć e-mailem, oraz aby zdecydować, co zbudować dalej.',
+                ],
+                [
+                  'AI przy incydentach (aplikacja internetowa)',
+                  'Gdy korzystasz z AI przy incydentach (podsumowania alertów, szkice omówień, pytania i odpowiedzi na tablicy incydentu): treść alertu, oś czasu incydentu i notatki Twojego zespołu są wysyłane do modelu AI (Anthropic), który pisze tekst. W szkicach omówień i na tablicy imiona i nazwiska osób są najpierw zastępowane etykietami. Adresy e-mail i numery telefonów nigdy nie są wysyłane.',
+                  'Aby napisać podsumowanie, szkic omówienia lub odpowiedź, o którą prosisz.',
                 ],
                 [
                   'Dziennik aktywności w aplikacji internetowej (app.within24.app)',
@@ -1733,7 +1738,7 @@ export const pl: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów oraz krótkie notatki dla naszego zespołu o tym, jak przestrzeń korzysta z Within24 (model AI)',
+                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów oraz krótkie notatki dla naszego zespołu o tym, jak przestrzeń korzysta z Within24 oraz podsumowania alertów, szkice omówień i odpowiedzi na tablicy w AI przy incydentach (model AI)',
                   'Spółka w USA',
                   '[Polityka prywatności Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],

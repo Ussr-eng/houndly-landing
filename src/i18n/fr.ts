@@ -1611,7 +1611,7 @@ export const fr: UiStrings = {
     description:
       'Quelles données personnelles Within24 collecte, pourquoi, quels prestataires les traitent, combien de temps nous les gardons et comment exercer vos droits.',
     lastUpdated: 'Dernière mise à jour',
-    updatedOn: '5 décembre 2026',
+    updatedOn: '17 décembre 2026',
     translationNote:
       'Ceci est une traduction. En cas de divergence avec la version anglaise, la version anglaise prévaut.',
     intro:
@@ -1671,6 +1671,11 @@ export const fr: UiStrings = {
                   'Chat d’aide de l’application web (app.within24.app)',
                   'L’e-mail de votre compte et votre espace de travail, les messages que vous écrivez, les images que vous joignez (réenregistrées sans localisation, données d’appareil photo ni autres détails du fichier), les réponses de l’IA, la page d’où vous écrivez, la langue de l’application et l’heure.',
                   'Pour répondre à votre question, permettre à l’équipe de corriger ce que vous signalez et de vous répondre par e-mail, et décider quoi construire ensuite.',
+                ],
+                [
+                  'IA sur les incidents (application web)',
+                  'Lorsque vous utilisez l’IA sur les incidents (résumés d’alertes, brouillons de bilan, questions et réponses sur le tableau de l’incident) : le texte de l’alerte, la chronologie de l’incident et les notes de votre équipe sont envoyés à un modèle d’IA (Anthropic) pour rédiger le texte. Pour les brouillons de bilan et le tableau, les noms des personnes sont d’abord remplacés par des étiquettes. Les adresses e-mail et les numéros de téléphone ne sont jamais envoyés.',
+                  'Pour rédiger le résumé, le brouillon de bilan ou la réponse que vous avez demandés.',
                 ],
                 [
                   'Journal d’activité de l’application web (app.within24.app)',
@@ -1761,7 +1766,7 @@ export const fr: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Rédige les réponses de la vérification CRA, du guide IA, du chat « Demandez à notre IA » et du chat d’aide de l’application web à partir de ce que vous saisissez et des images que vous joignez, ainsi que de courtes notes pour notre équipe sur l’utilisation d’un espace (modèle d’IA)',
+                  'Rédige les réponses de la vérification CRA, du guide IA, du chat « Demandez à notre IA » et du chat d’aide de l’application web à partir de ce que vous saisissez et des images que vous joignez, ainsi que de courtes notes pour notre équipe sur l’utilisation d’un espace, ainsi que les résumés d’alertes, les brouillons de bilan et les réponses du tableau de l’IA sur les incidents (modèle d’IA)',
                   'Société aux États-Unis',
                   '[Politique de confidentialité d’Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],

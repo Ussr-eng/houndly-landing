@@ -1605,11 +1605,11 @@ export const en = {
     description:
       'What personal data Within24 collects, why, which providers process it, how long we keep it and how to use your rights.',
     lastUpdated: 'Last updated',
-    updatedOn: '5 December 2026',
+    updatedOn: '17 December 2026',
     // Shown on translations only (not on the English page): the English text is the binding one.
     translationNote:
       'This is a translation. If it differs from the English version, the English version applies.',
-    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK; the sign-up source and workspace steps parts (2026-12-05) were approved with PR #50; the usage counts and AI notes parts (2026-12-05) await the owner’s OK
+    // Text approved by the owner on 2026-10-27; the CRA check parts (2026-11-01) were approved with PR #24; the AI guide parts (2026-11-18) were approved with PR #27; the help chat parts were approved by the owner on 2026-11-23; the activity log parts (2026-12-02) and the Google Ads parts (2026-12-03) await the owner’s OK; the sign-up source and workspace steps parts (2026-12-05) were approved with PR #50; the usage counts and AI notes parts (2026-12-05) await the owner’s OK; the AI on incidents row (2026-12-17) was approved by the owner on 2026-12-17
     // in the pull request. Provider facts checked against the pages linked below. Inline links
     // use [text](https://…).
     intro:
@@ -1669,6 +1669,11 @@ export const en = {
                   'Help chat in the web app (app.within24.app)',
                   'Your account email and workspace, the messages you write, images you attach (re-saved without location, camera and other file details), the answers the AI gives, the page you wrote from, the app language and the time.',
                   'To answer your question, to let the team fix what you report and reply by email, and to decide what to build next.',
+                ],
+                [
+                  'AI on incidents (web app)',
+                  'When you use AI on incidents (alert summaries, review drafts, questions and answers on the incident board): the alert text, the incident timeline and your team’s notes are sent to an AI model (Anthropic) to write the text. For review drafts and the board, people’s names are replaced with labels first. Emails and phone numbers are never sent.',
+                  'To write the summary, the review draft or the answer you asked for.',
                 ],
                 [
                   'Activity log in the web app (app.within24.app)',
@@ -1759,7 +1764,7 @@ export const en = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Writes the answers of the CRA check, the AI guide, the “Ask our AI” chat and the help chat in the web app from what you type and the images you attach, and short notes for our team on how a workspace uses Within24 (AI model)',
+                  'Writes the answers of the CRA check, the AI guide, the “Ask our AI” chat and the help chat in the web app from what you type and the images you attach, and short notes for our team on how a workspace uses Within24, and the alert summaries, review drafts and board answers of AI on incidents (AI model)',
                   'Company in the USA',
                   '[Anthropic privacy policy](https://www.anthropic.com/legal/privacy)',
                 ],
