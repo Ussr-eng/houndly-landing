@@ -331,5 +331,123 @@
     ],
     "write": "Rédiger la déclaration",
     "markSent": "Marquer comme envoyé"
+  },
+  "board": {
+    "back": "← Incidents",
+    "prio": "P1 · Critique",
+    "closed": "Clôturés",
+    "title": "Checkout API: 5xx above 5%",
+    "overview": "Vue d’ensemble",
+    "tab": "Tableau",
+    "live": "Mis à jour en direct",
+    "alsoHere": "Aussi ici : 1",
+    "addLog": "Ajouter un log",
+    "addNote": "Ajouter une note",
+    "layOut": "Réorganiser",
+    "alert": {
+      "title": "Alerte · grafana",
+      "at": "03:12",
+      "repeats": "14 alertes"
+    },
+    "summary": {
+      "title": "Résumé de l’IA",
+      "text": "Checkout API returned 5xx for more than 5% of requests for two minutes. It began right after release 4.12 went out."
+    },
+    "wake": {
+      "title": "Qui a été prévenu",
+      "people": [
+        {
+          "initials": "MN",
+          "name": "Mia Novak",
+          "at": "03:12",
+          "sent": [
+            ["Telegram: envoyé", ""],
+            ["Appel: envoyé", ""]
+          ]
+        }
+      ]
+    },
+    "taken": {
+      "title": "Pris en charge",
+      "by": "Pris en charge par Mia Novak",
+      "after": "7 min après l’alerte"
+    },
+    "done": {
+      "title": "Clos",
+      "at": "03:46",
+      "after": "Clos après 34 min"
+    },
+    "issue": {
+      "title": "Jira · OPS-482",
+      "state": "In Progress",
+      "assignee": "Assigné à Mia Novak",
+      "open": "Ouvrir dans Jira"
+    },
+    "status": {
+      "title": "Page de statut",
+      "notice": "Errors at checkout",
+      "shown": "marqué comme résolu",
+      "open": "Ouvrir la page"
+    },
+    "review": {
+      "title": "Bilan de l’incident",
+      "draft": "Brouillon de l’IA",
+      "text": [
+        "What happened",
+        "At 03:12 Grafana reported 5xx errors on the Checkout API. Mia took the incident after 7 minutes.",
+        "Cause",
+        "Release 4.12 opened more database connections than the pool allows.",
+        "What we did",
+        "Rolled back release 4.12 at 03:41. Errors stopped by 03:46."
+      ],
+      "edit": "Modifier sur la page de l’incident"
+    },
+    "log": {
+      "title": "Log",
+      "by": "Mia Novak",
+      "lines": [
+        "03:11:48 INFO  api-7f9c GET /v1/orders 200",
+        "03:11:55 WARN  api-7f9c pool: 48 of 50 in use",
+        "03:12:01 ERROR api-7f9c db: FATAL: remaining",
+        "03:12:01 ERROR api-7f9c POST /v1/checkout 500"
+      ],
+      "finding": "The database stopped taking new connections, then checkout began to answer 5xx.",
+      "startsAt": "Commence à",
+      "first": "03:12:01 ERROR api-7f9c db: FATAL: remaining connection slots are reserved",
+      "cause": "Cause probable :",
+      "causeText": "The database connection pool ran out.",
+      "again": "Analyser à nouveau"
+    },
+    "tasks": {
+      "one": "Tâche",
+      "accepted": "acceptée",
+      "proposed": "proposée",
+      "accept": "Accepter",
+      "dismiss": "Écarter",
+      "list": [
+        {
+          "title": "Cap database connections per instance before the next release",
+          "why": "The log shows the pool ran out before the first 5xx.",
+          "issue": "OPS-501 dans Jira"
+        },
+        {
+          "title": "Alert when 80% of the connection pool is in use",
+          "why": "A warning came 13 seconds before the errors and woke nobody.",
+          "issue": ""
+        }
+      ]
+    },
+    "arrows": {
+      "woke": "prévenu",
+      "summary": "résumé",
+      "issue": "ticket",
+      "took": "pris en charge",
+      "closed": "clos",
+      "review": "bilan",
+      "customers": "clients",
+      "tasks": "tâches"
+    },
+    "ask": "Posez une question, par exemple : qui a été prévenu en premier ?",
+    "askButton": "Demander"
   }
 }

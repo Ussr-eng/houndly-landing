@@ -307,6 +307,7 @@ export const pl: UiStrings = {
           'Webhooki alertów i import z Opsgenie',
           '{checks} kontroli URL i {heartbeats} kontroli heartbeat dla zadań cron',
           'Terminy CRA, NIS2 i RODO',
+          'Tablica incydentu odświeżana na żywo',
         ],
         soon: [],
       },
@@ -320,6 +321,7 @@ export const pl: UiStrings = {
           'Import z Opsgenie',
           'Zegary CRA, NIS2 i RODO',
           'Projekty każdego zgłoszenia od AI',
+          'AI na tablicy incydentu: pytania, analiza logu, zadania na później',
         ],
         soon: [],
       },
@@ -457,6 +459,7 @@ export const pl: UiStrings = {
         escalation: 'Zobacz, co się stanie, zanim się stanie',
         clocks: 'Terminy CRA, NIS2 i RODO startują razem z incydentem',
         import: 'Zaimportowane w jednym kroku, z cofnięciem',
+        board: 'Cały incydent na jednej tablicy, AI czyta log',
       },
     },
     screens: {
@@ -528,6 +531,10 @@ export const pl: UiStrings = {
         title: 'Odpowiadaj ze Slacka lub Teams',
         text: 'Przejmij lub przekaż incydent bez otwierania aplikacji. Heartbeats budzą Cię, gdy zadanie cron ucichnie.',
         message: 'P1 · Checkout API: 5xx powyżej 5% · Mia ma dyżur',
+      },
+      board: {
+        title: 'Tablica incydentu, która wypełnia się sama',
+        text: 'Alert, kto został powiadomiony, zgłoszenie i przegląd na jednej planszy. Wklej log, a AI zaproponuje zadania na później.',
       },
     },
     ask: {
@@ -845,6 +852,36 @@ export const pl: UiStrings = {
           },
         ],
         after: [],
+        links: [],
+      },
+      {
+        id: 'board',
+        nav: 'Tablica incydentu',
+        heading: 'Po alercie: incydent na jednej tablicy',
+        paragraphs: [
+          'Każdy incydent ma swoją tablicę: alert, kto został powiadomiony, zgłoszenie w Jira lub Linear, komunikat na stronie statusu i przegląd, połączone strzałkami w kolejności zdarzeń. Tablica odświeża się na żywo, gdy zespół pracuje, a każdy może przesuwać karty i dodawać notatki.',
+        ],
+        points: [
+          {
+            lead: 'Wklej log.',
+            text: 'Połóż na tablicy linie logu z czasu incydentu. AI znajduje linię, od której się zaczęło, i podaje prawdopodobną przyczynę. Adresy e-mail, adresy IP, klucze i imiona są usuwane, zanim AI go przeczyta.',
+          },
+          {
+            lead: 'Pytania, na które oś czasu nie odpowiada.',
+            text: 'AI pyta tylko o to, czego potrzebuje przegląd, a czego nikt nie zapisał. Twoje odpowiedzi trafiają do szkicu przeglądu.',
+          },
+          {
+            lead: 'Zadania na później.',
+            text: 'AI proponuje, co zrobić, żeby to się nie powtórzyło. Przyjmij zadanie i utwórz je w Jira lub Linear jednym kliknięciem.',
+          },
+          {
+            lead: 'Zapytaj o incydent.',
+            text: 'Kto został powiadomiony pierwszy? Ile minęło, zanim ktoś go przejął? Odpowiedź pochodzi z osi czasu.',
+          },
+        ],
+        after: [
+          'Tablica jest częścią każdego planu i wymaga ekranu komputera. AI na tablicy jest częścią płatnych planów i pierwszego miesiąca.',
+        ],
         links: [],
       },
       {
@@ -1583,7 +1620,7 @@ export const pl: UiStrings = {
     description:
       'Jakie dane osobowe zbiera Within24, po co, którzy dostawcy je przetwarzają, jak długo je przechowujemy i jak skorzystać ze swoich praw.',
     lastUpdated: 'Ostatnia aktualizacja',
-    updatedOn: '5 grudnia 2026',
+    updatedOn: '17 grudnia 2026',
     translationNote:
       'To jest tłumaczenie. Jeśli różni się od wersji angielskiej, obowiązuje wersja angielska.',
     intro:
@@ -1643,6 +1680,11 @@ export const pl: UiStrings = {
                   'Czat pomocy w aplikacji internetowej (app.within24.app)',
                   'E-mail Twojego konta i Twój workspace, wiadomości, które piszesz, dołączone obrazy (zapisane ponownie bez lokalizacji, danych aparatu i innych szczegółów pliku), odpowiedzi AI, strona, z której piszesz, język aplikacji i czas.',
                   'Aby odpowiedzieć na Twoje pytanie, aby zespół mógł naprawić to, co zgłaszasz, i odpowiedzieć e-mailem, oraz aby zdecydować, co zbudować dalej.',
+                ],
+                [
+                  'AI przy incydentach (aplikacja internetowa)',
+                  'Gdy korzystasz z AI przy incydentach (podsumowania alertów, szkice omówień, pytania i odpowiedzi na tablicy incydentu): treść alertu, oś czasu incydentu i notatki Twojego zespołu są wysyłane do modelu AI (Anthropic), który pisze tekst. W szkicach omówień i na tablicy imiona i nazwiska osób są najpierw zastępowane etykietami. Adresy e-mail i numery telefonów nigdy nie są wysyłane.',
+                  'Aby napisać podsumowanie, szkic omówienia lub odpowiedź, o którą prosisz.',
                 ],
                 [
                   'Dziennik aktywności w aplikacji internetowej (app.within24.app)',
@@ -1733,7 +1775,7 @@ export const pl: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów oraz krótkie notatki dla naszego zespołu o tym, jak przestrzeń korzysta z Within24 (model AI)',
+                  'Pisze odpowiedzi sprawdzenia CRA, przewodnika AI, czatu „Zapytaj nasze AI” i czatu pomocy w aplikacji internetowej na podstawie tego, co wpisujesz, i dołączonych obrazów oraz krótkie notatki dla naszego zespołu o tym, jak przestrzeń korzysta z Within24 oraz podsumowania alertów, szkice omówień i odpowiedzi na tablicy w AI przy incydentach (model AI)',
                   'Spółka w USA',
                   '[Polityka prywatności Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],

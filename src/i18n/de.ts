@@ -313,6 +313,7 @@ export const de: UiStrings = {
           'Alarm-Webhooks und Opsgenie-Import',
           '{checks} URL-Prüfungen und {heartbeats} Heartbeat-Prüfungen für Cronjobs',
           'Fristen für CRA, NIS2 und DSGVO',
+          'Vorfall-Board mit Live-Aktualisierung',
         ],
         soon: [],
       },
@@ -326,6 +327,7 @@ export const de: UiStrings = {
           'Import aus Opsgenie',
           'Fristen nach CRA, NIS2 und DSGVO',
           'KI-Entwürfe jeder Meldung',
+          'KI auf dem Vorfall-Board: Fragen, Log-Analyse, Folgeaufgaben',
         ],
         soon: [],
       },
@@ -466,6 +468,7 @@ export const de: UiStrings = {
         escalation: 'Sehen, was passiert, bevor es passiert',
         clocks: 'CRA-, NIS2- und DSGVO-Fristen starten mit dem Vorfall',
         import: 'In einem Schritt importiert, mit Rückgängig',
+        board: 'Der ganze Vorfall auf einem Board, die KI liest das Log',
       },
     },
     screens: {
@@ -537,6 +540,10 @@ export const de: UiStrings = {
         title: 'Antworten aus Slack oder Teams',
         text: 'Einen Vorfall übernehmen oder weitergeben, ohne die App zu öffnen. Heartbeats wecken Sie, wenn ein Cron-Job verstummt.',
         message: 'P1 · Checkout-API: 5xx über 5 % · Mia hat Bereitschaft',
+      },
+      board: {
+        title: 'Ein Vorfall-Board, das sich selbst füllt',
+        text: 'Alarm, wer benachrichtigt wurde, Ticket und Auswertung auf einer Fläche. Fügen Sie ein Log ein, und die KI schlägt Folgeaufgaben vor.',
       },
     },
     ask: {
@@ -856,6 +863,36 @@ export const de: UiStrings = {
           },
         ],
         after: [],
+        links: [],
+      },
+      {
+        id: 'board',
+        nav: 'Vorfall-Board',
+        heading: 'Nach dem Alarm: der Vorfall auf einem Board',
+        paragraphs: [
+          'Jeder Vorfall bekommt ein Board: der Alarm, wer benachrichtigt wurde, das Ticket in Jira oder Linear, die Meldung auf der Statusseite und die Auswertung, mit Pfeilen in der Reihenfolge verbunden, in der es geschah. Es aktualisiert sich live, während das Team arbeitet, und alle können Karten verschieben und Notizen hinzufügen.',
+        ],
+        points: [
+          {
+            lead: 'Log einfügen.',
+            text: 'Legen Sie die Logzeilen aus der Zeit des Vorfalls auf das Board. Die KI findet die Zeile, mit der es begann, und nennt die wahrscheinliche Ursache. E-Mail-Adressen, IP-Adressen, Schlüssel und Namen werden entfernt, bevor die KI es liest.',
+          },
+          {
+            lead: 'Fragen, die der Verlauf nicht beantwortet.',
+            text: 'Die KI fragt nur, was eine Auswertung braucht und niemand aufgeschrieben hat. Ihre Antworten fließen in den Entwurf der Auswertung.',
+          },
+          {
+            lead: 'Folgeaufgaben.',
+            text: 'Die KI schlägt vor, was zu tun ist, damit es nicht wieder passiert. Nehmen Sie eine Aufgabe an und legen Sie sie mit einem Klick in Jira oder Linear an.',
+          },
+          {
+            lead: 'Zum Vorfall fragen.',
+            text: 'Wer wurde zuerst benachrichtigt? Wie lange dauerte es, bis jemand übernahm? Die Antwort kommt aus dem Verlauf.',
+          },
+        ],
+        after: [
+          'Das Board gehört zu jedem Tarif und braucht einen Computerbildschirm. Die KI auf dem Board gehört zu den bezahlten Tarifen und zum ersten Monat.',
+        ],
         links: [],
       },
       {
@@ -1600,7 +1637,7 @@ export const de: UiStrings = {
     description:
       'Welche personenbezogenen Daten Within24 erhebt, warum, welche Anbieter sie verarbeiten, wie lange wir sie speichern und wie Sie Ihre Rechte nutzen.',
     lastUpdated: 'Zuletzt aktualisiert',
-    updatedOn: '5. Dezember 2026',
+    updatedOn: '17. Dezember 2026',
     translationNote:
       'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
     intro:
@@ -1660,6 +1697,11 @@ export const de: UiStrings = {
                   'Hilfe-Chat in der Web-App (app.within24.app)',
                   'Die E-Mail Ihres Kontos und Ihr Workspace, Ihre Nachrichten, angehängte Bilder (neu gespeichert ohne Standort, Kameradaten und andere Dateiangaben), die Antworten der KI, die Seite, von der Sie schreiben, die Sprache der App und die Uhrzeit.',
                   'Um Ihre Frage zu beantworten, damit das Team behebt, was Sie melden, und per E-Mail antwortet, und um zu entscheiden, was wir als Nächstes bauen.',
+                ],
+                [
+                  'KI bei Vorfällen (Web-App)',
+                  'Wenn Sie KI bei Vorfällen nutzen (Alarm-Zusammenfassungen, Entwürfe der Nachbetrachtung, Fragen und Antworten auf dem Vorfall-Board): Der Alarmtext, der Verlauf des Vorfalls und die Notizen Ihres Teams werden an ein KI-Modell (Anthropic) gesendet, das den Text schreibt. Für Entwürfe der Nachbetrachtung und das Board werden Namen von Personen vorher durch Platzhalter ersetzt. E-Mail-Adressen und Telefonnummern werden nie gesendet.',
+                  'Um die Zusammenfassung, den Entwurf der Nachbetrachtung oder die gewünschte Antwort zu schreiben.',
                 ],
                 [
                   'Aktivitätsprotokoll in der Web-App (app.within24.app)',
@@ -1750,7 +1792,7 @@ export const de: UiStrings = {
                 ],
                 [
                   'Anthropic, PBC',
-                  'Schreibt die Antworten der CRA-Prüfung, des KI-Guides, des Chats „Fragen Sie unsere KI“ und des Hilfe-Chats in der Web-App aus Ihren Eingaben und angehängten Bildern sowie kurze Notizen für unser Team, wie ein Arbeitsbereich Within24 nutzt (KI-Modell)',
+                  'Schreibt die Antworten der CRA-Prüfung, des KI-Guides, des Chats „Fragen Sie unsere KI“ und des Hilfe-Chats in der Web-App aus Ihren Eingaben und angehängten Bildern sowie kurze Notizen für unser Team, wie ein Arbeitsbereich Within24 nutzt sowie die Alarm-Zusammenfassungen, Entwürfe der Nachbetrachtung und Board-Antworten der KI bei Vorfällen (KI-Modell)',
                   'Unternehmen in den USA',
                   '[Datenschutzerklärung von Anthropic](https://www.anthropic.com/legal/privacy)',
                 ],

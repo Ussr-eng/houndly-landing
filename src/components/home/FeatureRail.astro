@@ -4,6 +4,7 @@
 // guide can light up the ones that cover the visitor's problem (src/lib/fit-check/api.ts). Each
 // card's title links to its section of /on-call/ (or the Opsgenie and CRA pages).
 import { t } from '../../i18n';
+import { appWords } from '../../i18n/app';
 import { localizedPath, type Locale } from '../../i18n/config';
 
 interface Props {
@@ -15,6 +16,7 @@ const home = t(locale).home;
 const f = home.features;
 const sc = home.screens;
 const e = home.example;
+const bd = appWords(locale).board;
 const answer = t(locale).oncall.visuals.answer;
 const times = ['03:00', '03:05', '03:06'];
 // People, schedules and escalation policies, as on the import preview.
@@ -203,6 +205,36 @@ const moved = [
           <a href={`${localizedPath(locale, '/on-call/')}#answer`}>{f.chat.title}</a>
         </h3>
         <p>{f.chat.text}</p>
+      </div>
+    </li>
+    <li class="feat" data-module="alerts">
+      <div class="feat__scene feat__scene--glow" aria-hidden="true">
+        <div class="flow">
+          <p class="flow__card">
+            <span class="flow__logo flow__logo--alert">!</span>
+            <span>{bd.alert.title}</span>
+            <small>{bd.alert.at}</small>
+          </p>
+          <span class="flow__arrow"></span>
+          <p class="flow__card">
+            <span class="flow__logo">≡</span>
+            <span>{bd.log.title}</span>
+            <small>AI</small>
+          </p>
+          <span class="flow__arrow"></span>
+          <p class="flow__card flow__card--ai">
+            <span class="flow__logo flow__logo--ok">✓</span>
+            <span>{bd.tasks.one}</span>
+            <small>OPS-501</small>
+          </p>
+        </div>
+      </div>
+      <div class="feat__copy">
+        <span class="feat__fit">{f.fit}</span>
+        <h3>
+          <a href={`${localizedPath(locale, '/on-call/')}#board`}>{f.board.title}</a>
+        </h3>
+        <p>{f.board.text}</p>
       </div>
     </li>
   </ul>
@@ -698,6 +730,62 @@ const moved = [
     font-weight: 500;
     background: var(--brand);
     border-color: transparent;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow__card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem !important;
+    font-weight: 500;
+    background: #12151b;
+    border: 1px solid #2a3040;
+    border-radius: 10px;
+  }
+
+  .flow__card--ai {
+    border-color: #34406a;
+    box-shadow: 0 0 0 3px rgb(138 168 255 / 0.07);
+  }
+
+  .flow__card small {
+    margin-left: auto;
+    color: #858b99;
+    font-weight: 400;
+  }
+
+  .flow__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    background: #1b1f27;
+    border-radius: 6px;
+  }
+
+  .flow__logo--alert {
+    background: #ea580c;
+  }
+
+  .flow__logo--ok {
+    color: #86efac;
+    background: #0e2618;
+  }
+
+  .flow__arrow {
+    align-self: center;
+    width: 1.6px;
+    height: 0.875rem;
+    background: #5b6c9c;
   }
 
   @media (prefers-reduced-motion: reduce) {
