@@ -1642,7 +1642,7 @@ export const en = {
     description:
       'What personal data Within24 collects, why, which providers process it, how long we keep it and how to use your rights.',
     lastUpdated: 'Last updated',
-    updatedOn: '17 December 2026',
+    updatedOn: '25 December 2026',
     // Shown on translations only (not on the English page): the English text is the binding one.
     translationNote:
       'This is a translation. If it differs from the English version, the English version applies.',
@@ -1709,7 +1709,7 @@ export const en = {
                 ],
                 [
                   'AI on incidents (web app)',
-                  'When you use AI on incidents (alert summaries, review drafts, questions and answers on the incident board): the alert text, the incident timeline and your team’s notes are sent to an AI model (Anthropic) to write the text. For review drafts and the board, people’s names are replaced with labels first. Emails and phone numbers are never sent.',
+                  'When you use AI on incidents (alert summaries, review drafts, questions and answers on the incident board): the alert text, the incident timeline and your team’s notes are sent to an AI model (Anthropic) to write the text. To answer a question on the board, the model can also look up your team’s other incidents (their alerts, timelines, notes and reviews) and who is on call. For review drafts and the board, people’s names are replaced with labels first. Emails and phone numbers are never sent.',
                   'To write the summary, the review draft or the answer you asked for.',
                 ],
                 [
