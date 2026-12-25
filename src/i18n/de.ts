@@ -1637,7 +1637,7 @@ export const de: UiStrings = {
     description:
       'Welche personenbezogenen Daten Within24 erhebt, warum, welche Anbieter sie verarbeiten, wie lange wir sie speichern und wie Sie Ihre Rechte nutzen.',
     lastUpdated: 'Zuletzt aktualisiert',
-    updatedOn: '17. Dezember 2026',
+    updatedOn: '25. Dezember 2026',
     translationNote:
       'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
     intro:
@@ -1700,7 +1700,7 @@ export const de: UiStrings = {
                 ],
                 [
                   'KI bei Vorfällen (Web-App)',
-                  'Wenn Sie KI bei Vorfällen nutzen (Alarm-Zusammenfassungen, Entwürfe der Nachbetrachtung, Fragen und Antworten auf dem Vorfall-Board): Der Alarmtext, der Verlauf des Vorfalls und die Notizen Ihres Teams werden an ein KI-Modell (Anthropic) gesendet, das den Text schreibt. Für Entwürfe der Nachbetrachtung und das Board werden Namen von Personen vorher durch Platzhalter ersetzt. E-Mail-Adressen und Telefonnummern werden nie gesendet.',
+                  'Wenn Sie KI bei Vorfällen nutzen (Alarm-Zusammenfassungen, Entwürfe der Nachbetrachtung, Fragen und Antworten auf dem Vorfall-Board): Der Alarmtext, der Verlauf des Vorfalls und die Notizen Ihres Teams werden an ein KI-Modell (Anthropic) gesendet, das den Text schreibt. Um eine Frage auf dem Board zu beantworten, kann das Modell außerdem andere Vorfälle Ihres Teams (deren Alarme, Verläufe, Notizen und Nachbetrachtungen) nachschlagen und nachsehen, wer Bereitschaft hat. Für Entwürfe der Nachbetrachtung und das Board werden Namen von Personen vorher durch Platzhalter ersetzt. E-Mail-Adressen und Telefonnummern werden nie gesendet.',
                   'Um die Zusammenfassung, den Entwurf der Nachbetrachtung oder die gewünschte Antwort zu schreiben.',
                 ],
                 [

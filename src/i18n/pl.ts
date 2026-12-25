@@ -1620,7 +1620,7 @@ export const pl: UiStrings = {
     description:
       'Jakie dane osobowe zbiera Within24, po co, którzy dostawcy je przetwarzają, jak długo je przechowujemy i jak skorzystać ze swoich praw.',
     lastUpdated: 'Ostatnia aktualizacja',
-    updatedOn: '17 grudnia 2026',
+    updatedOn: '25 grudnia 2026',
     translationNote:
       'To jest tłumaczenie. Jeśli różni się od wersji angielskiej, obowiązuje wersja angielska.',
     intro:
@@ -1683,7 +1683,7 @@ export const pl: UiStrings = {
                 ],
                 [
                   'AI przy incydentach (aplikacja internetowa)',
-                  'Gdy korzystasz z AI przy incydentach (podsumowania alertów, szkice omówień, pytania i odpowiedzi na tablicy incydentu): treść alertu, oś czasu incydentu i notatki Twojego zespołu są wysyłane do modelu AI (Anthropic), który pisze tekst. W szkicach omówień i na tablicy imiona i nazwiska osób są najpierw zastępowane etykietami. Adresy e-mail i numery telefonów nigdy nie są wysyłane.',
+                  'Gdy korzystasz z AI przy incydentach (podsumowania alertów, szkice omówień, pytania i odpowiedzi na tablicy incydentu): treść alertu, oś czasu incydentu i notatki Twojego zespołu są wysyłane do modelu AI (Anthropic), który pisze tekst. Aby odpowiedzieć na pytanie na tablicy, model może też sprawdzić inne incydenty Twojego zespołu (ich alerty, osie czasu, notatki i omówienia) oraz to, kto ma dyżur. W szkicach omówień i na tablicy imiona i nazwiska osób są najpierw zastępowane etykietami. Adresy e-mail i numery telefonów nigdy nie są wysyłane.',
                   'Aby napisać podsumowanie, szkic omówienia lub odpowiedź, o którą prosisz.',
                 ],
                 [
