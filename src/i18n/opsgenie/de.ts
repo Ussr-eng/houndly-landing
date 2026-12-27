@@ -15,7 +15,7 @@ export const de: OpsgenieStrings = {
     },
     cta: {
       heading: 'Testen Sie den Import mit Ihrem eigenen Konto',
-      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und öffnen Sie in der App „Import aus Opsgenie“. Den Import können Sie jederzeit rückgängig machen.',
+      text: 'Registrieren Sie sich mit Ihrer geschäftlichen E-Mail und öffnen Sie in der App „Import aus Opsgenie“. Den Import können Sie rückgängig machen.',
       price: '49 € im Monat für bis zu 5 Personen, nicht pro Person. Anrufe inklusive.',
       short:
         'Within24 ist Bereitschaft für Teams von 3 bis 20 Personen. Opsgenie-Einrichtung importieren, erster Monat kostenlos.',
@@ -236,7 +236,7 @@ export const de: OpsgenieStrings = {
     heading: 'So importieren Sie Ihre Opsgenie-Einrichtung in Within24',
     ogHighlight: 'in Within24',
     lead: 'Der Import liest Ihr Opsgenie-Konto einmal und legt Personen, Teams, Dienstpläne, Eskalationsrichtlinien und Alarmquellen in einem Schritt an. Meist dauert das unter einer Minute, und Sie können es rückgängig machen.',
-    checked: 'Zuletzt geprüft am 4. Dezember 2026 anhand der aktuellen Version der App.',
+    checked: 'Zuletzt geprüft am 27. Dezember 2026 anhand der aktuellen Version der App.',
     sections: [
       {
         id: 'before',
@@ -311,12 +311,12 @@ export const de: OpsgenieStrings = {
               [
                 'Dienstpläne',
                 'Dienstpläne',
-                'Ein Dienstplan pro Opsgenie-Rotation. Ausgeschaltete Pläne und beendete Rotationen bleiben außen vor.',
+                'Mit ihren Rotationen und Zeiten, bis zu 6 Rotationen pro Dienstplan. Ausgeschaltete Pläne und beendete Rotationen bleiben außen vor.',
               ],
               [
                 'Vertretungen',
                 'Vertretungen',
-                'Nur Vertretungen für eine Person und kürzer als ein Jahr.',
+                'Nur Vertretungen für eine Person, für den ganzen Dienstplan und kürzer als ein Jahr.',
               ],
               [
                 'Eskalationsrichtlinien',
@@ -345,10 +345,13 @@ export const de: OpsgenieStrings = {
             kind: 'table',
             columns: ['In Opsgenie', 'In Within24'],
             rows: [
-              ['Ein Dienstplan mit mehreren Rotationen', 'Ein Dienstplan pro Rotation'],
+              [
+                'Ein Dienstplan mit mehreren Rotationen',
+                'Ein Dienstplan mit denselben Rotationen. Wo sich zwei überschneiden, hat nur eine Person Bereitschaft',
+              ],
               [
                 'Bereitschaft nur zu bestimmten Zeiten',
-                'Bereitschaft rund um die Uhr; Sie können das ändern',
+                'Bleibt erhalten. Nicht lesbare Zeiten werden zu rund um die Uhr',
               ],
               ['„Next“ oder „previous“ in Bereitschaft', 'Wer in dem Moment Bereitschaft hat'],
               ['„Team admins“ in einer Richtlinie', 'Alle Mitglieder des Teams'],
@@ -389,7 +392,7 @@ export const de: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: '„Import rückgängig machen“ löscht die Personen, Teams, Dienstpläne, Richtlinien und Dienste, die dieser Import angelegt hat. Was vorher in Ihrem Arbeitsbereich war, bleibt.',
+            text: '„Import rückgängig machen“ löscht die Personen, Teams, Dienstpläne, Richtlinien und Dienste, die dieser Import angelegt hat. Was vorher in Ihrem Arbeitsbereich war, bleibt. Wird etwas aus dem Import schon benutzt, zum Beispiel ein Dienst mit Vorfällen, wird nichts gelöscht, und Sie sehen, was Sie zuerst ändern müssen.',
           },
           {
             kind: 'p',
@@ -456,7 +459,7 @@ export const de: OpsgenieStrings = {
               [
                 'Dienstpläne und Rotationen',
                 'Ja, mit Zeitbeschränkungen',
-                'Wöchentliche Pläne, Tausch und Vertretungen, im Kalender bearbeitet',
+                'Rotationen mit festen Zeiten, Tausch und Vertretungen, im Kalender bearbeitet',
               ],
               [
                 'Eskalationsrichtlinien',
@@ -467,7 +470,11 @@ export const de: OpsgenieStrings = {
               ['SMS', 'Ja', 'Noch nicht'],
               ['Mobile App', 'Ja', 'Noch nicht; stattdessen Telegram, Slack und E-Mail'],
               ['Heartbeats', 'Ja', 'Ja'],
-              ['Integrationen', 'Viele fertige', 'Ein Alarm-Webhook für alles, was HTTP sendet'],
+              [
+                'Integrationen',
+                'Viele fertige',
+                'Anleitungen für die gängigen Monitoring-Tools, ein Webhook für alles andere, Tickets in Jira und Linear',
+              ],
               [
                 'EU-Meldefristen (CRA, NIS2, DSGVO)',
                 'Nein',
@@ -493,7 +500,7 @@ export const de: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Opsgenie kann eine Rotation auf bestimmte Zeiten begrenzen und mehrere Rotationen in einem Dienstplan kombinieren. Within24 hat eine Rotation pro Dienstplan und zeigt Lücken, bevor die Nacht kommt. Übergaben verschieben Sie per Drag-and-drop im Kalender, und vor dem Speichern einer Richtlinie prüfen Sie, wer zu einem beliebigen Zeitpunkt geweckt würde.',
+            text: 'Beide können eine Rotation auf bestimmte Zeiten begrenzen und mehrere Rotationen in einem Dienstplan kombinieren, in Within24 bis zu sechs. Within24 zeigt außerdem Lücken, bevor die Nacht kommt. Übergaben verschieben Sie per Drag-and-drop im Kalender, und vor dem Speichern einer Richtlinie prüfen Sie, wer zu einem beliebigen Zeitpunkt geweckt würde.',
           },
         ],
       },
@@ -517,7 +524,7 @@ export const de: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Opsgenie hat viele fertige Integrationen. Within24 hat einen Alarm-Webhook, der Alarme von allem annimmt, was HTTP senden kann: Grafana, Prometheus Alertmanager, Zabbix, Sentry, CloudWatch und anderen. Wiederholte Alarme werden zu einem Vorfall zusammengefasst.',
+            text: 'Opsgenie hat viele fertige Integrationen. Within24 hat weniger: Es versteht Alarme von Grafana, Prometheus Alertmanager, Zabbix, Sentry, Datadog, Amazon CloudWatch und Uptime Kuma; alles andere kann JSON an die Alarm-URL senden. Wiederholte Alarme werden zu einem Vorfall zusammengefasst. Vorfälle können in Slack und Microsoft Teams erscheinen und Tickets in Jira oder Linear anlegen.',
           },
         ],
       },

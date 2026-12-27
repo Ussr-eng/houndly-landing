@@ -15,7 +15,7 @@ export const en: OpsgenieStrings = {
     },
     cta: {
       heading: 'Try the import on your own account',
-      text: 'Sign up with your work email, then open “Import from Opsgenie” in the app. You can undo the import at any time.',
+      text: 'Sign up with your work email, then open “Import from Opsgenie” in the app. You can undo the import.',
       price: '€49 a month for up to 5 people, not per person. Phone calls included.',
       short:
         'Within24 is on-call for teams of 3 to 20. Import your Opsgenie setup, first month free.',
@@ -233,7 +233,7 @@ export const en: OpsgenieStrings = {
     heading: 'How to import your Opsgenie setup into Within24',
     ogHighlight: 'into Within24',
     lead: 'The import reads your Opsgenie account once and creates people, teams, schedules, escalation policies and alert sources in one step. It usually takes under a minute, and you can undo it.',
-    checked: 'Last checked on 4 December 2026 against the current version of the app.',
+    checked: 'Last checked on 27 December 2026 against the current version of the app.',
     sections: [
       {
         id: 'before',
@@ -305,9 +305,13 @@ export const en: OpsgenieStrings = {
               [
                 'Schedules',
                 'Schedules',
-                'One schedule per Opsgenie rotation. Turned-off schedules and ended rotations are left out.',
+                'With their rotations and hours, up to 6 rotations in a schedule. Turned-off schedules and ended rotations are left out.',
               ],
-              ['Overrides', 'Overrides', 'Only overrides for a person and shorter than a year.'],
+              [
+                'Overrides',
+                'Overrides',
+                'Only overrides for a person, for the whole schedule and shorter than a year.',
+              ],
               [
                 'Escalation policies',
                 'Escalation policies',
@@ -335,8 +339,14 @@ export const en: OpsgenieStrings = {
             kind: 'table',
             columns: ['In Opsgenie', 'In Within24'],
             rows: [
-              ['A schedule with several rotations', 'One schedule per rotation'],
-              ['On call only at certain hours', 'On call around the clock; you can change it'],
+              [
+                'A schedule with several rotations',
+                'One schedule with the same rotations. Where two overlap, only one person is on call',
+              ],
+              [
+                'On call only at certain hours',
+                'Kept. Hours that cannot be read become around the clock',
+              ],
               ['“Next” or “previous” on call', 'Whoever is on call at that moment'],
               ['“Team admins” in a policy', 'Every member of the team'],
               [
@@ -379,7 +389,7 @@ export const en: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: '“Undo import” deletes the people, teams, schedules, policies and services that import created. What was in your workspace before stays.',
+            text: '“Undo import” deletes the people, teams, schedules, policies and services that import created. What was in your workspace before stays. If something from the import is already in use, for example a service with incidents, nothing is deleted and you see what to change first.',
           },
           {
             kind: 'p',
@@ -446,7 +456,7 @@ export const en: OpsgenieStrings = {
               [
                 'Schedules and rotations',
                 'Yes, with time restrictions',
-                'Weekly rotas, swaps and overrides, edited on a calendar',
+                'Rotations with set hours, swaps and overrides, edited on a calendar',
               ],
               [
                 'Escalation policies',
@@ -460,7 +470,7 @@ export const en: OpsgenieStrings = {
               [
                 'Integrations',
                 'Many ready-made ones',
-                'One alert webhook for anything that sends HTTP',
+                'Set-up for the common monitoring tools, a webhook for the rest, issues in Jira and Linear',
               ],
               [
                 'EU reporting clocks (CRA, NIS2, GDPR)',
@@ -487,7 +497,7 @@ export const en: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Opsgenie can limit a rotation to certain hours and combine several rotations in one schedule. Within24 keeps one rotation per schedule and shows gaps before the night comes. You move hand-offs by dragging them on a calendar, and you can check who would be woken at any moment before you save a policy.',
+            text: 'Both can limit a rotation to certain hours and combine several rotations in one schedule, up to six in Within24. Within24 also shows gaps before the night comes. You move hand-offs by dragging them on a calendar, and you can check who would be woken at any moment before you save a policy.',
           },
         ],
       },
@@ -511,7 +521,7 @@ export const en: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Opsgenie has many ready-made integrations. Within24 has one alert webhook that takes alerts from anything that can send HTTP: Grafana, Prometheus Alertmanager, Zabbix, Sentry, CloudWatch and others. Repeated alerts are grouped into one incident.',
+            text: 'Opsgenie has many ready-made integrations. Within24 has fewer: it understands alerts from Grafana, Prometheus Alertmanager, Zabbix, Sentry, Datadog, Amazon CloudWatch and Uptime Kuma, and anything else can send JSON to the alert URL. Repeated alerts are grouped into one incident. Incidents can appear in Slack and Microsoft Teams and open issues in Jira or Linear.',
           },
         ],
       },

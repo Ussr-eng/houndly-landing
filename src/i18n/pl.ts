@@ -133,7 +133,7 @@ export const pl: UiStrings = {
     steps: [
       'Zarejestruj incydent raz. Startuje każdy zegar prawny, który ma zastosowanie.',
       'Przed każdym terminem osoba dyżurna jest powiadamiana, aż ktoś potwierdzi.',
-      'Projekt każdego zgłoszenia jest gotowy przed jego terminem.',
+      'AI przygotowuje projekt każdego zgłoszenia na podstawie incydentu; sprawdzasz go i składasz.',
     ],
     link: 'Zobacz plany',
   },
@@ -330,10 +330,10 @@ export const pl: UiStrings = {
         description: 'Dla zespołów z działem wsparcia i kilkoma produktami.',
         features: [
           'Bez limitu produktów',
-          'Eksport audytowy',
+          'Wstępna ocena każdego alertu przez AI',
           'Przycisk „Zadzwoń do programisty” dla wsparcia',
         ],
-        soon: ['Wstępna ocena każdego alertu przez AI'],
+        soon: ['Eksport audytowy'],
       },
     },
     formHeading: 'Dołącz do wczesnego dostępu',
@@ -529,7 +529,7 @@ export const pl: UiStrings = {
       },
       chat: {
         title: 'Odpowiadaj ze Slacka lub Teams',
-        text: 'Przejmij lub przekaż incydent bez otwierania aplikacji. Heartbeats budzą Cię, gdy zadanie cron ucichnie.',
+        text: 'Przejmij lub zamknij incydent bez otwierania aplikacji. Heartbeats budzą Cię, gdy zadanie cron ucichnie.',
         message: 'P1 · Checkout API: 5xx powyżej 5% · Mia ma dyżur',
       },
       board: {
@@ -850,6 +850,10 @@ export const pl: UiStrings = {
             lead: 'Pełna historia.',
             text: 'Każda wysłana wiadomość, czy dotarła, i kto co zrobił i kiedy.',
           },
+          {
+            lead: 'Zgłoszenia w Jira i Linear.',
+            text: 'Każdy nowy incydent może dostać własne zgłoszenie z linkiem zwrotnym. Przejęcie i zamknięcie incydentu dodaje do niego komentarz.',
+          },
         ],
         after: [],
         links: [],
@@ -924,6 +928,10 @@ export const pl: UiStrings = {
             lead: 'Okna ciszy.',
             text: 'Bez alertów w nocy lub w weekendy. Wywołanie pominięte w oknie wysyła alert, gdy okno się skończy.',
           },
+          {
+            lead: 'Sprawdzanie adresów URL.',
+            text: 'Within24 może też otwierać Twój adres WWW nawet co minutę i budzi osobę dyżurną, gdy dwa razy z rzędu nie odpowie.',
+          },
         ],
         after: [],
         links: [],
@@ -963,8 +971,12 @@ export const pl: UiStrings = {
             text: 'Integracja WebHooks i akcja w regule alertu. Powtórzenia jednego issue z Sentry są liczone przy jednym incydencie.',
           },
           {
+            lead: 'Zabbix, Datadog, Uptime Kuma i Amazon CloudWatch.',
+            text: 'Aplikacja pokazuje, co wkleić w każdym z nich. Gdy problem minie, incydent zamyka się sam.',
+          },
+          {
             lead: 'Wszystko inne.',
-            text: 'Zabbix, New Relic, Uptime Kuma albo własne skrypty: wyślij JSON z tytułem i wagą. Ten sam tytuł ze statusem „resolve” zamyka incydent.',
+            text: 'New Relic albo własne skrypty: wyślij JSON z tytułem i wagą. Ten sam tytuł ze statusem „resolve” zamyka incydent.',
           },
           { lead: 'Używasz PagerDuty?', text: 'Within24 może działać obok niego.' },
         ],
@@ -1012,10 +1024,9 @@ export const pl: UiStrings = {
       heading: 'Czego Within24 nie robi',
       lead: 'Żeby łatwiej było zdecydować:',
       items: [
-        'Nie monitoruje Twoich serwerów. Przyjmuje alerty od narzędzi, które to robią.',
+        'Nie monitoruje Twoich serwerów: przyjmuje alerty od narzędzi, które to robią. Sam może sprawdzić, czy adres WWW odpowiada.',
         'Na razie bez SMS-ów i aplikacji mobilnej: alerty przychodzą telefonem, Telegramem, e-mailem, w Slacku i Teams.',
         'Na razie bez wspólnego kalendarza dyżurów całego zespołu; każda osoba ma własny.',
-        'Na razie bez integracji z Jirą.',
       ],
     },
     setup: {
@@ -1086,7 +1097,7 @@ export const pl: UiStrings = {
       rows: [
         ['Users', 'Osoby'],
         ['Teams', 'Zespoły razem z członkami'],
-        ['Schedules', 'Grafiki, jeden na rotację'],
+        ['Schedules', 'Grafiki z ich rotacjami'],
         ['Overrides', 'Zastępstwa'],
         ['Escalation policies', 'Polityki eskalacji'],
         ['Integrations', 'Źródła alertów z nowymi adresami URL'],
@@ -1123,7 +1134,7 @@ export const pl: UiStrings = {
         nav: 'Grafiki',
         heading: 'Twoje grafiki w kalendarzu',
         paragraphs: [
-          'Każda rotacja Opsgenie staje się osobnym grafikiem z tymi samymi osobami. Kalendarz pokazuje cztery następne tygodnie i każdy odcinek, w którym nikt nie ma dyżuru, zanim nastąpi.',
+          'Każdy grafik z Opsgenie przechodzi ze swoimi rotacjami, osobami i godzinami. Kalendarz pokazuje cztery następne tygodnie i każdy odcinek, w którym nikt nie ma dyżuru, zanim nastąpi.',
         ],
         points: [
           {
@@ -1244,8 +1255,8 @@ export const pl: UiStrings = {
       items: [
         'Heartbeaty: ustaw je ponownie w sekcji Heartbeats. Każdy dostaje nowy adres URL.',
         'Integracje z innym kontem Opsgenie (subkonta MSP).',
-        'Jeszcze bez SMS, aplikacji mobilnej i integracji z Jirą.',
-        'Within24 nie monitoruje Twoich serwerów. Przyjmuje alerty od narzędzi, które to robią.',
+        'Jeszcze bez SMS i aplikacji mobilnej.',
+        'Within24 nie monitoruje Twoich serwerów: przyjmuje alerty od narzędzi, które to robią. Sam może sprawdzić, czy adres WWW odpowiada.',
       ],
     },
     setup: {
@@ -1365,7 +1376,7 @@ export const pl: UiStrings = {
     reports: {
       heading: 'Trzy zgłoszenia, trzy zegary',
       intro:
-        'Art. 14 przewiduje trzy etapy. Within24 uruchamia zegar dla każdego i ma gotowy projekt przed jego końcem. Każdy projekt sprawdzasz i sam składasz na pojedynczej platformie zgłoszeń ENISA.',
+        'Art. 14 przewiduje trzy etapy. Within24 uruchamia zegar dla każdego i na Twoje żądanie AI przygotowuje projekt. Każdy projekt sprawdzasz i sam składasz na pojedynczej platformie zgłoszeń ENISA.',
       due: 'Termin',
       covers: 'Co obejmuje zgłoszenie',
       within24: 'Co robi Within24',
@@ -1376,7 +1387,7 @@ export const pl: UiStrings = {
           covers:
             'Że do tego doszło i w których państwach członkowskich Twój produkt jest dostępny. W przypadku incydentów: czy wygląda na spowodowany działaniem bezprawnym lub złośliwym.',
           within24:
-            'Uruchamia zegar, gdy Twój inżynier potwierdzi alert. Dzwoni do osoby dyżurnej, aż ktoś odbierze. Przygotowuje projekt ostrzeżenia z alertu i pierwszych notatek.',
+            'Uruchamia zegary, gdy zespół oznaczy incydent jako podlegający zgłoszeniu. Dzwoni do osoby dyżurnej, aż ktoś odbierze. Przygotowuje projekt ostrzeżenia z alertu i pierwszych notatek.',
         },
         {
           name: 'Powiadomienie',

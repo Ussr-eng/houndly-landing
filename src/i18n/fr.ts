@@ -133,7 +133,7 @@ export const fr: UiStrings = {
     steps: [
       'Enregistrez l’incident une seule fois. Chaque délai légal applicable démarre.',
       'Avant chaque échéance, la personne d’astreinte est alertée jusqu’à ce que quelqu’un accuse réception.',
-      'Un brouillon de chaque rapport est prêt avant son échéance.',
+      'L’IA rédige un brouillon de chaque rapport à partir de l’incident ; vous le relisez et le déposez.',
     ],
     link: 'Voir les offres',
   },
@@ -341,10 +341,10 @@ export const fr: UiStrings = {
         description: 'Pour les équipes avec un support et plusieurs produits.',
         features: [
           'Produits illimités',
-          'Export d’audit',
+          'Tri IA de chaque alerte',
           'Bouton « Appeler un développeur » pour le support',
         ],
-        soon: ['Tri IA de chaque alerte'],
+        soon: ['Export d’audit'],
       },
     },
     formHeading: 'Obtenir l’accès anticipé',
@@ -542,7 +542,7 @@ export const fr: UiStrings = {
       },
       chat: {
         title: 'Répondre depuis Slack ou Teams',
-        text: 'Prenez ou transmettez un incident sans ouvrir l’application. Les heartbeats vous réveillent quand une tâche cron se tait.',
+        text: 'Prenez ou clôturez un incident sans ouvrir l’application. Les heartbeats vous réveillent quand une tâche cron se tait.',
         message: 'P1 · API Checkout : 5xx au-dessus de 5 % · Mia est d’astreinte',
       },
       board: {
@@ -868,6 +868,10 @@ export const fr: UiStrings = {
             lead: 'Un historique complet.',
             text: 'Chaque message envoyé, s’il est bien arrivé, et qui a fait quoi et quand.',
           },
+          {
+            lead: 'Tickets dans Jira et Linear.',
+            text: 'Chaque nouvel incident peut avoir son ticket, avec un lien de retour. La prise en charge et la clôture de l’incident y ajoutent un commentaire.',
+          },
         ],
         after: [],
         links: [],
@@ -942,6 +946,10 @@ export const fr: UiStrings = {
             lead: 'Plages de silence.',
             text: 'Pas d’alerte la nuit ou le week-end. Un appel manqué pendant la plage alerte à sa fin.',
           },
+          {
+            lead: 'Contrôles d’URL.',
+            text: 'Within24 peut aussi ouvrir votre adresse web jusqu’à une fois par minute, et réveille la personne d’astreinte quand elle ne répond pas deux fois de suite.',
+          },
         ],
         after: [],
         links: [],
@@ -981,8 +989,12 @@ export const fr: UiStrings = {
             text: 'L’intégration WebHooks et une action dans une règle d’alerte. Les répétitions d’une même issue Sentry sont comptées sur un seul incident.',
           },
           {
+            lead: 'Zabbix, Datadog, Uptime Kuma et Amazon CloudWatch.',
+            text: 'L’application montre quoi coller dans chacun d’eux. Quand le problème est terminé, l’incident se clôture tout seul.',
+          },
+          {
             lead: 'Tout le reste.',
-            text: 'Zabbix, New Relic, Uptime Kuma ou vos propres scripts : envoyez du JSON avec un titre et une gravité. Le même titre avec le statut « resolve » clôture l’incident.',
+            text: 'New Relic ou vos propres scripts : envoyez du JSON avec un titre et une gravité. Le même titre avec le statut « resolve » clôture l’incident.',
           },
           { lead: 'Vous utilisez PagerDuty ?', text: 'Within24 peut fonctionner à côté.' },
         ],
@@ -1030,10 +1042,9 @@ export const fr: UiStrings = {
       heading: 'Ce que Within24 ne fait pas',
       lead: 'Pour décider vite :',
       items: [
-        'Il ne surveille pas vos serveurs. Il reçoit les alertes des outils qui le font.',
+        'Il ne surveille pas vos serveurs : il reçoit les alertes des outils qui le font. Il peut seulement vérifier lui-même qu’une adresse web répond.',
         'Pas encore de SMS ni d’application mobile : les alertes arrivent par appel, Telegram, e-mail, Slack et Teams.',
         'Pas encore de calendrier commun avec les gardes de toute l’équipe ; chaque personne a le sien.',
-        'Pas encore d’intégration Jira.',
       ],
     },
     setup: {
@@ -1104,7 +1115,7 @@ export const fr: UiStrings = {
       rows: [
         ['Utilisateurs', 'Personnes'],
         ['Équipes', 'Équipes avec leurs membres'],
-        ['Plannings', 'Plannings, un par rotation'],
+        ['Plannings', 'Plannings avec leurs rotations'],
         ['Remplacements', 'Remplacements'],
         ['Politiques d’escalade', 'Politiques d’escalade'],
         ['Intégrations', 'Sources d’alertes avec de nouvelles URL'],
@@ -1141,7 +1152,7 @@ export const fr: UiStrings = {
         nav: 'Rotations',
         heading: 'Vos rotations, sur un calendrier',
         paragraphs: [
-          'Chaque rotation Opsgenie devient son propre planning, avec les mêmes personnes. Le calendrier montre les quatre prochaines semaines et chaque période où personne n’est d’astreinte, avant qu’elle n’arrive.',
+          'Chaque planning Opsgenie arrive avec ses rotations, ses personnes et ses horaires. Le calendrier montre les quatre prochaines semaines et chaque période où personne n’est d’astreinte, avant qu’elle n’arrive.',
         ],
         points: [
           {
@@ -1265,8 +1276,8 @@ export const fr: UiStrings = {
       items: [
         'Les heartbeats : recréez-les sous Heartbeats. Chacun reçoit une nouvelle URL.',
         'Les intégrations vers un autre compte Opsgenie (sous-comptes MSP).',
-        'Pas encore de SMS, d’appli mobile ni d’intégration Jira.',
-        'Within24 ne surveille pas vos serveurs. Il reçoit les alertes des outils qui le font.',
+        'Pas encore de SMS ni d’appli mobile.',
+        'Within24 ne surveille pas vos serveurs : il reçoit les alertes des outils qui le font. Il peut seulement vérifier lui-même qu’une adresse web répond.',
       ],
     },
     setup: {
@@ -1386,7 +1397,7 @@ export const fr: UiStrings = {
     reports: {
       heading: 'Trois rapports, trois délais',
       intro:
-        'L’article 14 prévoit trois étapes. Within24 fait tourner un délai pour chacune et prépare un brouillon avant son échéance. Vous relisez chaque brouillon et le déposez vous-même sur la plateforme unique de déclaration de l’ENISA.',
+        'L’article 14 prévoit trois étapes. Within24 fait tourner un délai pour chacune et l’IA rédige chaque brouillon à votre demande. Vous relisez chaque brouillon et le déposez vous-même sur la plateforme unique de déclaration de l’ENISA.',
       due: 'Échéance',
       covers: 'Contenu du rapport',
       within24: 'Ce que fait Within24',
@@ -1397,7 +1408,7 @@ export const fr: UiStrings = {
           covers:
             'Le fait que cela s’est produit, et les États membres où votre produit est disponible. Pour les incidents, s’il semble causé par un acte illicite ou malveillant.',
           within24:
-            'Démarre le délai quand votre ingénieur confirme l’alerte. Appelle la personne d’astreinte jusqu’à ce que quelqu’un réponde. Rédige l’alerte à partir de l’alerte technique et des premières notes.',
+            'Démarre les délais quand votre équipe marque l’incident comme à déclarer. Appelle la personne d’astreinte jusqu’à ce que quelqu’un réponde. Rédige l’alerte à partir de l’alerte technique et des premières notes.',
         },
         {
           name: 'Notification',
