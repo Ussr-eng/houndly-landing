@@ -1648,7 +1648,7 @@ export const fr: UiStrings = {
     description:
       'Quelles données personnelles Within24 collecte, pourquoi, quels prestataires les traitent, combien de temps nous les gardons et comment exercer vos droits.',
     lastUpdated: 'Dernière mise à jour',
-    updatedOn: '17 décembre 2026',
+    updatedOn: '25 décembre 2026',
     translationNote:
       'Ceci est une traduction. En cas de divergence avec la version anglaise, la version anglaise prévaut.',
     intro:
@@ -1711,7 +1711,7 @@ export const fr: UiStrings = {
                 ],
                 [
                   'IA sur les incidents (application web)',
-                  'Lorsque vous utilisez l’IA sur les incidents (résumés d’alertes, brouillons de bilan, questions et réponses sur le tableau de l’incident) : le texte de l’alerte, la chronologie de l’incident et les notes de votre équipe sont envoyés à un modèle d’IA (Anthropic) pour rédiger le texte. Pour les brouillons de bilan et le tableau, les noms des personnes sont d’abord remplacés par des étiquettes. Les adresses e-mail et les numéros de téléphone ne sont jamais envoyés.',
+                  'Lorsque vous utilisez l’IA sur les incidents (résumés d’alertes, brouillons de bilan, questions et réponses sur le tableau de l’incident) : le texte de l’alerte, la chronologie de l’incident et les notes de votre équipe sont envoyés à un modèle d’IA (Anthropic) pour rédiger le texte. Pour répondre à une question sur le tableau, le modèle peut aussi consulter les autres incidents de votre équipe (leurs alertes, chronologies, notes et bilans) et voir qui est d’astreinte. Pour les brouillons de bilan et le tableau, les noms des personnes sont d’abord remplacés par des étiquettes. Les adresses e-mail et les numéros de téléphone ne sont jamais envoyés.',
                   'Pour rédiger le résumé, le brouillon de bilan ou la réponse que vous avez demandés.',
                 ],
                 [
