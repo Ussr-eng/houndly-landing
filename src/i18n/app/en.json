@@ -7,7 +7,10 @@
     "onCall": "On call",
     "policies": "Escalation policies",
     "services": "Services",
+    "runbooks": "Runbooks",
     "heartbeats": "Heartbeats",
+    "urlChecks": "URL checks",
+    "statusPage": "Status page",
     "stats": "Response times",
     "reports": "Reports by law",
     "products": "Products and laws",
@@ -22,7 +25,7 @@
   },
   "inbox": {
     "title": "Incidents",
-    "search": "Text or service",
+    "search": "What broke? For example, disk full",
     "views": "Views",
     "view": [
       ["Mine", "0"],
@@ -443,7 +446,7 @@
       "customers": "customers",
       "tasks": "tasks"
     },
-    "ask": "Ask about this incident, for example: who was notified first?",
+    "ask": "Ask about this incident, for example: has this happened before?",
     "askButton": "Ask"
   }
 }

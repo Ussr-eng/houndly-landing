@@ -7,7 +7,10 @@
     "onCall": "Dyżury",
     "policies": "Polityki eskalacji",
     "services": "Usługi",
+    "runbooks": "Instrukcje",
     "heartbeats": "Heartbeaty",
+    "urlChecks": "Sprawdzanie URL",
+    "statusPage": "Strona statusu",
     "stats": "Czasy reakcji",
     "reports": "Zgłoszenia według prawa",
     "products": "Produkty i prawo",
@@ -22,7 +25,7 @@
   },
   "inbox": {
     "title": "Incydenty",
-    "search": "Tekst lub usługa",
+    "search": "Co się zepsuło? Na przykład pełny dysk",
     "views": "Widoki",
     "view": [
       ["Moje", "0"],
@@ -443,7 +446,7 @@
       "customers": "klienci",
       "tasks": "zadania"
     },
-    "ask": "Zapytaj o incydent, na przykład: kogo powiadomiono najpierw?",
+    "ask": "Zapytaj o incydent, na przykład: czy to już się zdarzyło?",
     "askButton": "Zapytaj"
   }
 }
