@@ -7,7 +7,10 @@
     "onCall": "Astreinte",
     "policies": "Politiques d’escalade",
     "services": "Services",
+    "runbooks": "Procédures",
     "heartbeats": "Heartbeats",
+    "urlChecks": "Vérifications d’URL",
+    "statusPage": "Page de statut",
     "stats": "Temps de réponse",
     "reports": "Déclarations légales",
     "products": "Produits et lois",
@@ -22,7 +25,7 @@
   },
   "inbox": {
     "title": "Incidents",
-    "search": "Texte ou service",
+    "search": "Quel est le problème ? Par exemple, disque plein",
     "views": "Vues",
     "view": [
       ["Les miens", "0"],
@@ -447,7 +450,7 @@
       "customers": "clients",
       "tasks": "tâches"
     },
-    "ask": "Posez une question, par exemple : qui a été prévenu en premier ?",
+    "ask": "Posez une question, par exemple : est-ce déjà arrivé ?",
     "askButton": "Demander"
   }
 }
