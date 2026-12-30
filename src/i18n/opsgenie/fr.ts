@@ -15,7 +15,7 @@ export const fr: OpsgenieStrings = {
     },
     cta: {
       heading: 'Essayez l’import sur votre propre compte',
-      text: 'Inscrivez-vous avec votre e-mail professionnel, puis ouvrez « Import depuis Opsgenie » dans l’application. Vous pouvez annuler l’import à tout moment.',
+      text: 'Inscrivez-vous avec votre e-mail professionnel, puis ouvrez « Import depuis Opsgenie » dans l’application. Vous pouvez annuler l’import.',
       price: '49 € par mois jusqu’à 5 personnes, pas par personne. Appels inclus.',
       short:
         'Within24 : l’astreinte pour les équipes de 3 à 20. Importez votre configuration Opsgenie, premier mois gratuit.',
@@ -236,7 +236,7 @@ export const fr: OpsgenieStrings = {
     heading: 'Comment importer votre configuration Opsgenie dans Within24',
     ogHighlight: 'dans Within24',
     lead: 'L’import lit votre compte Opsgenie une fois et crée les personnes, équipes, plannings, politiques d’escalade et sources d’alertes en une étape. Cela prend en général moins d’une minute, et vous pouvez l’annuler.',
-    checked: 'Vérifié le 4 décembre 2026 dans la version actuelle de l’application.',
+    checked: 'Vérifié le 27 décembre 2026 dans la version actuelle de l’application.',
     sections: [
       {
         id: 'before',
@@ -311,12 +311,12 @@ export const fr: OpsgenieStrings = {
               [
                 'Plannings',
                 'Plannings',
-                'Un planning par rotation Opsgenie. Les plannings désactivés et les rotations terminées sont laissés de côté.',
+                'Avec leurs rotations et leurs horaires, jusqu’à 6 rotations par planning. Les plannings désactivés et les rotations terminées sont laissés de côté.',
               ],
               [
                 'Remplacements',
                 'Remplacements',
-                'Seulement pour une personne et de moins d’un an.',
+                'Seulement pour une personne, sur tout le planning et de moins d’un an.',
               ],
               [
                 'Politiques d’escalade',
@@ -345,10 +345,13 @@ export const fr: OpsgenieStrings = {
             kind: 'table',
             columns: ['Dans Opsgenie', 'Dans Within24'],
             rows: [
-              ['Un planning avec plusieurs rotations', 'Un planning par rotation'],
+              [
+                'Un planning avec plusieurs rotations',
+                'Un planning avec les mêmes rotations. Si deux se chevauchent, une seule personne est d’astreinte',
+              ],
               [
                 'Astreinte seulement à certaines heures',
-                'Astreinte 24 h sur 24 ; vous pouvez la modifier',
+                'Conservée. Des horaires illisibles deviennent 24 h sur 24',
               ],
               ['« Next » ou « previous » d’astreinte', 'La personne d’astreinte à ce moment-là'],
               ['« Team admins » dans une politique', 'Tous les membres de l’équipe'],
@@ -392,7 +395,7 @@ export const fr: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: '« Annuler l’import » supprime les personnes, équipes, plannings, politiques et services créés par cet import. Ce qui était déjà dans votre espace reste.',
+            text: '« Annuler l’import » supprime les personnes, équipes, plannings, politiques et services créés par cet import. Ce qui était déjà dans votre espace reste. Si un élément importé est déjà utilisé, par exemple un service avec des incidents, rien n’est supprimé et vous voyez ce qu’il faut changer d’abord.',
           },
           {
             kind: 'p',
@@ -459,7 +462,7 @@ export const fr: OpsgenieStrings = {
               [
                 'Plannings et rotations',
                 'Oui, avec restrictions horaires',
-                'Rotations hebdomadaires, échanges et remplacements, modifiés sur un calendrier',
+                'Rotations avec horaires définis, échanges et remplacements, modifiés sur un calendrier',
               ],
               [
                 'Politiques d’escalade',
@@ -473,7 +476,7 @@ export const fr: OpsgenieStrings = {
               [
                 'Intégrations',
                 'Beaucoup de prêtes à l’emploi',
-                'Un webhook d’alerte pour tout ce qui envoie du HTTP',
+                'Des instructions pour les outils de supervision courants, un webhook pour le reste, des tickets dans Jira et Linear',
               ],
               [
                 'Délais de notification UE (CRA, NIS2, RGPD)',
@@ -500,7 +503,7 @@ export const fr: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Opsgenie peut limiter une rotation à certaines heures et combiner plusieurs rotations dans un planning. Within24 garde une rotation par planning et montre les trous avant la nuit. Vous déplacez les relèves en les faisant glisser sur un calendrier, et avant d’enregistrer une politique vous vérifiez qui serait réveillé à n’importe quel moment.',
+            text: 'Les deux peuvent limiter une rotation à certaines heures et combiner plusieurs rotations dans un planning, jusqu’à six dans Within24. Within24 montre aussi les trous avant la nuit. Vous déplacez les relèves en les faisant glisser sur un calendrier, et avant d’enregistrer une politique vous vérifiez qui serait réveillé à n’importe quel moment.',
           },
         ],
       },
@@ -524,7 +527,7 @@ export const fr: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Opsgenie a beaucoup d’intégrations prêtes. Within24 a un webhook d’alerte qui accepte les alertes de tout ce qui envoie du HTTP : Grafana, Prometheus Alertmanager, Zabbix, Sentry, CloudWatch et d’autres. Les alertes répétées sont regroupées en un seul incident.',
+            text: 'Opsgenie a beaucoup d’intégrations prêtes. Within24 en a moins : il comprend les alertes de Grafana, Prometheus Alertmanager, Zabbix, Sentry, Datadog, Amazon CloudWatch et Uptime Kuma, et tout autre outil peut envoyer du JSON à l’URL d’alerte. Les alertes répétées sont regroupées en un seul incident. Les incidents peuvent apparaître dans Slack et Microsoft Teams et créer des tickets dans Jira ou Linear.',
           },
         ],
       },

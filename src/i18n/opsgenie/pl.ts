@@ -15,7 +15,7 @@ export const pl: OpsgenieStrings = {
     },
     cta: {
       heading: 'Wypróbuj import na swoim koncie',
-      text: 'Zarejestruj się służbowym e-mailem i otwórz w aplikacji „Import z Opsgenie”. Import możesz cofnąć w każdej chwili.',
+      text: 'Zarejestruj się służbowym e-mailem i otwórz w aplikacji „Import z Opsgenie”. Import możesz cofnąć.',
       price: '49 € miesięcznie do 5 osób, nie za osobę. Telefony w cenie.',
       short:
         'Within24 to dyżury dla zespołów od 3 do 20 osób. Zaimportuj konfigurację z Opsgenie, pierwszy miesiąc za darmo.',
@@ -233,7 +233,7 @@ export const pl: OpsgenieStrings = {
     heading: 'Jak zaimportować konfigurację Opsgenie do Within24',
     ogHighlight: 'do Within24',
     lead: 'Import raz odczytuje Twoje konto Opsgenie i w jednym kroku tworzy osoby, zespoły, grafiki, polityki eskalacji i źródła alertów. Zwykle trwa to mniej niż minutę i możesz go cofnąć.',
-    checked: 'Sprawdzone 4 grudnia 2026 na aktualnej wersji aplikacji.',
+    checked: 'Sprawdzone 27 grudnia 2026 na aktualnej wersji aplikacji.',
     sections: [
       {
         id: 'before',
@@ -308,9 +308,13 @@ export const pl: OpsgenieStrings = {
               [
                 'Schedules',
                 'Grafiki',
-                'Jeden grafik na każdą rotację Opsgenie. Wyłączone grafiki i zakończone rotacje są pomijane.',
+                'Z rotacjami i godzinami, do 6 rotacji w grafiku. Wyłączone grafiki i zakończone rotacje są pomijane.',
               ],
-              ['Overrides', 'Zastępstwa', 'Tylko zastępstwa dla osoby i krótsze niż rok.'],
+              [
+                'Overrides',
+                'Zastępstwa',
+                'Tylko zastępstwa dla osoby, na cały grafik i krótsze niż rok.',
+              ],
               [
                 'Escalation policies',
                 'Polityki eskalacji',
@@ -338,8 +342,14 @@ export const pl: OpsgenieStrings = {
             kind: 'table',
             columns: ['W Opsgenie', 'W Within24'],
             rows: [
-              ['Grafik z kilkoma rotacjami', 'Jeden grafik na rotację'],
-              ['Dyżur tylko w określonych godzinach', 'Dyżur całą dobę; możesz to zmienić'],
+              [
+                'Grafik z kilkoma rotacjami',
+                'Jeden grafik z tymi samymi rotacjami. Gdy dwie się nakładają, dyżur ma tylko jedna osoba',
+              ],
+              [
+                'Dyżur tylko w określonych godzinach',
+                'Zostaje. Godziny, których nie da się odczytać, zmieniają się w całą dobę',
+              ],
               ['„Następna” lub „poprzednia” osoba na dyżurze', 'Ta, która ma dyżur w danej chwili'],
               ['„Team admins” w polityce', 'Każdy członek zespołu'],
               [
@@ -382,7 +392,7 @@ export const pl: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: '„Cofnij import” usuwa osoby, zespoły, grafiki, polityki i usługi utworzone przez import. To, co było w przestrzeni wcześniej, zostaje.',
+            text: '„Cofnij import” usuwa osoby, zespoły, grafiki, polityki i usługi utworzone przez import. To, co było w przestrzeni wcześniej, zostaje. Jeśli coś z importu jest już używane, na przykład usługa z incydentami, nic nie jest usuwane, a Ty widzisz, co najpierw zmienić.',
           },
           {
             kind: 'p',
@@ -449,7 +459,7 @@ export const pl: OpsgenieStrings = {
               [
                 'Grafiki i rotacje',
                 'Tak, z ograniczeniami czasowymi',
-                'Tygodniowe grafiki, zamiany i zastępstwa, edytowane w kalendarzu',
+                'Rotacje w ustalonych godzinach, zamiany i zastępstwa, edytowane w kalendarzu',
               ],
               [
                 'Polityki eskalacji',
@@ -463,7 +473,7 @@ export const pl: OpsgenieStrings = {
               [
                 'Integracje',
                 'Wiele gotowych',
-                'Jeden webhook alertów dla wszystkiego, co wysyła HTTP',
+                'Instrukcje dla popularnych narzędzi monitoringu, webhook dla reszty, zgłoszenia w Jira i Linear',
               ],
               [
                 'Terminy zgłoszeń w UE (CRA, NIS2, RODO)',
@@ -490,7 +500,7 @@ export const pl: OpsgenieStrings = {
           },
           {
             kind: 'p',
-            text: 'Opsgenie może ograniczyć rotację do określonych godzin i połączyć kilka rotacji w jednym grafiku. Within24 trzyma jedną rotację na grafik i pokazuje luki, zanim nadejdzie noc. Przekazania przesuwasz, przeciągając je w kalendarzu, a przed zapisaniem polityki możesz sprawdzić, kto zostałby obudzony w dowolnej chwili.',
+            text: 'Oba mogą ograniczyć rotację do określonych godzin i połączyć kilka rotacji w jednym grafiku, w Within24 do sześciu. Within24 pokazuje też luki, zanim nadejdzie noc. Przekazania przesuwasz, przeciągając je w kalendarzu, a przed zapisaniem polityki możesz sprawdzić, kto zostałby obudzony w dowolnej chwili.',
           },
         ],
       },
@@ -514,7 +524,7 @@ export const pl: OpsgenieStrings = {
         blocks: [
           {
             kind: 'p',
-            text: 'Opsgenie ma wiele gotowych integracji. Within24 ma jeden webhook alertów, który przyjmuje alerty od wszystkiego, co potrafi wysłać HTTP: Grafana, Prometheus Alertmanager, Zabbix, Sentry, CloudWatch i inne. Powtarzające się alerty są łączone w jeden incydent.',
+            text: 'Opsgenie ma wiele gotowych integracji. Within24 ma ich mniej: rozumie alerty z Grafana, Prometheus Alertmanager, Zabbix, Sentry, Datadog, Amazon CloudWatch i Uptime Kuma, a każde inne narzędzie może wysłać JSON na adres alertów. Powtarzające się alerty są łączone w jeden incydent. Incydenty mogą pojawiać się w Slacku i Microsoft Teams oraz tworzyć zgłoszenia w Jira lub Linear.',
           },
         ],
       },

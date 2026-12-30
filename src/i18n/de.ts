@@ -133,7 +133,7 @@ export const de: UiStrings = {
     steps: [
       'Sie erfassen den Vorfall einmal. Jede gesetzliche Frist, die gilt, beginnt zu laufen.',
       'Vor jeder Frist wird die Person in Bereitschaft alarmiert, bis jemand bestätigt.',
-      'Vor jeder Frist liegt ein Entwurf der Meldung bereit.',
+      'Die KI entwirft jede Meldung aus dem Vorfall; Sie prüfen sie und reichen sie ein.',
     ],
     link: 'Pläne ansehen',
   },
@@ -336,10 +336,10 @@ export const de: UiStrings = {
         description: 'Für Teams mit Support und mehreren Produkten.',
         features: [
           'Unbegrenzt viele Produkte',
-          'Audit-Export',
+          'KI-Triage jedes Alarms',
           'Knopf „Entwickler anrufen“ für den Support',
         ],
-        soon: ['KI-Triage jedes Alarms'],
+        soon: ['Audit-Export'],
       },
     },
     formHeading: 'Frühen Zugang sichern',
@@ -538,7 +538,7 @@ export const de: UiStrings = {
       },
       chat: {
         title: 'Antworten aus Slack oder Teams',
-        text: 'Einen Vorfall übernehmen oder weitergeben, ohne die App zu öffnen. Heartbeats wecken Sie, wenn ein Cron-Job verstummt.',
+        text: 'Einen Vorfall übernehmen oder schließen, ohne die App zu öffnen. Heartbeats wecken Sie, wenn ein Cron-Job verstummt.',
         message: 'P1 · Checkout-API: 5xx über 5 % · Mia hat Bereitschaft',
       },
       board: {
@@ -861,6 +861,10 @@ export const de: UiStrings = {
             lead: 'Ein vollständiger Verlauf.',
             text: 'Jede gesendete Nachricht, ob sie angekommen ist, und wer wann was getan hat.',
           },
+          {
+            lead: 'Tickets in Jira und Linear.',
+            text: 'Jeder neue Vorfall kann ein eigenes Ticket mit Link zurück bekommen. Wird der Vorfall übernommen oder geschlossen, kommt ein Kommentar dazu.',
+          },
         ],
         after: [],
         links: [],
@@ -935,6 +939,10 @@ export const de: UiStrings = {
             lead: 'Ruhezeiten.',
             text: 'Keine Alarme nachts oder am Wochenende. Ein in der Ruhezeit verpasster Aufruf alarmiert, wenn sie endet.',
           },
+          {
+            lead: 'URL-Prüfungen.',
+            text: 'Within24 kann auch Ihre Webadresse bis zu einmal pro Minute aufrufen und weckt die Person in Bereitschaft, wenn sie zweimal hintereinander nicht antwortet.',
+          },
         ],
         after: [],
         links: [],
@@ -974,8 +982,12 @@ export const de: UiStrings = {
             text: 'Die WebHooks-Integration und eine Aktion in einer Alert-Regel. Wiederholungen eines Sentry-Issues werden bei einem Vorfall gezählt.',
           },
           {
+            lead: 'Zabbix, Datadog, Uptime Kuma und Amazon CloudWatch.',
+            text: 'Die App zeigt, was Sie dort jeweils einfügen. Ist das Problem vorbei, schließt sich der Vorfall von selbst.',
+          },
+          {
             lead: 'Alles andere.',
-            text: 'Zabbix, New Relic, Uptime Kuma oder eigene Skripte: Senden Sie JSON mit einem Titel und einem Schweregrad. Derselbe Titel mit dem Status „resolve“ schließt den Vorfall.',
+            text: 'New Relic oder eigene Skripte: Senden Sie JSON mit einem Titel und einem Schweregrad. Derselbe Titel mit dem Status „resolve“ schließt den Vorfall.',
           },
           { lead: 'Sie nutzen PagerDuty?', text: 'Within24 kann parallel dazu laufen.' },
         ],
@@ -1023,10 +1035,9 @@ export const de: UiStrings = {
       heading: 'Was Within24 nicht macht',
       lead: 'Damit Sie schnell entscheiden können:',
       items: [
-        'Es überwacht Ihre Server nicht. Es nimmt Alarme von den Tools an, die das tun.',
+        'Es überwacht Ihre Server nicht, sondern nimmt Alarme von den Tools an, die das tun. Selbst prüfen kann es, ob eine Webadresse antwortet.',
         'Noch keine SMS und keine Mobile-App: Alarme kommen per Anruf, Telegram, E-Mail, Slack und Teams.',
         'Noch kein gemeinsamer Kalender mit den Schichten des ganzen Teams; jede Person bekommt ihren eigenen.',
-        'Noch keine Jira-Integration.',
       ],
     },
     setup: {
@@ -1097,7 +1108,7 @@ export const de: UiStrings = {
       rows: [
         ['Nutzer', 'Personen'],
         ['Teams', 'Teams mit ihren Mitgliedern'],
-        ['Dienstpläne', 'Dienstpläne, einer pro Rotation'],
+        ['Dienstpläne', 'Dienstpläne mit ihren Rotationen'],
         ['Vertretungen', 'Vertretungen'],
         ['Eskalationsrichtlinien', 'Eskalationsrichtlinien'],
         ['Integrationen', 'Alarmquellen mit neuen Alarm-URLs'],
@@ -1134,7 +1145,7 @@ export const de: UiStrings = {
         nav: 'Dienstpläne',
         heading: 'Ihre Dienstpläne im Kalender',
         paragraphs: [
-          'Jede Opsgenie-Rotation wird ein eigener Dienstplan mit denselben Personen. Der Kalender zeigt die nächsten vier Wochen und jede Strecke, in der niemand Bereitschaft hat, bevor sie eintritt.',
+          'Jeder Opsgenie-Dienstplan kommt mit seinen Rotationen, Personen und Zeiten herüber. Der Kalender zeigt die nächsten vier Wochen und jede Strecke, in der niemand Bereitschaft hat, bevor sie eintritt.',
         ],
         points: [
           {
@@ -1253,8 +1264,8 @@ export const de: UiStrings = {
       items: [
         'Heartbeats: unter Heartbeats neu anlegen. Jeder bekommt eine neue URL.',
         'Integrationen zu einem anderen Opsgenie-Konto (MSP-Unterkonten).',
-        'Noch keine SMS, keine App und keine Jira-Integration.',
-        'Within24 überwacht Ihre Server nicht. Es nimmt Alarme von den Tools an, die das tun.',
+        'Noch keine SMS und keine App.',
+        'Within24 überwacht Ihre Server nicht, sondern nimmt Alarme von den Tools an, die das tun. Selbst prüfen kann es, ob eine Webadresse antwortet.',
       ],
     },
     setup: {
@@ -1374,7 +1385,7 @@ export const de: UiStrings = {
     reports: {
       heading: 'Drei Meldungen, drei Fristen',
       intro:
-        'Artikel 14 legt drei Stufen fest. Within24 führt für jede eine Frist und hat vor ihrem Ablauf einen Entwurf bereit. Sie prüfen jeden Entwurf und reichen ihn selbst auf der ENISA Single Reporting Platform ein.',
+        'Artikel 14 legt drei Stufen fest. Within24 führt für jede eine Frist und die KI entwirft jede Meldung, wenn Sie es anfordern. Sie prüfen jeden Entwurf und reichen ihn selbst auf der ENISA Single Reporting Platform ein.',
       due: 'Fällig',
       covers: 'Was die Meldung enthält',
       within24: 'Was Within24 tut',
@@ -1385,7 +1396,7 @@ export const de: UiStrings = {
           covers:
             'Dass es passiert ist, und die Mitgliedstaaten, in denen Ihr Produkt bereitgestellt wird. Bei Vorfällen: ob er durch eine rechtswidrige oder böswillige Handlung verursacht zu sein scheint.',
           within24:
-            'Startet die Frist, wenn Ihr Engineer den Alarm bestätigt. Ruft die Person in Bereitschaft an, bis jemand antwortet. Entwirft die Frühwarnung aus dem Alarm und den ersten Notizen.',
+            'Startet die Fristen, wenn Ihr Team den Vorfall als meldepflichtig markiert. Ruft die Person in Bereitschaft an, bis jemand antwortet. Entwirft die Frühwarnung aus dem Alarm und den ersten Notizen.',
         },
         {
           name: 'Meldung',

@@ -142,7 +142,7 @@ export const en = {
     steps: [
       'Log the incident once. Every legal clock that applies starts.',
       'Before each deadline, the on-call person is alerted until someone acknowledges.',
-      'A draft for each report is ready before its deadline.',
+      'AI drafts each report from the incident, for you to check and submit.',
     ],
     link: 'See plans',
   },
@@ -339,8 +339,12 @@ export const en = {
       team: {
         name: 'Team',
         description: 'For teams with support staff and several products.',
-        features: ['Unlimited products', 'Audit export', '"Call a developer" button for support'],
-        soon: ['AI triage of every alert'],
+        features: [
+          'Unlimited products',
+          'AI triage of every alert',
+          '"Call a developer" button for support',
+        ],
+        soon: ['Audit export'],
       },
     },
     formHeading: 'Get early access',
@@ -542,7 +546,7 @@ export const en = {
       },
       chat: {
         title: 'Answer from Slack or Teams',
-        text: 'Take or pass on an incident without opening the app. Heartbeats wake you when a cron job goes quiet.',
+        text: 'Take or close an incident without opening the app. Heartbeats wake you when a cron job goes quiet.',
         message: 'P1 · Checkout API: 5xx above 5% · Mia is on call',
       },
       board: {
@@ -868,6 +872,10 @@ export const en = {
             lead: 'A full timeline.',
             text: 'Every message sent, whether it went through, and who did what and when.',
           },
+          {
+            lead: 'Issues in Jira and Linear.',
+            text: 'Every new incident can get its own issue with a link back. Acknowledging and closing the incident add a comment to it.',
+          },
         ],
         after: [],
         links: [],
@@ -939,6 +947,10 @@ export const en = {
             lead: 'Quiet windows.',
             text: 'Hold alerts at night or at weekends. A call missed in the window alerts when the window ends.',
           },
+          {
+            lead: 'URL checks.',
+            text: 'Within24 can also open your web address as often as every minute, and wakes the person on call when it stops answering twice in a row.',
+          },
         ],
         after: [],
         links: [],
@@ -976,8 +988,12 @@ export const en = {
             text: 'The WebHooks integration and an alert rule action. Repeats of one Sentry issue are counted on one incident.',
           },
           {
+            lead: 'Zabbix, Datadog, Uptime Kuma and Amazon CloudWatch.',
+            text: 'The app shows what to paste into each of them. When the problem is over, the incident closes by itself.',
+          },
+          {
             lead: 'Anything else.',
-            text: 'Zabbix, New Relic, Uptime Kuma or your own scripts: send JSON with a title and a severity. The same title with status “resolve” closes the incident.',
+            text: 'New Relic or your own scripts: send JSON with a title and a severity. The same title with status “resolve” closes the incident.',
           },
           { lead: 'Using PagerDuty?', text: 'Within24 can run alongside it.' },
         ],
@@ -1026,10 +1042,9 @@ export const en = {
       heading: 'What Within24 does not do',
       lead: 'So you can decide quickly:',
       items: [
-        'It does not watch your servers. It takes alerts from the tools that do.',
+        'It does not monitor your servers: it takes alerts from the tools that do. What it can check itself is whether a web address answers.',
         'No SMS and no mobile app yet: alerts come by phone call, Telegram, email, Slack and Teams.',
         'No shared calendar of the whole team’s shifts yet; each person gets their own.',
-        'No Jira integration yet.',
       ],
     },
     setup: {
@@ -1101,7 +1116,7 @@ export const en = {
       rows: [
         ['Users', 'People'],
         ['Teams', 'Teams with their members'],
-        ['Schedules', 'Schedules, one per rotation'],
+        ['Schedules', 'Schedules with their rotations'],
         ['Overrides', 'Overrides'],
         ['Escalation policies', 'Escalation policies'],
         ['Integrations', 'Alert sources with new alert URLs'],
@@ -1138,7 +1153,7 @@ export const en = {
         nav: 'Rotas',
         heading: 'Your rotas, on a calendar',
         paragraphs: [
-          'Each Opsgenie rotation becomes its own schedule with the same people. The calendar shows the next four weeks and every stretch when nobody is on call, before it happens.',
+          'Each Opsgenie schedule comes over with its rotations, people and hours. The calendar shows the next four weeks and every stretch when nobody is on call, before it happens.',
         ],
         points: [
           {
@@ -1257,8 +1272,8 @@ export const en = {
       items: [
         'Heartbeats: set them up again under Heartbeats. Each gets a new URL.',
         'Integrations to another Opsgenie account (MSP sub-accounts).',
-        'No SMS, mobile app or Jira integration yet.',
-        'Within24 does not watch your servers. It takes alerts from the tools that do.',
+        'No SMS or mobile app yet.',
+        'Within24 does not monitor your servers: it takes alerts from the tools that do. What it can check itself is whether a web address answers.',
       ],
     },
     setup: {
@@ -1380,7 +1395,7 @@ export const en = {
     reports: {
       heading: 'Three reports, three clocks',
       intro:
-        'Article 14 sets three stages. Within24 runs a clock for each one and has a draft ready before it ends. You review each draft and submit it on the ENISA Single Reporting Platform yourself.',
+        'Article 14 sets three stages. Within24 runs a clock for each one and AI drafts each report when you ask. You review each draft and submit it on the ENISA Single Reporting Platform yourself.',
       due: 'Due',
       covers: 'What the report covers',
       within24: 'What Within24 does',
@@ -1391,7 +1406,7 @@ export const en = {
           covers:
             'That it happened, and the Member States where your product is available. For incidents, whether it looks caused by an unlawful or malicious act.',
           within24:
-            'Starts the clock when your engineer confirms the alert. Calls the on-call person until someone answers. Drafts the warning from the alert and the first notes.',
+            'Starts the clocks when your team marks the incident as reportable. Calls the on-call person until someone answers. Drafts the warning from the alert and the first notes.',
         },
         {
           name: 'Notification',
